@@ -1,0 +1,52 @@
+{
+  "id": "skill_meme_story",
+  "label_vi": "Kể chuyện Hài / Meme đời thường",
+  "suitable_topics": [
+    "hài hước",
+    "quê độ",
+    "đời thường",
+    "nhầm",
+    "tin nhắn",
+    "gửi nhầm",
+    "công sở",
+    "quán cà phê",
+    "bạn bè",
+    "gia đình",
+    "mẹ",
+    "drama vui",
+    "comedy",
+    "meme",
+    "relatable",
+    "awkward"
+  ],
+  "allowed_hooks": [
+    "split_screen_pov",
+    "dramatic_action",
+    "interactive_challenge"
+  ],
+  "bg_image_style_prompt": "warm vibrant 2D flat pastel vector cartoon illustration background, detailed cozy cafe or modern bright office or lively sunny street environment, soft rounded props, playful pastel teal peach cream color palette, warm daylight window glow, crisp dark-navy clean linework, rich depth with zero crude geometric rectangles, clean empty space for character overlay, no text, no letters, no watermark",
+  "ffmpeg_color_vfx": "eq=saturation=1.12:contrast=1.04",
+  "vignette": null,
+  "default_transition": "cut",
+  "xfade_duration": 0.0,
+  "allowed_motions": [
+    "punch_shake",
+    "punch_in",
+    "slow_zoom_in",
+    "zoom_out"
+  ],
+  "subtitle_highlight_bgr": "&H0000D7FF&",
+  "subtitle_pop_ms": 110,
+  "subtitle_highlight_scale": 124,
+  "bgm_mood": "upbeat_quirky",
+  "sfx_intensity": "high",
+  "use_counter_badge": false,
+  "use_paper_stop_motion": false,
+  "retro_scanlines": false,
+  "layout_rules": {
+    "preferred_layouts": ["split_screen", "standard"],
+    "divider_px": 8,
+    "note_vi": "Ưu tiên Split-Screen so sánh POV (kỳ vọng vs thực tế / trên vs dưới) kèm nhịp cắt nhanh và comedy_silence."
+  },
+  "max_infographic_slides": 1
+}

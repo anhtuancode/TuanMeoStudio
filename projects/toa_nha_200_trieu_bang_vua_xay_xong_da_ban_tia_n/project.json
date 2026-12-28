@@ -1,0 +1,1043 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "meta": {
+    "title": "Tòa Nhà 200 Triệu Bảng Bắn Tia Nắng Nấu Chảy Siêu Xe",
+    "language": "vi",
+    "voice": "vieneu:Thiện Minh",
+    "voiceRate": "+12%",
+    "targetDurationSec": 45,
+    "motion_mode": "hybrid",
+    "media_cleaned_at": "2026-12-24T05:31:57.470825+00:00",
+    "media_tier": "backgrounds_only",
+    "youtube_video_id": "kJQQwcL8JFM"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    },
+    "budget": {
+      "max_project_cost": 0.0
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/dark_suspense.mp3",
+    "bgm_twist": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -20
+  },
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Nhân vật chính / linh vật kênh",
+      "appearance": "2D stick figure with a big round pure-white head, thick black outline, cheerful expressive face",
+      "hair": "bald round head, no hair",
+      "outfit": "bright orange hoodie with hood and drawstrings",
+      "accessories": "large round black-rimmed glasses",
+      "proportions": "big round head, thin black stick limbs",
+      "locked": true,
+      "seed": 1285935427
+    },
+    "car_owner": {
+      "id": "car_owner",
+      "name": "Chủ xe Jaguar",
+      "role": "car_owner civilian",
+      "appearance": "2D stick figure with round white head",
+      "hair": "short dark hair",
+      "outfit": "bright blue polo tshirt and dark trousers",
+      "accessories": "car key fob",
+      "proportions": "normal stickman",
+      "locked": true,
+      "seed": 2001001
+    },
+    "architect": {
+      "id": "architect",
+      "name": "Kiến trúc sư",
+      "role": "architect designer",
+      "appearance": "2D stick figure with round white head, sweating nervous grin",
+      "hair": "none",
+      "outfit": "dark charcoal turtleneck suit without hat or badge",
+      "accessories": "square glasses and rolled blue blueprint",
+      "proportions": "normal stickman",
+      "locked": true,
+      "seed": 2001002
+    },
+    "investor": {
+      "id": "investor",
+      "name": "Chủ đầu tư",
+      "role": "investor boss",
+      "appearance": "2D stick figure with angry purple steaming head",
+      "hair": "none",
+      "outfit": "deep navy business suit with golden tie",
+      "accessories": "none",
+      "proportions": "normal stickman",
+      "locked": true,
+      "seed": 2001003
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "beat": "hook",
+      "phase": "hook_horror",
+      "narration": "Tòa nhà hai trăm triệu bảng vừa xây xong đã bắn tia nắng làm chảy nhựa cả siêu xe!",
+      "subtitle_text": "200 TRIỆU BẢNG | BẮN TIA NẮNG | CHẢY NHỰA SIÊU XE!",
+      "highlight_words": [
+        "200 TRIỆU BẢNG",
+        "CHẢY NHỰA SIÊU XE"
+      ],
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "london_walkie_talkie_street",
+      "shot_type": "wide_world",
+      "camera_angle": "low_angle",
+      "scene_mood_light": "daylight",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "transition": "cut",
+      "animate": true,
+      "is_hero_candidate": true,
+      "hero_reason": "Mở đầu hút mắt",
+      "reaction_icon": "exclamation",
+      "pause_after_ms": 300,
+      "bgm_mode": "build_tension",
+      "sfx": "boom_deep",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "boom_deep",
+          "anchor_word": "hai"
+        },
+        {
+          "type": "beat",
+          "sfx": "shock_hit",
+          "anchor_word": "chảy"
+        }
+      ],
+      "counter_badge": null,
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "pose": "pointing_side",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: Urban London street with modern glass skyscraper reflecting harsh sunlight, clear open pavement sidewalk in the foreground. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Low-angle sunny London street view: towering concave inward-curving glass skyscraper reflecting a blazing golden sunbeam onto a parked black luxury sedan on the RIGHT side smoking softly with melting trim. Clear empty sidewalk pavement on the LEFT foreground. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background, subtle low-angle perspective looking slightly upward. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Low-angle wide sunny London street scene with a towering concave inward-curving glass skyscraper reflecting a blazing golden sunbeam downward onto a parked black luxury sedan on the right side smoking softly with visibly melting dark plastic side trim. Clear open empty pavement floor space on the left foreground for clean character placement. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks.",
+      "image_prompt_context": {
+        "description": "Low-angle sunny London street view: towering concave inward-curving glass skyscraper reflecting a blazing golden sunbeam onto a parked black luxury sedan on the RIGHT side smoking softly with melting trim. Clear empty sidewalk pavement on the LEFT foreground.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "ce0993defe530582397c540219af6527bf9842dfa648332c1d107109a30b3860"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Low-angle wide sunny London street scene with a towering concave inward-curving glass skyscraper reflecting a blazing golden sunbeam downward onto a parked black luxury sedan on the right side smoking softly with visibly melting dark plastic side trim. Clear open empty pavement floor space on the left foreground for clean character placement. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks."
+      }
+    },
+    {
+      "id": "scene_02",
+      "beat": "setup",
+      "phase": "tension",
+      "narration": "Năm hai nghìn mười ba ở Luân Đôn, chủ chiếc Da-gua đậu xe ven đường hai tiếng.",
+      "subtitle_text": "NĂM 2013 Ở LONDON | ĐẬU XE JAGUAR | ĐÚNG 2 TIẾNG",
+      "highlight_words": [
+        "LONDON",
+        "ĐẬU XE JAGUAR",
+        "2 TIẾNG"
+      ],
+      "cast_ids": [
+        "car_owner"
+      ],
+      "character_ids": [
+        "car_owner"
+      ],
+      "location_id": "london_walkie_talkie_street",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "daylight",
+      "ground_level_ratio": 0.8,
+      "motion": "pan_right",
+      "transition": "cut",
+      "animate": false,
+      "is_hero_candidate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "pause_after_ms": 0,
+      "bgm_mode": "normal",
+      "sfx": "ui_click",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ui_click",
+          "anchor_word": "đậu"
+        },
+        {
+          "type": "beat",
+          "sfx": "footstep",
+          "anchor_word": "hai"
+        }
+      ],
+      "counter_badge": null,
+      "stickman_overlay": [
+        {
+          "character_id": "car_owner",
+          "expression": "happy",
+          "pose": "standing",
+          "position": "left",
+          "facing": "right",
+          "prop": "car_key",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: Urban London street with modern glass skyscraper reflecting harsh sunlight, clear open pavement sidewalk in the foreground. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright sunny London street curb: sleek glossy intact black luxury sports sedan parked cleanly on the RIGHT side, classic brick buildings behind. Clear empty sidewalk floor on the LEFT foreground. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterb. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Bright sunny London street curb with a sleek intact glossy black luxury sports sedan parked cleanly on the right side, classic brick buildings behind, small simple clock icon in the top corner. Clear open empty sidewalk space on the left foreground for clean character placement. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks.",
+      "image_prompt_context": {
+        "description": "Bright sunny London street curb: sleek glossy intact black luxury sports sedan parked cleanly on the RIGHT side, classic brick buildings behind. Clear empty sidewalk floor on the LEFT foreground.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "b662d526e3e59be553a146212cbdfed77343a037f82dfd82e4ed128bde6b0387"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Bright sunny London street curb with a sleek intact glossy black luxury sports sedan parked cleanly on the right side, classic brick buildings behind, small simple clock icon in the top corner. Clear open empty sidewalk space on the left foreground for clean character placement. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks."
+      }
+    },
+    {
+      "id": "scene_03",
+      "beat": "setup",
+      "phase": "tension",
+      "narration": "Lúc quay ra, gương chiếu hậu và nhiều mảng nhựa đã chảy méo xệch như sáp nến!",
+      "subtitle_text": "GƯƠNG CHIẾU HẬU | CHẢY MÉO XỆCH | NHƯ SÁP NẾN!",
+      "highlight_words": [
+        "CHẢY MÉO XỆCH",
+        "NHƯ SÁP NẾN"
+      ],
+      "cast_ids": [
+        "car_owner"
+      ],
+      "character_ids": [
+        "car_owner"
+      ],
+      "location_id": "london_walkie_talkie_street",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "shake",
+      "transition": "cut",
+      "animate": false,
+      "is_hero_candidate": false,
+      "hero_reason": "",
+      "reaction_icon": "exclamation",
+      "pause_after_ms": 0,
+      "bgm_mode": "normal",
+      "sfx": "fail_buzz",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "fail_buzz",
+          "anchor_word": "chảy"
+        },
+        {
+          "type": "beat",
+          "sfx": "pop",
+          "anchor_word": "nến"
+        }
+      ],
+      "counter_badge": null,
+      "stickman_overlay": [
+        {
+          "character_id": "car_owner",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: Urban London street with modern glass skyscraper reflecting harsh sunlight, clear open pavement sidewalk in the foreground. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Sunny London curb close-medium view: black sedan on the RIGHT side with visibly warped, drooping, melted black plastic wing mirror and rippled door trim emitting wispy white smoke, NOT glossy or intact. Clear empty pavement floor on the LEFT foreground. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, atmospheric warm amber dusk sky or twilight room with warm desk lamp, flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront letter. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Sunny hot London curb showing the right side of a black sedan with visibly warped, drooping, melted black plastic wing mirror and rippled softened bumper trim dripping like melted candle wax with wispy white smoke rising, NOT glossy or intact. Clear open empty pavement floor space on the left foreground. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks.",
+      "image_prompt_context": {
+        "description": "Sunny London curb close-medium view: black sedan on the RIGHT side with visibly warped, drooping, melted black plastic wing mirror and rippled door trim emitting wispy white smoke, NOT glossy or intact. Clear empty pavement floor on the LEFT foreground.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "547c584e8976ea60335053ad7eebcb2d40c4d472760dd2db644e4fbc2ef20ba3"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Sunny hot London curb showing the right side of a black sedan with visibly warped, drooping, melted black plastic wing mirror and rippled softened bumper trim dripping like melted candle wax with wispy white smoke rising, NOT glossy or intact. Clear open empty pavement floor space on the left foreground. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks."
+      }
+    },
+    {
+      "id": "scene_04",
+      "beat": "rising_tension",
+      "phase": "tension",
+      "narration": "Cả vỉa hè nóng như lò nướng, phóng viên đặt chảo ra giữa phố rán chín luôn quả trứng!",
+      "subtitle_text": "NÓNG NHƯ LÒ NƯỚNG | ĐẶT CHẢO GIỮA PHỐ | RÁN CHÍN TRỨNG!",
+      "highlight_words": [
+        "NÓNG NHƯ LÒ NƯỚNG",
+        "RÁN CHÍN TRỨNG"
+      ],
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "sizzling_sidewalk_pan",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "daylight",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "transition": "cut",
+      "animate": true,
+      "is_hero_candidate": true,
+      "hero_reason": "Cao trào hài hước",
+      "reaction_icon": "none",
+      "pause_after_ms": 300,
+      "bgm_mode": "build_tension",
+      "sfx": "sizzle_fry",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sizzle_fry",
+          "anchor_word": "nóng"
+        },
+        {
+          "type": "beat",
+          "sfx": "pop",
+          "anchor_word": "trứng"
+        }
+      ],
+      "counter_badge": {
+        "label": "NHIỆT ĐỘ VỈA HÈ",
+        "start_value": 30,
+        "end_value": 90,
+        "suffix": "°C"
+      },
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "smug",
+          "pose": "pointing_side",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: Extreme close-up of hot dark asphalt street shimmering with heat waves, clear open floor space in the foreground. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Hot shimmering London asphalt sidewalk in golden sunlight: a black non-stick frying pan clearly containing a bright sizzling white-and-yellow sunny-side-up fried egg with steam curls sits on the RIGHT side of the pavement. Completely empty clear open floor on the LEFT foreground. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Hot shimmering London asphalt pavement in harsh golden sunlight: on the RIGHT side sits a black non-stick frying pan clearly containing a bright cooked sunny-side-up fried egg with crispy white edge and yellow yolk sizzling with steam curls rising. Completely empty clear open floor space on the LEFT foreground so no character overlaps the frying pan. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks.",
+      "image_prompt_context": {
+        "description": "Hot shimmering London asphalt sidewalk in golden sunlight: a black non-stick frying pan clearly containing a bright sizzling white-and-yellow sunny-side-up fried egg with steam curls sits on the RIGHT side of the pavement. Completely empty clear open floor on the LEFT foreground.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "fe38efd2ff94d207b7a0823385679f8017faf414e0ef969fa30ba7954b0819cd"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Hot shimmering London asphalt pavement in harsh golden sunlight: on the RIGHT side sits a black non-stick frying pan clearly containing a bright cooked sunny-side-up fried egg with crispy white edge and yellow yolk sizzling with steam curls rising. Completely empty clear open floor space on the LEFT foreground so no character overlaps the frying pan. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks."
+      }
+    },
+    {
+      "id": "scene_05",
+      "beat": "rising_tension",
+      "phase": "tension",
+      "narration": "Thủ phạm là tòa nhà Bộ Đàm đối diện với vách kính thiết kế cong lõm khổng lồ.",
+      "subtitle_text": "THỦ PHẠM: | TÒA NHÀ BỘ ĐÀM | VÁCH KÍNH CONG LÕM",
+      "highlight_words": [
+        "TÒA NHÀ BỘ ĐÀM",
+        "CONG LÕM"
+      ],
+      "cast_ids": [],
+      "character_ids": [],
+      "location_id": "paper_concave_mirror",
+      "shot_type": "macro_object_only",
+      "camera_angle": "medium",
+      "scene_mood_light": "cool_tech_clean",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "transition": "cut",
+      "animate": false,
+      "is_hero_candidate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "pause_after_ms": 0,
+      "bgm_mode": "build_tension",
+      "sfx": "paper_flip",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "paper_flip",
+          "anchor_word": "Bộ"
+        }
+      ],
+      "counter_badge": null,
+      "stickman_overlay": [],
+      "image_prompt": "Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 composition centered with 20% empty dark navy margins on left and right. A tall grey-silver paper skyscraper model with a clearly concave inward-curving glass facade like a parabolic satellite dish, NOT convex, rising above tiny layered cream paper city blocks below. Subtle paper grain, dramatic cool cyan and warm amber rim light. Strictly no people, no characters, no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 composition centered with 20% empty dark navy margins on left and right. A tall grey-silver paper skyscraper model with a clearly concave inward-curving glass facade like a parabolic satellite dish, NOT convex, rising above tiny layered cream paper city blocks below. Subtle paper grain, dramatic cool cyan and warm amber rim light. Strictly no people, no characters, no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks.",
+      "image_prompt_context": {
+        "description": "Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 composition centered with 20% empty dark navy margins on left and right. A tall grey-silver paper skyscraper model with a clearly concave inward-curving glass facade like a parabolic satellite dish, NOT convex, rising above tiny layered cream paper city blocks below. Subtle paper grain, dramatic cool cyan and warm amber rim light. Strictly no people, no characters, no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "0aa15cbae22719377677e7247f19ab20c5f7f4d56c04449113b733f0cc28f8c4"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 composition centered with 20% empty dark navy margins on left and right. A tall grey-silver paper skyscraper model with a clearly concave inward-curving glass facade like a parabolic satellite dish, NOT convex, rising above tiny layered cream paper city blocks below. Subtle paper grain, dramatic cool cyan and warm amber rim light. Strictly no people, no characters, no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks."
+      },
+      "style_hint": "paper_stop_motion"
+    },
+    {
+      "id": "scene_06",
+      "beat": "rising_tension",
+      "phase": "tension",
+      "narration": "Vô tình biến cả công trình thành chiếc kính lúp gom nắng đốt thẳng xuống một điểm!",
+      "subtitle_text": "CHIẾC KÍNH LÚP | GOM NẮNG | ĐỐT THẲNG 1 ĐIỂM!",
+      "highlight_words": [
+        "CHIẾC KÍNH LÚP",
+        "ĐỐT THẲNG 1 ĐIỂM"
+      ],
+      "cast_ids": [],
+      "character_ids": [],
+      "location_id": "paper_concave_mirror",
+      "shot_type": "macro_object_only",
+      "camera_angle": "medium",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_out",
+      "transition": "cut",
+      "animate": true,
+      "is_hero_candidate": true,
+      "hero_reason": "Ẩn dụ quang học",
+      "reaction_icon": "none",
+      "pause_after_ms": 300,
+      "bgm_mode": "build_tension",
+      "sfx": "suspense_riser",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "suspense_riser",
+          "anchor_word": "gom"
+        },
+        {
+          "type": "beat",
+          "sfx": "electric_zap",
+          "anchor_word": "đốt"
+        }
+      ],
+      "counter_badge": null,
+      "stickman_overlay": [],
+      "image_prompt": "Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 top-to-bottom composition with 20% empty margins left and right. Parallel golden yellow paper sunbeam strips bounce off the concave inward-curving silver paper skyscraper facade and converge sharply into one blazing orange-red beam shooting downward onto a tiny dark paper car model at the bottom emitting white paper smoke wisps. Strictly no people, no characters, no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 top-to-bottom composition with 20% empty margins left and right. Parallel golden yellow paper sunbeam strips bounce off the concave inward-curving silver paper skyscraper facade and converge sharply into one blazing orange-red beam shooting downward onto a tiny dark paper car model at the bottom emitting white paper smoke wisps. Strictly no people, no characters, no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks.",
+      "image_prompt_context": {
+        "description": "Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 top-to-bottom composition with 20% empty margins left and right. Parallel golden yellow paper sunbeam strips bounce off the concave inward-curving silver paper skyscraper facade and converge sharply into one blazing orange-red beam shooting downward onto a tiny dark paper car model at the bottom emitting white paper smoke wisps. Strictly no people, no characters, no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "5e3b2b01515d6769de77d2054fb8c4af2556c5004fdf9650e9446c1985c1dced"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 top-to-bottom composition with 20% empty margins left and right. Parallel golden yellow paper sunbeam strips bounce off the concave inward-curving silver paper skyscraper facade and converge sharply into one blazing orange-red beam shooting downward onto a tiny dark paper car model at the bottom emitting white paper smoke wisps. Strictly no people, no characters, no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks."
+      },
+      "style_hint": "paper_stop_motion"
+    },
+    {
+      "id": "scene_07",
+      "beat": "twist",
+      "phase": "twist",
+      "narration": "Cú lật cười xỉu: chính kiến trúc sư này vài năm trước từng gây lỗi y hệt ở Lát Vê-gát!",
+      "subtitle_text": "CÚ LẬT CƯỜI XỈU | KIẾN TRÚC SƯ NÀY | LỖI Y HỆT LAS VEGAS!",
+      "highlight_words": [
+        "CÚ LẬT CƯỜI XỈU",
+        "LAS VEGAS"
+      ],
+      "cast_ids": [
+        "architect",
+        "nguoi_que_giai_ma"
+      ],
+      "character_ids": [
+        "architect",
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "london_walkie_talkie_street",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "transition": "cut",
+      "animate": true,
+      "is_hero_candidate": true,
+      "hero_reason": "Cú lật Twist hài nhất",
+      "reaction_icon": "exclamation",
+      "pause_after_ms": 400,
+      "bgm_mode": "comedy_silence",
+      "sfx": "comic_cut",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "comic_cut",
+          "anchor_word": "Lát"
+        },
+        {
+          "type": "beat",
+          "sfx": "boing",
+          "anchor_word": "Lát"
+        }
+      ],
+      "counter_badge": null,
+      "stickman_overlay": [
+        {
+          "character_id": "architect",
+          "expression": "sweating",
+          "pose": "leaning",
+          "position": "left",
+          "facing": "right",
+          "prop": "blueprint",
+          "scale": 0.78
+        },
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "pose": "pointing_side",
+          "position": "right",
+          "facing": "left",
+          "prop": "none",
+          "scale": 0.78
+        }
+      ],
+      "image_prompt": "Setting: Urban London street with modern glass skyscraper reflecting harsh sunlight, clear open pavement sidewalk in the foreground. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Sunny desert resort backdrop with a curved glassy hotel tower and palm trees behind. Wide clean empty sunlit stone plaza across the entire lower foreground left and right. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, atmospheric warm amber dusk sky or twilight room with warm desk lamp, flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Warm sunny desert hotel resort backdrop reminiscent of bright glassy curved hotel tower poolside shimmering softly behind clean empty sunlit floor space across the entire lower foreground at left and right for clean two-character placement. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks.",
+      "image_prompt_context": {
+        "description": "Sunny desert resort backdrop with a curved glassy hotel tower and palm trees behind. Wide clean empty sunlit stone plaza across the entire lower foreground left and right.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "c270e2c8fb51fd53bdbe84e085bc85c3dc19ed506bb6f2a9091312e5267030f3"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Warm sunny desert hotel resort backdrop reminiscent of bright glassy curved hotel tower poolside shimmering softly behind clean empty sunlit floor space across the entire lower foreground at left and right for clean two-character placement. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks."
+      }
+    },
+    {
+      "id": "scene_08",
+      "beat": "twist",
+      "phase": "twist",
+      "narration": "Chủ đầu tư đành tốn thêm mười triệu bảng ốp kín dàn lam che nắng mới tắt được tia tử thần.",
+      "subtitle_text": "TỐN THÊM 10 TRIỆU BẢNG | ỐP DÀN LAM CHE NẮNG | TẮT TIA TỬ THẦN",
+      "highlight_words": [
+        "10 TRIỆU BẢNG",
+        "ỐP DÀN LAM CHE NẮNG"
+      ],
+      "cast_ids": [
+        "investor"
+      ],
+      "character_ids": [
+        "investor"
+      ],
+      "location_id": "london_walkie_talkie_street",
+      "shot_type": "medium_scene",
+      "camera_angle": "low_angle",
+      "scene_mood_light": "daylight",
+      "ground_level_ratio": 0.8,
+      "motion": "pan_left",
+      "transition": "cut",
+      "animate": false,
+      "is_hero_candidate": false,
+      "hero_reason": "",
+      "reaction_icon": "bolt",
+      "pause_after_ms": 0,
+      "bgm_mode": "normal",
+      "sfx": "coin_money",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "coin_money",
+          "anchor_word": "tốn"
+        },
+        {
+          "type": "beat",
+          "sfx": "success_chime",
+          "anchor_word": "tắt"
+        }
+      ],
+      "counter_badge": {
+        "label": "CHI PHÍ SỬA",
+        "start_value": 1,
+        "end_value": 10,
+        "suffix": " TRIỆU BẢNG"
+      },
+      "stickman_overlay": [
+        {
+          "character_id": "investor",
+          "expression": "angry_purple",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: Urban London street with modern glass skyscraper reflecting harsh sunlight, clear open pavement sidewalk in the foreground. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: London skyscraper facade fully covered with neat horizontal silver-grey external sunshade louver slats softening harsh sunlight into calm cool glow. Clear empty pavement across the foreground center. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background, subtle low-angle perspective looking slightly upward. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, c. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. London skyscraper facade now fully covered with neat horizontal silver-grey external sunshade louver slats softening harsh sunlight into calm cool sky glow, clear empty pavement floor across the foreground at center. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks.",
+      "image_prompt_context": {
+        "description": "London skyscraper facade fully covered with neat horizontal silver-grey external sunshade louver slats softening harsh sunlight into calm cool glow. Clear empty pavement across the foreground center.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "9be51c76fa5bf3926df0e1c8ee8307b8a00462ab280ef188ad2aabb01a3dfc4c"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. London skyscraper facade now fully covered with neat horizontal silver-grey external sunshade louver slats softening harsh sunlight into calm cool sky glow, clear empty pavement floor across the foreground at center. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks."
+      }
+    },
+    {
+      "id": "scene_09",
+      "beat": "twist",
+      "phase": "twist",
+      "narration": "Biệt danh tòa nhà cũng từ Bộ Đàm đổi thẳng thành... Chảo Rán Chọc Trời!",
+      "subtitle_text": "TỪ BỘ ĐÀM | ĐỔI THẲNG THÀNH... | CHẢO RÁN CHỌC TRỜI!",
+      "highlight_words": [
+        "BỘ ĐÀM",
+        "CHẢO RÁN CHỌC TRỜI"
+      ],
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "london_walkie_talkie_street",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "daylight",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "transition": "cut",
+      "animate": false,
+      "is_hero_candidate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "pause_after_ms": 300,
+      "bgm_mode": "normal",
+      "sfx": "sparkle",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sparkle",
+          "anchor_word": "Chảo"
+        },
+        {
+          "type": "beat",
+          "sfx": "pop",
+          "anchor_word": "Trời"
+        }
+      ],
+      "counter_badge": null,
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "happy",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "frying_pan",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: Urban London street with modern glass skyscraper reflecting harsh sunlight, clear open pavement sidewalk in the foreground. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Softly blurred sunny London street bokeh backdrop featuring the concave skyscraper with horizontal sunshade louvers in the distant warm sky. Completely empty clean background, NO frying pan on floor, NO rubber stamp. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Softly blurred London street bokeh backdrop featuring the concave skyscraper with horizontal sunshade louver slats in the warm sunlit distance and a cheerful golden-white cooked sunny-side-up fried egg inside a black pan held up cleanly as a prop icon in the upper-right sky backdrop. Strictly NO rubber stamps, NO seals, NO letters, NO numbers. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks.",
+      "image_prompt_context": {
+        "description": "Softly blurred sunny London street bokeh backdrop featuring the concave skyscraper with horizontal sunshade louvers in the distant warm sky. Completely empty clean background, NO frying pan on floor, NO rubber stamp.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "09685b3dd01262a005bb8c433a9541d65bb91be5a828f89604de12a3cfcd0e67"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Softly blurred London street bokeh backdrop featuring the concave skyscraper with horizontal sunshade louver slats in the warm sunlit distance and a cheerful golden-white cooked sunny-side-up fried egg inside a black pan held up cleanly as a prop icon in the upper-right sky backdrop. Strictly NO rubber stamps, NO seals, NO letters, NO numbers. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks."
+      }
+    },
+    {
+      "id": "scene_10",
+      "beat": "loop_ending",
+      "phase": "twist",
+      "narration": "Đẹp mắt thôi chưa đủ, thiết kế mà quên vật lý thì hậu quả y như...",
+      "subtitle_text": "ĐẸP MẮT CHƯA ĐỦ | QUÊN VẬT LÝ | HẬU QUẢ Y NHƯ...",
+      "highlight_words": [
+        "QUÊN VẬT LÝ",
+        "HẬU QUẢ Y NHƯ"
+      ],
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "london_walkie_talkie_street",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "transition": "cut",
+      "animate": false,
+      "is_hero_candidate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "pause_after_ms": 400,
+      "bgm_mode": "normal",
+      "sfx": "whoosh_fast",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "whoosh_fast",
+          "anchor_word": "như"
+        }
+      ],
+      "counter_badge": null,
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "wink",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: Urban London street with modern glass skyscraper reflecting harsh sunlight, clear open pavement sidewalk in the foreground. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Softly blurred warm golden-hour sunset London skyline bokeh backdrop with distant skyscraper silhouette. Clean uncluttered empty background. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, atmospheric warm amber dusk sky or twilight room with warm desk lamp, flat 2D cartoon, no magenta neon, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Softly blurred warm golden-hour sunset London skyline bokeh backdrop with the distant curved skyscraper silhouette, clean uncluttered composition for close reaction ending shot. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks.",
+      "image_prompt_context": {
+        "description": "Softly blurred warm golden-hour sunset London skyline bokeh backdrop with distant skyscraper silhouette. Clean uncluttered empty background.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "7c0e631280577c540e4c3005c278a51722cdfc7a322f4ca4a7cfe65fa70007e7"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Softly blurred warm golden-hour sunset London skyline bokeh backdrop with the distant curved skyscraper silhouette, clean uncluttered composition for close reaction ending shot. Flat 2D cartoon illustration. Subtle smooth camera motion and light particles. Strictly no text, no hex codes, no watermarks."
+      }
+    }
+  ],
+  "story_blueprint": {
+    "archetype": "true_story_twist",
+    "hook_paradox": "Tòa nhà chọc trời 200 triệu bảng vô tình thành chiếc kính lúp khổng lồ làm chảy nhựa siêu xe đậu dưới vỉa hè.",
+    "core_visual_metaphor": "Mô hình cắt giấy 3D thể hiện hàng chục dải ánh nắng chụm lại thành tia sáng đỏ rực đốt cháy điểm đến.",
+    "twist_payoff": "Kiến trúc师 thiết kế tòa nhà này từng mắc đúng sai lầm tương tự ở Las Vegas vài năm trước.",
+    "loop_bridge_check": "Scene 10 kết thúc bằng 'y như chuyện...' nối thẳng sang Scene 1 'Tòa nhà hai trăm triệu bảng...' tạo thành câu hoàn chỉnh hợp ngữ pháp."
+  },
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "location_bible": [
+    {
+      "id": "london_walkie_talkie_street",
+      "name": "London Street Sidewalk",
+      "environment": "Urban London street with modern glass skyscraper reflecting harsh sunlight, clear open pavement sidewalk in the foreground.",
+      "lighting": "daylight",
+      "palette_notes": "bright warm golden sunlight, cool grey asphalt, deep blue sky"
+    },
+    {
+      "id": "sizzling_sidewalk_pan",
+      "name": "Hot Asphalt Sidewalk Close-up",
+      "environment": "Extreme close-up of hot dark asphalt street shimmering with heat waves, clear open floor space in the foreground.",
+      "lighting": "daylight",
+      "palette_notes": "scorched dark grey, intense yellow heat haze"
+    },
+    {
+      "id": "paper_concave_mirror",
+      "name": "3D Paper Architecture Studio",
+      "environment": "Dark minimalist studio showcasing intricate 3D paper cut architecture models against a clean neutral background, clear open floor space in the lower foreground.",
+      "lighting": "cool_tech_clean",
+      "palette_notes": "deep navy background, glowing orange and cyan paper strips"
+    }
+  ],
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none"
+    },
+    {
+      "id": "car_owner",
+      "outfit_type": "tshirt",
+      "outfit_color": "#0EA5E9",
+      "headgear": "short_hair",
+      "facial_hair": "none"
+    },
+    {
+      "id": "architect",
+      "outfit_type": "suit",
+      "outfit_color": "#1E293B",
+      "headgear": "glasses",
+      "facial_hair": "none"
+    },
+    {
+      "id": "investor",
+      "outfit_type": "suit",
+      "outfit_color": "#1E3A8A",
+      "headgear": "none",
+      "facial_hair": "none"
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Thiện Minh",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Tòa nhà hai trăm triệu bảng vừa xây xong đã bắn tia nắng làm chảy nhựa cả siêu xe!",
+          "subtitle_text": "200 TRIỆU BẢNG | BẮN TIA NẮNG | CHẢY NHỰA SIÊU XE!",
+          "highlight_words": [
+            "200 TRIỆU BẢNG",
+            "CHẢY NHỰA SIÊU XE"
+          ]
+        },
+        "scene_02": {
+          "narration": "Năm hai nghìn mười ba ở Luân Đôn, chủ chiếc Da-gua đậu xe ven đường hai tiếng.",
+          "subtitle_text": "NĂM 2013 Ở LONDON | ĐẬU XE JAGUAR | ĐÚNG 2 TIẾNG",
+          "highlight_words": [
+            "LONDON",
+            "ĐẬU XE JAGUAR",
+            "2 TIẾNG"
+          ]
+        },
+        "scene_03": {
+          "narration": "Lúc quay ra, gương chiếu hậu và nhiều mảng nhựa đã chảy méo xệch như sáp nến!",
+          "subtitle_text": "GƯƠNG CHIẾU HẬU | CHẢY MÉO XỆCH | NHƯ SÁP NẾN!",
+          "highlight_words": [
+            "CHẢY MÉO XỆCH",
+            "NHƯ SÁP NẾN"
+          ]
+        },
+        "scene_04": {
+          "narration": "Cả vỉa hè nóng như lò nướng, phóng viên đặt chảo ra giữa phố rán chín luôn quả trứng!",
+          "subtitle_text": "NÓNG NHƯ LÒ NƯỚNG | ĐẶT CHẢO GIỮA PHỐ | RÁN CHÍN TRỨNG!",
+          "highlight_words": [
+            "NÓNG NHƯ LÒ NƯỚNG",
+            "RÁN CHÍN TRỨNG"
+          ]
+        },
+        "scene_05": {
+          "narration": "Thủ phạm là tòa nhà Bộ Đàm đối diện với vách kính thiết kế cong lõm khổng lồ.",
+          "subtitle_text": "THỦ PHẠM: | TÒA NHÀ BỘ ĐÀM | VÁCH KÍNH CONG LÕM",
+          "highlight_words": [
+            "TÒA NHÀ BỘ ĐÀM",
+            "CONG LÕM"
+          ]
+        },
+        "scene_06": {
+          "narration": "Vô tình biến cả công trình thành chiếc kính lúp gom nắng đốt thẳng xuống một điểm!",
+          "subtitle_text": "CHIẾC KÍNH LÚP | GOM NẮNG | ĐỐT THẲNG 1 ĐIỂM!",
+          "highlight_words": [
+            "CHIẾC KÍNH LÚP",
+            "ĐỐT THẲNG 1 ĐIỂM"
+          ]
+        },
+        "scene_07": {
+          "narration": "Cú lật cười xỉu: chính kiến trúc sư này vài năm trước từng gây lỗi y hệt ở Lát Vê-gát!",
+          "subtitle_text": "CÚ LẬT CƯỜI XỈU | KIẾN TRÚC SƯ NÀY | LỖI Y HỆT LAS VEGAS!",
+          "highlight_words": [
+            "CÚ LẬT CƯỜI XỈU",
+            "LAS VEGAS"
+          ]
+        },
+        "scene_08": {
+          "narration": "Chủ đầu tư đành tốn thêm mười triệu bảng ốp kín dàn lam che nắng mới tắt được tia tử thần.",
+          "subtitle_text": "TỐN THÊM 10 TRIỆU BẢNG | ỐP DÀN LAM CHE NẮNG | TẮT TIA TỬ THẦN",
+          "highlight_words": [
+            "10 TRIỆU BẢNG",
+            "ỐP DÀN LAM CHE NẮNG"
+          ]
+        },
+        "scene_09": {
+          "narration": "Biệt danh tòa nhà cũng từ Bộ Đàm đổi thẳng thành... Chảo Rán Chọc Trời!",
+          "subtitle_text": "TỪ BỘ ĐÀM | ĐỔI THẲNG THÀNH... | CHẢO RÁN CHỌC TRỜI!",
+          "highlight_words": [
+            "BỘ ĐÀM",
+            "CHẢO RÁN CHỌC TRỜI"
+          ]
+        },
+        "scene_10": {
+          "narration": "Đẹp mắt thôi chưa đủ, thiết kế mà quên vật lý thì hậu quả y như...",
+          "subtitle_text": "ĐẸP MẮT CHƯA ĐỦ | QUÊN VẬT LÝ | HẬU QUẢ Y NHƯ...",
+          "highlight_words": [
+            "QUÊN VẬT LÝ",
+            "HẬU QUẢ Y NHƯ"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "Tòa Nhà 200 Triệu Bảng Bắn Tia Nắng Nấu Chảy Siêu Xe",
+        "title_options": [],
+        "description": "",
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [
+          "scene_01.mp4"
+        ],
+        "rendered_at": 1798089966.964
+      }
+    }
+  },
+  "generation_meta": {
+    "writer_model": "gemini-3.6-flash",
+    "critic_model": "gemini-4-helium",
+    "storyboard_model": "gemini-3.5-flash-lite",
+    "render_mode": "sprite_overlay"
+  },
+  "render_mode": "sprite_overlay"
+}

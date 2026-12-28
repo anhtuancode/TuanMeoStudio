@@ -1,0 +1,282 @@
+{
+  "engine": "media",
+  "meta": {
+    "title": "AI Đã Có Thể Dựng Lại Giấc Mơ Của Bạn!",
+    "language": "vi",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+12%",
+    "targetDurationSec": 35,
+    "niche": "tech",
+    "style": "tech_ai",
+    "media_cleaned_at": "2026-12-23T06:07:21.318256+00:00",
+    "youtube_video_id": "UJcPtvCzrxs"
+  },
+  "audio": {
+    "bgm_intro": "dark_suspense.mp3",
+    "bgm_twist": "upbeat_quirky.mp3",
+    "bgm_volume_db": -26
+  },
+  "pipeline": {
+    "budget": {
+      "max_project_cost": 0
+    },
+    "image": {
+      "provider": "manual"
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "character_profiles": {
+    "tech_host": {
+      "id": "tech_host",
+      "appearance": "stylized 3D Pixar-inspired young tech researcher, warm ivory skin #F1D5BD",
+      "hair": "short neat black hair #0F172A, minimalist rimless glasses #94A3B8",
+      "outfit": "indigo smart hoodie #4F46E5 over crisp white tee #F8FAFC",
+      "proportions": "clean stylized 3D proportions",
+      "locked": true
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "phase": "tension",
+      "narration": "AI vừa dựng lại được giấc mơ của con người — bạn có tin không?",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "image_prompt": "Futuristic clean 3D studio scene showing a glowing translucent indigo brain hologram floating above a sleek white glass tablet projecting dreamy swirling neon images of clouds and floating islands, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "AI": "#FFD020",
+        "giấc mơ": "#20E0FF"
+      },
+      "sfx": "whoosh.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_02",
+      "phase": "hook_horror",
+      "narration": "Chuyện nghe như phim viễn tưởng — nhưng các nhà khoa học đã làm được bước đầu tiên!",
+      "motion": "shake",
+      "transition": "dissolve",
+      "image_prompt": "Dramatic stylized 3D lab close-up of a sleek glowing futuristic MRI brain scanner bathed in deep cobalt indigo (#312E81) and bright cyan laser grid lines (#22D3EE) capturing pulsing neural sparks, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "viễn tưởng": "#FFD020",
+        "bước đầu tiên": "#FF2020"
+      },
+      "sfx": "boom.mp3",
+      "animate": true,
+      "video_prompt": "Dynamic slow push-in toward a glowing cyan-and-indigo futuristic brain hologram firing pulsing light waves inside a clean sleek lab, smooth 3D CGI motion, no morphing, no text",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Dynamic slow push-in toward a glowing cyan-and-indigo futuristic brain hologram firing pulsing light waves inside a clean sleek lab, smooth 3D CGI motion, no morphing, no text"
+      }
+    },
+    {
+      "id": "scene_03",
+      "phase": "tension",
+      "narration": "Họ cho người tham gia xem hàng nghìn bức ảnh và quét sóng não bằng máy fMRI.",
+      "motion": "pan_left",
+      "transition": "smoothleft",
+      "image_prompt": "Medium shot of the stylized 3D young tech researcher (indigo hoodie #4F46E5, rimless glasses #94A3B8) analyzing crisp glowing colorful brain activity waves floating on a curved transparent monitor in a bright minimalist studio, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "nghìn": "#FFD020",
+        "fMRI": "#20E0FF"
+      },
+      "sfx": "ding.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_04",
+      "phase": "tension",
+      "narration": "Sau đó, mô hình AI tạo ảnh giải mã mẫu tín hiệu thần kinh thành từng nét hình mờ.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "image_prompt": "Clean stylized 3D visualization transforming tangled glowing cyan electrical neural waves on the left into a vivid sharp 3D teddy bear and red clock floating in crystal space on the right, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "AI": "#20E0FF",
+        "giải mã": "#FFD020"
+      },
+      "sfx": "whoosh.mp3",
+      "animate": true,
+      "video_prompt": "Glowing cyan neural wave particles morph smoothly through sparkling light rings into crisp floating 3D objects, clean futuristic animation, no morphing glitches, no text",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Glowing cyan neural wave particles morph smoothly through sparkling light rings into crisp floating 3D objects, clean futuristic animation, no morphing glitches, no text"
+      }
+    },
+    {
+      "id": "scene_05",
+      "phase": "tension",
+      "narration": "Kết quả khiến ai cũng choáng: độ chính xác khung cảnh tái tạo lên tới hơn 70%.",
+      "motion": "pan_right",
+      "transition": "zoomin",
+      "image_prompt": "Side-by-side futuristic stylized 3D floating glass panels showing a lush forest cabin photograph on the left and a glowing translucent reconstructed holographic version hovering beside it, vibrant cyan and emerald lighting, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "choáng": "#FFD020",
+        "70%": "#30F090"
+      },
+      "sfx": "sparkle.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_06",
+      "phase": "twist",
+      "narration": "Nhưng khoan lo — AI vẫn chưa đọc trộm suy nghĩ từ xa vì cần máy MRI siêu lớn.",
+      "motion": "zoom_out",
+      "transition": "dissolve",
+      "image_prompt": "Wide clean futuristic 3D lab scene highlighting the massive white sculpted MRI machine surrounded by sleek blue glass walls, calm reassuring studio lighting, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "chưa đọc trộm": "#30F090",
+        "siêu lớn": "#FFD020"
+      },
+      "sfx": "ding.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_07",
+      "phase": "twist",
+      "narration": "Ứng dụng lớn nhất lại giúp bệnh nhân mất khả năng giao tiếp diễn đạt bằng hình ảnh.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "image_prompt": "Heartwarming clean 3D futuristic medical room bathed in warm soft sunlight showing a smiling patient wearing a lightweight minimalist white sensor band watching vibrant colorful butterflies render gently onto a glowing tablet, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "giao tiếp": "#30F090",
+        "hình ảnh": "#FFD020"
+      },
+      "sfx": "sparkle.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_08",
+      "phase": "twist",
+      "narration": "Câu hỏi đặt ra là: bạn có dám cho AI xem lại toàn bộ giấc mơ của mình không?",
+      "motion": "pan_left",
+      "transition": "fade",
+      "image_prompt": "Bright futuristic finale of the stylized 3D tech researcher (indigo hoodie #4F46E5, glasses #94A3B8) smiling thoughtfully while surrounded by glowing floating translucent dream bubbles reflecting starry indigo sky, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "có dám": "#FFD020",
+        "giấc mơ": "#20E0FF"
+      },
+      "sfx": "whoosh.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "AI vừa dựng lại được giấc mơ của con người — bạn có tin không?",
+          "subtitle_text": "",
+          "highlight_words": {
+            "AI": "#FFD020",
+            "giấc mơ": "#20E0FF"
+          }
+        },
+        "scene_02": {
+          "narration": "Chuyện nghe như phim viễn tưởng — nhưng các nhà khoa học đã làm được bước đầu tiên!",
+          "subtitle_text": "",
+          "highlight_words": {
+            "viễn tưởng": "#FFD020",
+            "bước đầu tiên": "#FF2020"
+          }
+        },
+        "scene_03": {
+          "narration": "Họ cho người tham gia xem hàng nghìn bức ảnh và quét sóng não bằng máy fMRI.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "nghìn": "#FFD020",
+            "fMRI": "#20E0FF"
+          }
+        },
+        "scene_04": {
+          "narration": "Sau đó, mô hình AI tạo ảnh giải mã mẫu tín hiệu thần kinh thành từng nét hình mờ.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "AI": "#20E0FF",
+            "giải mã": "#FFD020"
+          }
+        },
+        "scene_05": {
+          "narration": "Kết quả khiến ai cũng choáng: độ chính xác khung cảnh tái tạo lên tới hơn 70%.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "choáng": "#FFD020",
+            "70%": "#30F090"
+          }
+        },
+        "scene_06": {
+          "narration": "Nhưng khoan lo — AI vẫn chưa đọc trộm suy nghĩ từ xa vì cần máy MRI siêu lớn.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "chưa đọc trộm": "#30F090",
+            "siêu lớn": "#FFD020"
+          }
+        },
+        "scene_07": {
+          "narration": "Ứng dụng lớn nhất lại giúp bệnh nhân mất khả năng giao tiếp diễn đạt bằng hình ảnh.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "giao tiếp": "#30F090",
+            "hình ảnh": "#FFD020"
+          }
+        },
+        "scene_08": {
+          "narration": "Câu hỏi đặt ra là: bạn có dám cho AI xem lại toàn bộ giấc mơ của mình không?",
+          "subtitle_text": "",
+          "highlight_words": {
+            "có dám": "#FFD020",
+            "giấc mơ": "#20E0FF"
+          }
+        }
+      },
+      "metadata": {
+        "title": "AI Đã Có Thể Dựng Lại Giấc Mơ Của Bạn!",
+        "title_options": [
+          "AI Đã Có Thể Dựng Lại Giấc Mơ Của Bạn!",
+          "Công Nghệ Quét Não Chuyển Thành Hình Ảnh",
+          "Tương Lai Đọc Suy Nghĩ Đã Tới Chưa?"
+        ],
+        "description": "Các nhà khoa học dùng MRI và AI để tái tạo hình ảnh từ sóng não người. Liệu AI có thể quay lại giấc mơ của bạn? Video có sử dụng hình ảnh và giọng đọc hỗ trợ bởi AI. #Shorts #AI #CongNghe",
+        "tags": [
+          "ai",
+          "congnghe",
+          "shorts",
+          "khoahoc",
+          "giacmo"
+        ],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4"
+      }
+    }
+  },
+  "style_ref": "tech_ai"
+}

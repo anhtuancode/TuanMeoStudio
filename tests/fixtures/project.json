@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "The Silent Baker Twist",
+    "language": "en",
+    "voice": "en-US-AndrewNeural",
+    "voiceRate": "+15%",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "subtitleStyle": "phrase"
+  },
+  "audio": {
+    "bgmSegments": [
+      {
+        "track": "dark_suspense.mp3",
+        "startScene": "scene_1",
+        "endScene": "scene_5",
+        "volume": 0.22
+      },
+      {
+        "track": "emotional_warm.mp3",
+        "startScene": "scene_6",
+        "endScene": "scene_8",
+        "volume": 0.25
+      }
+    ],
+    "sfxEvents": [
+      { "file": "boom.mp3", "sceneId": "scene_2", "atOffsetSec": 0.0, "volume": 0.85 },
+      { "file": "whoosh.mp3", "sceneId": "scene_4", "atOffsetSec": 0.0, "volume": 0.7 },
+      { "file": "boom.mp3", "sceneId": "scene_6", "atOffsetSec": 0.0, "volume": 0.8 },
+      { "file": "sparkle.mp3", "sceneId": "scene_7", "atOffsetSec": 0.3, "volume": 0.8 },
+      { "file": "ding.mp3", "sceneId": "scene_8", "atOffsetSec": 0.2, "volume": 0.75 }
+    ]
+  },
+  "characters": {
+    "baker": {
+      "id": "baker",
+      "name": "Mr. Leo",
+      "scale": 1.05,
+      "skinColor": "#d99b66",
+      "shirtColor": "#f5f5f5",
+      "pantsColor": "#263238",
+      "hairColor": "#1e1e1e",
+      "hairStyle": "bald_beard",
+      "accessories": ["beard"]
+    },
+    "kid": {
+      "id": "kid",
+      "name": "Maya",
+      "scale": 0.72,
+      "skinColor": "#f1c27d",
+      "shirtColor": "#e91e63",
+      "pantsColor": "#1e88e5",
+      "hairColor": "#4e342e",
+      "hairStyle": "long"
+    },
+    "officer": {
+      "id": "officer",
+      "name": "Officer",
+      "scale": 1.0,
+      "skinColor": "#e0ac69",
+      "shirtColor": "#1565c0",
+      "pantsColor": "#0d47a1",
+      "hairColor": "#212121",
+      "hairStyle": "short",
+      "accessories": ["glasses"]
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_1",
+      "narration": "Every night at midnight, this baker locked a stray kid inside his shop.",
+      "environment": "town_street",
+      "lightingPreset": "daylight",
+      "palette": { "background": "#1080F0", "wall": "#F0D020", "floor": "#30B010", "accent": "#E65100" },
+      "camera": { "angle": "front_medium", "motion": "push_in" },
+      "actors": [
+        { "characterId": "baker", "position": [-0.7, 0, 0], "rotationY": 0.2, "pose": "idle", "expression": "neutral" },
+        { "characterId": "kid", "position": [0.8, 0, 0.2], "rotationY": -0.3, "pose": "idle", "expression": "sad" }
+      ],
+      "keywords": [
+        { "word": "midnight", "color": "#FFD020" },
+        { "word": "locked", "color": "#FF3030" }
+      ],
+      "overlayEffect": "none"
+    },
+    {
+      "id": "scene_2",
+      "narration": "And not a single neighbor ever saw them leave.",
+      "environment": "hallway_door",
+      "lightingPreset": "horror_red",
+      "palette": { "background": "#F05000", "wall": "#E04010", "floor": "#100000", "accent": "#B03000" },
+      "camera": { "angle": "low_angle", "motion": "whip_zoom" },
+      "actors": [
+        { "characterId": "baker", "position": [0, 0, 0.4], "rotationY": 0, "pose": "peek", "expression": "creepy" }
+      ],
+      "keywords": [
+        { "word": "single", "color": "#FF2020" },
+        { "word": "leave", "color": "#FF2020" }
+      ],
+      "overlayEffect": "red_vignette"
+    },
+    {
+      "id": "scene_3",
+      "narration": "He only chose kids nobody in town was looking for.",
+      "environment": "cemetery_night",
+      "lightingPreset": "somber_dark",
+      "palette": { "background": "#101418", "wall": "#202020", "floor": "#101000", "accent": "#303020" },
+      "camera": { "angle": "high_angle", "motion": "shake_subtle" },
+      "actors": [
+        { "characterId": "kid", "position": [0, 0, 0], "rotationY": 0, "pose": "idle", "expression": "sad" }
+      ],
+      "keywords": [
+        { "word": "nobody", "color": "#FFD020" }
+      ],
+      "overlayEffect": "none"
+    },
+    {
+      "id": "scene_4",
+      "narration": "One winter night, the police finally kicked down his front door.",
+      "environment": "hallway_door",
+      "lightingPreset": "somber_dark",
+      "palette": { "background": "#202020", "wall": "#37474f", "floor": "#202010", "accent": "#1565c0" },
+      "camera": { "angle": "over_shoulder", "motion": "shake_impact" },
+      "actors": [
+        { "characterId": "officer", "position": [-0.6, 0, 0.4], "rotationY": 0.4, "pose": "shock", "expression": "shock" },
+        { "characterId": "baker", "position": [0.7, 0, -1.0], "rotationY": -0.2, "pose": "idle", "expression": "neutral" }
+      ],
+      "keywords": [
+        { "word": "police", "color": "#20E0FF" },
+        { "word": "kicked", "color": "#FF3030" }
+      ],
+      "overlayEffect": "flash_white"
+    },
+    {
+      "id": "scene_5",
+      "narration": "What they found inside left every officer speechless.",
+      "environment": "living_room",
+      "lightingPreset": "sepia_flashback",
+      "palette": { "background": "#605070", "wall": "#9080A0", "floor": "#484038", "accent": "#FFD020" },
+      "camera": { "angle": "close_up", "motion": "push_in" },
+      "actors": [
+        { "characterId": "officer", "position": [0, 0, 0], "rotationY": 0, "pose": "shock", "expression": "shock" }
+      ],
+      "keywords": [
+        { "word": "speechless", "color": "#FF2020" }
+      ],
+      "overlayEffect": "sepia"
+    },
+    {
+      "id": "scene_6",
+      "narration": "Turns out the back room wasn't a prison, it was a warm shelter.",
+      "environment": "living_room",
+      "lightingPreset": "warm_twist",
+      "palette": { "background": "#FFF0D0", "wall": "#F0C060", "floor": "#604010", "accent": "#FF8F00" },
+      "camera": { "angle": "front_medium", "motion": "push_in" },
+      "actors": [
+        { "characterId": "baker", "position": [-0.8, 0, -0.5], "rotationY": 0.3, "pose": "wave", "expression": "happy" },
+        { "characterId": "kid", "position": [0.7, 0, -0.4], "rotationY": -0.3, "pose": "sit", "expression": "happy" }
+      ],
+      "keywords": [
+        { "word": "warm", "color": "#FFD020" },
+        { "word": "shelter", "color": "#30F090" }
+      ],
+      "overlayEffect": "flash_white"
+    },
+    {
+      "id": "scene_7",
+      "narration": "He fed them fresh bread and let them sleep safely until morning.",
+      "environment": "bedroom",
+      "lightingPreset": "warm_twist",
+      "palette": { "background": "#FFF0E0", "wall": "#F0C060", "floor": "#604010", "accent": "#E91E63" },
+      "camera": { "angle": "front_medium", "motion": "push_in" },
+      "actors": [
+        { "characterId": "kid", "position": [0, 0, -0.6], "rotationY": 0, "pose": "hug", "expression": "happy", "showCheckpointFlag": true }
+      ],
+      "keywords": [
+        { "word": "safely", "color": "#30F090" }
+      ],
+      "overlayEffect": "none"
+    },
+    {
+      "id": "scene_8",
+      "narration": "And they always left through the back gate with full backpacks.",
+      "environment": "town_street",
+      "lightingPreset": "warm_twist",
+      "palette": { "background": "#81D4FA", "wall": "#FFF0D0", "floor": "#4CAF50", "accent": "#FFD54F" },
+      "camera": { "angle": "front_medium", "motion": "pan_left" },
+      "actors": [
+        { "characterId": "baker", "position": [-0.8, 0, 0], "rotationY": 0.2, "pose": "wave", "expression": "happy" },
+        { "characterId": "kid", "position": [0.8, 0, 0.2], "rotationY": -0.2, "pose": "wave", "expression": "happy", "overheadText": "SAFE +1", "overheadColor": "#30E030" }
+      ],
+      "keywords": [
+        { "word": "full", "color": "#E050E0" }
+      ],
+      "overlayEffect": "none"
+    }
+  ]
+}

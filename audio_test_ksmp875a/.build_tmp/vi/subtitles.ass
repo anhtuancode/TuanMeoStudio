@@ -1,0 +1,19 @@
+﻿[Script Info]
+Title: TuanMeoStudio Subtitles
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Be Vietnam Pro,82,&H00FFFFFF,&H000000FF,&H00000000,&H99000000,-1,0,0,0,100,100,0,0,1,6,3,2,97,97,360,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.29,Default,,0,0,0,,{\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}Tại sao chiếc\Nhộp lại trống?
+Dialogue: 0,0:00:01.44,0:00:02.14,Default,,0,0,0,,{\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}Hóa ra
+Dialogue: 0,0:00:02.33,0:00:03.02,Default,,0,0,0,,{\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}CÓ{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}QUÀ!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.20,0:00:03.84,Default,,0,0,0,,{\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}Tôi vừa
+Dialogue: 0,0:00:04.03,0:00:04.81,Default,,0,0,0,,{\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}BẤM{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}NÚT{\c&H00FFFFFF&\fscx100\fscy100} rồi!

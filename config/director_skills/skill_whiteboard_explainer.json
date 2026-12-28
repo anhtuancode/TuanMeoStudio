@@ -1,0 +1,49 @@
+{
+  "id": "skill_whiteboard_explainer",
+  "label_vi": "Giải thích Khoa học / Bảng trắng",
+  "suitable_topics": [
+    "khoa học",
+    "não bộ",
+    "cơ chế",
+    "tâm lý học",
+    "sự thật thú vị",
+    "mẹo đời sống",
+    "mù vô ý",
+    "thị giác",
+    "nghiên cứu",
+    "science",
+    "brain",
+    "fact",
+    "life hack",
+    "explainer"
+  ],
+  "allowed_hooks": [
+    "interactive_challenge",
+    "split_screen_pov",
+    "dramatic_action"
+  ],
+  "bg_image_style_prompt": "clean bright minimalist 2D hand-drawn whiteboard sketchbook studio background, crisp white and warm cream paper board surfaces, subtle pencil marker accent lines in sky blue and warm amber, soft even daylight studio illumination, airy modern educational explainer aesthetic, clean empty floor space for character overlay, flat cartoon illustration depth with subtle paper texture, no text, no letters, no watermark",
+  "ffmpeg_color_vfx": "eq=contrast=1.05:brightness=0.02",
+  "vignette": null,
+  "default_transition": "smoothleft",
+  "xfade_duration": 0.18,
+  "allowed_motions": [
+    "arc_dolly_in",
+    "slow_zoom_in",
+    "zoom_out"
+  ],
+  "subtitle_highlight_bgr": "&H00FFF000&",
+  "subtitle_pop_ms": 140,
+  "subtitle_highlight_scale": 122,
+  "bgm_mood": "upbeat_quirky",
+  "sfx_intensity": "balanced",
+  "use_counter_badge": true,
+  "use_paper_stop_motion": false,
+  "retro_scanlines": false,
+  "layout_rules": {
+    "preferred_layouts": ["whiteboard_side", "standard"],
+    "mascot_side": "right_or_bottom",
+    "note_vi": "Đặt bảng trắng chiếm khoảng 60% phía trên/bên cạnh để hiện sơ đồ ngắn, người que áo cam chỉ vào bảng ở phần còn lại."
+  },
+  "max_infographic_slides": 1
+}

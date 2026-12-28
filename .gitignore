@@ -1,0 +1,31 @@
+# Local database & backups
+data/
+studio.db
+studio.db-*
+
+# Secrets
+.env
+client_secret.json
+*.key
+
+# Node / Remotion / Frontend dependencies & builds
+remotion/node_modules/
+web/node_modules/
+web/dist/
+
+# Python caches
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Archives, backups, scratch QA & temp files
+archive/
+backups/
+scratch_qa/
+tmp*/
+*.render.lock
+
+# Generated media outputs (optional local projects)
+projects/*/.build_tmp/
+projects/*/output*.mp4
+output.mp4

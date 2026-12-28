@@ -1,0 +1,746 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "meta": {
+    "title": "Điện Thoại KHÔNG Nghe Lén Bạn — Sự Thật Còn Đáng Sợ Hơn!",
+    "language": "vi",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+12%",
+    "targetDurationSec": 45,
+    "motion_mode": "hybrid",
+    "media_cleaned_at": "2026-12-23T06:07:21.356206+00:00",
+    "youtube_video_id": "qclWtvAIbdM"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "audio": {},
+  "character_profiles": {
+    "char_01": {
+      "id": "char_01",
+      "appearance": "Sleek and minimalist 2D black stick figure with expressive white eyes and flexible limbs",
+      "hair": "none",
+      "outfit": "Vibrant orange hoodie and clean minimal lines",
+      "proportions": "Classic tall stickman proportions with dynamic joint articulation",
+      "name": "Cậu Út",
+      "accessories": "Tiny glowing futuristic glasses",
+      "role": "Curious protagonist exploring AI secrets",
+      "locked": true,
+      "seed": 380982071
+    },
+    "char_02": {
+      "id": "char_02",
+      "appearance": "Wise green-tinted 2D stick figure with sharp angles and animated gestures",
+      "hair": "none",
+      "outfit": "Sleek dark blue suit with crisp edges",
+      "proportions": "Slender stick figure with elongated arms for pointing",
+      "name": "Giáo Sư AI",
+      "accessories": "Top hat and technical monocle icon",
+      "role": "Tech explainer revealing hidden traps",
+      "locked": true,
+      "seed": 761845721
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "phase": "hook_horror",
+      "narration": "Vừa nhắc mua giày mới, điện thoại lập tức hiện quảng cáo khiến bạn bất ngờ?",
+      "character_ids": [
+        "char_01"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, macro close-up of a futuristic glowing smartphone resting on a sleek neon table, soft volumetric blue and orange light glow, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "highlight_words": [
+        "mua giày",
+        "quảng cáo",
+        "bất ngờ"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth slow push-in camera movement towards the smartphone prop, neon light pulsing softly in the background, 2D stick figure pops into foreground with a shocked expression.",
+      "animate": true,
+      "hero_reason": "Mở đầu hút mắt",
+      "sfx": "Whoosh and phone notification chime",
+      "stickman_overlay": [
+        {
+          "character_id": "char_01",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "hook",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, macro close-up of a futuristic glowing smartphone resting on a sleek neon table, soft volumetric blue and orange light glow, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "c3e6b16d431011b6dee9a48790a8c36e23001749384e88758dec2b096372a49a"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth slow push-in camera movement towards the smartphone prop, neon light pulsing softly in the background, 2D stick figure pops into foreground with a shocked expression."
+      }
+    },
+    {
+      "id": "scene_02",
+      "phase": "hook_horror",
+      "narration": "Chắc chắn bạn từng nghĩ máy đang lén bật micro nghe trộm mình suốt ngày?",
+      "character_ids": [
+        "char_01"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, low-angle hero shot of a giant high-tech microphone sculpture casting long dramatic shadows, glowing neon data rings floating in mid-air, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_out",
+      "transition": "smoothleft",
+      "highlight_words": [
+        "micro",
+        "nghe trộm"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Dynamic low-angle orbit around the glowing microphone prop while subtle smoke particles drift across the screen, stick figure leans forward suspiciously.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Subtle electronic hum",
+      "stickman_overlay": [
+        {
+          "character_id": "char_01",
+          "expression": "suspicious",
+          "pose": "leaning",
+          "position": "left",
+          "facing": "right",
+          "scale": 0.86
+        }
+      ],
+      "beat": "hook",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, low-angle hero shot of a giant high-tech microphone sculpture casting long dramatic shadows, glowing neon data rings floating in mid-air, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "c0b6ad407b1f5f3b2ba3d6395c036ee482090350fb2af3f0d90528af7ad44bcb"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Dynamic low-angle orbit around the glowing microphone prop while subtle smoke particles drift across the screen, stick figure leans forward suspiciously."
+      }
+    },
+    {
+      "id": "scene_03",
+      "phase": "tension",
+      "narration": "Nhưng sự thật còn rùng mình hơn: AI không hề cần nghe bạn nói!",
+      "character_ids": [
+        "char_02"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, wide establishing 3D diorama of a futuristic server room with glowing blue holographic columns and floating binary code panels displaying AI icons, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "pan_left",
+      "transition": "dissolve",
+      "highlight_words": [
+        "sự thật",
+        "AI",
+        "không cần nghe"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth panning shot across server racks emitting soft cyan light pulses, 2D guide character points upward toward glowing data streams.",
+      "animate": true,
+      "hero_reason": "Cao trào",
+      "sfx": "Data processing beep",
+      "stickman_overlay": [
+        {
+          "character_id": "char_02",
+          "expression": "smug",
+          "pose": "pointing_up",
+          "position": "right",
+          "facing": "left",
+          "scale": 0.86
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, wide establishing 3D diorama of a futuristic server room with glowing blue holographic columns and floating binary code panels displaying AI icons, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "46cc362665ca45e61d21588a6343ca9297ebd510e4fee69b398de078c4aaf4d3"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth panning shot across server racks emitting soft cyan light pulses, 2D guide character points upward toward glowing data streams."
+      }
+    },
+    {
+      "id": "scene_04",
+      "phase": "tension",
+      "narration": "Thứ nhất, đứng gần bạn bè vừa tìm mua giày, hệ thống tự động đoán bạn quan tâm.",
+      "character_ids": [
+        "char_01",
+        "char_02"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, two-shot confrontation setting inside a modern minimalist cyber cafe with glowing Wi-Fi router nodes on futuristic tables, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "pan_right",
+      "transition": "zoomin",
+      "highlight_words": [
+        "bạn bè",
+        "Wi-Fi",
+        "tự động đoán"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Subtle zoom out revealing connecting red data threads pulsing between two terminal desks, two stick figures facing each other with energetic bounce.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Wireless connection pulse",
+      "stickman_overlay": [
+        {
+          "character_id": "char_01",
+          "expression": "neutral",
+          "pose": "standing",
+          "position": "left",
+          "facing": "right",
+          "scale": 0.74
+        },
+        {
+          "character_id": "char_02",
+          "expression": "happy",
+          "pose": "pointing_side",
+          "position": "right",
+          "facing": "left",
+          "scale": 0.74
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, two-shot confrontation setting inside a modern minimalist cyber cafe with glowing Wi-Fi router nodes on futuristic tables, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "e4a0a093ab248e3e95e57415b715d9db8235ee9c3f500f3d4d089bfe73aebc10"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Subtle zoom out revealing connecting red data threads pulsing between two terminal desks, two stick figures facing each other with energetic bounce."
+      }
+    },
+    {
+      "id": "scene_05",
+      "phase": "tension",
+      "narration": "Thứ hai, ngón tay bạn khựng lại 0,8 giây trên ảnh, thuật toán đã ghi sổ ngay!",
+      "character_ids": [
+        "char_01"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, dramatic top-down aerial shot of a glowing digital touchscreen display showing minimalist floating image icons and stopwatch timer set to 0.8s, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "highlight_words": [
+        "khựng lại",
+        "0,8 giây",
+        "ghi sổ"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Top-down camera slowly drifts downward toward the glowing timer clock prop, stick figure stands at the edge freezing in place dramatically.",
+      "animate": true,
+      "hero_reason": "Cao trào",
+      "sfx": "Clock tick stop",
+      "stickman_overlay": [
+        {
+          "character_id": "char_01",
+          "expression": "sweating",
+          "pose": "pushing",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, dramatic top-down aerial shot of a glowing digital touchscreen display showing minimalist floating image icons and stopwatch timer set to 0.8s, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "5481307ca9ebd42bfe9b549a0d3553cbeceb5893a25441a181fdfc9847411859"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Top-down camera slowly drifts downward toward the glowing timer clock prop, stick figure stands at the edge freezing in place dramatically."
+      }
+    },
+    {
+      "id": "scene_06",
+      "phase": "tension",
+      "narration": "Thứ ba, AI gom dữ liệu triệu người để dự đoán bước tiếp theo chính xác tuyệt đối.",
+      "character_ids": [
+        "char_02"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, macro close-up of rotating brass prediction gauges and glowing data network spheres interlinked with luminous lines, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "pan_left",
+      "transition": "smoothleft",
+      "highlight_words": [
+        "triệu người",
+        "dự đoán",
+        "chính xác"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Macro tracking shot gliding past spinning futuristic gear wheels and glowing nodes, guide stick figure nods knowingly in the foreground.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Mechanical gears turning",
+      "stickman_overlay": [
+        {
+          "character_id": "char_02",
+          "expression": "wink",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, macro close-up of rotating brass prediction gauges and glowing data network spheres interlinked with luminous lines, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "3e565bb1572a9a239a590f8bfbbfcdc6c7b05e261dfcbe3cc28299c02ee6b56d"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Macro tracking shot gliding past spinning futuristic gear wheels and glowing nodes, guide stick figure nods knowingly in the foreground."
+      }
+    },
+    {
+      "id": "scene_07",
+      "phase": "twist",
+      "narration": "Bịt kín micro cũng vô ích vì chính thói quen hằng ngày đã tự khai sạch mọi thứ!",
+      "character_ids": [
+        "char_01"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, low-angle hero shot of a towering digital vault door locked with glowing red security barriers and padlock icons, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "shake",
+      "transition": "dissolve",
+      "highlight_words": [
+        "vô ích",
+        "thói quen",
+        "tự khai sạch"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Camera shakes slightly with a sudden glitch effect across the vault door prop, panicked stick figure throws hands up in realization.",
+      "animate": true,
+      "hero_reason": "Cú lật Twist",
+      "sfx": "Alarm sound and glitch",
+      "stickman_overlay": [
+        {
+          "character_id": "char_01",
+          "expression": "panicking",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, low-angle hero shot of a towering digital vault door locked with glowing red security barriers and padlock icons, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "0df749a244a3f9ce8836e164d0c438753440f0c8369e00a1903ced5c3f62c201"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Camera shakes slightly with a sudden glitch effect across the vault door prop, panicked stick figure throws hands up in realization."
+      }
+    },
+    {
+      "id": "scene_08",
+      "phase": "twist",
+      "narration": "Bạn từng bị điện thoại đọc vị trúng phóc món đồ nào khiến nổi da gà chưa?",
+      "character_ids": [
+        "char_01",
+        "char_02"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, wide establishing 3D diorama of an interactive mystery gallery room with floating holographic question marks and glowing neon question signs, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_out",
+      "transition": "zoomin",
+      "highlight_words": [
+        "đọc vị",
+        "nổi da gà"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth push-back camera revealing a circle of glowing mystery boxes, two stick figures reacting with curious and shocked gestures.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Curious chime",
+      "stickman_overlay": [
+        {
+          "character_id": "char_01",
+          "expression": "shocked",
+          "pose": "leaning",
+          "position": "left",
+          "facing": "right",
+          "scale": 0.74
+        },
+        {
+          "character_id": "char_02",
+          "expression": "neutral",
+          "pose": "standing",
+          "position": "right",
+          "facing": "left",
+          "scale": 0.74
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, wide establishing 3D diorama of an interactive mystery gallery room with floating holographic question marks and glowing neon question signs, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "0611b5f2c3a548868b8bd5dba4492eb7c1e9ea08571a34da57d5795bf352376a"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth push-back camera revealing a circle of glowing mystery boxes, two stick figures reacting with curious and shocked gestures."
+      }
+    },
+    {
+      "id": "scene_09",
+      "phase": "twist",
+      "narration": "Hãy bình luận ngay món đồ kỳ lạ đó ở bên dưới để kiểm chứng nhé bạn!",
+      "character_ids": [
+        "char_02"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, dramatic top-down aerial shot of a glowing neon comment bubble podium floating above a grid floor, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "pan_right",
+      "transition": "fade",
+      "highlight_words": [
+        "bình luận",
+        "kiểm chứng"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Fast tracking pan around the glowing comment pod prop, wise stick figure points energetically downward toward the screen edge.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Pop sound effect",
+      "stickman_overlay": [
+        {
+          "character_id": "char_02",
+          "expression": "happy",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "loop_ending",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, dramatic top-down aerial shot of a glowing neon comment bubble podium floating above a grid floor, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "5e98d70903acdb780c7933b9dfb20ce3019f04a389f1d3efc6988bd3c194bbbd"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Fast tracking pan around the glowing comment pod prop, wise stick figure points energetically downward toward the screen edge."
+      }
+    },
+    {
+      "id": "scene_10",
+      "phase": "twist",
+      "narration": "Vừa nhắc mua giày mới, điện thoại lập tức hiện quảng cáo khiến bạn bất ngờ?",
+      "character_ids": [
+        "char_01"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, macro close-up of a futuristic glowing smartphone resting on a sleek neon table, soft volumetric blue and orange light glow, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "highlight_words": [
+        "mua giày",
+        "bất ngờ"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Seamless looping push-in camera movement back to the starting smartphone prop, stick figure pops in instantly to create an infinite loop.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Loop chime and whoosh",
+      "stickman_overlay": [
+        {
+          "character_id": "char_01",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "loop_ending",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, macro close-up of a futuristic glowing smartphone resting on a sleek neon table, soft volumetric blue and orange light glow, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor stage for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "c3e6b16d431011b6dee9a48790a8c36e23001749384e88758dec2b096372a49a"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Seamless looping push-in camera movement back to the starting smartphone prop, stick figure pops in instantly to create an infinite loop."
+      }
+    }
+  ],
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "stickman_cast": [
+    {
+      "id": "char_01",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses"
+    },
+    {
+      "id": "char_02",
+      "outfit_type": "suit",
+      "outfit_color": "#0EA5E9",
+      "headgear": "top_hat"
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Vừa nhắc mua giày mới, điện thoại lập tức hiện quảng cáo khiến bạn bất ngờ?",
+          "subtitle_text": "",
+          "highlight_words": [
+            "mua giày",
+            "quảng cáo",
+            "bất ngờ"
+          ]
+        },
+        "scene_02": {
+          "narration": "Chắc chắn bạn từng nghĩ máy đang lén bật micro nghe trộm mình suốt ngày?",
+          "subtitle_text": "",
+          "highlight_words": [
+            "micro",
+            "nghe trộm"
+          ]
+        },
+        "scene_03": {
+          "narration": "Nhưng sự thật còn rùng mình hơn: AI không hề cần nghe bạn nói!",
+          "subtitle_text": "",
+          "highlight_words": [
+            "sự thật",
+            "AI",
+            "không cần nghe"
+          ]
+        },
+        "scene_04": {
+          "narration": "Thứ nhất, đứng gần bạn bè vừa tìm mua giày, hệ thống tự động đoán bạn quan tâm.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "bạn bè",
+            "Wi-Fi",
+            "tự động đoán"
+          ]
+        },
+        "scene_05": {
+          "narration": "Thứ hai, ngón tay bạn khựng lại 0,8 giây trên ảnh, thuật toán đã ghi sổ ngay!",
+          "subtitle_text": "",
+          "highlight_words": [
+            "khựng lại",
+            "0,8 giây",
+            "ghi sổ"
+          ]
+        },
+        "scene_06": {
+          "narration": "Thứ ba, AI gom dữ liệu triệu người để dự đoán bước tiếp theo chính xác tuyệt đối.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "triệu người",
+            "dự đoán",
+            "chính xác"
+          ]
+        },
+        "scene_07": {
+          "narration": "Bịt kín micro cũng vô ích vì chính thói quen hằng ngày đã tự khai sạch mọi thứ!",
+          "subtitle_text": "",
+          "highlight_words": [
+            "vô ích",
+            "thói quen",
+            "tự khai sạch"
+          ]
+        },
+        "scene_08": {
+          "narration": "Bạn từng bị điện thoại đọc vị trúng phóc món đồ nào khiến nổi da gà chưa?",
+          "subtitle_text": "",
+          "highlight_words": [
+            "đọc vị",
+            "nổi da gà"
+          ]
+        },
+        "scene_09": {
+          "narration": "Hãy bình luận ngay món đồ kỳ lạ đó ở bên dưới để kiểm chứng nhé bạn!",
+          "subtitle_text": "",
+          "highlight_words": [
+            "bình luận",
+            "kiểm chứng"
+          ]
+        },
+        "scene_10": {
+          "narration": "Vừa nhắc mua giày mới, điện thoại lập tức hiện quảng cáo khiến bạn bất ngờ?",
+          "subtitle_text": "",
+          "highlight_words": [
+            "mua giày",
+            "bất ngờ"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "Điện Thoại KHÔNG Nghe Lén Bạn — Sự Thật Đáng Sợ Hơn! #Shorts",
+        "title_options": [
+          "Điện Thoại KHÔNG Nghe Lén Bạn — Sự Thật Đáng Sợ Hơn! #Shorts",
+          "Sự Thật Nổi Da Gà: AI Không Cần Nghe Lén Bạn #Shorts",
+          "Tại Sao Điện Thoại Đọc Vị Bạn Từng Giây? #Shorts"
+        ],
+        "description": "Điện thoại KHÔNG nghe lén bạn, sự thật đằng sau những quảng cáo trúng phóc còn đáng sợ hơn thế rất nhiều! Khám phá ngay cách thuật toán AI 'đọc vị' bạn. #Shorts #CongNghe #SuThat #MuoMuon #KhamPha\n\nNội dung video được hỗ trợ bởi AI.",
+        "tags": [
+          "dien thoai nghe len",
+          "su that cong nghe",
+          "thuat toan ai",
+          "quang cao facebook",
+          "bi mat cong nghe",
+          "meo hay smartphone",
+          "Shorts"
+        ],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [
+          "scene_01.mp4",
+          "scene_03.mp4",
+          "scene_05.mp4",
+          "scene_07.mp4"
+        ],
+        "rendered_at": 1797856499.39
+      }
+    }
+  }
+}

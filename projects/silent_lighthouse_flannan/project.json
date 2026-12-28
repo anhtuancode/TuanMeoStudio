@@ -1,0 +1,282 @@
+{
+  "engine": "media",
+  "meta": {
+    "title": "Bí Ẩn 3 Người Gác Hải Đăng Bỗng Biến Mất",
+    "language": "vi",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+12%",
+    "targetDurationSec": 35,
+    "niche": "mystery",
+    "style": "mystery_fact",
+    "media_cleaned_at": "2026-12-23T06:07:21.328500+00:00",
+    "youtube_video_id": "LdvrBqSgM18"
+  },
+  "audio": {
+    "bgm_intro": "bgm_intro.mp3",
+    "bgm_twist": "bgm_twist.mp3",
+    "bgm_volume_db": -26
+  },
+  "pipeline": {
+    "budget": {
+      "max_project_cost": 0
+    },
+    "image": {
+      "provider": "manual"
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "character_profiles": {
+    "keeper": {
+      "id": "keeper",
+      "appearance": "stylized 3D Scottish lighthouse keeper, weathered pale skin #D6B8A2",
+      "hair": "thick gray beard #CBD5E1, dark wool beanie #1E293B",
+      "outfit": "heavy mustard yellow oilskin coat #CA8A04, wet black boots #0F172A",
+      "proportions": "solid stylized 3D cinematic proportions",
+      "locked": true
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "phase": "tension",
+      "narration": "Tháng 12 năm 1900, con tàu tiếp tế cập bến đảo đá Flannan ở vùng biển Scotland.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "image_prompt": "Epic moody wide shot of a tall white stone lighthouse towering atop jagged dark wet sea cliffs surrounded by crashing slate-blue Atlantic waves and drifting fog, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "1900": "#FFD020",
+        "Flannan": "#20E0FF"
+      },
+      "sfx": "sfx_whoosh.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_02",
+      "phase": "hook_horror",
+      "narration": "Ngọn hải đăng tắt ngấm suốt nhiều ngày — và cả ba người gác đã biến mất sạch.",
+      "motion": "shake",
+      "transition": "dissolve",
+      "image_prompt": "Dramatic low-angle shot looking up at the dark unlit glass lantern room of the wet stone lighthouse wrapped in swirling crimson-gray storm clouds, eerie silence, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "tắt ngấm": "#FF2020",
+        "biến mất": "#FF2020"
+      },
+      "sfx": "sfx_boom.mp3",
+      "animate": true,
+      "video_prompt": "Slow ominous push-in toward the dark unlit glass tower of a rocky cliffside lighthouse as storm fog swirls past and waves crash below, cinematic 3D CGI animation, no morphing, no text",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Slow ominous push-in toward the dark unlit glass tower of a rocky cliffside lighthouse as storm fog swirls past and waves crash below, cinematic 3D CGI animation, no morphing, no text"
+      }
+    },
+    {
+      "id": "scene_03",
+      "phase": "tension",
+      "narration": "Bên trong căn bếp, bàn ăn vẫn còn nguyên bữa tối nguội lạnh và chiếc ghế bị đổ.",
+      "motion": "pan_left",
+      "transition": "smoothleft",
+      "image_prompt": "Atmospheric moody interior shot of a cozy stone lighthouse kitchen lit by cool gray window light, a wooden table set with intact bread bowls and tin mugs beside one knocked-over wooden chair, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "nguội lạnh": "#20E0FF",
+        "chiếc ghế": "#FFD020"
+      },
+      "sfx": "sfx_heartbeat.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_04",
+      "phase": "tension",
+      "narration": "Hai bộ áo mưa vẫn treo trên móc — chỉ duy nhất một bộ biến mất giữa trời lạnh.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "image_prompt": "Close-up moody shot of two weathered mustard-yellow oilskin coats hanging on iron wall hooks beside an empty wooden peg, rain trickling faintly across a damp stone wall, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "hai bộ": "#FFD020",
+        "duy nhất": "#FF2020"
+      },
+      "sfx": "whoosh.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_05",
+      "phase": "tension",
+      "narration": "Ngoài bến đá phía tây, cần cẩu sắt nặng hàng tấn bị bẻ cong như một sợi dây.",
+      "motion": "pan_right",
+      "transition": "zoomin",
+      "image_prompt": "Dramatic stormy cliffside shot of bent twisted black iron dock railings perched 100 feet above towering foaming dark ocean swells exploding against wet black basalt rock, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "cần cẩu sắt": "#FFD020",
+        "bẻ cong": "#FF2020"
+      },
+      "sfx": "sfx_boom.mp3",
+      "animate": true,
+      "video_prompt": "Massive foaming Atlantic storm waves smash dramatically against wet dark rocky cliffs below bent iron railings under moody slate clouds, smooth cinematic 3D CGI animation, no morphing, no text",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Massive foaming Atlantic storm waves smash dramatically against wet dark rocky cliffs below bent iron railings under moody slate clouds, smooth cinematic 3D CGI animation, no morphing, no text"
+      }
+    },
+    {
+      "id": "scene_06",
+      "phase": "twist",
+      "narration": "Giả thuyết hợp lý nhất: một con sóng khổng lồ bất ngờ quét sạch cả ba người.",
+      "motion": "zoom_out",
+      "transition": "dissolve",
+      "image_prompt": "Breathtaking dramatic shot of a colossal towering deep-teal ocean rogue wave cresting high above the rocky stone dock where a small mustard-yellow lantern glows tiny below, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "sóng khổng lồ": "#20E0FF",
+        "quét sạch": "#FFD020"
+      },
+      "sfx": "sparkle.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_07",
+      "phase": "flashback",
+      "narration": "Có thể người cuối cùng đã lao xuống cứu đồng đội mà không kịp khoác thêm áo mưa.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "image_prompt": "Bittersweet cinematic shot of the stylized 3D Scottish keeper (gray beard #CBD5E1, heavy mustard yellow coat #CA8A04) gripping a bright brass oil lantern rushing fiercely along the windswept wet cliff path, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "lao xuống cứu": "#30F090",
+        "không kịp": "#FFD020"
+      },
+      "sfx": "ding.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_08",
+      "phase": "twist",
+      "narration": "Hơn 120 năm trôi qua, ngọn hải đăng giờ tự động sáng — nhưng bí ẩn vẫn mãi nằm lại biển khơi.",
+      "motion": "pan_left",
+      "transition": "fade",
+      "image_prompt": "Serene poignant sunrise finale of the lonely white Flannan lighthouse standing tall above calm golden-lit Atlantic waters as soft morning light beams gently across the horizon, 9:16 vertical aspect ratio, stylized 3D cinematic CGI illustration, keep main subject centered with clean bottom 20% safe area, no text, no subtitles, no watermark, no UI overlay, clean frame.",
+      "highlight_words": {
+        "120 năm": "#FFD020",
+        "biển khơi": "#20E0FF"
+      },
+      "sfx": "sfx_whoosh.mp3",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": ""
+      }
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Tháng 12 năm 1900, con tàu tiếp tế cập bến đảo đá Flannan ở vùng biển Scotland.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "1900": "#FFD020",
+            "Flannan": "#20E0FF"
+          }
+        },
+        "scene_02": {
+          "narration": "Ngọn hải đăng tắt ngấm suốt nhiều ngày — và cả ba người gác đã biến mất sạch.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "tắt ngấm": "#FF2020",
+            "biến mất": "#FF2020"
+          }
+        },
+        "scene_03": {
+          "narration": "Bên trong căn bếp, bàn ăn vẫn còn nguyên bữa tối nguội lạnh và chiếc ghế bị đổ.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "nguội lạnh": "#20E0FF",
+            "chiếc ghế": "#FFD020"
+          }
+        },
+        "scene_04": {
+          "narration": "Hai bộ áo mưa vẫn treo trên móc — chỉ duy nhất một bộ biến mất giữa trời lạnh.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "hai bộ": "#FFD020",
+            "duy nhất": "#FF2020"
+          }
+        },
+        "scene_05": {
+          "narration": "Ngoài bến đá phía tây, cần cẩu sắt nặng hàng tấn bị bẻ cong như một sợi dây.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "cần cẩu sắt": "#FFD020",
+            "bẻ cong": "#FF2020"
+          }
+        },
+        "scene_06": {
+          "narration": "Giả thuyết hợp lý nhất: một con sóng khổng lồ bất ngờ quét sạch cả ba người.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "sóng khổng lồ": "#20E0FF",
+            "quét sạch": "#FFD020"
+          }
+        },
+        "scene_07": {
+          "narration": "Có thể người cuối cùng đã lao xuống cứu đồng đội mà không kịp khoác thêm áo mưa.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "lao xuống cứu": "#30F090",
+            "không kịp": "#FFD020"
+          }
+        },
+        "scene_08": {
+          "narration": "Hơn 120 năm trôi qua, ngọn hải đăng giờ tự động sáng — nhưng bí ẩn vẫn mãi nằm lại biển khơi.",
+          "subtitle_text": "",
+          "highlight_words": {
+            "120 năm": "#FFD020",
+            "biển khơi": "#20E0FF"
+          }
+        }
+      },
+      "metadata": {
+        "title": "Bí Ẩn 3 Người Gác Hải Đăng Bỗng Biến Mất",
+        "title_options": [
+          "Bí Ẩn 3 Người Gác Hải Đăng Bỗng Biến Mất",
+          "Ngọn Hải Đăng Flannan Tắt Đèn Năm 1900",
+          "Bữa Ăn Còn Dở Trên Đảo Đá Cô Độc"
+        ],
+        "description": "Tháng 12 năm 1900, ba người gác hải đăng trên hòn đảo đá Scotland bỗng biến mất không một dấu vết. Video có sử dụng hình ảnh và giọng đọc hỗ trợ bởi AI. #Shorts #BiAn #LichSu",
+        "tags": [
+          "bian",
+          "haidang",
+          "flannan",
+          "lichsu",
+          "shorts"
+        ],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4"
+      }
+    }
+  },
+  "style_ref": "mystery_fact"
+}

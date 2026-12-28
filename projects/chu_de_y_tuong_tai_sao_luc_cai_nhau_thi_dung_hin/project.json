@@ -1,0 +1,781 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "meta": {
+    "title": "Tại sao lúc cãi nhau thì đứng hình, mà vào phòng tắm lại nói hay như luật sư?",
+    "language": "vi",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+12%",
+    "targetDurationSec": 45,
+    "motion_mode": "hybrid",
+    "media_cleaned_at": "2026-12-23T06:07:21.367073+00:00",
+    "youtube_video_id": "48oBQ3rDuCE"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    },
+    "image": {
+      "provider": "manual"
+    },
+    "budget": {
+      "max_project_cost": 0.0
+    }
+  },
+  "audio": {},
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Nhân vật chính / linh vật kênh — người dẫn chuyện tò mò, hài hước",
+      "appearance": "2D stick figure with a big round pure-white head, thick black outline, cheerful expressive face",
+      "hair": "bald round head, no hair",
+      "outfit": "bright orange hoodie with hood and drawstrings",
+      "accessories": "large round black-rimmed glasses",
+      "proportions": "big round head, thin black stick limbs",
+      "locked": true,
+      "seed": 1285935427
+    },
+    "doi_thu": {
+      "id": "doi_thu",
+      "appearance": "2D stick figure with a big round pure-white head, thick black outline",
+      "hair": "bald round head",
+      "outfit": "gray office shirt with a red tie",
+      "proportions": "big round head, thin black stick limbs",
+      "name": "Đối Thủ",
+      "accessories": "none",
+      "role": "Nhân vật đối phương trong văn phòng",
+      "locked": true,
+      "seed": 56024724
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "phase": "hook_horror",
+      "narration": "Sao lúc cãi nhau thì đứng hình, mà vào phòng tắm lại nói như luật sư?",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Setting: Office hallway with light gray walls, white fluorescent lights, and glossy tile floors. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Office hallway interior with clean light gray walls, cool fluorescent ceiling lights, polished reflective floor, empty space. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, clean bright daylight-balanced modern studio lighting, soft cyan accents, no cyberpunk neon. eye-level background, soft shallow depth of field bokeh matching the scene setting, uncluttered center frame, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait.Avoid: neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "highlight_words": [
+        "đứng hình",
+        "nói như luật sư"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth push-in camera movement towards empty office hallway floor, soft ambient lighting glow, no people, looping 3D environment clean and crisp.",
+      "animate": true,
+      "hero_reason": "Mở đầu hút mắt",
+      "sfx": "shock_hit",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 300,
+      "reaction_icon": "question",
+      "location_id": "office_hallway",
+      "shot_type": "close_reaction",
+      "ground_level_ratio": 0.68,
+      "scene_mood_light": "cool_tech_clean",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "hook",
+      "image_prompt_context": {
+        "description": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Office hallway interior with clean light gray walls, cool fluorescent ceiling lights, polished reflective floor, empty space. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style) designed for 2D flat stick-figure cutout compositing at human scale (zero people inside the 3D render)",
+          "lighting": "soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "3c86683c9a9d7045ac52423895aee3556e5273a6afd72af9165141e54444d7a8"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth push-in camera movement towards empty office hallway floor, soft ambient lighting glow, no people, looping 3D environment clean and crisp."
+      }
+    },
+    {
+      "id": "scene_02",
+      "phase": "tension",
+      "narration": "Bị người ta nói móc một câu, miệng chỉ biết ậm ừ cho qua chuyện.",
+      "character_ids": [
+        "nguoi_que_giai_ma",
+        "doi_thu"
+      ],
+      "image_prompt": "Setting: Office hallway with light gray walls, white fluorescent lights, and glossy tile floors. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Office hallway interior with clean light gray walls and polished floor. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, clean bright daylight-balanced modern studio lighting, soft cyan accents, no cyberpunk neon. Avoid: neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_out",
+      "transition": "smoothleft",
+      "highlight_words": [
+        "nói móc",
+        "ậm ừ cho qua"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Subtle camera zoom out inside office hallway, clean soft lighting, no humans present in 3D render.",
+      "animate": true,
+      "hero_reason": "",
+      "sfx": "boing",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 0,
+      "reaction_icon": "none",
+      "location_id": "office_hallway",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.68,
+      "scene_mood_light": "cool_tech_clean",
+      "stickman_overlay": [
+        {
+          "character_id": "doi_thu",
+          "expression": "angry_purple",
+          "pose": "pointing_up",
+          "position": "left",
+          "facing": "right",
+          "scale": 0.74
+        },
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "sweating",
+          "pose": "leaning",
+          "position": "right",
+          "facing": "left",
+          "scale": 0.74
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Office hallway interior with clean light gray walls and polished floor. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style) designed for 2D flat stick-figure cutout compositing at human scale (zero people inside the 3D render)",
+          "lighting": "soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "0827e46c7a5d2868bdc966953eeb72c4d4d3142e8f6356fc58d36433570e8ad2"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Subtle camera zoom out inside office hallway, clean soft lighting, no humans present in 3D render."
+      }
+    },
+    {
+      "id": "scene_03",
+      "phase": "tension",
+      "narration": "Ấy vậy mà tối về gội đầu, nguyên bài diễn văn sắc bén tự tuôn ra.",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Setting: Cozy warm bathroom with cream-colored tiles and billowing steam. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Modern cozy bathroom with cream-colored tiled walls and warm amber lighting. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, warm cozy sunlit indoor lighting, Pixar-lite storybook 3D interior. Avoid: neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "pan_left",
+      "transition": "dissolve",
+      "highlight_words": [
+        "tối về gội đầu",
+        "diễn văn sắc bén"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Gentle pan left across warm bathroom interior, soft steam particles glowing under warm lights, no people.",
+      "animate": true,
+      "hero_reason": "",
+      "sfx": "ding_idea",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 0,
+      "reaction_icon": "bulb",
+      "location_id": "steamy_bathroom",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.68,
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "smug",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Modern cozy bathroom with cream-colored tiled walls and warm amber lighting. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style) designed for 2D flat stick-figure cutout compositing at human scale (zero people inside the 3D render)",
+          "lighting": "soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "e3ef3e718fbb15401184aaf4aac97dee5cc6e53043a510204ab421e61defb544"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Gentle pan left across warm bathroom interior, soft steam particles glowing under warm lights, no people."
+      }
+    },
+    {
+      "id": "scene_04",
+      "phase": "tension",
+      "narration": "Khi bị tấn công bất ngờ, não lập tức kéo cầu dao bật chế độ sinh tồn.",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Setting: Futuristic 3D control room with cyan and red glowing buttons and a master lever. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Futuristic brain control room with a large 3D console and glowing red and cyan buttons. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, moody warm amber sunset or soft twilight room with warm desk lamp, no magenta neon. Avoid: neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "zoomin",
+      "highlight_words": [
+        "tấn công bất ngờ",
+        "chế độ sinh tồn"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Camera pushes in towards control room console, red alarm lights flashing softly on the 3D dashboard, no people.",
+      "animate": true,
+      "hero_reason": "Cao trào",
+      "sfx": "alarm_alert",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 0,
+      "reaction_icon": "bolt",
+      "location_id": "brain_control_room",
+      "shot_type": "wide_world",
+      "ground_level_ratio": 0.68,
+      "scene_mood_light": "dramatic_dusk",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "panicking",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Futuristic brain control room with a large 3D console and glowing red and cyan buttons. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style) designed for 2D flat stick-figure cutout compositing at human scale (zero people inside the 3D render)",
+          "lighting": "soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "16ccdcc1dd9357568ad61d88c0fbfbd9e5918b09a13ca1c69b54c7eed45fb5ed"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Camera pushes in towards control room console, red alarm lights flashing softly on the 3D dashboard, no people."
+      }
+    },
+    {
+      "id": "scene_05",
+      "phase": "tension",
+      "narration": "Nó cắt điện khu ngôn ngữ, dồn hết sức xuống tay chân phòng vệ.",
+      "character_ids": [],
+      "image_prompt": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Minimalist whiteboard studio background with clean white surface and soft orange accent lines. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_out",
+      "transition": "fade",
+      "highlight_words": [
+        "cắt điện khu ngôn ngữ",
+        "phòng vệ"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Static whiteboard background with soft lighting, clean minimal aesthetic, zero people.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "pencil_tick",
+      "scene_style": "whiteboard_sketch",
+      "pause_after_ms": 0,
+      "reaction_icon": "none",
+      "location_id": "brain_control_room",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.68,
+      "scene_mood_light": "cool_tech_clean",
+      "stickman_overlay": [],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Minimalist whiteboard studio background with clean white surface and soft orange accent lines. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style) designed for 2D flat stick-figure cutout compositing at human scale (zero people inside the 3D render)",
+          "lighting": "soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "944ed42684a14a5b1ea3ffa3c83162a6623c609b1904835ad0b271280837be8d"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Static whiteboard background with soft lighting, clean minimal aesthetic, zero people."
+      }
+    },
+    {
+      "id": "scene_06",
+      "phase": "tension",
+      "narration": "Bởi vậy lúc đó não bạn chỉ biết ú ớ, chứ không phải bạn chậm tiêu.",
+      "character_ids": [],
+      "image_prompt": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Macro close-up of a metallic control panel plug socket with glowing indicator light. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "highlight_words": [
+        "chỉ biết ú ớ",
+        "không phải chậm tiêu"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Macro slow zoom into control panel socket, soft lighting gleaming on metal edges, zero characters.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "fail_buzz",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 300,
+      "reaction_icon": "none",
+      "location_id": "brain_control_room",
+      "shot_type": "macro_object_only",
+      "ground_level_ratio": 0.68,
+      "scene_mood_light": "cool_tech_clean",
+      "stickman_overlay": [],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Macro close-up of a metallic control panel plug socket with glowing indicator light. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style) designed for 2D flat stick-figure cutout compositing at human scale (zero people inside the 3D render)",
+          "lighting": "soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "fe5745679394947f09e08038f65696e73db3944365398f88a3c208108be1a31b"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Macro slow zoom into control panel socket, soft lighting gleaming on metal edges, zero characters."
+      }
+    },
+    {
+      "id": "scene_07",
+      "phase": "twist",
+      "narration": "Nhưng khi nước ấm làm dịu cơ thể, não mới mở lại chế độ sáng tạo.",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Cozy warm bathroom with cream-colored tiles and gentle rising steam under amber lighting. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, warm cozy sunlit indoor lighting, Pixar-lite storybook 3D interior. eye-level background, soft shallow depth of field bokeh matching the scene setting, uncluttered center frame, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "dissolve",
+      "highlight_words": [
+        "nước ấm",
+        "chế độ sáng tạo"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Gentle camera push-in in steamy bathroom, warm amber lighting glowing through floating vapor, no people.",
+      "animate": true,
+      "hero_reason": "Cú lật Twist",
+      "sfx": "sparkle",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 0,
+      "reaction_icon": "bulb",
+      "location_id": "steamy_bathroom",
+      "shot_type": "close_reaction",
+      "ground_level_ratio": 0.68,
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "happy",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Cozy warm bathroom with cream-colored tiles and gentle rising steam under amber lighting. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style) designed for 2D flat stick-figure cutout compositing at human scale (zero people inside the 3D render)",
+          "lighting": "soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "deb927174b844e8336bb3aeec821ee1aa2fd53a729b574caaf53c43ad51a5ae6"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Gentle camera push-in in steamy bathroom, warm amber lighting glowing through floating vapor, no people."
+      }
+    },
+    {
+      "id": "scene_08",
+      "phase": "twist",
+      "narration": "Lúc này nó tự chạy lại kịch bản cũ để tập dợt sẵn cho lần sau.",
+      "character_ids": [],
+      "image_prompt": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Clean minimalist whiteboard background with soft green and red visual diagram accents. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_out",
+      "transition": "fade",
+      "highlight_words": [
+        "chạy lại kịch bản",
+        "tập dợt sẵn"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Static whiteboard background with clean lighting, zero people in frame.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "success_chime",
+      "scene_style": "whiteboard_sketch",
+      "pause_after_ms": 300,
+      "reaction_icon": "none",
+      "location_id": "steamy_bathroom",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.68,
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Clean minimalist whiteboard background with soft green and red visual diagram accents. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style) designed for 2D flat stick-figure cutout compositing at human scale (zero people inside the 3D render)",
+          "lighting": "soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "674bfad0601194898b513c7f4581cbcc19ebbb357d68ccb30e11dbb65d9cc34c"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Static whiteboard background with clean lighting, zero people in frame."
+      }
+    },
+    {
+      "id": "scene_09",
+      "phase": "twist",
+      "narration": "Tiếc là dợt xong bài phản biện cực gắt, thì cuộc cãi nhau đã qua mất.",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Setting: Cozy warm bathroom with cream-colored tiles and billowing steam. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Warm cozy bathroom with tiled shelf and soft steam ambiance. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, warm cozy sunlit indoor lighting, Pixar-lite storybook 3D interior. Avoid: neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "pan_right",
+      "transition": "dissolve",
+      "highlight_words": [
+        "phản biện cực gắt",
+        "qua mất rồi"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth pan right across bathroom shelf and tiles, warm cozy lighting, no people.",
+      "animate": true,
+      "hero_reason": "",
+      "sfx": "comic_cut",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 450,
+      "reaction_icon": "exclamation",
+      "location_id": "steamy_bathroom",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.68,
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "smug",
+          "pose": "pointing_side",
+          "position": "center",
+          "facing": "right",
+          "scale": 0.86
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Warm cozy bathroom with tiled shelf and soft steam ambiance. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style) designed for 2D flat stick-figure cutout compositing at human scale (zero people inside the 3D render)",
+          "lighting": "soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "8268773b840c0e58a8aedce9303e2f762362e9ea810fed69a71be93e7df08cbe"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth pan right across bathroom shelf and tiles, warm cozy lighting, no people."
+      }
+    },
+    {
+      "id": "scene_10",
+      "phase": "twist",
+      "narration": "Lần sau lỡ bị đứng hình thì cứ bình tĩnh, chứ đừng thắc mắc...",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Setting: Office hallway with light gray walls, white fluorescent lights, and glossy tile floors. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Office hallway interior with clean light gray walls, cool fluorescent ceiling lights, polished reflective floor, empty space. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, clean bright daylight-balanced modern studio lighting, soft cyan accents, no cyberpunk neon. eye-level background, soft shallow depth of field bokeh matching the scene setting, uncluttered center frame, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait.Avoid: neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "highlight_words": [
+        "cứ bình tĩnh",
+        "đừng thắc mắc"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Quick push-in zoom on office hallway floor looping back to opening scene, clean and bright lighting, no people.",
+      "animate": true,
+      "hero_reason": "Kết lặp ấn tượng",
+      "sfx": "whoosh_fast",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 0,
+      "reaction_icon": "none",
+      "location_id": "office_hallway",
+      "shot_type": "close_reaction",
+      "ground_level_ratio": 0.68,
+      "scene_mood_light": "cool_tech_clean",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "wink",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "loop_ending",
+      "image_prompt_context": {
+        "description": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Office hallway interior with clean light gray walls, cool fluorescent ceiling lights, polished reflective floor, empty space. empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style) designed for 2D flat stick-figure cutout compositing at human scale (zero people inside the 3D render)",
+          "lighting": "soft global illumination with crisp daylight, warm cozy indoor light, clean daylight-balanced tech studio, or natural warm sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "3c86683c9a9d7045ac52423895aee3556e5273a6afd72af9165141e54444d7a8"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Quick push-in zoom on office hallway floor looping back to opening scene, clean and bright lighting, no people."
+      }
+    }
+  ],
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "location_bible": [
+    {
+      "id": "office_hallway",
+      "name": "Hành lang văn phòng",
+      "environment": "Office hallway with light gray walls, white fluorescent lights, and glossy tile floors",
+      "lighting": "cool_tech_clean",
+      "palette_notes": "#E2E8F0 wall gray, #FFFFFF lights, #94A3B8 floor"
+    },
+    {
+      "id": "brain_control_room",
+      "name": "Phòng điều khiển não",
+      "environment": "Futuristic 3D control room with cyan and red glowing buttons and a master lever",
+      "lighting": "dramatic_dusk",
+      "palette_notes": "#38BDF8 cyan, #DC2626 red, #0F172A dark navy"
+    },
+    {
+      "id": "steamy_bathroom",
+      "name": "Phòng tắm hơi nước ấm",
+      "environment": "Cozy warm bathroom with cream-colored tiles and billowing steam",
+      "lighting": "warm_indoor",
+      "palette_notes": "#FEF3C7 cream, #F59E0B warm gold, #FFFFFF steam white"
+    }
+  ],
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses"
+    },
+    {
+      "id": "doi_thu",
+      "outfit_type": "shirt",
+      "outfit_color": "#475569",
+      "headgear": "none"
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Sao lúc cãi nhau thì đứng hình, mà vào phòng tắm lại nói như luật sư?",
+          "subtitle_text": "",
+          "highlight_words": [
+            "đứng hình",
+            "nói như luật sư"
+          ]
+        },
+        "scene_02": {
+          "narration": "Bị người ta nói móc một câu, miệng chỉ biết ậm ừ cho qua chuyện.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "nói móc",
+            "ậm ừ cho qua"
+          ]
+        },
+        "scene_03": {
+          "narration": "Ấy vậy mà tối về gội đầu, nguyên bài diễn văn sắc bén tự tuôn ra.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "tối về gội đầu",
+            "diễn văn sắc bén"
+          ]
+        },
+        "scene_04": {
+          "narration": "Khi bị tấn công bất ngờ, não lập tức kéo cầu dao bật chế độ sinh tồn.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "tấn công bất ngờ",
+            "chế độ sinh tồn"
+          ]
+        },
+        "scene_05": {
+          "narration": "Nó cắt điện khu ngôn ngữ, dồn hết sức xuống tay chân phòng vệ.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "cắt điện khu ngôn ngữ",
+            "phòng vệ"
+          ]
+        },
+        "scene_06": {
+          "narration": "Bởi vậy lúc đó não bạn chỉ biết ú ớ, chứ không phải bạn chậm tiêu.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "chỉ biết ú ớ",
+            "không phải chậm tiêu"
+          ]
+        },
+        "scene_07": {
+          "narration": "Nhưng khi nước ấm làm dịu cơ thể, não mới mở lại chế độ sáng tạo.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "nước ấm",
+            "chế độ sáng tạo"
+          ]
+        },
+        "scene_08": {
+          "narration": "Lúc này nó tự chạy lại kịch bản cũ để tập dợt sẵn cho lần sau.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "chạy lại kịch bản",
+            "tập dợt sẵn"
+          ]
+        },
+        "scene_09": {
+          "narration": "Tiếc là dợt xong bài phản biện cực gắt, thì cuộc cãi nhau đã qua mất.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "phản biện cực gắt",
+            "qua mất rồi"
+          ]
+        },
+        "scene_10": {
+          "narration": "Lần sau lỡ bị đứng hình thì cứ bình tĩnh, chứ đừng thắc mắc...",
+          "subtitle_text": "",
+          "highlight_words": [
+            "cứ bình tĩnh",
+            "đừng thắc mắc"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "Tại sao lúc cãi nhau thì đứng hình, mà vào phòng tắm lại nói hay như luật sư?",
+        "title_options": [],
+        "description": "",
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [
+          "scene_01.mp4",
+          "scene_02.mp4",
+          "scene_03.mp4",
+          "scene_04.mp4",
+          "scene_07.mp4",
+          "scene_09.mp4"
+        ],
+        "rendered_at": 1797997308.169
+      }
+    }
+  }
+}

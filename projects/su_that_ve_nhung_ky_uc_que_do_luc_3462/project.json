@@ -1,0 +1,693 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "composite_mode": "stickman_2d_on_3d",
+  "render_mode": "sprite_overlay",
+  "edit_style": "comedy_fast",
+  "review_status": "approved",
+  "story_blueprint": {
+    "archetype": "midnight_cringe_psychology_flip",
+    "hook_paradox": "Chuyện quê độ mười năm trước chỉ có mình bạn nhớ — vì sao não cứ phát lại?",
+    "core_visual_metaphor": "Rạp phim trong đầu chiếu lặp lại cuộn băng lỗi quê độ lúc 1 giờ sáng",
+    "twist_payoff": "Nhờ Hiệu ứng Đèn Rọi, bạn tưởng ai cũng soi — nhưng người ngoài đã quên nhanh hơn bạn tưởng vì bận lo chuyện chính họ",
+    "loop_bridge_check": "nên lần tới đừng thắc mắc vì sao... -> Chuyện quê độ mười năm trước chỉ có mình bạn nhớ — vì sao não cứ phát lại?"
+  },
+  "content_analysis": {
+    "core_angle": "Nỗi ám ảnh quê độ nửa đêm là lỗi nhận thức cực dễ đồng cảm với người 18–35 tuổi.",
+    "twist_point": "Hiệu ứng Đèn Rọi: người ngoài không nhớ và đang bận ngại chuyện của chính họ.",
+    "retention_plan": "Cảnh giường ngủ 01:00 -> phố sáng -> tắt đèn sốc -> rạp phim cắt giấy -> lật góc nhìn đường phố.",
+    "cta_strategy": "Loop ending 220ms + bình luận ghim hỏi kỷ niệm quê độ khó quên nhất."
+  },
+  "meta": {
+    "title": "Sự thật về những ký ức quê độ lúc nửa đêm #Shorts",
+    "language": "vi",
+    "voice": "vieneu:Hải Đăng",
+    "voiceRate": "+12%",
+    "durationSec": 40,
+    "motion_mode": "hybrid",
+    "category": "27",
+    "media_cleaned_at": "2026-12-25T14:55:36.876439+00:00",
+    "media_tier": "backgrounds_only",
+    "youtube_video_id": "D7W9S3P5mXI"
+  },
+  "audio": {
+    "bgm_intro": "bgm/upbeat_quirky.mp3",
+    "bgm_twist": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -23
+  },
+  "pipeline": {
+    "budget": {
+      "max_project_cost": 0.0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Chính / Người dẫn chuyện",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none",
+      "proportions": "round bald white head with zero hair strands, crisp thick black outline"
+    },
+    {
+      "id": "nhan_vien_chieu",
+      "name": "Nhân viên chiếu phim não",
+      "role": "Phụ / Người vận hành ký ức",
+      "outfit_type": "tshirt",
+      "outfit_color": "#DC2626",
+      "headgear": "none",
+      "facial_hair": "none",
+      "proportions": "round bald white head, no hat, red shirt holding remote"
+    },
+    {
+      "id": "ban_duong_pho",
+      "name": "Người đi đường",
+      "role": "Phụ / Đám đông đời thường",
+      "outfit_type": "tshirt",
+      "outfit_color": "#0284C7",
+      "headgear": "none",
+      "facial_hair": "none",
+      "proportions": "round bald white head, blue shirt"
+    }
+  ],
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Chính / Người dẫn chuyện",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none",
+      "proportions": "round bald white head with zero hair strands, crisp thick black outline"
+    },
+    "nhan_vien_chieu": {
+      "id": "nhan_vien_chieu",
+      "name": "Nhân viên chiếu phim não",
+      "role": "Phụ / Người vận hành ký ức",
+      "outfit_type": "tshirt",
+      "outfit_color": "#DC2626",
+      "headgear": "none",
+      "facial_hair": "none",
+      "proportions": "round bald white head, no hat, red shirt holding remote"
+    },
+    "ban_duong_pho": {
+      "id": "ban_duong_pho",
+      "name": "Người đi đường",
+      "role": "Phụ / Đám đông đời thường",
+      "outfit_type": "tshirt",
+      "outfit_color": "#0284C7",
+      "headgear": "none",
+      "facial_hair": "none",
+      "proportions": "round bald white head, blue shirt"
+    }
+  },
+  "location_bible": [
+    {
+      "id": "midnight_bed_glow",
+      "name": "Phòng ngủ 1 giờ sáng",
+      "environment": "Cozy midnight bedroom with 01:00 digital clock and moon window",
+      "lighting": "dramatic_dusk",
+      "palette_notes": "deep navy, amber clock, cream pillow"
+    },
+    {
+      "id": "paper_cringe_cinema",
+      "name": "Rạp phim cắt giấy trong đầu",
+      "environment": "Paper-cut retro cinema theater with velvet curtains and golden projector beam",
+      "lighting": "cool_tech_clean",
+      "palette_notes": "navy stage, crimson curtains, gold film reel"
+    },
+    {
+      "id": "sunny_street_crowd",
+      "name": "Phố sáng đông người",
+      "environment": "Sunny pastel city sidewalk with distant busy silhouette passersby",
+      "lighting": "daylight",
+      "palette_notes": "sky blue, pastel cream, warm stone sidewalk"
+    }
+  ],
+  "generation_meta": {
+    "writer_model": "curated_vietnamese_script",
+    "critic_model": "hook_title_linter_stdlib",
+    "storyboard_model": "pillow_2d_flat_vector",
+    "render_mode": "sprite_overlay",
+    "hook_score": {
+      "hook": "Chuyện quê độ mười năm trước chỉ có mình bạn nhớ — vì sao não cứ phát lại?",
+      "score": 100,
+      "passed": true,
+      "issues": [],
+      "breakdown": {
+        "length": 100,
+        "no_cliche": 100,
+        "anchor": 100,
+        "conciseness": 100,
+        "front_load": 100
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "phase": "hook",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "close_reaction",
+      "scene_mood_light": "dramatic_dusk",
+      "location_key": "midnight_bed_glow",
+      "narration": "Chuyện quê độ mười năm trước chỉ có mình bạn nhớ — vì sao não cứ phát lại?",
+      "subtitle_text": "",
+      "subtitle_y_ratio": 0.35,
+      "highlight_words": [
+        "QUÊ ĐỘ 10 NĂM",
+        "PHÁT LẠI?"
+      ],
+      "motion": "tail_zoom",
+      "counter_badge": null,
+      "transition": "cut",
+      "sfx": "alarm_alert",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "shock_hit",
+          "anchor_word": "quê"
+        }
+      ],
+      "pause_after_ms": 220,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "center",
+          "ground_level_ratio": 0.785,
+          "expression": "shocked",
+          "pose": "panicking",
+          "prop": "none"
+        }
+      ],
+      "visual": {
+        "clip": "scene_01.mp4",
+        "clip_trim_start": 0.15,
+        "motion": "tail_zoom",
+        "apply_motion": true
+      }
+    },
+    {
+      "id": "scene_02",
+      "phase": "setup",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "daylight",
+      "location_key": "sunny_street_crowd",
+      "narration": "Ban ngày bận rộn chẳng sao, cả thế giới ồn ào khiến não bạn quên bẵng mọi thứ.",
+      "subtitle_text": "BAN NGÀY BẬN RỘN | CHẲNG NHỚ GÌ ĐÂU!",
+      "subtitle_y_ratio": 0.18,
+      "highlight_words": [
+        "BAN NGÀY",
+        "CHẲNG NHỚ"
+      ],
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "sfx": "sparkle",
+      "pause_after_ms": 100,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "left",
+          "ground_level_ratio": 0.805,
+          "expression": "happy",
+          "pose": "standing",
+          "prop": "coffee"
+        }
+      ]
+    },
+    {
+      "id": "scene_03a",
+      "phase": "setup",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "night_blue",
+      "location_key": "midnight_bed_glow",
+      "narration": "Não lập tức bật cảnh bạn chụp màn hình đoạn chat định gửi cho bạn thân nói xấu...",
+      "subtitle_text": "CHỤP MÀN HÌNH NÓI XẤU | ĐỊNH GỬI BẠN THÂN...",
+      "subtitle_y_ratio": 0.78,
+      "highlight_words": [
+        "NÓI XẤU"
+      ],
+      "counter_badge": {
+        "label": "01:07 SÁNG · ĐÃ XEM",
+        "start_value": 0,
+        "end_value": 0,
+        "suffix": ""
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "pop",
+      "pause_after_ms": 120,
+      "bgm_mode": "build_tension",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "left",
+          "ground_level_ratio": 0.805,
+          "expression": "smug",
+          "pose": "pointing_side",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_03b",
+      "phase": "setup",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "close_reaction",
+      "scene_mood_light": "dramatic_dusk",
+      "style_override": "mystery_thriller",
+      "location_key": "midnight_bed_glow",
+      "narration": "nhưng tay nhanh hơn não, gửi thẳng ngược lại cho đúng chính chủ!",
+      "subtitle_text": "TAY NHANH HƠN NÃO | GỬI THẲNG CHO CHÍNH CHỦ!",
+      "subtitle_y_ratio": 0.34,
+      "highlight_words": [
+        "CHÍNH CHỦ!"
+      ],
+      "counter_badge": {
+        "label": "01:07 SÁNG · ĐÃ XEM",
+        "start_value": 0,
+        "end_value": 0,
+        "suffix": ""
+      },
+      "motion": "punch_shake",
+      "flash_in": true,
+      "transition": "cut",
+      "sfx": "comic_cut",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "shock_hit",
+          "anchor_word": "chính"
+        }
+      ],
+      "pause_after_ms": 380,
+      "bgm_mode": "comedy_silence",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "center",
+          "ground_level_ratio": 0.785,
+          "expression": "shocked",
+          "pose": "panicking",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "macro_object_only",
+      "scene_mood_light": "cool_tech_clean",
+      "location_key": "paper_cringe_cinema",
+      "narration": "Đó là lúc chế độ chạy ngầm trong não bật lên và ép bạn xem lại cuộn băng lỗi.",
+      "subtitle_text": "CHẾ ĐỘ CHẠY NGẦM | ÉP XEM LẠI CUỘN BĂNG LỖI",
+      "subtitle_y_ratio": 0.75,
+      "highlight_words": [
+        "CHẠY NGẦM",
+        "CUỘN BĂNG LỖI"
+      ],
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "whoosh_fast",
+      "pause_after_ms": 100,
+      "bgm_mode": "build_tension",
+      "cast_ids": [],
+      "stickman_overlay": [],
+      "infographic_anim": "spinning_reel",
+      "card_labels": [
+        "CHẾ ĐỘ CHẠY NGẦM",
+        "CUỘN BĂNG LỖI",
+        "PHÁT LẶP LÚC 01:00 SÁNG"
+      ]
+    },
+    {
+      "id": "scene_05",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "macro_object_only",
+      "scene_mood_light": "cool_tech_clean",
+      "location_key": "paper_cringe_cinema",
+      "narration": "Vì bản năng sợ bị cô lập, não cố tình ghim ưu tiên mấy ký ức xã hội xấu hổ nhất.",
+      "subtitle_text": "SỢ BỊ CÔ LẬP | GHIM ƯU TIÊN | KÝ ỨC XẤU HỔ",
+      "subtitle_y_ratio": 0.75,
+      "highlight_words": [
+        "GHIM ƯU TIÊN",
+        "XẤU HỔ"
+      ],
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "whoosh_fast",
+      "pause_after_ms": 100,
+      "bgm_mode": "build_tension",
+      "cast_ids": [],
+      "stickman_overlay": [],
+      "infographic_anim": "memory_priority_cards",
+      "card_labels": [
+        "CÁCH NÃO LƯU KÝ ỨC",
+        "CHUYỆN BÌNH THƯỜNG",
+        "LỖI QUÊ ĐỘ XÃ HỘI",
+        "GHIM ƯU TIÊN SỐ 1"
+      ]
+    },
+    {
+      "id": "scene_06",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "night_blue",
+      "location_key": "paper_cringe_cinema",
+      "narration": "Rồi nửa đêm nó cứ tua đi tua lại đúng một đoạn đó, bắt bạn phải rút kinh nghiệm.",
+      "subtitle_text": "TUA ĐI TUA LẠI | BẮT RÚT KINH NGHIỆM!",
+      "subtitle_y_ratio": 0.78,
+      "highlight_words": [
+        "TUA ĐI TUA LẠI",
+        "RÚT KINH NGHIỆM!"
+      ],
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "sfx": "pop",
+      "pause_after_ms": 140,
+      "bgm_mode": "build_tension",
+      "cast_ids": [
+        "nguoi_que_giai_ma",
+        "nhan_vien_chieu"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "left",
+          "ground_level_ratio": 0.805,
+          "expression": "sweating",
+          "pose": "hands_on_head",
+          "prop": "none"
+        },
+        {
+          "character_id": "nhan_vien_chieu",
+          "position": "right",
+          "ground_level_ratio": 0.805,
+          "expression": "cold_bot",
+          "pose": "pointing_side",
+          "headgear": "none",
+          "prop": "remote"
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "phase": "twist",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "macro_object_only",
+      "scene_mood_light": "cool_tech_clean",
+      "location_key": "paper_cringe_cinema",
+      "narration": "Nhưng cú lật nhẹ nhõm nhất là Hiệu ứng Đèn Rọi: bạn tưởng cả thế giới đều soi mói mình.",
+      "subtitle_text": "HIỆU ỨNG ĐÈN RỌI | BẠN TƯỞNG AI CŨNG SOI",
+      "subtitle_y_ratio": 0.75,
+      "highlight_words": [
+        "ĐÈN RỌI",
+        "AI CŨNG SOI"
+      ],
+      "motion": "punch_in",
+      "flash_in": true,
+      "transition": "cut",
+      "sfx": "ding_idea",
+      "pause_after_ms": 180,
+      "bgm_mode": "normal",
+      "cast_ids": [],
+      "stickman_overlay": [],
+      "infographic_anim": "spotlight_split",
+      "card_labels": [
+        "HIỆU ỨNG ĐÈN RỌI",
+        "BẠN NGHĨ: AI CŨNG SOI!",
+        "THỰC TẾ: AI CŨNG BẬN!"
+      ]
+    },
+    {
+      "id": "scene_08",
+      "phase": "twist",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "daylight",
+      "location_key": "sunny_street_crowd",
+      "narration": "Sự thật là người ngoài đã quên nhanh hơn bạn tưởng rất nhiều — không ai chấm điểm bạn đâu!",
+      "subtitle_text": "NGƯỜI NGOÀI QUÊN RỒI | KHÔNG AI CHẤM ĐIỂM!",
+      "subtitle_y_ratio": 0.18,
+      "highlight_words": [
+        "QUÊN RỒI",
+        "KHÔNG AI CHẤM ĐIỂM!"
+      ],
+      "motion": "arc_dolly_in",
+      "flash_in": true,
+      "transition": "cut",
+      "sfx": "success_chime",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "pop",
+          "anchor_word": "quên"
+        }
+      ],
+      "pause_after_ms": 220,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "center",
+          "ground_level_ratio": 0.805,
+          "expression": "happy",
+          "pose": "celebrating",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_09",
+      "phase": "twist",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "daylight",
+      "location_key": "sunny_street_crowd",
+      "narration": "Bởi vì ngay lúc đó, chính họ cũng đang bận đỏ mặt vì chuyện quê độ của riêng họ!",
+      "subtitle_text": "HỌ CŨNG ĐANG BẬN | QUÊ ĐỘ CHUYỆN RIÊNG!",
+      "subtitle_y_ratio": 0.18,
+      "highlight_words": [
+        "CŨNG ĐANG BẬN",
+        "CHUYỆN RIÊNG!"
+      ],
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "pop",
+      "pause_after_ms": 180,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma",
+        "ban_duong_pho"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "left",
+          "ground_level_ratio": 0.805,
+          "expression": "smug",
+          "pose": "pointing_side",
+          "prop": "none"
+        },
+        {
+          "character_id": "ban_duong_pho",
+          "position": "right",
+          "ground_level_ratio": 0.805,
+          "expression": "sweating",
+          "pose": "panicking",
+          "prop": "phone"
+        }
+      ]
+    },
+    {
+      "id": "scene_10",
+      "phase": "loop_ending",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "close_reaction",
+      "scene_mood_light": "warm_indoor",
+      "location_key": "midnight_bed_glow",
+      "narration": "Nên lần tới đừng tự trách mình khi...",
+      "subtitle_text": "NÊN LẦN TỚI | ĐỪNG TỰ TRÁCH MÌNH KHI...",
+      "subtitle_y_ratio": 0.18,
+      "highlight_words": [
+        "ĐỪNG TỰ TRÁCH MÌNH"
+      ],
+      "motion": "zoom_out",
+      "style_override": "story_emotional",
+      "transition": "cut",
+      "sfx": "sparkle",
+      "loop_ending": true,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "center",
+          "ground_level_ratio": 0.785,
+          "expression": "wink",
+          "pose": "standing",
+          "prop": "none"
+        }
+      ],
+      "pause_after_ms": 350
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Hải Đăng",
+      "voiceRate": "+12%",
+      "metadata": {
+        "title": "Sự thật về những ký ức quê độ lúc nửa đêm #Shorts",
+        "description": "",
+        "tags": [
+          "shorts",
+          "người que giải mã",
+          "tâm lý học",
+          "quê độ",
+          "hiệu ứng đèn rọi",
+          "spotlight effect",
+          "mất ngủ",
+          "ký ức"
+        ],
+        "default_language": "vi",
+        "title_options": [
+          "Vì sao cả thế giới quên rồi mà não bạn chưa tha? #Shorts",
+          "Rạp phim 1 giờ sáng trong đầu bạn #Shorts"
+        ],
+        "first_comment_text": "Kỷ niệm quê độ nào hay tự bật lại lúc nửa đêm nhất của bạn? Kể nhẹ cho Người Que đỡ cô đơn đi!",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Chuyện quê độ mười năm trước chỉ có mình bạn nhớ — vì sao não cứ phát lại?",
+          "subtitle_text": "",
+          "highlight_words": [
+            "QUÊ ĐỘ 10 NĂM",
+            "PHÁT LẠI?"
+          ]
+        },
+        "scene_02": {
+          "narration": "Ban ngày bận rộn chẳng sao, cả thế giới ồn ào khiến não bạn quên bẵng mọi thứ.",
+          "subtitle_text": "BAN NGÀY BẬN RỘN | CHẲNG NHỚ GÌ ĐÂU!",
+          "highlight_words": [
+            "BAN NGÀY",
+            "CHẲNG NHỚ"
+          ]
+        },
+        "scene_03a": {
+          "narration": "Não lập tức bật cảnh bạn chụp màn hình đoạn chat định gửi cho bạn thân nói xấu...",
+          "subtitle_text": "CHỤP MÀN HÌNH NÓI XẤU | ĐỊNH GỬI BẠN THÂN...",
+          "highlight_words": [
+            "NÓI XẤU"
+          ]
+        },
+        "scene_03b": {
+          "narration": "nhưng tay nhanh hơn não, gửi thẳng ngược lại cho đúng chính chủ!",
+          "subtitle_text": "TAY NHANH HƠN NÃO | GỬI THẲNG CHO CHÍNH CHỦ!",
+          "highlight_words": [
+            "CHÍNH CHỦ!"
+          ]
+        },
+        "scene_04": {
+          "narration": "Đó là lúc chế độ chạy ngầm trong não bật lên và ép bạn xem lại cuộn băng lỗi.",
+          "subtitle_text": "CHẾ ĐỘ CHẠY NGẦM | ÉP XEM LẠI CUỘN BĂNG LỖI",
+          "highlight_words": [
+            "CHẠY NGẦM",
+            "CUỘN BĂNG LỖI"
+          ]
+        },
+        "scene_05": {
+          "narration": "Vì bản năng sợ bị cô lập, não cố tình ghim ưu tiên mấy ký ức xã hội xấu hổ nhất.",
+          "subtitle_text": "SỢ BỊ CÔ LẬP | GHIM ƯU TIÊN | KÝ ỨC XẤU HỔ",
+          "highlight_words": [
+            "GHIM ƯU TIÊN",
+            "XẤU HỔ"
+          ]
+        },
+        "scene_06": {
+          "narration": "Rồi nửa đêm nó cứ tua đi tua lại đúng một đoạn đó, bắt bạn phải rút kinh nghiệm.",
+          "subtitle_text": "TUA ĐI TUA LẠI | BẮT RÚT KINH NGHIỆM!",
+          "highlight_words": [
+            "TUA ĐI TUA LẠI",
+            "RÚT KINH NGHIỆM!"
+          ]
+        },
+        "scene_07": {
+          "narration": "Nhưng cú lật nhẹ nhõm nhất là Hiệu ứng Đèn Rọi: bạn tưởng cả thế giới đều soi mói mình.",
+          "subtitle_text": "HIỆU ỨNG ĐÈN RỌI | BẠN TƯỞNG AI CŨNG SOI",
+          "highlight_words": [
+            "ĐÈN RỌI",
+            "AI CŨNG SOI"
+          ]
+        },
+        "scene_08": {
+          "narration": "Sự thật là người ngoài đã quên nhanh hơn bạn tưởng rất nhiều — không ai chấm điểm bạn đâu!",
+          "subtitle_text": "NGƯỜI NGOÀI QUÊN RỒI | KHÔNG AI CHẤM ĐIỂM!",
+          "highlight_words": [
+            "QUÊN RỒI",
+            "KHÔNG AI CHẤM ĐIỂM!"
+          ]
+        },
+        "scene_09": {
+          "narration": "Bởi vì ngay lúc đó, chính họ cũng đang bận đỏ mặt vì chuyện quê độ của riêng họ!",
+          "subtitle_text": "HỌ CŨNG ĐANG BẬN | QUÊ ĐỘ CHUYỆN RIÊNG!",
+          "highlight_words": [
+            "CŨNG ĐANG BẬN",
+            "CHUYỆN RIÊNG!"
+          ]
+        },
+        "scene_10": {
+          "narration": "Nên lần tới đừng tự trách mình khi...",
+          "subtitle_text": "NÊN LẦN TỚI | ĐỪNG TỰ TRÁCH MÌNH KHI...",
+          "highlight_words": [
+            "ĐỪNG TỰ TRÁCH MÌNH"
+          ]
+        }
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [
+          "scene_01.mp4"
+        ],
+        "rendered_at": 1798210388.073
+      }
+    }
+  },
+  "first_comment_text": ""
+}

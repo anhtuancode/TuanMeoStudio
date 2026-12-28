@@ -1,0 +1,559 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "composite_mode": "stickman_2d_on_3d",
+  "render_mode": "sprite_overlay",
+  "story_blueprint": {
+    "archetype": "cognitive_psychology_flip",
+    "hook_paradox": "Tại sao soi gương rõ đẹp, mà mở cam thường chụp phát nhìn như người lạ?",
+    "core_visual_metaphor": "Não bộ ưu ái bản lật trái-phải trong gương so với chiều thật trên cam thường",
+    "twist_payoff": "Bạn bè đã quen mặt thật của bạn suốt nhiều năm nên không hề thấy bạn xấu đi",
+    "loop_bridge_check": "nên lần tới đừng hoảng khi tự hỏi... -> Tại sao soi gương rõ đẹp, mà mở cam thường chụp phát nhìn như người lạ?"
+  },
+  "meta": {
+    "title": "Tại sao soi gương đẹp nhưng chụp cam thường xấu? #Shorts",
+    "language": "vi",
+    "voice": "vieneu:Thiện Minh",
+    "voiceRate": "+12%",
+    "durationSec": 40,
+    "motion_mode": "hybrid",
+    "category": "27",
+    "media_cleaned_at": "2026-12-25T07:19:10.431935+00:00",
+    "media_tier": "backgrounds_only",
+    "youtube_video_id": "gqypbMSbKUI"
+  },
+  "audio": {
+    "bgm_intro": "bgm/upbeat_quirky.mp3",
+    "bgm_twist": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -23
+  },
+  "pipeline": {
+    "budget": {
+      "max_project_cost": 0.0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Chính / Người dẫn chuyện",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none",
+      "proportions": "round bald white head with zero hair strands, crisp thick black outline"
+    },
+    {
+      "id": "ban_than",
+      "name": "Người bạn thân",
+      "role": "Phụ / Bạn bè đời thường",
+      "outfit_type": "tshirt",
+      "outfit_color": "#0284C7",
+      "headgear": "none",
+      "facial_hair": "none",
+      "proportions": "round bald white head, no glasses, clean blue shirt"
+    }
+  ],
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Chính / Người dẫn chuyện",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none",
+      "proportions": "round bald white head with zero hair strands, crisp thick black outline"
+    },
+    "ban_than": {
+      "id": "ban_than",
+      "name": "Người bạn thân",
+      "role": "Phụ / Bạn bè đời thường",
+      "outfit_type": "tshirt",
+      "outfit_color": "#0284C7",
+      "headgear": "none",
+      "facial_hair": "none",
+      "proportions": "round bald white head, no glasses, clean blue shirt"
+    }
+  },
+  "location_bible": [
+    {
+      "id": "bright_mirror_room",
+      "name": "Góc phòng gương đèn vàng ấm",
+      "environment": "Cozy 2D flat cartoon vanity room with arched glowing mirror",
+      "lighting": "warm_indoor",
+      "palette_notes": "warm cream, amber gold, soft sky mirror reflection"
+    },
+    {
+      "id": "mirror_flip_diagram",
+      "name": "Sơ đồ lật ngược gương và cam thường",
+      "environment": "Clean 2D flat vector side-by-side face flip comparison",
+      "lighting": "cool_tech_clean",
+      "palette_notes": "gold mirror side vs cool blue camera side"
+    },
+    {
+      "id": "cafe_friends_selfie",
+      "name": "Quán cà phê nắng ấm",
+      "environment": "Bright 2D flat cartoon cafe with arched window and fairy lights",
+      "lighting": "daylight",
+      "palette_notes": "warm peach, sunlit sky blue, wooden floor"
+    }
+  ],
+  "generation_meta": {
+    "writer_model": "curated_vietnamese_script",
+    "critic_model": "hook_title_linter_stdlib",
+    "storyboard_model": "pillow_2d_flat_vector",
+    "render_mode": "sprite_overlay",
+    "hook_score": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "phase": "hook",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "close_reaction",
+      "scene_mood_light": "warm_indoor",
+      "location_key": "bright_mirror_room",
+      "narration": "Tại sao soi gương rõ đẹp, mà mở cam thường chụp phát nhìn như người lạ?",
+      "subtitle_text": "SOI GƯƠNG RÕ ĐẸP | MỞ CAM THƯỜNG | NHÌN NHƯ NGƯỜI LẠ?",
+      "subtitle_y_ratio": 0.16,
+      "highlight_words": [
+        "CAM THƯỜNG",
+        "NGƯỜI LẠ?"
+      ],
+      "visual": {
+        "clip": "scene_01.mp4"
+      },
+      "motion": "punch_shake",
+      "transition": "cut",
+      "sfx": "sparkle",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "phone_ping",
+          "anchor_word": "mở"
+        }
+      ],
+      "pause_after_ms": 280,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "left",
+          "ground_level_ratio": 0.785,
+          "expression": "shocked",
+          "pose": "pointing_side",
+          "prop": "phone"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "phase": "setup",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "close_reaction",
+      "scene_mood_light": "warm_indoor",
+      "location_key": "bright_mirror_room",
+      "narration": "Vừa đứng trước gương sáng ấm, bạn thấy góc mặt mình cực ổn, tự tin hết nấc.",
+      "subtitle_text": "TRƯỚC GƯƠNG SÁNG | GÓC MẶT CỰC ỔN | TỰ TIN HẾT NẤC!",
+      "subtitle_y_ratio": 0.2,
+      "highlight_words": [
+        "CỰC ỔN",
+        "TỰ TIN"
+      ],
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "ding_idea",
+      "pause_after_ms": 100,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "left",
+          "ground_level_ratio": 0.785,
+          "expression": "smug",
+          "pose": "celebrating",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "phase": "setup",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "close_reaction",
+      "scene_mood_light": "dramatic_dusk",
+      "location_key": "bright_mirror_room",
+      "narration": "Nhưng vừa giơ cam thường bấm tách một cái, mặt trong ảnh bỗng lệch hẳn, nhìn phát muốn cất máy.",
+      "subtitle_text": "BẤM TÁCH MỘT CÁI | MẶT LỆCH HẲN | MUỐN CẤT MÁY!",
+      "subtitle_y_ratio": 0.2,
+      "highlight_words": [
+        "BẤM TÁCH",
+        "LỆCH HẲN"
+      ],
+      "motion": "punch_shake",
+      "flash_in": true,
+      "transition": "zoomin",
+      "sfx": "ui_click",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "shock_hit",
+          "anchor_word": "lệch"
+        }
+      ],
+      "pause_after_ms": 400,
+      "bgm_mode": "comedy_silence",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "center",
+          "ground_level_ratio": 0.785,
+          "expression": "shocked",
+          "pose": "panicking",
+          "prop": "phone"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "macro_object_only",
+      "scene_mood_light": "cool_tech_clean",
+      "location_key": "bright_mirror_room",
+      "narration": "Thủ phạm có tên rất thú vị: Hiệu ứng Tiếp xúc quen thuộc trong tâm lý học.",
+      "subtitle_text": "",
+      "subtitle_y_ratio": 0.16,
+      "highlight_words": [
+        "TIẾP XÚC QUEN THUỘC"
+      ],
+      "motion": "slow_zoom_in",
+      "transition": "smoothleft",
+      "sfx": "whoosh_fast",
+      "pause_after_ms": 120,
+      "bgm_mode": "build_tension",
+      "cast_ids": [],
+      "stickman_overlay": []
+    },
+    {
+      "id": "scene_05",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "macro_object_only",
+      "scene_mood_light": "cool_tech_clean",
+      "location_key": "mirror_flip_diagram",
+      "narration": "Cả đời bạn chỉ quen nhìn phiên bản bị lật ngược trái phải mỗi sáng trong gương.",
+      "subtitle_text": "",
+      "subtitle_y_ratio": 0.16,
+      "highlight_words": [
+        "LẬT TRÁI–PHẢI"
+      ],
+      "motion": "zoom_out",
+      "transition": "smoothleft",
+      "sfx": "ui_click",
+      "pause_after_ms": 100,
+      "bgm_mode": "build_tension",
+      "cast_ids": [],
+      "stickman_overlay": []
+    },
+    {
+      "id": "scene_06",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "cool_tech_clean",
+      "location_key": "bright_mirror_room",
+      "narration": "Não luôn ưu ái thứ nó gặp mỗi ngày, nên bản lật ngược trở thành chuẩn mực duy nhất.",
+      "subtitle_text": "NÃO ƯU ÁI | THỨ QUEN MỖI NGÀY | THÀNH CHUẨN MỰC",
+      "subtitle_y_ratio": 0.2,
+      "highlight_words": [
+        "CHUẨN MỰC"
+      ],
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "pop",
+      "pause_after_ms": 100,
+      "bgm_mode": "build_tension",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "left",
+          "ground_level_ratio": 0.805,
+          "expression": "suspicious",
+          "pose": "pointing_up",
+          "prop": "bulb"
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "macro_object_only",
+      "scene_mood_light": "cool_tech_clean",
+      "location_key": "mirror_flip_diagram",
+      "narration": "Không khuôn mặt nào đối xứng tuyệt đối, nên khi cam thường trả về chiều thật, nét lệch nhỏ lộ rõ ngay.",
+      "subtitle_text": "",
+      "subtitle_y_ratio": 0.16,
+      "highlight_words": [
+        "ĐỐI XỨNG",
+        "LỘ RÕ!"
+      ],
+      "motion": "zoom_out",
+      "transition": "smoothleft",
+      "sfx": "shock_hit",
+      "pause_after_ms": 250,
+      "bgm_mode": "build_tension",
+      "cast_ids": [],
+      "stickman_overlay": []
+    },
+    {
+      "id": "scene_08",
+      "phase": "twist",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "daylight",
+      "location_key": "cafe_friends_selfie",
+      "narration": "Nhưng tin cực vui đây: bạn không hề xấu đi trên ảnh cam thường chút nào đâu!",
+      "subtitle_text": "TIN CỰC VUI: | BẠN KHÔNG HỀ | XẤU ĐI CHÚT NÀO!",
+      "subtitle_y_ratio": 0.2,
+      "highlight_words": [
+        "TIN CỰC VUI:",
+        "KHÔNG HỀ"
+      ],
+      "motion": "punch_in",
+      "flash_in": true,
+      "transition": "fade",
+      "sfx": "success_chime",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "pop",
+          "anchor_word": "vui"
+        }
+      ],
+      "pause_after_ms": 280,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "center",
+          "ground_level_ratio": 0.805,
+          "expression": "happy",
+          "pose": "celebrating",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_09",
+      "phase": "twist",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "daylight",
+      "location_key": "cafe_friends_selfie",
+      "narration": "Bạn bè nhìn quen mặt thật đó suốt nhiều năm rồi, cho họ xem bản lật gương, chính họ mới thấy lạ!",
+      "subtitle_text": "BẠN BÈ QUEN MẶT THẬT | XEM BẢN GƯƠNG | CHÍNH HỌ THẤY LẠ!",
+      "subtitle_y_ratio": 0.2,
+      "highlight_words": [
+        "MẶT THẬT",
+        "THẤY LẠ!"
+      ],
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "pop",
+      "pause_after_ms": 300,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma",
+        "ban_than"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "left",
+          "ground_level_ratio": 0.805,
+          "expression": "happy",
+          "pose": "standing",
+          "prop": "phone"
+        },
+        {
+          "character_id": "ban_than",
+          "position": "right",
+          "ground_level_ratio": 0.805,
+          "expression": "happy",
+          "pose": "pointing_up",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_10",
+      "phase": "loop_ending",
+      "scene_style": "stickman_2d_on_3d",
+      "shot_type": "close_reaction",
+      "scene_mood_light": "warm_indoor",
+      "location_key": "bright_mirror_room",
+      "narration": "Bạn vẫn ổn trong mắt người khác hơn bạn tưởng — nên lần tới đừng hoảng khi tự hỏi...",
+      "subtitle_text": "BẠN ỔN HƠN BẠN TƯỞNG | ĐỪNG HOẢNG KHI TỰ HỎI...",
+      "subtitle_y_ratio": 0.2,
+      "highlight_words": [
+        "ỔN HƠN BẠN TƯỞNG"
+      ],
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "sparkle",
+      "pause_after_ms": 80,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "center",
+          "ground_level_ratio": 0.785,
+          "expression": "wink",
+          "pose": "standing",
+          "prop": "none"
+        }
+      ]
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Thiện Minh",
+      "voiceRate": "+12%",
+      "metadata": {
+        "title": "Tại sao soi gương đẹp nhưng chụp cam thường xấu? #Shorts",
+        "description": "Tại sao đứng trước gương thấy ổn nhưng mở cam thường chụp phát lại thấy lạ?\nTất cả đến từ Hiệu ứng Tiếp xúc quen thuộc — và tin vui là bạn vẫn ổn trong mắt người khác hơn bạn tưởng!\n\n#Shorts #NguoiQueGiaiMa #TamLyHoc #CamThuong #KienThuc",
+        "tags": [
+          "shorts",
+          "người que giải mã",
+          "tâm lý học",
+          "cam thường",
+          "soi gương",
+          "hiệu ứng tiếp xúc quen thuộc",
+          "mere exposure effect"
+        ],
+        "default_language": "vi",
+        "title_options": [],
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Tại sao soi gương rõ đẹp, mà mở cam thường chụp phát nhìn như người lạ?",
+          "subtitle_text": "SOI GƯƠNG RÕ ĐẸP | MỞ CAM THƯỜNG | NHÌN NHƯ NGƯỜI LẠ?",
+          "highlight_words": [
+            "CAM THƯỜNG",
+            "NGƯỜI LẠ?"
+          ]
+        },
+        "scene_02": {
+          "narration": "Vừa đứng trước gương sáng ấm, bạn thấy góc mặt mình cực ổn, tự tin hết nấc.",
+          "subtitle_text": "TRƯỚC GƯƠNG SÁNG | GÓC MẶT CỰC ỔN | TỰ TIN HẾT NẤC!",
+          "highlight_words": [
+            "CỰC ỔN",
+            "TỰ TIN"
+          ]
+        },
+        "scene_03": {
+          "narration": "Nhưng vừa giơ cam thường bấm tách một cái, mặt trong ảnh bỗng lệch hẳn, nhìn phát muốn cất máy.",
+          "subtitle_text": "BẤM TÁCH MỘT CÁI | MẶT LỆCH HẲN | MUỐN CẤT MÁY!",
+          "highlight_words": [
+            "BẤM TÁCH",
+            "LỆCH HẲN"
+          ]
+        },
+        "scene_04": {
+          "narration": "Thủ phạm có tên rất thú vị: Hiệu ứng Tiếp xúc quen thuộc trong tâm lý học.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "TIẾP XÚC QUEN THUỘC"
+          ]
+        },
+        "scene_05": {
+          "narration": "Cả đời bạn chỉ quen nhìn phiên bản bị lật ngược trái phải mỗi sáng trong gương.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "LẬT TRÁI–PHẢI"
+          ]
+        },
+        "scene_06": {
+          "narration": "Não luôn ưu ái thứ nó gặp mỗi ngày, nên bản lật ngược trở thành chuẩn mực duy nhất.",
+          "subtitle_text": "NÃO ƯU ÁI | THỨ QUEN MỖI NGÀY | THÀNH CHUẨN MỰC",
+          "highlight_words": [
+            "CHUẨN MỰC"
+          ]
+        },
+        "scene_07": {
+          "narration": "Không khuôn mặt nào đối xứng tuyệt đối, nên khi cam thường trả về chiều thật, nét lệch nhỏ lộ rõ ngay.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "ĐỐI XỨNG",
+            "LỘ RÕ!"
+          ]
+        },
+        "scene_08": {
+          "narration": "Nhưng tin cực vui đây: bạn không hề xấu đi trên ảnh cam thường chút nào đâu!",
+          "subtitle_text": "TIN CỰC VUI: | BẠN KHÔNG HỀ | XẤU ĐI CHÚT NÀO!",
+          "highlight_words": [
+            "TIN CỰC VUI:",
+            "KHÔNG HỀ"
+          ]
+        },
+        "scene_09": {
+          "narration": "Bạn bè nhìn quen mặt thật đó suốt nhiều năm rồi, cho họ xem bản lật gương, chính họ mới thấy lạ!",
+          "subtitle_text": "BẠN BÈ QUEN MẶT THẬT | XEM BẢN GƯƠNG | CHÍNH HỌ THẤY LẠ!",
+          "highlight_words": [
+            "MẶT THẬT",
+            "THẤY LẠ!"
+          ]
+        },
+        "scene_10": {
+          "narration": "Bạn vẫn ổn trong mắt người khác hơn bạn tưởng — nên lần tới đừng hoảng khi tự hỏi...",
+          "subtitle_text": "BẠN ỔN HƠN BẠN TƯỞNG | ĐỪNG HOẢNG KHI TỰ HỎI...",
+          "highlight_words": [
+            "ỔN HƠN BẠN TƯỞNG"
+          ]
+        }
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [
+          "scene_01.mp4"
+        ],
+        "rendered_at": 1798181942.52
+      }
+    }
+  }
+}

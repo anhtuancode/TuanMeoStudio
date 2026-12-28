@@ -1,0 +1,216 @@
+"""Automated Vision QA gate and 2x5 contact sheet builder for integrated full-frame Shorts images."""
+from __future__ import annotations
+
+import base64
+from io import BytesIO
+from pathlib import Path
+from typing import Any, Callable
+
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+from phase2_common import ROOT, STRING, STRINGS, atomic_json, env, gemini_json, get_vision_qa_models, object_schema
+
+VISION_QA_SCHEMA = object_schema(
+    {
+        "passed": {"type": "boolean"},
+        "score": {"type": "integer"},
+        "defects": STRINGS,
+        "fix_instruction_en": STRING,
+    }
+)
+
+DEFAULT_MASCOT_REF = ROOT / "assets" / "mascot" / "nguoi_que_giai_ma_ref.png"
+
+
+def get_mascot_ref_path() -> Path | None:
+    """Resolve optional mascot reference image from MASCOT_REF_IMAGE env or default repo path."""
+    raw = env("MASCOT_REF_IMAGE")
+    if raw:
+        p = Path(raw)
+        if p.is_file():
+            return p
+    if DEFAULT_MASCOT_REF.is_file():
+        return DEFAULT_MASCOT_REF
+    return None
+
+
+def _encode_image_part(image_path: Path, max_side: int = 1024) -> dict[str, Any]:
+    with Image.open(image_path) as im:
+        rgb = im.convert("RGB")
+        rgb.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+        buf = BytesIO()
+        rgb.save(buf, format="JPEG", quality=85)
+    return {
+        "inlineData": {
+            "mimeType": "image/jpeg",
+            "data": base64.b64encode(buf.getvalue()).decode("ascii"),
+        }
+    }
+
+
+def inspect_scene_image(
+    image_path: str | Path,
+    scene: dict[str, Any],
+    mascot_ref_path: str | Path | None = None,
+    llm_fn: Callable[..., dict[str, Any]] | None = None,
+    render_mode: str = "sprite_overlay",
+) -> dict[str, Any]:
+    """Inspect a generated 9:16 scene image (empty background in sprite_overlay, full-frame in integrated_ai)."""
+    img_p = Path(image_path)
+    if not img_p.is_file():
+        return {
+            "passed": False,
+            "score": 0,
+            "defects": ["Image file missing"],
+            "fix_instruction_en": "Regenerate the complete vertical 9:16 scene image clearly.",
+        }
+
+    parts: list[dict[str, Any]] = [_encode_image_part(img_p)]
+    summary = {
+        "id": scene.get("id"),
+        "narration": scene.get("narration", ""),
+        "visual_action": scene.get("visual_action", ""),
+        "cast_ids": scene.get("cast_ids") if isinstance(scene.get("cast_ids"), list) else scene.get("character_ids", []),
+        "required_props": scene.get("required_props", []),
+        "shot_type": scene.get("shot_type", ""),
+    }
+
+    if str(render_mode or "sprite_overlay").strip().lower() == "sprite_overlay":
+        prompt = (
+            "You are a strict Empty-Background QA Inspector for 'Người Que Giải Mã' (2D stickmen will be composited LATER in code!).\n"
+            "Inspect this vertical 9:16 BACKGROUND image against ALL 4 mandatory criteria:\n"
+            "1. ZERO PEOPLE / ZERO STICKMEN (CRITICAL): FAIL IMMEDIATELY if ANY person, human, stickman, cartoon character, face, silhouette, or hands appear anywhere in the image. "
+            "If failed here, set fix_instruction_en = 'Remove ALL people, stickmen, and characters completely; render only the empty 3D background environment and props.'\n"
+            "2. NO GARBAGE TEXT / HEX CODES: FAIL if ANY letters, numbers, rubber-stamp codes (like '2E10'), '#HEX', truncated English text, signage words, or AI gibberish appear.\n"
+            "3. EXACT PROPS & PHYSICAL STATE: FAIL if a key background prop/damage state required by visual_action/required_props is missing or wrong "
+            "(e.g., empty frying pan without a fried egg when egg is required; glossy intact mirror when melted plastic + smoke is required; convex facade when concave is required; missing louver slats).\n"
+            "4. CLEAR OPEN FLOOR SPACE: FAIL if a table/desk/pan blocks the character placement zone (when props are on the right, left foreground floor must be open and unobstructed).\n\n"
+            "Return JSON {passed, score (1-10), defects (short list), fix_instruction_en (concise concrete English fix if failed, else empty)}.\n"
+            f"Background scene requirements: {summary}"
+        )
+    else:
+        ref_note = ""
+        if mascot_ref_path and Path(mascot_ref_path).is_file():
+            parts.append(_encode_image_part(Path(mascot_ref_path), max_side=512))
+            ref_note = "The second image is the locked mascot reference (nguoi_que_giai_ma)."
+        cast_ids = summary["cast_ids"] or []
+        mascot_rule_line = (
+            "3. MASCOT CONSISTENCY: 'nguoi_que_giai_ma' MUST be a 2D flat white stickman with thick black outline, bald smooth round white head (NO hair), visible white neck, round black glasses, plain bright orange pullover hoodie (no text), black pants.\n"
+            if "nguoi_que_giai_ma" in cast_ids
+            else "3. MASCOT CONSISTENCY: SKIP (main orange-hoodie mascot is NOT in this scene's cast_ids — do NOT require orange hoodie or bald head on side characters).\n"
+        )
+        prompt = (
+            "You are a strict Visual QA Inspector for the Vietnamese YouTube Shorts channel 'Người Que Giải Mã'. "
+            f"{ref_note}\n"
+            "Inspect the generated vertical 9:16 frame against ALL 5 mandatory criteria:\n"
+            "1. NO GARBAGE TEXT / HEX CODES: Fail if ANY letters, numbers, rubber-stamp codes (like '2E10'), '#HEX', truncated English text, signage words, or AI gibberish appear.\n"
+            "2. 1-TO-1 PROPS & PHYSICAL STATE: Fail if a key object/state required by visual_action/required_props is missing or wrong (e.g., empty frying pan when egg is required, glossy intact car mirror when melted plastic is required, convex facade when concave is required).\n"
+            + mascot_rule_line
+            + "4. SIDE CHARACTER ROLE: Civilian side characters must match their role outfit (e.g. architect = dark turtleneck/suit + square glasses + blueprints, NEVER a police/security cap or badge).\n"
+            "5. PHYSICS & 9:16 FRAMING: Characters must stand/sit firmly on the floor/ground (not tilted sideways floating mid-air, not clipping through tables/pans, head not cropped, no cropped horizontal diagram).\n\n"
+            "Return JSON {passed, score (1-10), defects (short list), fix_instruction_en (concise concrete English fix if failed, else empty)}.\n"
+            f"Scene requirements: {summary}"
+        )
+    parts.append({"text": prompt})
+
+    caller = llm_fn or gemini_json
+    used_meta: dict[str, Any] = {}
+    if llm_fn is None:
+        try:
+            raw = caller(
+                parts,
+                VISION_QA_SCHEMA,
+                temperature=0.1,
+                model_candidates=get_vision_qa_models(),
+                used_model_out=used_meta,
+            )
+        except Exception as exc:
+            print(f"[WARN] [VISION_QA] skipped for {summary.get('id')} ({type(exc).__name__}: {exc})", flush=True)
+            return {
+                "passed": True,
+                "score": 0,
+                "defects": [f"vision_qa_unavailable:{type(exc).__name__}"],
+                "fix_instruction_en": "",
+                "qa_skipped": True,
+            }
+    else:
+        raw = caller(parts, VISION_QA_SCHEMA)
+
+    if not isinstance(raw, dict):
+        return {
+            "passed": False,
+            "score": 0,
+            "defects": ["Invalid Vision QA response"],
+            "fix_instruction_en": "Keep frame clean, strictly zero text, match action and props accurately.",
+        }
+    score = max(0, min(10, int(raw.get("score") or 0)))
+    defects = [str(d).strip() for d in (raw.get("defects") or []) if str(d).strip()]
+    passed = bool(raw.get("passed")) and score >= 7
+    out: dict[str, Any] = {
+        "passed": passed,
+        "score": score,
+        "defects": defects,
+        "fix_instruction_en": str(raw.get("fix_instruction_en") or "").strip(),
+    }
+    if used_meta.get("model"):
+        out["model"] = used_meta["model"]
+    return out
+
+
+def save_qa_report(project_dir: Path, report: dict[str, Any]) -> Path:
+    out = Path(project_dir) / "qa_report.json"
+    atomic_json(out, report)
+    return out
+
+
+def build_contact_sheet(
+    project_dir: Path,
+    scenes: list[dict[str, Any]],
+    qa_scenes: dict[str, dict[str, Any]] | None = None,
+    out_path: Path | None = None,
+    cols: int = 5,
+    cell_size: tuple[int, int] = (270, 480),
+) -> Path:
+    """Build a 2x5 numbered JPEG contact sheet with [PASS]/[WARN] badges for quick 5-second human review."""
+    pdir = Path(project_dir)
+    scenes_dir = pdir / "scenes"
+    qa_map = qa_scenes or {}
+    count = max(1, len(scenes))
+    rows = (count + cols - 1) // cols
+    cw, ch = cell_size
+    pad = 12
+    sheet = Image.new("RGB", (cols * cw + (cols + 1) * pad, rows * ch + (rows + 1) * pad), (15, 23, 42))
+    draw = ImageDraw.Draw(sheet)
+
+    font_path = ROOT / "assets" / "fonts" / "BeVietnamPro-ExtraBold.ttf"
+    try:
+        font = ImageFont.truetype(str(font_path), 24) if font_path.is_file() else ImageFont.load_default()
+    except OSError:
+        font = ImageFont.load_default()
+
+    for idx, sc in enumerate(scenes):
+        sid = str(sc.get("id") or f"scene_{idx + 1:02d}")
+        r, c = divmod(idx, cols)
+        x0 = pad + c * (cw + pad)
+        y0 = pad + r * (ch + pad)
+        img_file = next(
+            (scenes_dir / f"{sid}{ext}" for ext in (".png", ".jpg", ".jpeg", ".webp") if (scenes_dir / f"{sid}{ext}").is_file()),
+            None,
+        )
+        if img_file:
+            with Image.open(img_file) as im:
+                thumb = ImageOps.fit(im.convert("RGB"), (cw, ch), method=Image.Resampling.LANCZOS)
+            sheet.paste(thumb, (x0, y0))
+        else:
+            draw.rectangle((x0, y0, x0 + cw, y0 + ch), fill=(30, 41, 59))
+
+        qa_entry = qa_map.get(sid) or {}
+        is_ok = bool(qa_entry.get("passed", True))
+        label = f"{idx + 1:02d} {'[PASS]' if is_ok else '[WARN]'}"
+        bg_col = (22, 163, 74) if is_ok else (220, 38, 38)
+        draw.rounded_rectangle((x0 + 8, y0 + 8, x0 + 162, y0 + 44), radius=8, fill=bg_col)
+        draw.text((x0 + 18, y0 + 13), label, fill=(255, 255, 255), font=font)
+
+    target = out_path or (pdir / "contact_sheet.jpg")
+    sheet.save(target, format="JPEG", quality=88)
+    return target

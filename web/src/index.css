@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --studio-bg: #0F1117;
+  --studio-sidebar: #13161E;
+  --studio-surface: #181B24;
+  --studio-surface-2: #1E222E;
+  --studio-surface-hover: #232837;
+  --studio-input: #11141C;
+  --studio-border: #262B38;
+  --studio-border-strong: #2E3446;
+  --studio-accent: #FF6B35;
+  --studio-accent-hover: #FF7E4F;
+  --studio-accent-soft: rgba(255, 107, 53, 0.14);
+  --studio-accent-border: rgba(255, 107, 53, 0.35);
+  --studio-accent-glow: 0 4px 20px rgba(255, 107, 53, 0.25);
+  --studio-title: #F3F4F6;
+  --studio-text: #E5E7EB;
+  --studio-muted: #9CA3AF;
+  --studio-success: #10B981;
+  --studio-success-soft: rgba(16, 185, 129, 0.14);
+  --studio-warning: #F59E0B;
+  --studio-warning-soft: rgba(245, 158, 11, 0.14);
+  --studio-danger: #F43F5E;
+  --studio-danger-soft: rgba(244, 63, 94, 0.12);
+  --studio-info: #3B82F6;
+  --studio-info-soft: rgba(59, 130, 246, 0.14);
+  --studio-scrollbar: #2E3446;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --studio-bg: #FAF9F6;
+  --studio-sidebar: #FFFFFF;
+  --studio-surface: #FFFFFF;
+  --studio-surface-2: #F5F5F4;
+  --studio-surface-hover: #ECEAE6;
+  --studio-input: #FAF9F6;
+  --studio-border: #E7E5E4;
+  --studio-border-strong: #D6D3D1;
+  --studio-accent: #F97316;
+  --studio-accent-hover: #EA580C;
+  --studio-accent-soft: rgba(249, 115, 22, 0.12);
+  --studio-accent-border: rgba(249, 115, 22, 0.35);
+  --studio-accent-glow: 0 4px 16px rgba(249, 115, 22, 0.22);
+  --studio-title: #1C1917;
+  --studio-text: #44403C;
+  --studio-muted: #78716C;
+  --studio-success: #059669;
+  --studio-success-soft: rgba(16, 185, 129, 0.12);
+  --studio-warning: #D97706;
+  --studio-warning-soft: rgba(245, 158, 11, 0.14);
+  --studio-danger: #E11D48;
+  --studio-danger-soft: rgba(244, 63, 94, 0.1);
+  --studio-info: #2563EB;
+  --studio-info-soft: rgba(59, 130, 246, 0.12);
+  --studio-scrollbar: #D6D3D1;
+}
+
+html,
+body {
+  background-color: var(--studio-bg);
+  color: var(--studio-text);
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Soft ambient studio glow in dark mode (Stitch Soft Dark Studio feel) */
+:root[data-theme="dark"] .studio-canvas {
+  background-image:
+    radial-gradient(640px circle at 18% 6%, rgba(99, 102, 241, 0.08), transparent 60%),
+    radial-gradient(560px circle at 86% 10%, rgba(255, 107, 53, 0.07), transparent 55%),
+    radial-gradient(520px circle at 50% 96%, rgba(16, 185, 129, 0.05), transparent 60%);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--studio-scrollbar) transparent;
+}
+
+/* Reusable semantic Studio classes */
+.studio-card {
+  background-color: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 16px;
+}
+
+.studio-input {
+  background-color: var(--studio-input);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-title);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.studio-input::placeholder {
+  color: var(--studio-muted);
+}
+
+.studio-input:focus {
+  outline: none;
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 3px var(--studio-accent-soft);
+}
+
+.studio-btn-primary {
+  background-color: var(--studio-accent);
+  color: #FFFFFF;
+  box-shadow: var(--studio-accent-glow);
+  transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.studio-btn-primary:hover:not(:disabled) {
+  background-color: var(--studio-accent-hover);
+}
+
+.studio-btn-secondary {
+  background-color: var(--studio-surface-2);
+  border: 1px solid var(--studio-border-strong);
+  color: var(--studio-text);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.studio-btn-secondary:hover:not(:disabled) {
+  background-color: var(--studio-surface-hover);
+  color: var(--studio-title);
+}
+
+/* Dark-mode safety overrides for secondary legacy modals/panels (PublishResultModal, RetentionPanel, StylesPage, QueuePage, StickmanEditor) */
+:root[data-theme="dark"] .studio-theme-scope .bg-white {
+  background-color: var(--studio-surface) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .bg-\[\#F8FAFC\],
+:root[data-theme="dark"] .studio-theme-scope .bg-\[\#F1F5F9\],
+:root[data-theme="dark"] .studio-theme-scope .bg-slate-50 {
+  background-color: var(--studio-surface-2) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .bg-\[\#EEF2FF\],
+:root[data-theme="dark"] .studio-theme-scope .bg-indigo-50 {
+  background-color: var(--studio-accent-soft) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .border-\[\#E2E8F0\],
+:root[data-theme="dark"] .studio-theme-scope .border-\[\#CBD5E1\],
+:root[data-theme="dark"] .studio-theme-scope .border-\[\#F1F5F9\] {
+  border-color: var(--studio-border) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .divide-\[\#E2E8F0\] > :not(:last-child),
+:root[data-theme="dark"] .studio-theme-scope .divide-\[\#F1F5F9\] > :not(:last-child) {
+  border-color: var(--studio-border) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#0F172A\] {
+  color: var(--studio-title) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#334155\],
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#475569\],
+:root[data-theme="dark"] .studio-theme-scope .text-slate-700,
+:root[data-theme="dark"] .studio-theme-scope .text-slate-600 {
+  color: var(--studio-text) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#64748B\],
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#94A3B8\] {
+  color: var(--studio-muted) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#4F46E5\],
+:root[data-theme="dark"] .studio-theme-scope .text-indigo-700 {
+  color: var(--studio-accent) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .bg-\[\#4F46E5\] {
+  background-color: var(--studio-accent) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .border-\[\#4F46E5\],
+:root[data-theme="dark"] .studio-theme-scope .border-\[\#C7D2FE\] {
+  border-color: var(--studio-accent-border) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .bg-\[\#FEF3C7\],
+:root[data-theme="dark"] .studio-theme-scope .bg-amber-50 {
+  background-color: var(--studio-warning-soft) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#B45309\],
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#92400E\],
+:root[data-theme="dark"] .studio-theme-scope .text-amber-800,
+:root[data-theme="dark"] .studio-theme-scope .text-amber-900 {
+  color: #FCD34D !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .bg-\[\#FEE2E2\],
+:root[data-theme="dark"] .studio-theme-scope .bg-red-50 {
+  background-color: var(--studio-danger-soft) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#B91C1C\],
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#991B1B\],
+:root[data-theme="dark"] .studio-theme-scope .text-red-700 {
+  color: #FDA4AF !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .bg-\[\#DCFCE7\],
+:root[data-theme="dark"] .studio-theme-scope .bg-\[\#F0FDF4\] {
+  background-color: var(--studio-success-soft) !important;
+}
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#15803D\],
+:root[data-theme="dark"] .studio-theme-scope .text-\[\#166534\] {
+  color: #6EE7B7 !important;
+}
+:root[data-theme="dark"] .studio-theme-scope select,
+:root[data-theme="dark"] .studio-theme-scope input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+:root[data-theme="dark"] .studio-theme-scope textarea {
+  background-color: var(--studio-input);
+  color: var(--studio-title);
+  border-color: var(--studio-border);
+}
+
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}

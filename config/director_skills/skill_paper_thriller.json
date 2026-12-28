@@ -1,0 +1,52 @@
+{
+  "id": "skill_paper_thriller",
+  "label_vi": "Bóc phốt / Paper Cutout Thriller",
+  "suitable_topics": [
+    "lừa đảo",
+    "bóc phốt",
+    "bóc trần",
+    "sốc",
+    "cú lừa",
+    "hóa đơn giả",
+    "deepfake",
+    "triệu đô",
+    "lịch sử",
+    "vụ án",
+    "top",
+    "sự thật gây sốc",
+    "scam",
+    "debunk",
+    "thriller",
+    "history"
+  ],
+  "allowed_hooks": [
+    "dramatic_action",
+    "retro_flashback",
+    "split_screen_pov"
+  ],
+  "bg_image_style_prompt": "handcrafted 3D layered kraft paper and vintage cardstock cutout diorama background, high contrast dramatic studio spotlight casting crisp tactile paper drop shadows, dark charcoal slate and warm aged parchment tones with crimson accent strips, miniature architectural depth, clean empty stage area for character overlay, no text, no letters, no watermark",
+  "ffmpeg_color_vfx": "eq=contrast=1.10:saturation=1.06:brightness=0.02,vignette=PI/6",
+  "vignette": "PI/6",
+  "default_transition": "cut",
+  "xfade_duration": 0.0,
+  "allowed_motions": [
+    "punch_shake",
+    "punch_in",
+    "arc_dolly_in",
+    "zoom_out"
+  ],
+  "subtitle_highlight_bgr": "&H003C4CE7&",
+  "subtitle_pop_ms": 120,
+  "subtitle_highlight_scale": 124,
+  "bgm_mood": "dark_suspense",
+  "sfx_intensity": "high",
+  "use_counter_badge": true,
+  "use_paper_stop_motion": true,
+  "retro_scanlines": false,
+  "layout_rules": {
+    "preferred_layouts": ["standard", "whiteboard_side"],
+    "stamp_labels": ["REJECTED", "SỰ THẬT"],
+    "note_vi": "Chạy nhịp paper_stop_motion 12fps kèm flash_in, punch_shake, badge số liệu và đóng dấu đỏ REJECTED / SỰ THẬT."
+  },
+  "max_infographic_slides": 1
+}

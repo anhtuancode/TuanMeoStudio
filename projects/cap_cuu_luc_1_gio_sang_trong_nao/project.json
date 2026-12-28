@@ -1,0 +1,503 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "composite_mode": "stickman_2d_on_3d",
+  "render_mode": "sprite_overlay",
+  "director_skill": "skill_amber_retro_noir",
+  "hook_type": "retro_flashback",
+  "edit_style": "mystery_thriller",
+  "review_status": "images_ready",
+  "flow_hook_prompt": "Vertical 9:16 2D flat cartoon editorial animation, moody deep midnight navy staircase match-cut to bed jolt",
+  "story_blueprint": {
+    "archetype": "psychology_body_secret",
+    "hook_paradox": "Cú giật bắn người lúc sắp ngủ như rơi từ tầng mười — thực ra là não tưởng bạn sắp chết đấy!",
+    "core_visual_metaphor": "Bác sĩ Não toát mồ hôi trước màn hình ECG đường thẳng đỏ, hoảng loạn đập nút SỐC ĐIỆN",
+    "twist_payoff": "Bài test sống còn của hệ thần kinh — không phải bóng đè hay điềm báo",
+    "loop_bridge_check": "Visual Loop: bàn tay Não lén nhấn nút BÁO ĐỘNG nối thẳng về cú bước hụt cầu thang 00:00"
+  },
+  "content_analysis": {
+    "core_angle": "Nâng cấp bản final Hypnic Jerk: Hook Google Flow Match-Cut + Split-Screen đối lập tốc độ có nhân vật + Bảng Dark Mode #1E293B tối giản + Visual Loop nút đỏ BÁO ĐỘNG.",
+    "twist_point": "Bác sĩ Não đập nút SỐC ĐIỆN kiểm tra vì tưởng cơ thể ngừng thở.",
+    "retention_plan": "Flow Match-Cut (-an, -ss 0.15, crop/delogo 107%) -> Split-Screen ngủ Zzz vs rơi xoáy -> ER Flatline + SỐC ĐIỆN -> Dark Board 3 ô pop-in -> Thức khuya lướt điện thoại -> Cận tay nhấn nút BÁO ĐỘNG loop 00:00.",
+    "cta_strategy": "Visual + Audio Loop 80ms không fade-out BGM."
+  },
+  "meta": {
+    "title": "Cấp cứu lúc 1 giờ sáng ngay trong não bạn! #Shorts",
+    "language": "vi",
+    "voice": "vieneu:Hải Đăng",
+    "voiceRate": "+12%",
+    "durationSec": 25,
+    "motion_mode": "hybrid",
+    "category": "27",
+    "media_cleaned_at": "2026-12-25T17:05:40.359071+00:00",
+    "media_tier": "backgrounds_only",
+    "youtube_video_id": "juhyvxihepE"
+  },
+  "audio": {
+    "bgm_intro": "bgm/dark_suspense.mp3",
+    "bgm_twist": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -19
+  },
+  "pipeline": {
+    "budget": {
+      "max_project_cost": 0.0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Chính / Người dẫn chuyện",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none",
+      "proportions": "round bald white head with zero hair strands, crisp thick black outline"
+    },
+    {
+      "id": "bac_si_nao",
+      "name": "Bác sĩ Não",
+      "role": "Phụ / Bác sĩ trực cấp cứu trong não",
+      "outfit_type": "tshirt",
+      "outfit_color": "#F8FAFC",
+      "headgear": "none",
+      "facial_hair": "none",
+      "chest_icon": "brain",
+      "proportions": "round bald white head, clean white lab shirt, brain chest icon"
+    }
+  ],
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Chính / Người dẫn chuyện",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none",
+      "proportions": "round bald white head with zero hair strands, crisp thick black outline"
+    },
+    "bac_si_nao": {
+      "id": "bac_si_nao",
+      "name": "Bác sĩ Não",
+      "role": "Phụ / Bác sĩ trực cấp cứu trong não",
+      "outfit_type": "tshirt",
+      "outfit_color": "#F8FAFC",
+      "headgear": "none",
+      "facial_hair": "none",
+      "chest_icon": "brain",
+      "proportions": "round bald white head, clean white lab shirt, brain chest icon"
+    }
+  },
+  "location_bible": [
+    {
+      "id": "cozy_bedroom_night",
+      "name": "Phòng ngủ nửa đêm ánh trăng xanh & đèn amber",
+      "environment": "Midnight navy bedroom with cool moonlight window and warm amber bedside lamp",
+      "lighting": "night_blue",
+      "palette_notes": "deep navy, moonlight silver-blue, warm amber"
+    },
+    {
+      "id": "brain_er_control",
+      "name": "Phòng cấp cứu trong não",
+      "environment": "Deep navy cartoon brain ER control room with crashing red heart-rate monitor and amber emergency lights",
+      "lighting": "dramatic_dusk",
+      "palette_notes": "midnight navy, crimson alert, electric yellow, amber"
+    },
+    {
+      "id": "whiteboard_studio",
+      "name": "Hồ sơ chẩn đoán Dark Mode",
+      "environment": "Dark slate #1E293B diagnostic panel with soft glowing cyan border",
+      "lighting": "night_blue",
+      "palette_notes": "slate navy, soft cyan, warm amber, crimson"
+    }
+  ],
+  "generation_meta": {
+    "writer_model": "curated_director_skill_noir_v2",
+    "critic_model": "hook_title_loop_linter_stdlib",
+    "storyboard_model": "amber_retro_noir_flow_hook",
+    "render_mode": "sprite_overlay",
+    "director_skill": "skill_amber_retro_noir",
+    "hook_type": "retro_flashback",
+    "recommend_flow_hook": true
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "phase": "hook",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "standard",
+      "shot_type": "medium_scene",
+      "camera_angle": "wide",
+      "scene_mood_light": "night_blue",
+      "location_key": "cozy_bedroom_night",
+      "visual": {
+        "source": "web_dropin",
+        "clip_trim_start": 0.15,
+        "apply_motion": false
+      },
+      "narration": "Cú giật bắn người lúc sắp ngủ như rơi từ tầng mười — thực ra là não tưởng bạn sắp chết đấy!",
+      "subtitle_text": "GIẬT BẮN LÚC SẮP NGỦ | NHƯ RƠI TẦNG 10 | NÃO TƯỞNG BẠN SẮP CHẾT!",
+      "subtitle_y_ratio": 0.78,
+      "highlight_words": [
+        "TẦNG 10",
+        "SẮP CHẾT!"
+      ],
+      "counter_badge": "01:30 SÁNG · GIẬT MÌNH",
+      "motion": "static",
+      "transition": "cut",
+      "sfx": "none",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "whoosh_fast",
+          "offset_sec": 0.6,
+          "volume": 0.76
+        },
+        {
+          "type": "beat",
+          "sfx": "shock_hit",
+          "offset_sec": 1.5,
+          "volume": 0.85
+        },
+        {
+          "type": "beat",
+          "sfx": "deep_sub_boom",
+          "offset_sec": 1.52,
+          "volume": 0.75
+        }
+      ],
+      "pause_after_ms": 260,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": []
+    },
+    {
+      "id": "scene_02",
+      "phase": "setup",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "split_screen",
+      "split_animate": true,
+      "split_top_path": "d:/TuanMeoStudio/projects/cap_cuu_luc_1_gio_sang_trong_nao/scenes/scene_02_top.png",
+      "split_bottom_path": "d:/TuanMeoStudio/projects/cap_cuu_luc_1_gio_sang_trong_nao/scenes/scene_02_bottom.png",
+      "split_labels": [
+        "THỰC TẾ",
+        "CẢM GIÁC"
+      ],
+      "shot_type": "wide_world",
+      "camera_angle": "wide",
+      "scene_mood_light": "night_blue",
+      "location_key": "cozy_bedroom_night",
+      "narration": "Đang lim dim sắp ngủ ngon, cơ thể bỗng nảy dựng như vừa hụt chân xuống hố sâu.",
+      "subtitle_text": "NẰM ÊM TRÊN GIƯỜNG | CẢM GIÁC RƠI HỐ SÂU!",
+      "subtitle_y_ratio": 0.44,
+      "highlight_words": [
+        "RƠI HỐ SÂU!"
+      ],
+      "counter_badge": null,
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "whoosh_soft",
+      "pause_after_ms": 140,
+      "bgm_mode": "build_tension",
+      "cast_ids": [],
+      "stickman_overlay": []
+    },
+    {
+      "id": "scene_03",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "standard",
+      "shot_type": "medium_scene",
+      "camera_angle": "wide",
+      "ground_level_ratio": 0.795,
+      "scene_mood_light": "dramatic_dusk",
+      "location_key": "brain_er_control",
+      "narration": "Khi quá mệt hay uống cà phê muộn, màn hình nhịp tim tụt thẳng tắp!",
+      "subtitle_text": "MỆT / CÀ PHÊ MUỘN | NHỊP TIM TỤT THẲNG TẮP!",
+      "subtitle_y_ratio": 0.12,
+      "highlight_words": [
+        "CÀ PHÊ MUỘN",
+        "TỤT THẲNG TẮP!"
+      ],
+      "counter_badge": null,
+      "reaction_icon": "exclamation",
+      "motion": "arc_dolly_in",
+      "transition": "dissolve",
+      "sfx": "alarm_alert",
+      "pause_after_ms": 120,
+      "bgm_mode": "build_tension",
+      "cast_ids": [
+        "bac_si_nao"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "bac_si_nao",
+          "position": "left",
+          "facing": "right",
+          "ground_level_ratio": 0.795,
+          "expression": "sweating",
+          "pose": "pointing_up",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "standard",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "ground_level_ratio": 0.795,
+      "scene_mood_light": "dramatic_dusk",
+      "location_key": "brain_er_control",
+      "narration": "Bác sĩ Não hoảng loạn đập thẳng xuống nút sốc điện kiểm tra ngay!",
+      "subtitle_text": "NÃO HOẢNG LOẠN | ĐẬP NÚT SỐC ĐIỆN!",
+      "subtitle_y_ratio": 0.12,
+      "highlight_words": [
+        "HOẢNG LOẠN",
+        "SỐC ĐIỆN!"
+      ],
+      "counter_badge": null,
+      "reaction_icon": "bolt",
+      "motion": "punch_shake",
+      "flash_in": true,
+      "transition": "cut",
+      "sfx": "electric_zap",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "shock_hit",
+          "anchor_word": "điện",
+          "volume": 0.78
+        }
+      ],
+      "pause_after_ms": 220,
+      "bgm_mode": "comedy_silence",
+      "comedy_silence_offset_sec": 1.65,
+      "cast_ids": [
+        "bac_si_nao"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "bac_si_nao",
+          "position": "center",
+          "facing": "front",
+          "ground_level_ratio": 0.795,
+          "expression": "shocked",
+          "pose": "panicking",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "phase": "twist",
+      "scene_style": "stickman_2d_on_3d",
+      "skill_override": "skill_whiteboard_explainer",
+      "layout_type": "whiteboard_side",
+      "board_theme": "dark",
+      "board_hide_bullets": true,
+      "board_title": "GIẬT CƠ KHI NGỦ (Hypnic Jerk)",
+      "board_bullets": [],
+      "board_diagram": [
+        "THẢ LỎNG NHANH",
+        "NÃO BÁO NHẦM",
+        "PHÓNG ĐIỆN TEST!"
+      ],
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "night_blue",
+      "location_key": "whiteboard_studio",
+      "narration": "Đó là giật cơ khi ngủ — bài kiểm tra sống còn chứ chẳng phải bóng đè đâu.",
+      "subtitle_text": "",
+      "subtitle_y_ratio": 0.86,
+      "highlight_words": [],
+      "counter_badge": null,
+      "motion": "slow_zoom_in",
+      "transition": "smoothleft",
+      "sfx": "paper_flip",
+      "pause_after_ms": 380,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "right",
+          "facing": "left",
+          "ground_level_ratio": 0.8,
+          "expression": "smug",
+          "pose": "pointing_up",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "phase": "twist",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "standard",
+      "shot_type": "medium_scene",
+      "camera_angle": "wide",
+      "ground_level_ratio": 0.785,
+      "scene_mood_light": "warm_indoor",
+      "location_key": "cozy_bedroom_night",
+      "narration": "Càng thức khuya bấm điện thoại, cà phê muộn hay căng thẳng,",
+      "subtitle_text": "THỨC KHUYA / CĂNG THẲNG | BẤM ĐIỆN THOẠI MUỘN",
+      "subtitle_y_ratio": 0.16,
+      "highlight_words": [
+        "THỨC KHUYA",
+        "CĂNG THẲNG"
+      ],
+      "counter_badge": null,
+      "motion": "arc_dolly_in",
+      "transition": "dissolve",
+      "sfx": "phone_ping",
+      "pause_after_ms": 80,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "left",
+          "facing": "right",
+          "ground_level_ratio": 0.785,
+          "expression": "neutral",
+          "pose": "standing",
+          "prop": "phone"
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "phase": "loop_ending",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "standard",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "dramatic_dusk",
+      "location_key": "brain_er_control",
+      "narration": "não càng hay bấm nhầm báo động — y như...",
+      "subtitle_text": "BẤM NHẦM BÁO ĐỘNG | Y NHƯ...",
+      "subtitle_y_ratio": 0.85,
+      "highlight_words": [
+        "BẤM NHẦM",
+        "Y NHƯ..."
+      ],
+      "counter_badge": null,
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "ui_click",
+      "pause_after_ms": 80,
+      "loop_ending": true,
+      "bgm_mode": "normal",
+      "cast_ids": [],
+      "stickman_overlay": []
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Hải Đăng",
+      "voiceRate": "+12%",
+      "metadata": {
+        "title": "Cấp cứu lúc 1 giờ sáng ngay trong não bạn! #Shorts",
+        "description": "Đang lim dim sắp ngủ bỗng giật bắn như rơi từ tầng mười? Không phải bóng đè hay điềm báo đâu — giới khoa học gọi đó là hiện tượng giật cơ khi ngủ (Hypnic Jerk)!\nKhi bạn mệt mỏi, căng thẳng hoặc uống cà phê muộn, nhịp tim thả lỏng quá nhanh khiến não báo động nhầm và nhấn nút SỐC ĐIỆN kiểm tra xem bạn vẫn ổn.\n\nTuần này bạn bị giật mình lúc sắp ngủ mấy lần rồi? Kể ở bình luận nhé!\n\n#Shorts #NguoiQueGiaiMa #TamLyHoc #HypnicJerk #GiacNgu #KienThucThuVi",
+        "tags": [
+          "shorts",
+          "người que giải mã",
+          "tâm lý học",
+          "giật cơ khi ngủ",
+          "hypnic jerk",
+          "giật mình lúc ngủ",
+          "rơi xuống vực khi ngủ",
+          "mất ngủ"
+        ],
+        "default_language": "vi",
+        "title_options": [
+          "Cấp cứu lúc 1 giờ sáng ngay trong não bạn! #Shorts",
+          "Vì sao sắp ngủ lại thấy rơi xuống vực? #Shorts",
+          "Bí mật cú giật mình lúc nửa đêm trên giường! #Shorts"
+        ],
+        "first_comment_text": "Tuần này bạn bị giật mình lúc sắp ngủ mấy lần rồi? Team thức khuya điểm danh!",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Cú giật bắn người lúc sắp ngủ như rơi từ tầng mười — thực ra là não tưởng bạn sắp chết đấy!",
+          "subtitle_text": "GIẬT BẮN LÚC SẮP NGỦ | NHƯ RƠI TẦNG 10 | NÃO TƯỞNG BẠN SẮP CHẾT!",
+          "highlight_words": [
+            "TẦNG 10",
+            "SẮP CHẾT!"
+          ]
+        },
+        "scene_02": {
+          "narration": "Đang lim dim sắp ngủ ngon, cơ thể bỗng nảy dựng như vừa hụt chân xuống hố sâu.",
+          "subtitle_text": "NẰM ÊM TRÊN GIƯỜNG | CẢM GIÁC RƠI HỐ SÂU!",
+          "highlight_words": [
+            "RƠI HỐ SÂU!"
+          ]
+        },
+        "scene_03": {
+          "narration": "Khi quá mệt hay uống cà phê muộn, màn hình nhịp tim tụt thẳng tắp!",
+          "subtitle_text": "MỆT / CÀ PHÊ MUỘN | NHỊP TIM TỤT THẲNG TẮP!",
+          "highlight_words": [
+            "CÀ PHÊ MUỘN",
+            "TỤT THẲNG TẮP!"
+          ]
+        },
+        "scene_04": {
+          "narration": "Bác sĩ Não hoảng loạn đập thẳng xuống nút sốc điện kiểm tra ngay!",
+          "subtitle_text": "NÃO HOẢNG LOẠN | ĐẬP NÚT SỐC ĐIỆN!",
+          "highlight_words": [
+            "HOẢNG LOẠN",
+            "SỐC ĐIỆN!"
+          ]
+        },
+        "scene_05": {
+          "narration": "Đó là giật cơ khi ngủ — bài kiểm tra sống còn chứ chẳng phải bóng đè đâu.",
+          "subtitle_text": "",
+          "highlight_words": []
+        },
+        "scene_06": {
+          "narration": "Càng thức khuya bấm điện thoại, cà phê muộn hay căng thẳng,",
+          "subtitle_text": "THỨC KHUYA / CĂNG THẲNG | BẤM ĐIỆN THOẠI MUỘN",
+          "highlight_words": [
+            "THỨC KHUYA",
+            "CĂNG THẲNG"
+          ]
+        },
+        "scene_07": {
+          "narration": "não càng hay bấm nhầm báo động — y như...",
+          "subtitle_text": "BẤM NHẦM BÁO ĐỘNG | Y NHƯ...",
+          "highlight_words": [
+            "BẤM NHẦM",
+            "Y NHƯ..."
+          ]
+        }
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [
+          "scene_01.mp4"
+        ],
+        "rendered_at": 1798218217.657
+      }
+    }
+  }
+}

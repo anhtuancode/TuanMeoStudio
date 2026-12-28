@@ -1,0 +1,1038 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "render_mode": "sprite_overlay",
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "meta": {
+    "title": "Họp Video Cả Ban Giám Đốc, Ai Ngờ Tất Cả Đều Là AI!",
+    "language": "vi",
+    "voice": "vieneu:Thiện Minh",
+    "voiceRate": "+12%",
+    "targetDurationSec": 45,
+    "motion_mode": "hybrid"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    },
+    "budget": {
+      "max_project_cost": 0.0
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/dark_suspense.mp3",
+    "bgm_twist": "bgm/dark_suspense.mp3",
+    "bgm_volume_db": -18
+  },
+  "generation_meta": {
+    "writer_model": "locked_script",
+    "critic_model": "skipped_locked",
+    "storyboard_model": "manual_sprite_overlay",
+    "render_mode": "sprite_overlay"
+  },
+  "location_bible": [
+    {
+      "id": "hk_night_office",
+      "name": "Văn phòng Hồng Kông ban đêm",
+      "environment": "Modern Hong Kong corporate high-rise office at night, cool deep blue city skyline visible through floor-to-ceiling windows, dark wooden desk with glowing blue laptop monitor pushed to the back/right.",
+      "lighting": "night_blue",
+      "palette_notes": "deep navy, soft cyan screen glow, warm desk lamp accent"
+    },
+    {
+      "id": "cyber_puppet_studio",
+      "name": "Studio cắt giấy Deepfake",
+      "environment": "Dark deep navy minimalist studio showing handcrafted 3D layered cardstock paper wireframes, floating hollow mask silhouettes, and glowing cyan string threads.",
+      "lighting": "cool_tech_clean",
+      "palette_notes": "deep navy, glowing cyan, bright orange accent"
+    },
+    {
+      "id": "exec_boardroom_day",
+      "name": "Phòng họp ban giám đốc",
+      "environment": "Bright sleek corporate conference room with large glass table pushed back and city skyline outside, cool daylight.",
+      "lighting": "daylight",
+      "palette_notes": "slate grey, crisp white, bright sky blue"
+    }
+  ],
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Nhân vật chính / linh vật kênh — người dẫn chuyện tò mò, hài hước",
+      "appearance": "2D stick figure with a big round pure-white head, thick black outline, cheerful expressive face",
+      "hair": "bald round head, no hair",
+      "outfit": "bright orange hoodie with hood and drawstrings",
+      "accessories": "large round black-rimmed glasses",
+      "proportions": "big round head, thin black stick limbs",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "locked": true,
+      "seed": 1285935427
+    },
+    "finance_staff": {
+      "id": "finance_staff",
+      "name": "Nhân viên tài chính",
+      "role": "civilian office worker",
+      "appearance": "2D stick figure with round white head",
+      "hair": "short dark hair",
+      "outfit": "blue button-up shirt",
+      "accessories": "none",
+      "proportions": "normal stickman",
+      "locked": true,
+      "seed": 3001001
+    },
+    "real_cfo": {
+      "id": "real_cfo",
+      "name": "Sếp tài chính thật",
+      "role": "boss executive",
+      "appearance": "2D stick figure with round white head and mustache",
+      "hair": "none",
+      "outfit": "deep navy business suit",
+      "accessories": "phone",
+      "proportions": "normal stickman",
+      "locked": true,
+      "seed": 3001002
+    }
+  },
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none"
+    },
+    {
+      "id": "finance_staff",
+      "outfit_type": "tshirt",
+      "outfit_color": "#0EA5E9",
+      "headgear": "short_hair",
+      "facial_hair": "none"
+    },
+    {
+      "id": "real_cfo",
+      "outfit_type": "suit",
+      "outfit_color": "#1E3A8A",
+      "headgear": "none",
+      "facial_hair": "mustache"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "beat": "hook",
+      "phase": "hook_horror",
+      "narration": "Chuyển thẳng hai lăm triệu đô sau cuộc họp video, mà không biết cả phòng đều là AI!",
+      "subtitle_text": "CHUYỂN 25 TRIỆU ĐÔ | SAU CUỘC HỌP VIDEO | CẢ PHÒNG LÀ AI!",
+      "highlight_words": {
+        "25 TRIỆU ĐÔ": "#FFD700",
+        "AI": "#FF3B30",
+        "CẢ PHÒNG": "#FF3B30"
+      },
+      "location_id": "hk_night_office",
+      "shot_type": "medium_scene",
+      "camera_angle": "low_angle",
+      "scene_mood_light": "night_blue",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "animate": true,
+      "hero_reason": "Mở đầu hút mắt",
+      "reaction_icon": "exclamation",
+      "pause_after_ms": 0,
+      "bgm_mode": "build_tension",
+      "sfx": "glitch_burst",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "glitch_burst",
+          "anchor_word": "video"
+        },
+        {
+          "type": "beat",
+          "sfx": "coin_money",
+          "anchor_word": "triệu"
+        }
+      ],
+      "counter_badge": {
+        "label": "TIỀN CHUYỂN ĐI",
+        "start_value": 0,
+        "end_value": 25,
+        "suffix": " TRIỆU $"
+      },
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.84
+        }
+      ],
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_key": "hk_night_office",
+      "transition": "cut",
+      "is_hero_candidate": true,
+      "visual_action": "Chuyển thẳng hai lăm triệu đô sau cuộc họp video, mà không biết cả phòng đều là AI!",
+      "image_prompt": "Setting: Modern Hong Kong corporate high-rise office at night, cool deep blue city skyline visible through floor-to-ceiling windows, dark wooden desk with glowing blue laptop monitor pushed to the back/right. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Nighttime Hong Kong corporate high-rise office: on the RIGHT sits a sleek open laptop glowing with an abstract fractured blue digital wireframe grid (zero faces, zero text), glowing skyline window behind. Completely empty clear open floor space on the LEFT foreground. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, moody deep indigo night scene with one warm glowing amber lamp or lantern accent, clean flat 2D cartoon, no magenta neon, subtle low-angle perspective looking slightly upward. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Nighttime Hong Kong corporate high-rise office: on the RIGHT sits a sleek open laptop glowing with an abstract fractured blue digital wireframe grid (zero faces, zero text), glowing skyline window behind. Completely empty clear open floor space on the LEFT foreground.",
+      "image_prompt_context": {
+        "description": "Nighttime Hong Kong corporate high-rise office: on the RIGHT sits a sleek open laptop glowing with an abstract fractured blue digital wireframe grid (zero faces, zero text), glowing skyline window behind. Completely empty clear open floor space on the LEFT foreground.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "b1214737b1bb821ef83e4043e263f68e4ef7ae404de401cc312b2802b7f91f80"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Nighttime Hong Kong corporate high-rise office: on the RIGHT sits a sleek open laptop glowing with an abstract fractured blue digital wireframe grid (zero faces, zero text), glowing skyline window behind. Completely empty clear open floor space on the LEFT foreground."
+      },
+      "subtitle_y_ratio": 0.74
+    },
+    {
+      "id": "scene_02",
+      "beat": "setup",
+      "phase": "tension",
+      "narration": "Đầu năm hai nghìn hai tư tại Hồng Kông, một nhân viên nhận email mật từ sếp yêu cầu chuyển tiền.",
+      "subtitle_text": "HỒNG KÔNG 2024 | EMAIL MẬT TỪ SẾP | YÊU CẦU CHUYỂN TIỀN",
+      "highlight_words": {
+        "HỒNG KÔNG 2024": "#FFD700",
+        "EMAIL MẬT": "#FFD700"
+      },
+      "location_id": "hk_night_office",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "night_blue",
+      "ground_level_ratio": 0.8,
+      "motion": "slow_zoom_in",
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "question",
+      "pause_after_ms": 0,
+      "bgm_mode": "build_tension",
+      "sfx": "phone_ping",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "phone_ping",
+          "anchor_word": "email"
+        }
+      ],
+      "counter_badge": null,
+      "cast_ids": [
+        "finance_staff"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "finance_staff",
+          "expression": "suspicious",
+          "pose": "leaning",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "character_ids": [
+        "finance_staff"
+      ],
+      "location_key": "hk_night_office",
+      "transition": "cut",
+      "is_hero_candidate": false,
+      "visual_action": "Đầu năm hai nghìn hai tư tại Hồng Kông, một nhân viên nhận email mật từ sếp yêu cầu chuyển tiền.",
+      "image_prompt": "Setting: Modern Hong Kong corporate high-rise office at night, cool deep blue city skyline visible through floor-to-ceiling windows, dark wooden desk with glowing blue laptop monitor pushed to the back/right. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Dim quiet Hong Kong office at night lit by a glowing golden desk lamp on a small wooden desk pushed to the RIGHT holding a laptop displaying a glowing sealed envelope icon (zero text). Wide open empty tiled floor on the LEFT foreground. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, moody deep indigo night scene with one warm glowing amber lamp or lantern accent, clean flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickma. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Dim quiet Hong Kong office at night lit by a glowing golden desk lamp on a small wooden desk pushed to the RIGHT holding a laptop displaying a glowing sealed envelope icon (zero text). Wide open empty tiled floor on the LEFT foreground.",
+      "image_prompt_context": {
+        "description": "Dim quiet Hong Kong office at night lit by a glowing golden desk lamp on a small wooden desk pushed to the RIGHT holding a laptop displaying a glowing sealed envelope icon (zero text). Wide open empty tiled floor on the LEFT foreground.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "cf3522401f4e1b8d69f3c48aa1dbf2c7c9c91ec010f235b9aa9e34f6f63ca6ce"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Dim quiet Hong Kong office at night lit by a glowing golden desk lamp on a small wooden desk pushed to the RIGHT holding a laptop displaying a glowing sealed envelope icon (zero text). Wide open empty tiled floor on the LEFT foreground."
+      },
+      "subtitle_y_ratio": 0.74
+    },
+    {
+      "id": "scene_03",
+      "beat": "setup",
+      "phase": "tension",
+      "narration": "Ban đầu anh ta tưởng lừa đảo, cho đến khi bấm vào phòng họp trực tuyến.",
+      "subtitle_text": "TƯỞNG LÀ LỪA ĐẢO | BẤM HỌP TRỰC TUYẾN",
+      "highlight_words": {
+        "LỪA ĐẢO": "#FF3B30",
+        "TRỰC TUYẾN": "#FFD700"
+      },
+      "location_id": "hk_night_office",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "cool_tech_clean",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "question",
+      "pause_after_ms": 0,
+      "bgm_mode": "build_tension",
+      "sfx": "ui_click",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ui_click",
+          "anchor_word": "bấm"
+        }
+      ],
+      "counter_badge": null,
+      "cast_ids": [
+        "finance_staff"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "finance_staff",
+          "expression": "suspicious",
+          "pose": "pointing_side",
+          "position": "center",
+          "facing": "right",
+          "prop": "phone",
+          "scale": 0.82
+        }
+      ],
+      "character_ids": [
+        "finance_staff"
+      ],
+      "location_key": "hk_night_office",
+      "transition": "cut",
+      "is_hero_candidate": false,
+      "visual_action": "Ban đầu anh ta tưởng lừa đảo, cho đến khi bấm vào phòng họp trực tuyến.",
+      "image_prompt": "Setting: Modern Hong Kong corporate high-rise office at night, cool deep blue city skyline visible through floor-to-ceiling windows, dark wooden desk with glowing blue laptop monitor pushed to the back/right. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Softly blurred cool cyan-and-navy night office backdrop with glowing city window lights out of focus behind center frame. Clean empty blurred background. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, clean bright modern flat 2D vector cartoon studio, soft cyan accents, no cyberpunk neon, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Softly blurred cool cyan-and-navy night office backdrop with glowing city window lights out of focus behind center frame. Clean empty blurred background.",
+      "image_prompt_context": {
+        "description": "Softly blurred cool cyan-and-navy night office backdrop with glowing city window lights out of focus behind center frame. Clean empty blurred background.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "5c3059d11afd84279c60a309301f0d9e7b76d22163bee50373601851fe80721d"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Softly blurred cool cyan-and-navy night office backdrop with glowing city window lights out of focus behind center frame. Clean empty blurred background."
+      },
+      "subtitle_y_ratio": 0.28
+    },
+    {
+      "id": "scene_04",
+      "beat": "rising_tension",
+      "phase": "tension",
+      "narration": "Mở màn hình lên, sếp tổng và mấy đồng nghiệp đều gật đầu nói chuyện y như thật.",
+      "subtitle_text": "SẾP VÀ ĐỒNG NGHIỆP | GẬT ĐẦU NÓI CHUYỆN | Y NHƯ THẬT!",
+      "highlight_words": {
+        "Y NHƯ THẬT": "#FFD700"
+      },
+      "location_id": "hk_night_office",
+      "shot_type": "wide_world",
+      "camera_angle": "medium",
+      "scene_mood_light": "cool_tech_clean",
+      "ground_level_ratio": 0.8,
+      "motion": "pan_left",
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "pause_after_ms": 180,
+      "bgm_mode": "build_tension",
+      "sfx": "ui_open",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ui_open",
+          "anchor_word": "Mở"
+        },
+        {
+          "type": "beat",
+          "sfx": "ui_glitch",
+          "anchor_word": "đồng"
+        }
+      ],
+      "counter_badge": null,
+      "cast_ids": [
+        "finance_staff"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "finance_staff",
+          "expression": "happy",
+          "pose": "standing",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.85
+        }
+      ],
+      "character_ids": [
+        "finance_staff"
+      ],
+      "location_key": "hk_night_office",
+      "transition": "cut",
+      "is_hero_candidate": false,
+      "visual_action": "Mở màn hình lên, sếp tổng và mấy đồng nghiệp đều gật đầu nói chuyện y như thật.",
+      "image_prompt": "Setting: Modern Hong Kong corporate high-rise office at night, cool deep blue city skyline visible through floor-to-ceiling windows, dark wooden desk with glowing blue laptop monitor pushed to the back/right. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Sleek night corporate office with a wide glowing monitor screen on the RIGHT showing a clean 2x2 grid of abstract empty glowing blue video-call boxes with soft audio waveform bars (zero human faces, zero text). Clear empty floor space on the LEFT foreground. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, clean bright modern flat 2D vector cartoon studio, soft cyan accents, no cyberpunk neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, to. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Sleek night corporate office with a wide glowing monitor screen on the RIGHT showing a clean 2x2 grid of abstract empty glowing blue video-call boxes with soft audio waveform bars (zero human faces, zero text). Clear empty floor space on the LEFT foreground.",
+      "image_prompt_context": {
+        "description": "Sleek night corporate office with a wide glowing monitor screen on the RIGHT showing a clean 2x2 grid of abstract empty glowing blue video-call boxes with soft audio waveform bars (zero human faces, zero text). Clear empty floor space on the LEFT foreground.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "eb98a0b4191686ab48c27ca505d49e319d6f2f572363184d89062092829bed65"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Sleek night corporate office with a wide glowing monitor screen on the RIGHT showing a clean 2x2 grid of abstract empty glowing blue video-call boxes with soft audio waveform bars (zero human faces, zero text). Clear empty floor space on the LEFT foreground."
+      },
+      "subtitle_y_ratio": 0.74
+    },
+    {
+      "id": "scene_05",
+      "beat": "rising_tension",
+      "phase": "tension",
+      "style_hint": "cyber_thriller",
+      "narration": "Đằng sau màn hình, kẻ gian đã dựng mặt nạ AI từ hàng loạt video công khai.",
+      "subtitle_text": "DỰNG MẶT NẠ AI | TỪ VIDEO CÔNG KHAI",
+      "highlight_words": {
+        "MẶT NẠ AI": "#FF3B30",
+        "VIDEO CÔNG KHAI": "#FFD700"
+      },
+      "location_id": "cyber_puppet_studio",
+      "shot_type": "macro_object_only",
+      "camera_angle": "medium",
+      "scene_mood_light": "cool_tech_clean",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "animate": true,
+      "hero_reason": "Ẩn dụ mặt nạ Deepfake",
+      "reaction_icon": "none",
+      "pause_after_ms": 0,
+      "bgm_mode": "build_tension",
+      "sfx": "electric_zap",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "electric_zap",
+          "anchor_word": "AI"
+        }
+      ],
+      "counter_badge": null,
+      "cast_ids": [],
+      "stickman_overlay": [],
+      "character_ids": [],
+      "location_key": "cyber_puppet_studio",
+      "transition": "cut",
+      "is_hero_candidate": true,
+      "visual_action": "Đằng sau màn hình, kẻ gian đã dựng mặt nạ AI từ hàng loạt video công khai.",
+      "image_prompt": "Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 top-to-bottom composition with 20% empty dark navy margins on left and right. Floating blank geometric hollow white paper mask outlines peeling apart into glowing cyan wireframe mesh strips, suspended cleanly by delicate golden vertical marionette strings over a tiny glowing blue laptop silhouette below. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO real human faces, NO stickmen, NO hands, NO text, NO letters, NO numbers, NO hex codes, NO watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 top-to-bottom composition with 20% empty dark navy margins on left and right. Floating blank geometric hollow white paper mask outlines peeling apart into glowing cyan wireframe mesh strips, suspended cleanly by delicate golden vertical marionette strings over a tiny glowing blue laptop silhouette below. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO real human faces, NO stickmen, NO hands, NO text, NO letters, NO numbers, NO hex codes, NO watermarks.",
+      "image_prompt_context": {
+        "description": "Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 top-to-bottom composition with 20% empty dark navy margins on left and right. Floating blank geometric hollow white paper mask outlines peeling apart into glowing cyan wireframe mesh strips, suspended cleanly by delicate golden vertical marionette strings over a tiny glowing blue laptop silhouette below. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO real human faces, NO stickmen, NO hands, NO text, NO letters, NO numbers, NO hex codes, NO watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "f48e681840b9665a3ce63111f085b5b8b0f3c5a8db48e4d052a615f343d9a9f1"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 top-to-bottom composition with 20% empty dark navy margins on left and right. Floating blank geometric hollow white paper mask outlines peeling apart into glowing cyan wireframe mesh strips, suspended cleanly by delicate golden vertical marionette strings over a tiny glowing blue laptop silhouette below. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO real human faces, NO stickmen, NO hands, NO text, NO letters, NO numbers, NO hex codes, NO watermarks."
+      },
+      "subtitle_y_ratio": 0.74
+    },
+    {
+      "id": "scene_06",
+      "beat": "rising_tension",
+      "phase": "tension",
+      "narration": "Yên tâm hoàn toàn, nạn nhân bấm chuyển mười lăm lần, sạch bay hai lăm triệu đô.",
+      "subtitle_text": "CHUYỂN 15 LẦN | SẠCH BAY 25 TRIỆU ĐÔ",
+      "highlight_words": {
+        "15 LẦN": "#FFD700",
+        "25 TRIỆU ĐÔ": "#FF3B30"
+      },
+      "location_id": "hk_night_office",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "pause_after_ms": 100,
+      "bgm_mode": "build_tension",
+      "sfx": "coin_money",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "coin_money",
+          "anchor_word": "chuyển"
+        },
+        {
+          "type": "beat",
+          "sfx": "whoosh_fast",
+          "anchor_word": "bay"
+        }
+      ],
+      "counter_badge": {
+        "label": "SỐ LẦN CHUYỂN",
+        "start_value": 1,
+        "end_value": 15,
+        "suffix": " LẦN"
+      },
+      "cast_ids": [
+        "finance_staff"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "finance_staff",
+          "expression": "happy",
+          "pose": "pointing_side",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "character_ids": [
+        "finance_staff"
+      ],
+      "location_key": "hk_night_office",
+      "transition": "cut",
+      "is_hero_candidate": false,
+      "visual_action": "Yên tâm hoàn toàn, nạn nhân bấm chuyển mười lăm lần, sạch bay hai lăm triệu đô.",
+      "image_prompt": "Setting: Modern Hong Kong corporate high-rise office at night, cool deep blue city skyline visible through floor-to-ceiling windows, dark wooden desk with glowing blue laptop monitor pushed to the back/right. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Warm amber-and-navy stylized corporate office: on the RIGHT side golden paper money bills and glowing coins fly rapidly upward out of an open sleek metallic briefcase beside a glowing laptop. Clear empty floor space on the LEFT foreground. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, atmospheric warm amber dusk sky or twilight room with warm desk lamp, flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy fi. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Warm amber-and-navy stylized corporate office: on the RIGHT side golden paper money bills and glowing coins fly rapidly upward out of an open sleek metallic briefcase beside a glowing laptop. Clear empty floor space on the LEFT foreground.",
+      "image_prompt_context": {
+        "description": "Warm amber-and-navy stylized corporate office: on the RIGHT side golden paper money bills and glowing coins fly rapidly upward out of an open sleek metallic briefcase beside a glowing laptop. Clear empty floor space on the LEFT foreground.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "4b9d21dba77f1610bc1a0631cfb1d2448f64cae0fd00d899d6ec25970b3e9ef8"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Warm amber-and-navy stylized corporate office: on the RIGHT side golden paper money bills and glowing coins fly rapidly upward out of an open sleek metallic briefcase beside a glowing laptop. Clear empty floor space on the LEFT foreground."
+      },
+      "subtitle_y_ratio": 0.74
+    },
+    {
+      "id": "scene_07",
+      "beat": "twist",
+      "phase": "twist",
+      "narration": "Một tuần sau gọi lại cho sếp thật, anh ta chết lặng khi nghe câu trả lời.",
+      "subtitle_text": "GỌI LẠI SẾP THẬT | CHẾT LẶNG NGHE TRẢ LỜI",
+      "highlight_words": {
+        "SẾP THẬT": "#FFD700",
+        "CHẾT LẶNG": "#FF3B30"
+      },
+      "location_id": "exec_boardroom_day",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "daylight",
+      "ground_level_ratio": 0.8,
+      "motion": "shake",
+      "animate": true,
+      "hero_reason": "Cú lật Twist",
+      "reaction_icon": "shock_hit",
+      "pause_after_ms": 380,
+      "bgm_mode": "comedy_silence",
+      "sfx": "tension_riser_long",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "glass_shatter",
+          "anchor_word": "chết"
+        }
+      ],
+      "counter_badge": null,
+      "cast_ids": [
+        "real_cfo",
+        "finance_staff"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "real_cfo",
+          "expression": "angry_purple",
+          "pose": "panicking",
+          "position": "left",
+          "facing": "right",
+          "prop": "phone",
+          "scale": 0.82
+        },
+        {
+          "character_id": "finance_staff",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "right",
+          "facing": "left",
+          "prop": "none",
+          "scale": 0.82
+        }
+      ],
+      "character_ids": [
+        "real_cfo",
+        "finance_staff"
+      ],
+      "location_key": "exec_boardroom_day",
+      "transition": "cut",
+      "is_hero_candidate": true,
+      "visual_action": "Một tuần sau gọi lại cho sếp thật, anh ta chết lặng khi nghe câu trả lời.",
+      "image_prompt": "Setting: Bright sleek corporate conference room with large glass table pushed back and city skyline outside, cool daylight. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Bright modern executive boardroom interior: long glass meeting table pushed far back against the glass skyline window. Wide completely open clean stone floor across the entire foreground left and right. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Bright modern executive boardroom interior: long glass meeting table pushed far back against the glass skyline window. Wide completely open clean stone floor across the entire foreground left and right.",
+      "image_prompt_context": {
+        "description": "Bright modern executive boardroom interior: long glass meeting table pushed far back against the glass skyline window. Wide completely open clean stone floor across the entire foreground left and right.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "d6f6c666d6aa5fd42b4515f78732e335ce045c7285742df1e30c4ed8c0349f58"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Bright modern executive boardroom interior: long glass meeting table pushed far back against the glass skyline window. Wide completely open clean stone floor across the entire foreground left and right."
+      },
+      "subtitle_y_ratio": 0.23,
+      "flash_in": true
+    },
+    {
+      "id": "scene_08",
+      "beat": "twist",
+      "phase": "twist",
+      "style_hint": "cyber_thriller",
+      "narration": "Trong cuộc họp năm người đó, chỉ có duy nhất nạn nhân là người thật!",
+      "subtitle_text": "CUỘC HỌP 5 NGƯỜI | DUY NHẤT NẠN NHÂN | LÀ NGƯỜI THẬT!",
+      "highlight_words": {
+        "5 NGƯỜI": "#FFD700",
+        "NGƯỜI THẬT": "#FFD700"
+      },
+      "location_id": "cyber_puppet_studio",
+      "shot_type": "macro_object_only",
+      "camera_angle": "medium",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "punch_in",
+      "animate": true,
+      "hero_reason": "Cao trào rùng mình",
+      "reaction_icon": "none",
+      "pause_after_ms": 220,
+      "bgm_mode": "normal",
+      "sfx": "deep_sub_boom",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "deep_sub_boom",
+          "anchor_word": "Trong"
+        }
+      ],
+      "counter_badge": null,
+      "cast_ids": [],
+      "stickman_overlay": [],
+      "character_ids": [],
+      "location_key": "cyber_puppet_studio",
+      "transition": "cut",
+      "is_hero_candidate": true,
+      "visual_action": "Trong cuộc họp năm người đó, chỉ có duy nhất nạn nhân là người thật!",
+      "image_prompt": "Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 composition centered with 20% empty dark navy margins on left and right. Five empty rounded rectangular video-call frames arranged cleanly: four cyan frames shatter like hollow thin digital glass masks into pixel cubes, while only ONE bottom-center warm orange frame remains intact glowing warmly with a single spotlight. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO human faces, NO stickmen, NO hands, NO text, NO letters, NO numbers, NO hex codes, NO watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 composition centered with 20% empty dark navy margins on left and right. Five empty rounded rectangular video-call frames arranged cleanly: four cyan frames shatter like hollow thin digital glass masks into pixel cubes, while only ONE bottom-center warm orange frame remains intact glowing warmly with a single spotlight. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO human faces, NO stickmen, NO hands, NO text, NO letters, NO numbers, NO hex codes, NO watermarks.",
+      "image_prompt_context": {
+        "description": "Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 composition centered with 20% empty dark navy margins on left and right. Five empty rounded rectangular video-call frames arranged cleanly: four cyan frames shatter like hollow thin digital glass masks into pixel cubes, while only ONE bottom-center warm orange frame remains intact glowing warmly with a single spotlight. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO human faces, NO stickmen, NO hands, NO text, NO letters, NO numbers, NO hex codes, NO watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "8d5b0e873fa39214855a7283e08c9e93d9875354972e9f51019e539c60bd4f99"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Handcrafted 3D layered cardstock paper diorama model in a dark deep navy studio, tactile paper shadows, strictly vertical 9:16 composition centered with 20% empty dark navy margins on left and right. Five empty rounded rectangular video-call frames arranged cleanly: four cyan frames shatter like hollow thin digital glass masks into pixel cubes, while only ONE bottom-center warm orange frame remains intact glowing warmly with a single spotlight. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO human faces, NO stickmen, NO hands, NO text, NO letters, NO numbers, NO hex codes, NO watermarks."
+      },
+      "subtitle_y_ratio": 0.74
+    },
+    {
+      "id": "scene_09",
+      "beat": "twist",
+      "phase": "twist",
+      "narration": "Nhìn tận mắt, nghe tận tai giờ cũng không đủ tin khi AI nhại y chang giọng sếp.",
+      "subtitle_text": "NHÌN TẬN MẮT NGHE TẬN TAI | AI NHẠI GIỌNG SẾP",
+      "highlight_words": {
+        "AI": "#FF3B30",
+        "NHẠI GIỌNG SẾP": "#FFD700"
+      },
+      "location_id": "hk_night_office",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "night_blue",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "exclamation",
+      "pause_after_ms": 60,
+      "bgm_mode": "normal",
+      "sfx": "electric_zap",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "electric_zap",
+          "anchor_word": "AI"
+        }
+      ],
+      "counter_badge": null,
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "suspicious",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.82
+        }
+      ],
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_key": "hk_night_office",
+      "transition": "cut",
+      "is_hero_candidate": false,
+      "visual_action": "Nhìn tận mắt, nghe tận tai giờ cũng không đủ tin khi AI nhại y chang giọng sếp.",
+      "image_prompt": "Setting: Modern Hong Kong corporate high-rise office at night, cool deep blue city skyline visible through floor-to-ceiling windows, dark wooden desk with glowing blue laptop monitor pushed to the back/right. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Softly blurred moody deep navy and cyan glowing monitor bokeh backdrop of a night office, clean uncluttered dark frame behind center. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, moody deep indigo night scene with one warm glowing amber lamp or lantern accent, clean flat 2D cartoon, no magenta neon, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contra. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Softly blurred moody deep navy and cyan glowing monitor bokeh backdrop of a night office, clean uncluttered dark frame behind center.",
+      "image_prompt_context": {
+        "description": "Softly blurred moody deep navy and cyan glowing monitor bokeh backdrop of a night office, clean uncluttered dark frame behind center.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "5dae32f4447be8d508d4fc8fde971dd6500f57a5b4016b18813a1b7b6124f2e0"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Softly blurred moody deep navy and cyan glowing monitor bokeh backdrop of a night office, clean uncluttered dark frame behind center."
+      },
+      "subtitle_y_ratio": 0.28
+    },
+    {
+      "id": "scene_10",
+      "beat": "loop_ending",
+      "phase": "twist",
+      "narration": "Lần tới sếp gọi mượn tiền, nhớ hỏi mật khẩu đời thực nhé, kẻo giống vụ...",
+      "subtitle_text": "HỎI MẬT KHẨU ĐỜI THỰC | KẺO GIỐNG VỤ...",
+      "highlight_words": {
+        "MẬT KHẨU ĐỜI THỰC": "#FFD700"
+      },
+      "location_id": "hk_night_office",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "pause_after_ms": 0,
+      "bgm_mode": "normal",
+      "sfx": "whoosh_fast",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "whoosh_fast",
+          "anchor_word": "kẻo"
+        }
+      ],
+      "counter_badge": null,
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "wink",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.82
+        }
+      ],
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_key": "hk_night_office",
+      "transition": "cut",
+      "is_hero_candidate": false,
+      "visual_action": "Lần tới sếp gọi mượn tiền, nhớ hỏi mật khẩu đời thực nhé, kẻo giống vụ...",
+      "image_prompt": "Setting: Modern Hong Kong corporate high-rise office at night, cool deep blue city skyline visible through floor-to-ceiling windows, dark wooden desk with glowing blue laptop monitor pushed to the back/right. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Softly blurred warm amber and deep blue Hong Kong skyline dusk window bokeh backdrop. Clean empty blurred frame. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, atmospheric warm amber dusk sky or twilight room with warm desk lamp, flat 2D cartoon, no magenta neon, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Softly blurred warm amber and deep blue Hong Kong skyline dusk window bokeh backdrop. Clean empty blurred frame.",
+      "image_prompt_context": {
+        "description": "Softly blurred warm amber and deep blue Hong Kong skyline dusk window bokeh backdrop. Clean empty blurred frame.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "b475228c02e73490b7e77e3cacb1539f2b510221aa979f36e3ad13232fee53ef"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16). Animate directly from the uploaded image as the exact first frame. Softly blurred warm amber and deep blue Hong Kong skyline dusk window bokeh backdrop. Clean empty blurred frame."
+      },
+      "subtitle_y_ratio": 0.28
+    }
+  ],
+  "story_blueprint": {
+    "archetype": "true_story_twist",
+    "hook_paradox": "Chuyển 25 triệu USD sau cuộc họp Zoom mà cả phòng họp đều là AI",
+    "core_visual_metaphor": "4 khung họp video vỡ thành mặt nạ wireframe giấy, chỉ 1 khung cam là người thật",
+    "twist_payoff": "Chỉ duy nhất nạn nhân là người thật trong cuộc họp 5 người",
+    "loop_bridge_check": "kẻo giống vụ... -> Chuyển thẳng hai lăm triệu đô sau cuộc họp video..."
+  },
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Thiện Minh",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Chuyển thẳng hai lăm triệu đô sau cuộc họp video, mà không biết cả phòng đều là AI!",
+          "subtitle_text": "CHUYỂN 25 TRIỆU ĐÔ | SAU CUỘC HỌP VIDEO | CẢ PHÒNG LÀ AI!",
+          "highlight_words": {
+            "25 TRIỆU ĐÔ": "#FFD700",
+            "AI": "#FF3B30",
+            "CẢ PHÒNG": "#FF3B30"
+          }
+        },
+        "scene_02": {
+          "narration": "Đầu năm hai nghìn hai tư tại Hồng Kông, một nhân viên nhận email mật từ sếp yêu cầu chuyển tiền.",
+          "subtitle_text": "HỒNG KÔNG 2024 | EMAIL MẬT TỪ SẾP | YÊU CẦU CHUYỂN TIỀN",
+          "highlight_words": {
+            "HỒNG KÔNG 2024": "#FFD700",
+            "EMAIL MẬT": "#FFD700"
+          }
+        },
+        "scene_03": {
+          "narration": "Ban đầu anh ta tưởng lừa đảo, cho đến khi bấm vào phòng họp trực tuyến.",
+          "subtitle_text": "TƯỞNG LÀ LỪA ĐẢO | BẤM HỌP TRỰC TUYẾN",
+          "highlight_words": {
+            "LỪA ĐẢO": "#FF3B30",
+            "TRỰC TUYẾN": "#FFD700"
+          }
+        },
+        "scene_04": {
+          "narration": "Mở màn hình lên, sếp tổng và mấy đồng nghiệp đều gật đầu nói chuyện y như thật.",
+          "subtitle_text": "SẾP VÀ ĐỒNG NGHIỆP | GẬT ĐẦU NÓI CHUYỆN | Y NHƯ THẬT!",
+          "highlight_words": {
+            "Y NHƯ THẬT": "#FFD700"
+          }
+        },
+        "scene_05": {
+          "narration": "Đằng sau màn hình, kẻ gian đã dựng mặt nạ AI từ hàng loạt video công khai.",
+          "subtitle_text": "DỰNG MẶT NẠ AI | TỪ VIDEO CÔNG KHAI",
+          "highlight_words": {
+            "MẶT NẠ AI": "#FF3B30",
+            "VIDEO CÔNG KHAI": "#FFD700"
+          }
+        },
+        "scene_06": {
+          "narration": "Yên tâm hoàn toàn, nạn nhân bấm chuyển mười lăm lần, sạch bay hai lăm triệu đô.",
+          "subtitle_text": "CHUYỂN 15 LẦN | SẠCH BAY 25 TRIỆU ĐÔ",
+          "highlight_words": {
+            "15 LẦN": "#FFD700",
+            "25 TRIỆU ĐÔ": "#FF3B30"
+          }
+        },
+        "scene_07": {
+          "narration": "Một tuần sau gọi lại cho sếp thật, anh ta chết lặng khi nghe câu trả lời.",
+          "subtitle_text": "GỌI LẠI SẾP THẬT | CHẾT LẶNG NGHE TRẢ LỜI",
+          "highlight_words": {
+            "SẾP THẬT": "#FFD700",
+            "CHẾT LẶNG": "#FF3B30"
+          }
+        },
+        "scene_08": {
+          "narration": "Trong cuộc họp năm người đó, chỉ có duy nhất nạn nhân là người thật!",
+          "subtitle_text": "CUỘC HỌP 5 NGƯỜI | DUY NHẤT NẠN NHÂN | LÀ NGƯỜI THẬT!",
+          "highlight_words": {
+            "5 NGƯỜI": "#FFD700",
+            "NGƯỜI THẬT": "#FFD700"
+          }
+        },
+        "scene_09": {
+          "narration": "Nhìn tận mắt, nghe tận tai giờ cũng không đủ tin khi AI nhại y chang giọng sếp.",
+          "subtitle_text": "NHÌN TẬN MẮT NGHE TẬN TAI | AI NHẠI GIỌNG SẾP",
+          "highlight_words": {
+            "AI": "#FF3B30",
+            "NHẠI GIỌNG SẾP": "#FFD700"
+          }
+        },
+        "scene_10": {
+          "narration": "Lần tới sếp gọi mượn tiền, nhớ hỏi mật khẩu đời thực nhé, kẻo giống vụ...",
+          "subtitle_text": "HỎI MẬT KHẨU ĐỜI THỰC | KẺO GIỐNG VỤ...",
+          "highlight_words": {
+            "MẬT KHẨU ĐỜI THỰC": "#FFD700"
+          }
+        }
+      },
+      "metadata": {
+        "title": "Họp Zoom Với Cả Ban Giám Đốc, Ai Ngờ Tất Cả Là AI! #Shorts",
+        "title_options": [
+          "Họp Zoom với cả ban giám đốc, ai ngờ tất cả đều là AI?!",
+          "Cú lừa 25 triệu đô bằng Deepfake khiến cả thế giới rùng mình!",
+          "Bạn có nhận ra sếp mình là người giả AI trong cuộc họp?!",
+          "Chuyển 15 lần bay 25 triệu $ vì tin cuộc họp Zoom toàn AI!",
+          "Vụ lừa đảo Deepfake Zoom 25 triệu USD ở Hồng Kông (2024)"
+        ],
+        "description": "Vụ lừa đảo Deepfake kinh điển tại Hồng Kông (2024): kẻ gian dùng AI nhân bản cả ban giám đốc vào một cuộc họp video để cuỗm sạch 25 triệu USD. Thời đại nhìn tận mắt, nghe tận tai vẫn có thể bị lừa!\n\n#Shorts #NguoiQueGiaiMa #AI #Deepfake #LuaDao #CongNghe #ChuyenCoThat",
+        "tags": [
+          "người que giải mã",
+          "deepfake",
+          "lừa đảo zoom",
+          "25 triệu đô",
+          "hồng kông",
+          "ai",
+          "công nghệ",
+          "chuyện có thật",
+          "shorts"
+        ],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4"
+      }
+    }
+  }
+}

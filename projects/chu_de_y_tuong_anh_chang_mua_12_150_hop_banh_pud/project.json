@@ -1,0 +1,843 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "meta": {
+    "title": "Anh chàng mua 12.150 hộp bánh pudding để bay vòng quanh thế giới miễn phí cả đời",
+    "language": "vi",
+    "voice": "vieneu:Thiện Minh",
+    "voiceRate": "+14%",
+    "targetDurationSec": 45,
+    "motion_mode": "hybrid"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    },
+    "budget": {
+      "max_project_cost": 0.0
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/upbeat_quirky.mp3",
+    "bgm_twist": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -24
+  },
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Nhân vật chính / linh vật kênh — người dẫn chuyện tò mò, hài hước",
+      "appearance": "2D stick figure with a big round pure-white head, thick black outline, cheerful expressive face",
+      "hair": "bald round head, no hair",
+      "outfit": "bright orange hoodie with hood and drawstrings",
+      "accessories": "large round black-rimmed glasses",
+      "proportions": "big round head, thin black stick limbs",
+      "locked": true,
+      "seed": 1285935427
+    },
+    "sep_hang_khong": {
+      "id": "sep_hang_khong",
+      "appearance": "2D stick figure with a big round pure-white head and thick black outline",
+      "hair": "none",
+      "outfit": "navy blue vest #1E3A8A over white shirt and yellow tie",
+      "proportions": "slim 2D line-art human proportions",
+      "name": "Sếp Hãng Bay",
+      "accessories": "golden airline badge",
+      "role": "Antagonist airline executive",
+      "locked": true,
+      "seed": 1889687342
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "phase": "hook_horror",
+      "narration": "Anh kỹ sư mua sạch mười hai nghìn hộp bánh để bay miễn phí cả đời!",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, dramatic bright sky-blue supermarket atrium with a towering giant mountain of golden pudding boxes stacked high to the ceiling on the left and a sleek white commercial jet airplane soaring cleanly across a sunny sky skylight window behind, open clear tiled floor in lower quarter, eye-level perspective, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing. Avoid: 3D render, photorealistic, neon cyberpunk, people, person, stick figure, readable words, gibberish letters, watermark, logo.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "highlight_words": [
+        "12.000 hộp bánh",
+        "bay miễn phí cả đời"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth push-in shot of supermarket aisle background.",
+      "animate": true,
+      "hero_reason": "Mở đầu hút mắt",
+      "sfx": "boom_deep",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 300,
+      "reaction_icon": "exclamation",
+      "location_id": "supermarket_pudding_aisle",
+      "shot_type": "wide_world",
+      "ground_level_ratio": 0.78,
+      "scene_mood_light": "cool_tech_clean",
+      "camera_angle": "wide",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.8
+        }
+      ],
+      "beat": "hook",
+      "image_prompt_context": {
+        "description": "Clean flat 2D vector cartoon supermarket aisle background with towering shelves of golden pudding boxes, eye-level perspective, open floor space, bright natural lighting.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "29a70c1e77f056e0ed27919cf046a83a1ce66ed463cfdd04b8222b6adf4c4831"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Smooth push-in shot of supermarket aisle background."
+      },
+      "subtitle_text": "Anh kỹ sư mua 12.000 hộp bánh để bay miễn phí cả đời!"
+    },
+    {
+      "id": "scene_02",
+      "phase": "tension",
+      "narration": "Năm chín chín, một hãng bánh tung kèo: mười mã vạch đổi nghìn dặm bay.",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Setting: Bright supermarket aisle with high shelves filled with golden pudding boxes. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Clean flat 2D vector cartoon supermarket shelf background with pudding boxes and promo tags, eye-level perspective, bright lighting. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, clean bright modern flat 2D vector cartoon studio, soft cyan accents, no cyberpunk neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "highlight_words": [
+        "10 mã",
+        "1.000 dặm bay"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Slow zoom in on supermarket shelf background.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "pop",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 0,
+      "reaction_icon": "question",
+      "location_id": "supermarket_pudding_aisle",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.8,
+      "scene_mood_light": "cool_tech_clean",
+      "camera_angle": "medium",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "curious",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "prop": "magnifier",
+          "scale": 0.86
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Clean flat 2D vector cartoon supermarket shelf background with pudding boxes and promo tags, eye-level perspective, bright lighting.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "f9c35f6177436b784d409c1e83bd81f74b4c33c8966c8d4247f644fe1307bd0f"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Slow zoom in on supermarket shelf background."
+      },
+      "subtitle_text": "Năm 1999, hãng bánh tung kèo: 10 mã = 1.000 dặm bay!"
+    },
+    {
+      "id": "scene_03",
+      "phase": "tension",
+      "narration": "Ai cũng tưởng khuyến mãi cho vui, riêng kỹ sư David liền rút máy tính.",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, bright daylight room with a small wooden desk pushed neatly to the left side holding a chunky retro cartoon calculator and a stack of golden pudding cups, wide completely open clean floor on the right side for character standing, pastel mint wall with a small simple paper airplane doodle behind, zero table blocking center floor, eye-level perspective, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, full-width foreground desk, neon cyberpunk, people, person, stick figure, readable words, gibberish letters, watermark, logo.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "highlight_words": [
+        "tưởng cho vui",
+        "rút máy tính"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Smooth subtle zoom into desk with calculator and golden pudding lids.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "ui_click",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 0,
+      "reaction_icon": "bulb",
+      "location_id": "supermarket_pudding_aisle",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.78,
+      "scene_mood_light": "daylight",
+      "camera_angle": "medium",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "smug",
+          "pose": "pointing_side",
+          "position": "right",
+          "facing": "left",
+          "prop": "none",
+          "scale": 0.8
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, bright daylight cozy desk workspace with a wooden table covered in golden pudding cup lids and a cartoon desk calculator, a simple globe and paper airplane resting nearby, clean uncluttered shelves behind, eye-level straight-on camera perspective, clear flat horizontal floor in lower quarter for character compositing, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing. Avoid: 3D render, photorealistic, whiteboard template, neon cyberpunk, magenta lighting, people, person, character, stick figure, readable words, gibberish letters, watermark, logo, black bars, blurry.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "a72a021269f475f1c390849c77f5fced67bb5a4741e0de7721deff6132610d01"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Smooth subtle zoom into desk with calculator and golden pudding lids."
+      },
+      "subtitle_text": "Ai cũng tưởng cho vui, riêng David rút máy tính bấm ngay!"
+    },
+    {
+      "id": "scene_04",
+      "phase": "tension",
+      "narration": "Mỗi hộp bánh chỉ hai lăm xu — rẻ hơn mua vé thật cả chục lần!",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Setting: Bright supermarket aisle with high shelves filled with golden pudding boxes. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Clean flat 2D vector cartoon supermarket aisle background, eye-level perspective, brightly lit. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, clean bright modern flat 2D vector cartoon studio, soft cyan accents, no cyberpunk neon, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "highlight_words": [
+        "chỉ 25 xu",
+        "rẻ hơn chục lần"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Subtle push in on supermarket background.",
+      "animate": true,
+      "hero_reason": "Cao trào",
+      "sfx": "ding_idea",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 0,
+      "reaction_icon": "bulb",
+      "location_id": "supermarket_pudding_aisle",
+      "shot_type": "close_reaction",
+      "ground_level_ratio": 0.78,
+      "scene_mood_light": "cool_tech_clean",
+      "camera_angle": "close_up",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "happy",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "phone",
+          "scale": 0.84
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Clean flat 2D vector cartoon supermarket aisle background, eye-level perspective, brightly lit.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "857609048aea621a805a43b67d02c82adaedb585c3a9a5b444d07d91f8b82d34"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Subtle push in on supermarket background."
+      },
+      "subtitle_text": "Mỗi hộp chỉ 25 xu — rẻ hơn vé thật cả chục lần!"
+    },
+    {
+      "id": "scene_05",
+      "phase": "tension",
+      "narration": "Anh vét sạch siêu thị, gom đúng mười hai nghìn một trăm năm mươi hộp.",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, wide bright supermarket aisle with completely empty stripped metal shelves on both sides and an overflowing metal shopping cart piled impossibly high like a mountain with golden pudding boxes in the mid-ground, shiny clean tiled floor, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter for character compositing, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing. Avoid: 3D render, photorealistic, whiteboard template, neon cyberpunk, magenta lighting, people, person, character, stick figure, readable words, gibberish letters, watermark, logo, black bars, blurry.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "highlight_words": [
+        "vét sạch siêu thị",
+        "12.150 hộp bánh"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Dynamic push-in along empty supermarket shelves beside towering cart of golden pudding boxes.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "coin_money",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 0,
+      "reaction_icon": "none",
+      "location_id": "supermarket_pudding_aisle",
+      "shot_type": "wide_world",
+      "ground_level_ratio": 0.78,
+      "scene_mood_light": "daylight",
+      "camera_angle": "wide",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "happy",
+          "pose": "pointing_side",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.78
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, wide bright supermarket aisle with completely empty stripped metal shelves on both sides and an overflowing metal shopping cart piled impossibly high like a mountain with golden pudding boxes in the mid-ground, shiny clean tiled floor, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter for character compositing, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing. Avoid: 3D render, photorealistic, whiteboard template, neon cyberpunk, magenta lighting, people, person, character, stick figure, readable words, gibberish letters, watermark, logo, black bars, blurry.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "d0a506baaf7871f69ccf098acc29437bad6ee8503da052d8c65d58687cb260e2"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Dynamic push-in along empty supermarket shelves beside towering cart of golden pudding boxes."
+      },
+      "subtitle_text": "Anh vét sạch siêu thị, gom đúng 12.150 hộp bánh!",
+      "counter_badge": {
+        "target": 12150,
+        "suffix": " HỘP",
+        "label": "ĐÃ GOM",
+        "color": "#F97316"
+      }
+    },
+    {
+      "id": "scene_06",
+      "phase": "tension",
+      "narration": "Nhưng kẹt một chỗ: làm sao bóc kịp núi nắp bánh đó trước hạn chót?",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Setting: Bright supermarket aisle with high shelves filled with golden pudding boxes. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Clean flat 2D vector cartoon supermarket warehouse background with stacked cardboard boxes, dramatic dusk lighting. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, atmospheric warm amber dusk sky or twilight room with warm desk lamp, flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "highlight_words": [
+        "núi nắp",
+        "trước hạn chót"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Static shot of warehouse background with subtle zoom.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "suspense_riser",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 300,
+      "reaction_icon": "bolt",
+      "location_id": "supermarket_pudding_aisle",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.78,
+      "scene_mood_light": "dramatic_dusk",
+      "camera_angle": "medium",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "sweating",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Clean flat 2D vector cartoon supermarket warehouse background with stacked cardboard boxes, dramatic dusk lighting.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "2233e9f0cc7af3423b076a00a99d0573e16385b6409d35f17078f9f1e7b35fec"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Static shot of warehouse background with subtle zoom."
+      },
+      "subtitle_text": "Kẹt một chỗ: làm sao bóc kịp núi nắp trước hạn chót?"
+    },
+    {
+      "id": "scene_07",
+      "phase": "twist",
+      "narration": "Cú lật đỉnh cao: anh tặng bánh cho trại cứu tế, nhờ họ bóc giùm nắp.",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, warm sunlit community charity center interior with bright cream walls, a big heart icon wall banner (no words), cheerful long wooden donation tables stacked high with neat golden pudding boxes and colorful gift cartons, open clear wooden floor in lower quarter for character compositing, cozy warm lighting, eye-level perspective, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: supermarket aisle, 3D render, photorealistic, neon cyberpunk, people, person, stick figure, readable words, gibberish letters, watermark, logo.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "highlight_words": [
+        "tặng trại cứu tế",
+        "bóc giùm nắp"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Tracking shot across warm community center background.",
+      "animate": true,
+      "hero_reason": "Cú lật Twist",
+      "sfx": "sparkle",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 300,
+      "reaction_icon": "check",
+      "location_id": "supermarket_pudding_aisle",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.78,
+      "scene_mood_light": "warm_indoor",
+      "camera_angle": "medium",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "happy",
+          "pose": "celebrating",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.8
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Clean flat 2D vector cartoon community center interior background with donation tables and warm indoor lighting.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "8037dc6b3a4736e08ecdb4b88ca693fa0bb0f5be14b0161d8d5c532540d9a90e"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Tracking shot across warm community center background."
+      },
+      "subtitle_text": "Cú lật: tặng bánh cho trại cứu tế, nhờ họ bóc giùm nắp!"
+    },
+    {
+      "id": "scene_08",
+      "phase": "twist",
+      "narration": "Kết quả: ôm hơn triệu dặm bay, lại được trừ thêm cả thuế từ thiện!",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, sunny minimalist living room with NO desk chairs and NO cardboard text, wide open warm light-wood floor in lower half, a tall stack of blank golden airplane boarding pass envelopes and blank mint-green tax stamp folders neatly arranged on the right side only, large bright window overlooking fluffy clouds and a toy white jet plane, eye-level perspective, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, no letters, vertical 9:16 portrait. Avoid: office chair, cardboard labels, letters, BAS1, text, 3D render, photorealistic, people, person, stick figure, watermark, logo.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "highlight_words": [
+        "1.000.000+ dặm bay",
+        "trừ thêm thuế"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Gentle zoom out revealing tall joyful piles of golden airline tickets and green tax receipt folders.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "success_chime",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 300,
+      "reaction_icon": "none",
+      "location_id": "first_class_airplane",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.78,
+      "scene_mood_light": "warm_indoor",
+      "camera_angle": "medium",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "bliss_smile",
+          "pose": "celebrating",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.8
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, sunny bright cozy living room filled with huge joyful stacks of golden boarding passes, airline ticket envelopes, green stamped tax receipt folders, and a small toy airplane on the side table, warm sunlight streaming through a tall window, open clear wooden floor in lower quarter for character compositing, eye-level straight-on camera perspective, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing. Avoid: 3D render, photorealistic, whiteboard template, neon cyberpunk, magenta lighting, people, person, character, stick figure, readable words, gibberish letters, watermark, logo, black bars, blurry.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "e84edbc9680bf4af11b232283404e251ae34caa80543eda622c576b38b760c34"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame. Gentle zoom out revealing tall joyful piles of golden airline tickets and green tax receipt folders."
+      },
+      "subtitle_text": "Ôm 1.000.000+ dặm bay, lại được trừ thêm thuế từ thiện!",
+      "counter_badge": {
+        "target": 1000000,
+        "suffix": "+ DẶM",
+        "label": "BAY MIỄN PHÍ",
+        "color": "#22C55E"
+      }
+    },
+    {
+      "id": "scene_09",
+      "phase": "twist",
+      "narration": "Sếp hãng bay tím mặt bất lực, nhưng chịu thua vì anh chơi đúng luật.",
+      "character_ids": [
+        "nguoi_que_giai_ma",
+        "sep_hang_khong"
+      ],
+      "image_prompt": "Setting: Luxurious first class airplane cabin with a round window. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Clean flat 2D vector cartoon luxury airplane cabin interior background with large round window overlooking clouds, warm sunlight. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, framed looking through an indoor window or archway for layered depth. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "pan_left",
+      "transition": "cut",
+      "highlight_words": [
+        "tím mặt",
+        "chơi đúng luật"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Panning shot inside luxury airplane cabin background.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "comic_cut",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 450,
+      "reaction_icon": "check",
+      "location_id": "first_class_airplane",
+      "shot_type": "medium_scene",
+      "ground_level_ratio": 0.77,
+      "scene_mood_light": "warm_indoor",
+      "camera_angle": "window_frame",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "smug",
+          "pose": "leaning",
+          "position": "left",
+          "facing": "right",
+          "prop": "coffee",
+          "scale": 0.74
+        },
+        {
+          "character_id": "sep_hang_khong",
+          "expression": "angry_purple",
+          "pose": "standing",
+          "position": "right",
+          "facing": "left",
+          "prop": "none",
+          "scale": 0.74
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Clean flat 2D vector cartoon luxury airplane cabin interior background with large round window overlooking clouds, warm sunlight.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "90a8f82a230c76a876b82673b1d21d0127b970d77fbe43835f68aa49dbc9d9bb"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Panning shot inside luxury airplane cabin background."
+      },
+      "subtitle_text": "Sếp hãng bay tím mặt, đành thua vì anh chơi đúng luật!"
+    },
+    {
+      "id": "scene_10",
+      "phase": "twist",
+      "narration": "Lần tới thấy khuyến mãi nhớ bấm máy tính nhé, như huyền thoại về!",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "image_prompt": "Setting: Luxurious first class airplane cabin with a round window. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Clean flat 2D vector cartoon luxury airplane window view background with warm golden sunlight over fluffy clouds. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "highlight_words": [
+        "tính kỹ",
+        "huyền thoại về"
+      ],
+      "video_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Subtle zoom in on airplane cabin window background.",
+      "animate": true,
+      "hero_reason": "Kết lặp ấn tượng",
+      "sfx": "whoosh_fast",
+      "scene_style": "stickman_2d_on_3d",
+      "pause_after_ms": 400,
+      "reaction_icon": "none",
+      "location_id": "first_class_airplane",
+      "shot_type": "close_reaction",
+      "ground_level_ratio": 0.78,
+      "scene_mood_light": "warm_indoor",
+      "camera_angle": "close_up",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "wink",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.82
+        }
+      ],
+      "beat": "loop_ending",
+      "image_prompt_context": {
+        "description": "Clean flat 2D vector cartoon luxury airplane window view background with warm golden sunlight over fluffy clouds.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "9eec603c34304568d96472893a13464f39a49975deec8483d853294a03a19cb1"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Subtle zoom in on airplane cabin window background."
+      },
+      "subtitle_text": "Lần tới thấy khuyến mãi nhớ tính kỹ — như huyền thoại về..."
+    }
+  ],
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "location_bible": [
+    {
+      "id": "supermarket_pudding_aisle",
+      "name": "Lối đi siêu thị chất ngập bánh pudding",
+      "environment": "Bright supermarket aisle with high shelves filled with golden pudding boxes",
+      "lighting": "cool_tech_clean",
+      "palette_notes": "White #E2E8F0 and golden yellow #F59E0B"
+    },
+    {
+      "id": "first_class_airplane",
+      "name": "Khoang máy bay hạng sang",
+      "environment": "Luxurious first class airplane cabin with a round window",
+      "lighting": "warm_indoor",
+      "palette_notes": "Navy blue #1E293B and warm golden sunlight"
+    }
+  ],
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses"
+    },
+    {
+      "id": "sep_hang_khong",
+      "outfit_type": "vest",
+      "outfit_color": "#1E3A8A",
+      "headgear": "none",
+      "facial_hair": "none"
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Thiện Minh",
+      "voiceRate": "+14%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Anh kỹ sư mua sạch mười hai nghìn hộp bánh để bay miễn phí cả đời!",
+          "subtitle_text": "Anh kỹ sư mua 12.000 hộp bánh để bay miễn phí cả đời!",
+          "highlight_words": [
+            "12.000 hộp bánh",
+            "bay miễn phí cả đời"
+          ]
+        },
+        "scene_02": {
+          "narration": "Năm chín chín, một hãng bánh tung kèo: mười mã vạch đổi nghìn dặm bay.",
+          "subtitle_text": "Năm 1999, hãng bánh tung kèo: 10 mã = 1.000 dặm bay!",
+          "highlight_words": [
+            "10 mã",
+            "1.000 dặm bay"
+          ]
+        },
+        "scene_03": {
+          "narration": "Ai cũng tưởng khuyến mãi cho vui, riêng kỹ sư David liền rút máy tính.",
+          "subtitle_text": "Ai cũng tưởng cho vui, riêng David rút máy tính bấm ngay!",
+          "highlight_words": [
+            "tưởng cho vui",
+            "rút máy tính"
+          ]
+        },
+        "scene_04": {
+          "narration": "Mỗi hộp bánh chỉ hai lăm xu — rẻ hơn mua vé thật cả chục lần!",
+          "subtitle_text": "Mỗi hộp chỉ 25 xu — rẻ hơn vé thật cả chục lần!",
+          "highlight_words": [
+            "chỉ 25 xu",
+            "rẻ hơn chục lần"
+          ]
+        },
+        "scene_05": {
+          "narration": "Anh vét sạch siêu thị, gom đúng mười hai nghìn một trăm năm mươi hộp.",
+          "subtitle_text": "Anh vét sạch siêu thị, gom đúng 12.150 hộp bánh!",
+          "highlight_words": [
+            "vét sạch siêu thị",
+            "12.150 hộp bánh"
+          ]
+        },
+        "scene_06": {
+          "narration": "Nhưng kẹt một chỗ: làm sao bóc kịp núi nắp bánh đó trước hạn chót?",
+          "subtitle_text": "Kẹt một chỗ: làm sao bóc kịp núi nắp trước hạn chót?",
+          "highlight_words": [
+            "núi nắp",
+            "trước hạn chót"
+          ]
+        },
+        "scene_07": {
+          "narration": "Cú lật đỉnh cao: anh tặng bánh cho trại cứu tế, nhờ họ bóc giùm nắp.",
+          "subtitle_text": "Cú lật: tặng bánh cho trại cứu tế, nhờ họ bóc giùm nắp!",
+          "highlight_words": [
+            "tặng trại cứu tế",
+            "bóc giùm nắp"
+          ]
+        },
+        "scene_08": {
+          "narration": "Kết quả: ôm hơn triệu dặm bay, lại được trừ thêm cả thuế từ thiện!",
+          "subtitle_text": "Ôm 1.000.000+ dặm bay, lại được trừ thêm thuế từ thiện!",
+          "highlight_words": [
+            "1.000.000+ dặm bay",
+            "trừ thêm thuế"
+          ]
+        },
+        "scene_09": {
+          "narration": "Sếp hãng bay tím mặt bất lực, nhưng chịu thua vì anh chơi đúng luật.",
+          "subtitle_text": "Sếp hãng bay tím mặt, đành thua vì anh chơi đúng luật!",
+          "highlight_words": [
+            "tím mặt",
+            "chơi đúng luật"
+          ]
+        },
+        "scene_10": {
+          "narration": "Lần tới thấy khuyến mãi nhớ bấm máy tính nhé, như huyền thoại về!",
+          "subtitle_text": "Lần tới thấy khuyến mãi nhớ tính kỹ — như huyền thoại về...",
+          "highlight_words": [
+            "tính kỹ",
+            "huyền thoại về"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "Anh chàng mua 12.150 hộp bánh pudding để bay vòng quanh thế giới miễn phí cả đời",
+        "title_options": [],
+        "description": "",
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [],
+        "rendered_at": 1798016698.329
+      }
+    }
+  }
+}

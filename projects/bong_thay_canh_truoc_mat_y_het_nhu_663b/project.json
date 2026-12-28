@@ -1,0 +1,898 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "edit_style": "comedy_fast",
+  "director_skill": "psych_explainer",
+  "hook_type": "interactive_challenge",
+  "flow_hook_prompt": "Close-up of stick figure host looking startled with floating question marks and glitch effect around the head",
+  "meta": {
+    "title": "Tại sao bỗng thấy cảnh trước mắt như đã xảy ra rồi?!",
+    "language": "vi",
+    "voice": "vieneu:Thiện Minh",
+    "voiceRate": "+12%",
+    "targetDurationSec": 30,
+    "motion_mode": "hybrid"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    },
+    "budget": {
+      "max_project_cost": 0.0
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/upbeat_quirky.mp3",
+    "bgm_twist": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -21
+  },
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Nhân vật chính / linh vật kênh — người dẫn chuyện tò mò, hài hước",
+      "appearance": "2D stick figure with a big round pure-white head, thick black outline, cheerful expressive face",
+      "hair": "bald round head, no hair",
+      "outfit": "bright orange hoodie with hood and drawstrings",
+      "accessories": "large round black-rimmed glasses",
+      "proportions": "big round head, thin black stick limbs",
+      "locked": true,
+      "seed": 1285935427
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "brain_room",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Cozy clean indoor cartoon control room with soft glowing teal instrument panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 portrait composition. Close-up of 2D cartoon background with soft glowing abstract teal UI panels, warm cozy room ambience, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, clutt. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animate directly from the first frame. Close-up of 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, looking startled with shock expression. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+      "motion": "punch_shake",
+      "transition": "cut",
+      "sfx": "shock_hit",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.78,
+      "animate": true,
+      "hero_reason": "Hook scene with intense shock expression and dynamic punch_shake motion",
+      "layout_type": "standard",
+      "phase": "hook_horror",
+      "narration": "Hơn bảy mươi phần trăm con người từng tin mình sống kiếp trước khi gặp hiện tượng này!",
+      "subtitle_text": "HƠN 70% CON NGƯỜI | TỪNG TIN KIẾP TRƯỚC | KHI GẶP HIỆN TƯỢNG NÀY!",
+      "highlight_words": [
+        "HƠN 70%",
+        "KIẾP TRƯỚC"
+      ],
+      "counter_badge": null,
+      "location_key": "brain_room",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "question_mark"
+      ],
+      "visual_action": "Nhân vật người que trợn tròn mắt ngạc nhiên, xung quanh xuất hiện hiệu ứng chớp giật nhẹ",
+      "is_hero_candidate": true,
+      "pause_after_ms": 280,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "shock_hit"
+        }
+      ],
+      "beat": "hook",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 portrait composition. Close-up of 2D cartoon background with soft glowing abstract teal UI panels, warm cozy room ambience, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "e00f15887804719da5c07c2374bcad27edba218769bc9fcff1f54688012aa29e"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, animate directly from the first frame. Close-up of 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, looking startled with shock expression. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_02",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "brain_room",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "smug",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Cozy clean indoor cartoon control room with soft glowing teal instrument panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 portrait composition. Medium view of clean cozy cartoon control room with soft glowing teal instrument panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract back. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animate directly from the first frame. Medium view of 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, pointing up with a smug smile. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "soft_pop",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.78,
+      "animate": false,
+      "layout_type": "standard",
+      "phase": "tension",
+      "narration": "Đó gọi là Déjà vu — không phải tiên tri, mà não vừa lưu nhầm thư mục!",
+      "subtitle_text": "ĐÓ LÀ DÉJÀ VU! | NÃO LƯU NHẦM | THƯ MỤC RỒI!",
+      "highlight_words": [
+        "DÉJÀ VU!",
+        "LƯU NHẦM"
+      ],
+      "counter_badge": null,
+      "location_key": "brain_room",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "folder_icon"
+      ],
+      "visual_action": "Người que lắc đầu cười trừ, chỉ tay lên trán nơi có biểu tượng thư mục máy tính chớp sáng",
+      "is_hero_candidate": false,
+      "pause_after_ms": 100,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "soft_pop",
+          "anchor_word": "thư mục"
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 portrait composition. Medium view of clean cozy cartoon control room with soft glowing teal instrument panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "95e33cd0b32233ae965116cd2769f1777193b8ae423372944a6a1be9154b15b0"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, animate directly from the first frame. Medium view of 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, pointing up with a smug smile. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_03",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "brain_room",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "neutral",
+          "pose": "standing",
+          "position": "left",
+          "facing": "right",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Cozy clean indoor cartoon control room with soft glowing teal instrument panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 portrait composition. Minimalist clean room with a tall vertical bar chart graphic made of stacked paper blocks on the right side, clear open empty floor space in the foreground at left along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone fl. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animate directly from the first frame. 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, standing calmly beside a vertical paper bar chart. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "sfx": "ui_chime",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.78,
+      "animate": false,
+      "layout_type": "whiteboard_side",
+      "phase": "tension",
+      "narration": "Cơ chế Déjà vu gồm ba bước: nhìn cảnh mới, chập mạch không phẩy một giây, rồi lưu nhầm kho cũ.",
+      "subtitle_text": "CƠ CHẾ DÉJÀ VU | CHẬP MẠCH 0.1s | LƯU NHẦM KHO CŨ!",
+      "highlight_words": [
+        "DÉJÀ VU",
+        "0.1s"
+      ],
+      "counter_badge": null,
+      "location_key": "brain_room",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "chart_prop"
+      ],
+      "visual_action": "Xuất hiện biểu đồ cột minh họa tỷ lệ lớn người từng trải qua deja vu",
+      "is_hero_candidate": false,
+      "pause_after_ms": 180,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ui_chime"
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 portrait composition. Minimalist clean room with a tall vertical bar chart graphic made of stacked paper blocks on the right side, clear open empty floor space in the foreground at left along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "77087c5d8a8d95f215c4bf0696020f19ba4450ce68ce0a07cfda5cf01ec71ae9"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, animate directly from the first frame. 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, standing calmly beside a vertical paper bar chart. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks."
+      },
+      "board_title": "CƠ CHẾ DÉJÀ VU",
+      "board_diagram": [
+        "NHÌN CẢNH MỚI",
+        "CHẬP MẠCH 0.1s",
+        "LƯU NHẦM KHO CŨ"
+      ],
+      "diagram_steps": [
+        "NHÌN CẢNH MỚI",
+        "CHẬP MẠCH 0.1s",
+        "LƯU NHẦM KHO CŨ"
+      ],
+      "board_hide_bullets": true
+    },
+    {
+      "id": "scene_04",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "conveyor_room",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "cool_tech_clean",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "neutral",
+          "pose": "pointing_side",
+          "position": "left",
+          "facing": "right",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Clean minimalist 3D cardstock diorama style conveyor room with smooth layered paper panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 portrait composition. Clean 3D cardstock diorama style background featuring a vertical mechanical conveyor belt running from top to bottom with two distinct storage slots, deep navy studio backdrop, clear open empty floor space in the foreground at left along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, clean bright modern flat 2D vector cartoon studio, soft cyan accents, no cyberpunk neon, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta p. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animate directly from the first frame. 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, pointing towards a vertical conveyor mechanism. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+      "motion": "pan_left",
+      "transition": "cut",
+      "sfx": "whoosh_soft",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.78,
+      "animate": true,
+      "layout_type": "standard",
+      "phase": "tension",
+      "narration": "Bình thường, cảnh mới phải đi vào ngăn Hiện tại trước khi chuyển sang kho Quá khứ.",
+      "subtitle_text": "VÀO NGĂN HIỆN TẠI | RỒI SANG QUÁ KHỨ!",
+      "highlight_words": [
+        "HIỆN TẠI",
+        "QUÁ KHỨ"
+      ],
+      "counter_badge": null,
+      "location_key": "conveyor_room",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "conveyor_belt"
+      ],
+      "visual_action": "Băng chuyền ký ức chạy đều đặn, chia làm hai thùng đựng nhãn Hiện Tại và Quá Khứ rõ ràng",
+      "is_hero_candidate": false,
+      "pause_after_ms": 100,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "whoosh_soft"
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 portrait composition. Clean 3D cardstock diorama style background featuring a vertical mechanical conveyor belt running from top to bottom with two distinct storage slots, deep navy studio backdrop, clear open empty floor space in the foreground at left along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "52dde2b88351636b945f2e2101eaad6dff5947f097bd06fe9cddac78c7eefe97"
+      },
+      "hero_reason": "Cao trào",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, animate directly from the first frame. 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, pointing towards a vertical conveyor mechanism. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_05",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "conveyor_room",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "cool_tech_clean",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "sweating",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Clean minimalist 3D cardstock diorama style conveyor room with smooth layered paper panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 portrait composition. Close-up of deep navy studio background with glowing cyan electrical spark effects and cardstock paper document slipping into wrong folder slot, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, clean bright modern flat 2D vector cartoon studio, soft cyan accents, no cyberpunk neon, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silho. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animate directly from the first frame. 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, sweating and panicking as electric sparks flash. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "sfx": "electric_zap",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.78,
+      "animate": true,
+      "hero_reason": "Key rising tension scene with electric zap and arc_dolly_in motion",
+      "layout_type": "standard",
+      "phase": "tension",
+      "narration": "Nhưng lúc bạn mệt mỏi, mạch điện thái dương chập nhẹ một tích tắc vô cùng bất ngờ.",
+      "subtitle_text": "MẠCH ĐIỆN CHẬP NHẸ | MỘT TÍCH TẮC!",
+      "highlight_words": [
+        "CHẬP NHẸ"
+      ],
+      "counter_badge": null,
+      "location_key": "conveyor_room",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "spark_effect"
+      ],
+      "visual_action": "Tia lửa điện xẹt qua, một tờ ảnh chụp hiện tại bị ném thẳng nhầm vào thùng quá khứ",
+      "is_hero_candidate": true,
+      "pause_after_ms": 180,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "electric_zap",
+          "anchor_word": "chập nhẹ"
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 portrait composition. Close-up of deep navy studio background with glowing cyan electrical spark effects and cardstock paper document slipping into wrong folder slot, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "04047439ca85d1637eb13eb8713ecaedd0311fd3f68eb5e3a3b6e5d715f6abd3"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, animate directly from the first frame. 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, sweating and panicking as electric sparks flash. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_06",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "brain_room",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "suspicious",
+          "pose": "leaning",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Cozy clean indoor cartoon control room with soft glowing teal instrument panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 portrait composition. Medium view of cozy warm control room with soft ambient light, minimalist instrument console showing abstract error indicator lights, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animate directly from the first frame. 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, leaning forward with suspicious expression. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "fail_buzz",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.78,
+      "animate": false,
+      "layout_type": "standard",
+      "phase": "twist",
+      "narration": "Kết quả là não tự đánh lừa rằng file này nằm sẵn trong kho từ lâu rồi!",
+      "subtitle_text": "ÃO TƯỞNG CỰC MẠNH | TỪNG XẢY RA RỒI!",
+      "highlight_words": [
+        "XẢY RA RỒI!"
+      ],
+      "counter_badge": null,
+      "location_key": "brain_room",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "error_box"
+      ],
+      "visual_action": "Người que ôm đầu bối rối khi màn hình máy tính bật bảng thông báo lỗi trùng lặp dữ liệu",
+      "is_hero_candidate": false,
+      "pause_after_ms": 400,
+      "bgm_mode": "comedy_silence",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "fail_buzz"
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 portrait composition. Medium view of cozy warm control room with soft ambient light, minimalist instrument console showing abstract error indicator lights, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "c50da01cd43f004d4bd751304eeb8da41f0efc3236cc9fb948bc7da9ccbc3e69"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, animate directly from the first frame. 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, leaning forward with suspicious expression. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_07",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "brain_room",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "happy",
+          "pose": "celebrating",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Cozy clean indoor cartoon control room with soft glowing teal instrument panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 portrait composition. Cozy warm control room with soft glowing blue shield icon floating in upper frame, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animate directly from the first frame. 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, celebrating with happy expression beneath a glowing shield icon. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "sfx": "ui_chime",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.78,
+      "animate": true,
+      "hero_reason": "Twist payoff scene with celebratory pose and success chime",
+      "layout_type": "standard",
+      "phase": "twist",
+      "narration": "Tin vui: đây là dấu hiệu hệ thống kiểm lỗi trí nhớ đang chạy rất nhạy!",
+      "subtitle_text": "HỆ THỐNG KIỂM LỖI | CỰC KỲ NHẠY BÉN!",
+      "highlight_words": [
+        "KỲ NHẠY BÉN!"
+      ],
+      "counter_badge": null,
+      "location_key": "brain_room",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "shield_icon"
+      ],
+      "visual_action": "Người que giơ tay ra hiệu chiến thắng, chiếc khiên bảo vệ phát sáng xanh tự hào",
+      "is_hero_candidate": false,
+      "pause_after_ms": 320,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "ui_chime",
+          "anchor_word": "rất nhạy"
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 portrait composition. Cozy warm control room with soft glowing blue shield icon floating in upper frame, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "5c2f3ff57c5f04fe4ec76508e29943486eb6aed265ecf1efc2158564f1d31f27"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, animate directly from the first frame. 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, celebrating with happy expression beneath a glowing shield icon. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_08",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "brain_room",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "bliss_smile",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Cozy clean indoor cartoon control room with soft glowing teal instrument panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 portrait composition. Soft bokeh background of cozy warm control room, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letter. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animate directly from the first frame. Close-up of 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, smiling warmly with a gentle wink. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "soft_pop",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.78,
+      "animate": false,
+      "layout_type": "standard",
+      "phase": "twist",
+      "narration": "Lần sau thấy quen quen cứ mỉm cười cho qua, bởi sự thật là...",
+      "subtitle_text": "THẤY QUEN QUEN | CỨ MỈM CƯỜI CHO QUA!",
+      "highlight_words": [
+        "MỈM CƯỜI CHO QUA!"
+      ],
+      "counter_badge": null,
+      "location_key": "brain_room",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "smile_icon"
+      ],
+      "visual_action": "Người que nháy mắt cười tinh nghịch, chuẩn bị lặp lại vòng quay bất ngờ ban đầu",
+      "is_hero_candidate": false,
+      "pause_after_ms": 350,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "soft_pop"
+        }
+      ],
+      "beat": "loop_ending",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 portrait composition. Soft bokeh background of cozy warm control room, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "0c119342f963baba158e132aba0e4f84912930e1c0a04a7f2227f24feffdd5c0"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, animate directly from the first frame. Close-up of 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, clearly visible white neck inside collar, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants, smiling warmly with a gentle wink. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks."
+      },
+      "loop_ending": true
+    }
+  ],
+  "story_blueprint": {
+    "archetype": "psychology_relatable",
+    "hook_paradox": "Experiencing deja vu is not clairvoyance, it is a memory folder mix-up.",
+    "core_visual_metaphor": "Conveyor belt in brain control room dropping a current memory slip into the past file folder.",
+    "twist_payoff": "Mild deja vu is actually proof that your memory self-check system works brilliantly.",
+    "loop_bridge_check": "Smiling and moving on without wondering about the slip."
+  },
+  "render_mode": "sprite_overlay",
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "location_bible": [
+    {
+      "id": "brain_room",
+      "name": "Brain Control Room",
+      "environment": "Cozy clean indoor cartoon control room with soft glowing teal instrument panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement",
+      "lighting": "Warm indoor lighting with soft ambient blue and golden highlights",
+      "palette_notes": "Warm beige walls, teal control consoles, bright orange accents"
+    },
+    {
+      "id": "conveyor_room",
+      "name": "Memory Conveyor Room",
+      "environment": "Clean minimalist 3D cardstock diorama style conveyor room with smooth layered paper panels, clear open empty floor space in the foreground at center along the lower floor plane for clean character placement",
+      "lighting": "Cool tech clean lighting with crisp shadow depth",
+      "palette_notes": "Deep navy background, clean white conveyor rails, sky blue labels"
+    }
+  ],
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "character_archetype": "host_cam",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses"
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Thiện Minh",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Hơn bảy mươi phần trăm con người từng tin mình sống kiếp trước khi gặp hiện tượng này!",
+          "subtitle_text": "HƠN 70% CON NGƯỜI | TỪNG TIN KIẾP TRƯỚC | KHI GẶP HIỆN TƯỢNG NÀY!",
+          "highlight_words": [
+            "HƠN 70%",
+            "KIẾP TRƯỚC"
+          ]
+        },
+        "scene_02": {
+          "narration": "Đó gọi là Déjà vu — không phải tiên tri, mà não vừa lưu nhầm thư mục!",
+          "subtitle_text": "ĐÓ LÀ DÉJÀ VU! | NÃO LƯU NHẦM | THƯ MỤC RỒI!",
+          "highlight_words": [
+            "DÉJÀ VU!",
+            "LƯU NHẦM"
+          ]
+        },
+        "scene_03": {
+          "narration": "Cơ chế Déjà vu gồm ba bước: nhìn cảnh mới, chập mạch không phẩy một giây, rồi lưu nhầm kho cũ.",
+          "subtitle_text": "CƠ CHẾ DÉJÀ VU | CHẬP MẠCH 0.1s | LƯU NHẦM KHO CŨ!",
+          "highlight_words": [
+            "DÉJÀ VU",
+            "0.1s"
+          ]
+        },
+        "scene_04": {
+          "narration": "Bình thường, cảnh mới phải đi vào ngăn Hiện tại trước khi chuyển sang kho Quá khứ.",
+          "subtitle_text": "VÀO NGĂN HIỆN TẠI | RỒI SANG QUÁ KHỨ!",
+          "highlight_words": [
+            "HIỆN TẠI",
+            "QUÁ KHỨ"
+          ]
+        },
+        "scene_05": {
+          "narration": "Nhưng lúc bạn mệt mỏi, mạch điện thái dương chập nhẹ một tích tắc vô cùng bất ngờ.",
+          "subtitle_text": "MẠCH ĐIỆN CHẬP NHẸ | MỘT TÍCH TẮC!",
+          "highlight_words": [
+            "CHẬP NHẸ"
+          ]
+        },
+        "scene_06": {
+          "narration": "Kết quả là não tự đánh lừa rằng file này nằm sẵn trong kho từ lâu rồi!",
+          "subtitle_text": "ÃO TƯỞNG CỰC MẠNH | TỪNG XẢY RA RỒI!",
+          "highlight_words": [
+            "XẢY RA RỒI!"
+          ]
+        },
+        "scene_07": {
+          "narration": "Tin vui: đây là dấu hiệu hệ thống kiểm lỗi trí nhớ đang chạy rất nhạy!",
+          "subtitle_text": "HỆ THỐNG KIỂM LỖI | CỰC KỲ NHẠY BÉN!",
+          "highlight_words": [
+            "KỲ NHẠY BÉN!"
+          ]
+        },
+        "scene_08": {
+          "narration": "Lần sau thấy quen quen cứ mỉm cười cho qua, bởi sự thật là...",
+          "subtitle_text": "THẤY QUEN QUEN | CỨ MỈM CƯỜI CHO QUA!",
+          "highlight_words": [
+            "MỈM CƯỜI CHO QUA!"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "Tại sao bỗng thấy cảnh trước mắt như đã xảy ra rồi?!",
+        "title_options": [
+          "Cảm giác quen thuộc đến kỳ lạ này thực ra là gì?",
+          "Não bạn đang chơi khăm khi gặp hiện tượng déjà vu",
+          "Sai lầm tai hại khi tưởng tượng déjà vu là tiên tri",
+          "Mẹo để phân biệt déjà vu và ký ức thực sự trong tích tắc",
+          "Giải mã hiện tượng déjà vu và lỗi lưu trữ của não bộ"
+        ],
+        "description": "Giải mã lý do khoa học khiến não bộ lưu nhầm thư mục khi bạn đối mặt với hiện tượng déjà vu.\n\nNão bạn đang lừa bạn mỗi ngày — và Người Que sẽ bóc trần tất cả chỉ trong 45 giây! 🧠💡\n\nChào mừng đến với Que Xưởng Phím: nơi biến những câu chuyện có thật khó tin, tâm lý đời thường và bí mật công nghệ thành video hoạt hình ngắn sắc bén, hài hước và dễ hiểu ngay lần xem đầu.\n\n📌 Mỗi ngày 1 sự thật khiến bạn phải \"À! Hóa ra là vậy\":\n• Chuyện thật & Cú lách luật: Những vụ án, kẽ hở lịch sử và mẹo thông minh nghe như phim nhưng có thật 100%.\n• Tâm lý đời thường: Giải mã vì sao não hay \"đứng hình\", trì hoãn và những phản xạ cực nhột quanh bạn.\n• Bí mật công nghệ & Đồ vật: Bóc tách cơ chế ẩn sau những thứ bạn chạm vào mỗi ngày mà chưa từng để ý.\n\n⏰ Video mới lên sóng mỗi ngày lúc 19:30!\n👉 Bấm Đăng ký (Subscribe) & bật chuông để không bỏ lỡ cú lật bất ngờ tiếp theo.\n\n📩 Liên hệ công việc / Hợp tác: nguyenanhtuan.forwork@gmail.com\n\n#Shorts #QueXuongPhim #NguoiQueGiaiMa #DejaVu #TamLyHoc #GiaiMa #KhoaHoc",
+        "tags": [
+          "giai ma deja vu",
+          "hien tuong deja vu",
+          "tam ly hoc nao bo",
+          "giai ma bi an",
+          "khoa hoc thu vi",
+          "nguoi que giai ma",
+          "su that ve tri nho"
+        ],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [
+          "scene_01.mp4",
+          "scene_04.mp4",
+          "scene_05.mp4",
+          "scene_07.mp4"
+        ],
+        "rendered_at": 1798300907.442,
+        "render_inputs": "43495f0ddcc36f88961a679a8f400bee907ea3746e13d451c24a986e68120fc1"
+      }
+    }
+  },
+  "content_analysis": {
+    "core_angle": "Explain deja vu through a humorous brain control room metaphor",
+    "twist_point": "It is a sign of healthy error-checking, not a glitch to fear",
+    "retention_plan": "Fast visual metaphor of memory conveyor belts and funny animation",
+    "cta_strategy": "Drop a question in the pinned comment about the weirdest deja vu moment"
+  },
+  "hook_candidates": [
+    {
+      "hook": "Hơn bảy mươi phần trăm con người từng tin mình sống kiếp trước khi gặp hiện tượng này!",
+      "score": 100,
+      "passed": true,
+      "issues": [],
+      "breakdown": {
+        "length": 100,
+        "no_cliche": 100,
+        "anchor": 100,
+        "conciseness": 100,
+        "front_load": 100
+      }
+    },
+    {
+      "hook": "Đang nói chuyện bỗng nổi da gà vì thấy cảnh này y hệt như từng xảy ra rồi?",
+      "score": 73,
+      "passed": true,
+      "issues": [
+        "Từ khóa gây tò mò nằm quá muộn (ngoài 8 từ đầu tiên)."
+      ],
+      "breakdown": {
+        "length": 100,
+        "no_cliche": 100,
+        "anchor": 72,
+        "conciseness": 100,
+        "front_load": 55
+      }
+    },
+    {
+      "hook": "Bộ nhớ của bạn vừa bị chập dây lưu nhầm thư mục hiện tại vào quá khứ!",
+      "score": 64,
+      "passed": true,
+      "issues": [
+        "Hook thiếu điểm neo cụ thể (con số, nghịch lý, câu hỏi hoặc tên riêng)."
+      ],
+      "breakdown": {
+        "length": 100,
+        "no_cliche": 100,
+        "anchor": 30,
+        "conciseness": 100,
+        "front_load": 100
+      }
+    }
+  ],
+  "review_status": "approved",
+  "generation_meta": {
+    "writer_model": "gemini-3.5-flash-lite",
+    "critic_model": "deterministic_fast",
+    "storyboard_model": "gemini-3.5-flash-lite",
+    "render_mode": "sprite_overlay",
+    "director_skill": "psych_explainer",
+    "hook_type": "interactive_challenge",
+    "recommend_flow_hook": true,
+    "hook_score": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    }
+  },
+  "first_comment_text": "Bạn đã từng trải qua cảm giác déjà vu này khi đang làm gì chưa?",
+  "approved_video_sha256": "29831c8b0b26b5af31361f9a42b7fea1ee3c3e53673faa0171ee2c7e3c5c424f",
+  "approved_qa_warning": true
+}

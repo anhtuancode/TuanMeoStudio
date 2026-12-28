@@ -1,0 +1,563 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "cues": {
+    "pop": {
+      "id": "pop",
+      "file": "sfx_cc0/pop.ogg",
+      "label_vi": "Bật pop vui nhộn",
+      "keywords": [
+        "pop",
+        "bubble",
+        "appear",
+        "plop",
+        "bật"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "rubberduck-water-40",
+      "source_asset_id": "rubberduck-water-40-bubble-01",
+      "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+      "sha256": "1d03d72347019be889280efc6de5ca5ea439d0b24b235e6db87e5bf7583ecb2b"
+    },
+    "whoosh_soft": {
+      "id": "whoosh_soft",
+      "file": "sfx_cc0/whoosh_soft.wav",
+      "label_vi": "Lướt gió nhẹ",
+      "keywords": [
+        "whoosh",
+        "swish",
+        "swoosh",
+        "pan",
+        "transition",
+        "lướt"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "artisticdude-swishes",
+      "source_asset_id": "artisticdude-swishes-swish-1",
+      "source_url": "https://opengameart.org/content/swishes-sound-pack",
+      "sha256": "9a15c881345c1ce1c39cc31f52f081c8c4dc81fa41111e0079400f39d3ba0e45"
+    },
+    "whoosh_fast": {
+      "id": "whoosh_fast",
+      "file": "sfx_cc0/whoosh_fast.wav",
+      "label_vi": "Lướt nhanh kịch tính",
+      "keywords": [
+        "whip",
+        "fast whoosh",
+        "zoom",
+        "swipe",
+        "snap"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "artisticdude-swishes",
+      "source_asset_id": "artisticdude-swishes-swish-10",
+      "source_url": "https://opengameart.org/content/swishes-sound-pack",
+      "sha256": "4f7381a76f280d3f36f962ac3f44f16f77eec44797f30715d063c81ea3859024"
+    },
+    "boing": {
+      "id": "boing",
+      "file": "sfx_cc0/boing.mp3",
+      "label_vi": "Nảy lò xo hài hước",
+      "keywords": [
+        "boing",
+        "bounce",
+        "spring",
+        "comic",
+        "funny",
+        "hài"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "ez-boings",
+      "source_asset_id": "ez-boings-bing-01-0",
+      "source_url": "https://opengameart.org/content/boings",
+      "sha256": "c09d39344940ff552c87f95b712313536be922c6d4c1ac8abb6ecf3ad049caff"
+    },
+    "shock_hit": {
+      "id": "shock_hit",
+      "file": "sfx_cc0/shock_hit.ogg",
+      "label_vi": "Giật mình / Bất ngờ",
+      "keywords": [
+        "shock",
+        "gasp",
+        "reveal",
+        "twist",
+        "surprise",
+        "giật mình",
+        "bất ngờ",
+        "sốc"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "rubberduck-general-100-2",
+      "source_asset_id": "rubberduck-general-100-2-sfx100v2-hit-01",
+      "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+      "sha256": "61b8b2a790e2c8dcf315886933aaefc89a8e4053d81c6869c264e40aa80f8233"
+    },
+    "boom_deep": {
+      "id": "boom_deep",
+      "file": "sfx_cc0/boom_deep.ogg",
+      "label_vi": "Trầm vang / Cao trào",
+      "keywords": [
+        "boom",
+        "gong",
+        "bass",
+        "dramatic",
+        "thud",
+        "vang",
+        "cao trào"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-impact",
+      "source_asset_id": "kenney-impact-impact-bell-heavy-000",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "sha256": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+    },
+    "ding_idea": {
+      "id": "ding_idea",
+      "file": "sfx_cc0/ding_idea.ogg",
+      "label_vi": "Chuông sáng ý tưởng",
+      "keywords": [
+        "ding",
+        "idea",
+        "bulb",
+        "chime",
+        "sparkle",
+        "ý tưởng",
+        "chuông"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-impact",
+      "source_asset_id": "kenney-impact-impact-bell-heavy-001",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "sha256": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4"
+    },
+    "ui_click": {
+      "id": "ui_click",
+      "file": "sfx_cc0/ui_click.ogg",
+      "label_vi": "Nhấn nút / Bíp công nghệ",
+      "keywords": [
+        "click",
+        "beep",
+        "data",
+        "process",
+        "button",
+        "type",
+        "computer",
+        "ai",
+        "bíp"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-interface",
+      "source_asset_id": "kenney-interface-click-001",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+    },
+    "ui_open": {
+      "id": "ui_open",
+      "file": "sfx_cc0/ui_open.ogg",
+      "label_vi": "Mở thẻ / Hiện thông báo",
+      "keywords": [
+        "open",
+        "popup",
+        "appear",
+        "show",
+        "maximize"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-interface",
+      "source_asset_id": "kenney-interface-open-001",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "sha256": "a27c6bb0df7da1e6af5dd5937593c98bc58b6e513f42fe6a3254cd6a6949c648"
+    },
+    "ui_close": {
+      "id": "ui_close",
+      "file": "sfx_cc0/ui_close.ogg",
+      "label_vi": "Đóng thẻ / Thu gọn",
+      "keywords": [
+        "close",
+        "hide",
+        "dismiss",
+        "minimize"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-interface",
+      "source_asset_id": "kenney-interface-close-001",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "sha256": "44af8249b933e0fd35ec957a638bb1a0b01f85b53fbe9674bf77bd3ca3168ef4"
+    },
+    "ui_glitch": {
+      "id": "ui_glitch",
+      "file": "sfx_cc0/ui_glitch.ogg",
+      "label_vi": "Nhiễu lỗi số / Glitch",
+      "keywords": [
+        "glitch",
+        "error",
+        "bug",
+        "static",
+        "hack",
+        "lỗi"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-interface",
+      "source_asset_id": "kenney-interface-glitch-001",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "sha256": "da78c642bbd95da2c364ed0e991ebbfc5a4c0d281165d932b5819e0dd31a39d2"
+    },
+    "phone_ping": {
+      "id": "phone_ping",
+      "file": "sfx_cc0/phone_ping.ogg",
+      "label_vi": "Thông báo điện thoại",
+      "keywords": [
+        "phone",
+        "notification",
+        "message",
+        "sms",
+        "điện thoại",
+        "tin nhắn"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-digital",
+      "source_asset_id": "kenney-digital-low-three-tone",
+      "source_url": "https://kenney.nl/assets/digital-audio",
+      "sha256": "b4b3bc7420e71bfbec49a6ea13b8c12d76a5751cbdf063d8a8ac017c0b1e1d87"
+    },
+    "alarm_alert": {
+      "id": "alarm_alert",
+      "file": "sfx_cc0/alarm_alert.wav",
+      "label_vi": "Còi cảnh báo",
+      "keywords": [
+        "alarm",
+        "siren",
+        "warning",
+        "alert",
+        "cảnh báo",
+        "báo động"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "antum-bicycle-horn",
+      "source_asset_id": "antum-bicycle-horn-bicycle-horn-1",
+      "source_url": "https://opengameart.org/content/bicycle-horn",
+      "sha256": "14f39499ae93be9cc88d7db8e22297108599c902b03a1417fb8ca93e47bbdb1f"
+    },
+    "paper_flip": {
+      "id": "paper_flip",
+      "file": "sfx_cc0/paper_flip.ogg",
+      "label_vi": "Lật giấy / Hồ sơ",
+      "keywords": [
+        "paper",
+        "page",
+        "book",
+        "document",
+        "flip",
+        "giấy",
+        "sách"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-rpg",
+      "source_asset_id": "kenney-rpg-book-flip1",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "sha256": "fa81ac2fedc8c641661b87e349630a36c9800e795e0c800e029214efdbe26a7d"
+    },
+    "pencil_tick": {
+      "id": "pencil_tick",
+      "file": "sfx_cc0/pencil_tick.ogg",
+      "label_vi": "Tiếng bút / Tích đồng hồ",
+      "keywords": [
+        "pencil",
+        "write",
+        "draw",
+        "sketch",
+        "clock",
+        "tick",
+        "viết",
+        "vẽ",
+        "đồng hồ"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-rpg",
+      "source_asset_id": "kenney-rpg-book-open",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "sha256": "953390534377222bee89ac8cd9e60a58fdc037c71a4d7c18c43cd647c7f34ba8"
+    },
+    "coin_money": {
+      "id": "coin_money",
+      "file": "sfx_cc0/coin_money.ogg",
+      "label_vi": "Tiền xu / Chi phí",
+      "keywords": [
+        "coin",
+        "money",
+        "cash",
+        "price",
+        "buy",
+        "dollar",
+        "tiền"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-rpg",
+      "source_asset_id": "kenney-rpg-handle-coins",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "sha256": "8a91f969e932df709df80ee124d86a51389eed9b67f22e5e716bc2bbf60d8dab"
+    },
+    "door_knock": {
+      "id": "door_knock",
+      "file": "sfx_cc0/door_knock.ogg",
+      "label_vi": "Gõ cửa / Tiếng gỗ",
+      "keywords": [
+        "door",
+        "knock",
+        "wood",
+        "lock",
+        "cửa"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-rpg",
+      "source_asset_id": "kenney-rpg-creak1",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "sha256": "8a346186fd297254248cab8e8117060a52a5cf2a84f603153a762108550ea95e"
+    },
+    "success_chime": {
+      "id": "success_chime",
+      "file": "sfx_cc0/success_chime.ogg",
+      "label_vi": "Hoàn thành / Thành công",
+      "keywords": [
+        "success",
+        "win",
+        "correct",
+        "check",
+        "done",
+        "ta-da",
+        "thành công"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-jingles",
+      "source_asset_id": "kenney-jingles-jingles-nes00",
+      "source_url": "https://kenney.nl/assets/music-jingles",
+      "sha256": "1010c9b566d6c090ff03a4aaaf7439e26eb4cc4f20373800d0b7e6a9057b795d"
+    },
+    "fail_buzz": {
+      "id": "fail_buzz",
+      "file": "sfx_cc0/fail_buzz.ogg",
+      "label_vi": "Sai / Thất bại",
+      "keywords": [
+        "fail",
+        "wrong",
+        "lose",
+        "buzz",
+        "no",
+        "thất bại",
+        "sai"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-interface",
+      "source_asset_id": "kenney-interface-error-001",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "sha256": "46e67425d16339772e8d328fb36a49426c9467418686e11beeb71ff84b0f6433"
+    },
+    "suspense_riser": {
+      "id": "suspense_riser",
+      "file": "sfx_cc0/suspense_riser.ogg",
+      "label_vi": "Nhạc dồn căng thẳng",
+      "keywords": [
+        "riser",
+        "tension",
+        "suspense",
+        "build",
+        "căng thẳng"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-jingles",
+      "source_asset_id": "kenney-jingles-jingles-nes01",
+      "source_url": "https://kenney.nl/assets/music-jingles",
+      "sha256": "dac403c193e8b6277375c25182ba75bb6868e0e453f0ac2de368d079016e0476"
+    },
+    "comic_cut": {
+      "id": "comic_cut",
+      "file": "sfx_cc0/comic_cut.wav",
+      "label_vi": "Ngắt hài / Horn",
+      "keywords": [
+        "cut",
+        "horn",
+        "honk",
+        "squeak",
+        "cartoon",
+        "ngắt"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "bart-squeak-toys",
+      "source_asset_id": "bart-squeak-toys-squeak-toy-squeak-toy-squeak1",
+      "source_url": "https://opengameart.org/content/squeak-toy-sounds",
+      "sha256": "a89853f355ce7c6c60ee9695f5e725250c6a74f4a177b549afa0a30ff98ff362"
+    },
+    "footstep": {
+      "id": "footstep",
+      "file": "sfx_cc0/footstep.ogg",
+      "label_vi": "Bước chân",
+      "keywords": [
+        "footstep",
+        "walk",
+        "step",
+        "run",
+        "bước chân"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-impact",
+      "source_asset_id": "kenney-impact-footstep-grass-000",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "sha256": "9d49497777405d78d7cf7f2888e28277f3a23192300cfd1d79d54876b20f479f"
+    },
+    "water_splash": {
+      "id": "water_splash",
+      "file": "sfx_cc0/water_splash.ogg",
+      "label_vi": "Nước / Bọt khí",
+      "keywords": [
+        "water",
+        "splash",
+        "drop",
+        "rain",
+        "nước"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "rubberduck-water-40",
+      "source_asset_id": "rubberduck-water-40-splash-01",
+      "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+      "sha256": "156f4df0fa1a552d1c4e451284a55000417ea871954dc4b5e0d4302a49e228a8"
+    },
+    "sparkle": {
+      "id": "sparkle",
+      "file": "sfx_cc0/sparkle.ogg",
+      "label_vi": "Lấp lánh phép màu",
+      "keywords": [
+        "sparkle",
+        "magic",
+        "glow",
+        "shine",
+        "lấp lánh"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "kenney-interface",
+      "source_asset_id": "kenney-interface-back-001",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "sha256": "07db973f79f6ae0f2edc34561e7592e24d0577455919fb602cb8ecc0da991dcf"
+    },
+    "sizzle_fry": {
+      "id": "sizzle_fry",
+      "file": "sfx_cc0/sizzle_fry.wav",
+      "label_vi": "Xèo xèo rán trứng",
+      "keywords": [
+        "sizzle",
+        "fry",
+        "egg",
+        "pan",
+        "hot",
+        "rán",
+        "xèo xèo"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "tuanmeostudio-synth",
+      "source_asset_id": "synth-sizzle-fry-v1",
+      "source_url": "",
+      "sha256": ""
+    },
+    "electric_zap": {
+      "id": "electric_zap",
+      "file": "sfx_cc0/electric_zap.wav",
+      "label_vi": "Tia lửa / Laser điện",
+      "keywords": [
+        "zap",
+        "electric",
+        "laser",
+        "spark",
+        "burn",
+        "tia nắng",
+        "điện"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "tuanmeostudio-synth",
+      "source_asset_id": "synth-electric-zap-v1",
+      "source_url": "",
+      "sha256": ""
+    },
+    "soft_pop": {
+      "id": "soft_pop",
+      "file": "sfx_cc0/soft_pop.wav",
+      "label_vi": "Bật pop mềm hiện đại",
+      "keywords": [
+        "soft_pop",
+        "soft pop",
+        "bubble soft",
+        "pop nhẹ",
+        "hiện đại"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "tuanmeostudio-synth",
+      "source_asset_id": "synth-soft-pop-v1",
+      "source_url": "",
+      "sha256": "190525a9b2aad86b8f4edc96d4d61b6b742f1e942401e7f7429ac9c442970fa9"
+    },
+    "ui_chime": {
+      "id": "ui_chime",
+      "file": "sfx_cc0/ui_chime.wav",
+      "label_vi": "Chuông UI nhẹ hiện đại",
+      "keywords": [
+        "ui_chime",
+        "ui chime",
+        "soft chime",
+        "ding nhẹ",
+        "chuông nhẹ"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "tuanmeostudio-synth",
+      "source_asset_id": "synth-ui-chime-v1",
+      "source_url": "",
+      "sha256": "7fbc0cebc805abd6ff817aed0dbd0fb1e89743587f1287f6da713a7b7073fd7b"
+    },
+    "gavel_hit": {
+      "id": "gavel_hit",
+      "file": "sfx_cc0/gavel_hit.wav",
+      "label_vi": "Búa tòa / Đập gỗ sạch",
+      "keywords": [
+        "gavel",
+        "gavel_hit",
+        "court",
+        "judge",
+        "verdict",
+        "wood_hit",
+        "búa tòa",
+        "phán quyết"
+      ],
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "source_id": "tuanmeostudio-synth",
+      "source_asset_id": "synth-gavel-hit-v1",
+      "source_url": "",
+      "sha256": "47ba7741a640707a9513ead3cf77bd4f773ddf4f1638d0bbb63ac228b7c2fe9b"
+    }
+  }
+}

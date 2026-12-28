@@ -1,0 +1,199 @@
+{
+  "render_mode": "sprite_overlay",
+  "total_scenes": 10,
+  "passed_count": 10,
+  "retried_scenes": [
+    "scene_03",
+    "scene_09"
+  ],
+  "scenes": {
+    "scene_01": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "history": [
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_02": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "history": [
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_03": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 2,
+      "history": [
+        {
+          "passed": false,
+          "score": 3,
+          "defects": [
+            "The car's rearview mirror and plastic parts are completely intact and glossy, failing the required damage state where they should be melted and distorted like candle wax as described in the narration."
+          ],
+          "fix_instruction_en": "Modify the car's rearview mirror and surrounding plastic body panels to appear melted, warped, and distorted like drooping candle wax due to intense heat.",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_04": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "history": [
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_05": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "history": [
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_06": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "history": [
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_07": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "history": [
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_08": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "history": [
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_09": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 2,
+      "history": [
+        {
+          "passed": false,
+          "score": 4,
+          "defects": [
+            "A frying pan is placed directly in the character placement floor zone in the foreground, obstructing the open floor space."
+          ],
+          "fix_instruction_en": "Remove or relocate the frying pan from the foreground floor to ensure a clear, unobstructed open floor space for character placement on the left/center foreground.",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_10": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "history": [
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    }
+  }
+}

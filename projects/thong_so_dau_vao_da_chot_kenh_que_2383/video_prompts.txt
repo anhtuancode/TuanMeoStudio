@@ -1,0 +1,19 @@
+=== scene_01 ===
+Image: scenes/scene_01.png
+Output: scenes/scene_01.mp4
+Prompt: Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Vertical 9:16 2D flat cartoon animation, the host stickman in orange hoodie clutches his head in shock as a wooden house pops up from a map, clear open empty floor space in the foreground at center, strictly no text, no letters, no numbers, no signs, no hex codes, no logos, no watermarks., smooth cinematic motion, consistent character proportions, no morphing, no text
+
+=== scene_04 ===
+Image: scenes/scene_04.png
+Output: scenes/scene_04.mp4
+Prompt: Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Vertical 9:16 2D flat cartoon, a red pin drops into the center of an empty forest dirt road, clear open empty floor space in the foreground at center, strictly no text, no letters, no numbers, no signs, no hex codes, no logos, no watermarks., smooth cinematic motion, consistent character proportions, no morphing, no text
+
+=== scene_05 ===
+Image: scenes/scene_05.png
+Output: scenes/scene_05.mp4
+Prompt: Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Vertical 9:16 2D flat cartoon, host stickman slamming maps on a table at the villain stickman, clear open empty floor space in the foreground at center, strictly no text, no letters, no numbers, no signs, no hex codes, no logos, no watermarks., smooth cinematic motion, consistent character proportions, no morphing, no text
+
+=== scene_06 ===
+Image: scenes/scene_06.png
+Output: scenes/scene_06.mp4
+Prompt: Generate a strictly vertical 9:16 portrait video (aspect ratio 9:16, DO NOT switch to 16:9 landscape). Animate directly from the uploaded image as the exact first frame, keeping all characters fully inside the vertical frame. Vertical 9:16 2D flat cartoon, host stickman looking shocked at a new general store, shop owner stickman waving happily, clear open empty floor space in the foreground at center, strictly no text, no letters, no numbers, no signs, no hex codes, no logos, no watermarks., smooth cinematic motion, consistent character proportions, no morphing, no text

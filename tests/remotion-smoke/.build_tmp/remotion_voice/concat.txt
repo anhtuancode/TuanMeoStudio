@@ -1,0 +1,2 @@
+file 'D:/Video/tests/remotion-smoke/.build_tmp/remotion_voice/voice_00.mp3'
+file 'D:/Video/tests/remotion-smoke/.build_tmp/remotion_voice/voice_01.mp3'

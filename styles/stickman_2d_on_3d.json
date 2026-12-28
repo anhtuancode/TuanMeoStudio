@@ -1,0 +1,73 @@
+{
+  "name": "stickman_2d_on_3d",
+  "is_preset": true,
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "display_name_vi": "Người Que Giải Mã (2D Cartoon)",
+  "description_vi": "Nền 2D hoạt hình phẳng sạch đẹp + nhân vật Người Que Giải Mã đồng bộ bối cảnh",
+  "brand_mascot": {
+    "id": "nguoi_que_giai_ma",
+    "name": "Người Que Giải Mã",
+    "role": "Nhân vật chính / linh vật kênh — người dẫn chuyện tò mò, hài hước",
+    "appearance": "2D stick figure with a big round pure-white head, thick black outline, cheerful expressive face",
+    "hair": "bald round head, no hair",
+    "outfit": "bright orange hoodie with hood and drawstrings",
+    "accessories": "large round black-rimmed glasses",
+    "proportions": "big round head, thin black stick limbs",
+    "outfit_type": "hoodie",
+    "outfit_color": "#F97316",
+    "headgear": "glasses"
+  },
+  "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+  "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+  "visual_style": {
+    "composite_mode": "stickman_2d_over_3d_bg",
+    "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+    "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+    "palette": [
+      "#F97316",
+      "#0EA5E9",
+      "#14B8A6",
+      "#FFFFFF",
+      "#0F172A"
+    ],
+    "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+    "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+    "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+  },
+  "pacing": {
+    "scene_count": 10,
+    "average_scene_seconds": 3.6,
+    "motions": [
+      "zoom_in",
+      "zoom_out",
+      "pan_left",
+      "pan_right",
+      "shake"
+    ]
+  },
+  "storytelling": {
+    "hook": "Surprising visual paradox, quirky science/AI question, or funny dilemma within 2 seconds",
+    "structure": "hook -> setup -> rising_tension -> twist -> loop_ending",
+    "twist": "Clever visual explanation or memorable twist with expressive 2D reaction",
+    "tone": "witty_curious_explainer_fast"
+  },
+  "audio_subtitle": {
+    "voiceRate": "+12%",
+    "voice": "vieneu:Thiện Minh",
+    "subtitle_style": "bold_centered_highlight",
+    "highlight_groups": [
+      "numbers",
+      "science",
+      "twist",
+      "emotion"
+    ]
+  },
+  "camera_rules": [
+    "wide_world (eye-level human-scale environment)",
+    "medium_scene (eye-level room or indoor human-scale space)",
+    "close_reaction (soft bokeh matching scene background)",
+    "macro_object_only (3D object/mechanism close-up with zero characters)"
+  ],
+  "visual_explainer_rules": "Embed knowledge visually inside human-scale 3D props (wall screens, clean displays, glowing data icons, physical clocks, calendars, gauges). Use macro_object_only with stickman_overlay=[] whenever inspecting a phone/chip/mechanism up close. Never render long Vietnamese sentences inside images.",
+  "video_prompt_rules": "Keep the stick-figure character strictly 2D paper-cutout animated (snappy bounce, expressive lean, subtle frame-pop) while the 3D camera glides smoothly (push-in or tracking pan) and 3D environment props, glow, and smoke animate realistically."
+}

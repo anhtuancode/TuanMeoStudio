@@ -1,0 +1,611 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "render_mode": "sprite_overlay",
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "meta": {
+    "title": "Nước Đi Thứ 37 Khiến Vô Địch Thế Giới Phải Rời Bàn Cờ!",
+    "language": "vi",
+    "voice": "vieneu:Thiện Minh",
+    "voiceRate": "+12%",
+    "targetDurationSec": 36,
+    "motion_mode": "hybrid"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    },
+    "budget": {
+      "max_project_cost": 0.0
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/dark_suspense.mp3",
+    "bgm_twist": "bgm/dark_suspense.mp3",
+    "bgm_volume_db": -18
+  },
+  "generation_meta": {
+    "writer_model": "locked_script",
+    "critic_model": "qa_checklist_v2",
+    "storyboard_model": "vector_cyber_v2",
+    "render_mode": "sprite_overlay"
+  },
+  "story_blueprint": {
+    "archetype": "true_story_twist",
+    "hook_paradox": "Chỉ 1 nước cờ khiến nhà vô địch thế giới phải đứng dậy rời phòng",
+    "core_visual_metaphor": "Quân cờ thứ 37 phát sáng bắn mạng lưới chiến thuật vàng nối kín cả bàn cờ",
+    "twist_payoff": "Xác suất 1/10.000 hóa ra là chiếc bẫy hoàn hảo giúp AI thắng tuyệt đối",
+    "loop_bridge_check": "bắt đầu từ... -> Chỉ một nước cờ duy nhất, con AI này..."
+  },
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Narrator",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none",
+      "locked": true
+    },
+    "lee_sedol": {
+      "id": "lee_sedol",
+      "name": "Lee Sedol",
+      "role": "Champion",
+      "outfit_type": "suit",
+      "outfit_color": "#1E293B",
+      "headgear": "short_hair",
+      "facial_hair": "none",
+      "locked": true
+    }
+  },
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none"
+    },
+    {
+      "id": "lee_sedol",
+      "outfit_type": "suit",
+      "outfit_color": "#1E293B",
+      "headgear": "short_hair",
+      "facial_hair": "none"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "beat": "hook",
+      "phase": "hook_horror",
+      "narration": "Chỉ một nước cờ duy nhất, con AI này khiến nhà vô địch thế giới phải đứng dậy rời phòng!",
+      "subtitle_text": "CHỈ 1 NƯỚC CỜ | VÔ ĐỊCH THẾ GIỚI | PHẢI RỜI PHÒNG!",
+      "highlight_words": {
+        "1 NƯỚC CỜ": "#FFD700",
+        "RỜI PHÒNG": "#FF3B30"
+      },
+      "subtitle_y_ratio": 0.2,
+      "shot_type": "medium_scene",
+      "scene_mood_light": "cool_tech_clean",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "pause_after_ms": 0,
+      "bgm_mode": "build_tension",
+      "sfx": "go_stone_slam",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "deep_sub_boom",
+          "anchor_word": "phải"
+        }
+      ],
+      "reaction_icon": "exclamation",
+      "counter_badge": null,
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.84
+        }
+      ],
+      "transition": "cut",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "visual_action": "Chỉ một nước cờ duy nhất, con AI này khiến nhà vô địch thế giới phải đứng dậy rời phòng!",
+      "media": "scene_01.mp4",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_02",
+      "beat": "setup",
+      "phase": "tension",
+      "narration": "Năm hai nghìn mười sáu, cả thế giới nín thở trước trận đấu giữa Lee Sedol và AlphaGo.",
+      "subtitle_text": "NĂM 2016 | LEE SEDOL | ĐẤU ALPHAGO",
+      "highlight_words": {
+        "2016": "#FFD700",
+        "ALPHAGO": "#FF3B30"
+      },
+      "subtitle_y_ratio": 0.23,
+      "shot_type": "medium_scene",
+      "scene_mood_light": "warm_indoor",
+      "ground_level_ratio": 0.8,
+      "motion": "slow_zoom_in",
+      "pause_after_ms": 0,
+      "bgm_mode": "build_tension",
+      "sfx": "boom_deep",
+      "sfx_cues": [],
+      "reaction_icon": "none",
+      "counter_badge": null,
+      "cast_ids": [
+        "lee_sedol"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "lee_sedol",
+          "expression": "suspicious",
+          "pose": "standing",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "transition": "cut",
+      "character_ids": [
+        "lee_sedol"
+      ],
+      "visual_action": "Năm hai nghìn mười sáu, cả thế giới nín thở trước trận đấu giữa Lee Sedol và AlphaGo.",
+      "media": "scene_02.mp4",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_03",
+      "beat": "setup",
+      "phase": "tension",
+      "narration": "Suốt ba nghìn năm lịch sử, cờ vây luôn là pháo đài cuối cùng máy móc chưa thể phá vỡ.",
+      "subtitle_text": "SUỐT 3.000 NĂM | PHÁO ĐÀI CUỐI CÙNG | CỦA LOÀI NGƯỜI",
+      "highlight_words": {
+        "3.000 NĂM": "#FFD700",
+        "PHÁO ĐÀI": "#FFD700"
+      },
+      "subtitle_y_ratio": 0.74,
+      "shot_type": "macro_object_only",
+      "scene_mood_light": "warm_indoor",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "pause_after_ms": 0,
+      "bgm_mode": "build_tension",
+      "sfx": "whoosh_soft",
+      "sfx_cues": [],
+      "reaction_icon": "none",
+      "counter_badge": null,
+      "cast_ids": [],
+      "stickman_overlay": [],
+      "transition": "cut",
+      "character_ids": [],
+      "visual_action": "Suốt ba nghìn năm lịch sử, cờ vây luôn là pháo đài cuối cùng máy móc chưa thể phá vỡ.",
+      "media": "scene_03.mp4",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_04",
+      "beat": "rising_tension",
+      "phase": "tension",
+      "narration": "Đến ván thứ hai, nước đi thứ ba bảy bất ngờ đặt xuống vị trí cực kỳ kỳ quặc.",
+      "subtitle_text": "VÁN THỨ 2 | NƯỚC ĐI THỨ 37 | CỰC KỲ KỲ QUẶC!",
+      "highlight_words": {
+        "NƯỚC ĐI THỨ 37": "#FFD700",
+        "KỲ QUẶC": "#FF3B30"
+      },
+      "subtitle_y_ratio": 0.74,
+      "shot_type": "macro_object_only",
+      "scene_mood_light": "cool_tech_clean",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "pause_after_ms": 200,
+      "bgm_mode": "build_tension",
+      "sfx": "go_stone_slam",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "ui_glitch",
+          "anchor_word": "kỳ"
+        }
+      ],
+      "reaction_icon": "none",
+      "counter_badge": null,
+      "cast_ids": [],
+      "stickman_overlay": [],
+      "transition": "cut",
+      "character_ids": [],
+      "visual_action": "Đến ván thứ hai, nước đi thứ ba bảy bất ngờ đặt xuống vị trí cực kỳ kỳ quặc.",
+      "media": "scene_04.mp4",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_05",
+      "beat": "rising_tension",
+      "phase": "tension",
+      "narration": "Cả phòng bình luận chết lặng, tưởng máy bị lỗi vì chẳng cao thủ nào dám đánh vậy.",
+      "subtitle_text": "BÌNH LUẬN CHẾT LẶNG | TƯỞNG MÁY BỊ LỖI!",
+      "highlight_words": {
+        "CHẾT LẶNG": "#FF3B30",
+        "MÁY BỊ LỖI": "#FF3B30"
+      },
+      "subtitle_y_ratio": 0.77,
+      "shot_type": "macro_object_only",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "shake",
+      "pause_after_ms": 200,
+      "bgm_mode": "build_tension",
+      "sfx": "record_scratch_buzz",
+      "sfx_cues": [],
+      "reaction_icon": "none",
+      "counter_badge": null,
+      "cast_ids": [],
+      "stickman_overlay": [],
+      "transition": "cut",
+      "character_ids": [],
+      "visual_action": "Cả phòng bình luận chết lặng, tưởng máy bị lỗi vì chẳng cao thủ nào dám đánh vậy.",
+      "media": "scene_05.mp4",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_06",
+      "beat": "rising_tension",
+      "phase": "tension",
+      "narration": "Lee Sedol nhìn chằm chằm suốt mười lăm phút, rồi lặng lẽ đứng dậy rời bàn cờ.",
+      "subtitle_text": "NHÌN SUỐT 15 PHÚT | RỒI LẶNG LẼ | RỜI BÀN CỜ",
+      "highlight_words": {
+        "15 PHÚT": "#FFD700",
+        "RỜI BÀN CỜ": "#FF3B30"
+      },
+      "subtitle_y_ratio": 0.22,
+      "shot_type": "medium_scene",
+      "scene_mood_light": "warm_indoor",
+      "ground_level_ratio": 0.8,
+      "motion": "pan_left",
+      "pause_after_ms": 100,
+      "bgm_mode": "build_tension",
+      "sfx": "fast_clock_tick",
+      "sfx_cues": [],
+      "reaction_icon": "question",
+      "counter_badge": null,
+      "cast_ids": [
+        "lee_sedol"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "lee_sedol",
+          "expression": "sweating",
+          "pose": "pointing_side",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.85
+        }
+      ],
+      "transition": "cut",
+      "character_ids": [
+        "lee_sedol"
+      ],
+      "visual_action": "Lee Sedol nhìn chằm chằm suốt mười lăm phút, rồi lặng lẽ đứng dậy rời bàn cờ.",
+      "media": "scene_06.mp4",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_07",
+      "beat": "twist",
+      "phase": "twist",
+      "narration": "Phải đến cuối ván đấu, tất cả mới rùng mình khi nhận ra sự thật...",
+      "subtitle_text": "ĐẾN CUỐI VÁN ĐẤU | TẤT CẢ RÙNG MÌNH...",
+      "highlight_words": {
+        "RÙNG MÌNH": "#FF3B30"
+      },
+      "subtitle_y_ratio": 0.23,
+      "shot_type": "close_reaction",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "flash_in": false,
+      "pause_after_ms": 380,
+      "bgm_mode": "comedy_silence",
+      "sfx": "tension_riser_long",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "shock_hit",
+          "anchor_word": "rùng"
+        }
+      ],
+      "reaction_icon": "exclamation",
+      "counter_badge": null,
+      "cast_ids": [
+        "lee_sedol"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "lee_sedol",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.82
+        }
+      ],
+      "transition": "cut",
+      "character_ids": [
+        "lee_sedol"
+      ],
+      "visual_action": "Phải đến cuối ván đấu, tất cả mới rùng mình khi nhận ra sự thật...",
+      "media": "scene_07.mp4",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_08",
+      "beat": "twist",
+      "phase": "twist",
+      "narration": "Nước cờ xác suất một trên mười nghìn đó chính là chiếc bẫy giúp AI thắng tuyệt đối!",
+      "subtitle_text": "XÁC SUẤT 1/10.000 | CHIẾC BẪY HOÀN HẢO | THẮNG TUYỆT ĐỐI!",
+      "highlight_words": {
+        "1/10.000": "#FFD700",
+        "CHIẾC BẪY": "#FF3B30",
+        "THẮNG TUYỆT ĐỐI": "#FFD700"
+      },
+      "subtitle_y_ratio": 0.74,
+      "shot_type": "macro_object_only",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "static",
+      "pause_after_ms": 240,
+      "bgm_mode": "normal",
+      "sfx": "deep_sub_boom",
+      "sfx_cues": [],
+      "reaction_icon": "none",
+      "counter_badge": null,
+      "cast_ids": [],
+      "stickman_overlay": [],
+      "transition": "cut",
+      "character_ids": [],
+      "visual_action": "Nước cờ xác suất một trên mười nghìn đó chính là chiếc bẫy giúp AI thắng tuyệt đối!",
+      "media": "scene_08.mp4",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_09",
+      "beat": "twist",
+      "phase": "twist",
+      "narration": "Nó không còn bắt chước con người nữa, mà đã tự sáng tạo vượt xa trí tưởng tượng.",
+      "subtitle_text": "KHÔNG CÒN BẮT CHƯỚC | TỰ SÁNG TẠO | VƯỢT TRÍ TƯỞNG TƯỢNG!",
+      "highlight_words": {
+        "TỰ SÁNG TẠO": "#FFD700",
+        "TRÍ TƯỞNG TƯỢNG": "#FFD700"
+      },
+      "subtitle_y_ratio": 0.24,
+      "shot_type": "close_reaction",
+      "scene_mood_light": "cool_tech_clean",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "pause_after_ms": 200,
+      "bgm_mode": "normal",
+      "sfx": "electric_zap",
+      "sfx_cues": [],
+      "reaction_icon": "bulb",
+      "counter_badge": null,
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "suspicious",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.82
+        }
+      ],
+      "transition": "cut",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "visual_action": "Nó không còn bắt chước con người nữa, mà đã tự sáng tạo vượt xa trí tưởng tượng.",
+      "media": "scene_09.mp4",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": ""
+      }
+    },
+    {
+      "id": "scene_10",
+      "beat": "loop_ending",
+      "phase": "twist",
+      "narration": "Liệu AI có thay thế sáng tạo của ta không, khi tất cả bắt đầu từ...",
+      "subtitle_text": "AI CÓ THAY THẾ TA? | TẤT CẢ BẮT ĐẦU TỪ...",
+      "highlight_words": {
+        "THAY THẾ TA": "#FF3B30"
+      },
+      "subtitle_y_ratio": 0.24,
+      "shot_type": "close_reaction",
+      "scene_mood_light": "dramatic_dusk",
+      "ground_level_ratio": 0.8,
+      "motion": "zoom_in",
+      "pause_after_ms": 0,
+      "bgm_mode": "normal",
+      "sfx": "go_stone_soft",
+      "sfx_cues": [],
+      "reaction_icon": "none",
+      "counter_badge": null,
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "wink",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.82
+        }
+      ],
+      "transition": "cut",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "visual_action": "Liệu AI có thay thế sáng tạo của ta không, khi tất cả bắt đầu từ...",
+      "media": "scene_10.mp4",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": ""
+      }
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Thiện Minh",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Chỉ một nước cờ duy nhất, con AI này khiến nhà vô địch thế giới phải đứng dậy rời phòng!",
+          "subtitle_text": "CHỈ 1 NƯỚC CỜ | VÔ ĐỊCH THẾ GIỚI | PHẢI RỜI PHÒNG!",
+          "highlight_words": {
+            "1 NƯỚC CỜ": "#FFD700",
+            "RỜI PHÒNG": "#FF3B30"
+          }
+        },
+        "scene_02": {
+          "narration": "Năm hai nghìn mười sáu, cả thế giới nín thở trước trận đấu giữa Lee Sedol và AlphaGo.",
+          "subtitle_text": "NĂM 2016 | LEE SEDOL | ĐẤU ALPHAGO",
+          "highlight_words": {
+            "2016": "#FFD700",
+            "ALPHAGO": "#FF3B30"
+          }
+        },
+        "scene_03": {
+          "narration": "Suốt ba nghìn năm lịch sử, cờ vây luôn là pháo đài cuối cùng máy móc chưa thể phá vỡ.",
+          "subtitle_text": "SUỐT 3.000 NĂM | PHÁO ĐÀI CUỐI CÙNG | CỦA LOÀI NGƯỜI",
+          "highlight_words": {
+            "3.000 NĂM": "#FFD700",
+            "PHÁO ĐÀI": "#FFD700"
+          }
+        },
+        "scene_04": {
+          "narration": "Đến ván thứ hai, nước đi thứ ba bảy bất ngờ đặt xuống vị trí cực kỳ kỳ quặc.",
+          "subtitle_text": "VÁN THỨ 2 | NƯỚC ĐI THỨ 37 | CỰC KỲ KỲ QUẶC!",
+          "highlight_words": {
+            "NƯỚC ĐI THỨ 37": "#FFD700",
+            "KỲ QUẶC": "#FF3B30"
+          }
+        },
+        "scene_05": {
+          "narration": "Cả phòng bình luận chết lặng, tưởng máy bị lỗi vì chẳng cao thủ nào dám đánh vậy.",
+          "subtitle_text": "BÌNH LUẬN CHẾT LẶNG | TƯỞNG MÁY BỊ LỖI!",
+          "highlight_words": {
+            "CHẾT LẶNG": "#FF3B30",
+            "MÁY BỊ LỖI": "#FF3B30"
+          }
+        },
+        "scene_06": {
+          "narration": "Lee Sedol nhìn chằm chằm suốt mười lăm phút, rồi lặng lẽ đứng dậy rời bàn cờ.",
+          "subtitle_text": "NHÌN SUỐT 15 PHÚT | RỒI LẶNG LẼ | RỜI BÀN CỜ",
+          "highlight_words": {
+            "15 PHÚT": "#FFD700",
+            "RỜI BÀN CỜ": "#FF3B30"
+          }
+        },
+        "scene_07": {
+          "narration": "Phải đến cuối ván đấu, tất cả mới rùng mình khi nhận ra sự thật...",
+          "subtitle_text": "ĐẾN CUỐI VÁN ĐẤU | TẤT CẢ RÙNG MÌNH...",
+          "highlight_words": {
+            "RÙNG MÌNH": "#FF3B30"
+          }
+        },
+        "scene_08": {
+          "narration": "Nước cờ xác suất một trên mười nghìn đó chính là chiếc bẫy giúp AI thắng tuyệt đối!",
+          "subtitle_text": "XÁC SUẤT 1/10.000 | CHIẾC BẪY HOÀN HẢO | THẮNG TUYỆT ĐỐI!",
+          "highlight_words": {
+            "1/10.000": "#FFD700",
+            "CHIẾC BẪY": "#FF3B30",
+            "THẮNG TUYỆT ĐỐI": "#FFD700"
+          }
+        },
+        "scene_09": {
+          "narration": "Nó không còn bắt chước con người nữa, mà đã tự sáng tạo vượt xa trí tưởng tượng.",
+          "subtitle_text": "KHÔNG CÒN BẮT CHƯỚC | TỰ SÁNG TẠO | VƯỢT TRÍ TƯỞNG TƯỢNG!",
+          "highlight_words": {
+            "TỰ SÁNG TẠO": "#FFD700",
+            "TRÍ TƯỞNG TƯỢNG": "#FFD700"
+          }
+        },
+        "scene_10": {
+          "narration": "Liệu AI có thay thế sáng tạo của ta không, khi tất cả bắt đầu từ...",
+          "subtitle_text": "AI CÓ THAY THẾ TA? | TẤT CẢ BẮT ĐẦU TỪ...",
+          "highlight_words": {
+            "THAY THẾ TA": "#FF3B30"
+          }
+        }
+      },
+      "metadata": {
+        "title": "Nước Đi Thứ 37 Khiến Vô Địch Thế Giới Sốc Rời Bàn Cờ! #Shorts",
+        "title_options": [
+          "Nước đi khiến nhà vô địch thế giới sốc nặng phải bỏ ra ngoài?!",
+          "AI đánh bại loài người bằng nước cờ xác suất 1/10.000!",
+          "Khoảnh khắc con người nhận ra AI không còn suy nghĩ giống ta!"
+        ],
+        "description": "Nhìn lại khoảnh khắc lịch sử năm 2016: \"Nước đi thứ 37\" kinh điển của AlphaGo đã phá vỡ 3.000 năm tư duy cờ vây của loài người và đánh dấu kỷ nguyên mới của trí tuệ nhân tạo.\n\n#Shorts #NguoiQueGiaiMa #AI #AlphaGo #LichSu #CongNghe #GiaiMa",
+        "tags": [
+          "người que giải mã",
+          "alphago",
+          "nước đi thứ 37",
+          "lee sedol",
+          "cờ vây",
+          "ai",
+          "shorts"
+        ],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      }
+    }
+  }
+}

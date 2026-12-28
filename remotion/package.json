@@ -1,0 +1,27 @@
+{
+  "name": "roblox-video-engine",
+  "version": "1.0.0",
+  "description": "Remotion + Three.js engine for Roblox-style 9:16 storytelling shorts",
+  "scripts": {
+    "prepare-project": "python scripts/prepare_project.py ../tests/fixtures/project.json",
+    "studio": "npx remotion studio src/index.ts",
+    "render": "npx remotion render src/index.ts RobloxShort ../output.mp4",
+    "build-video": "python ../main.py ../tests/fixtures/project.json --engine remotion"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.1.2",
+    "@remotion/cli": "^4.0.286",
+    "@remotion/media": "^4.0.286",
+    "@remotion/three": "^4.0.286",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "^4.0.286",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.175.0",
+    "typescript": "^5.8.2"
+  }
+}

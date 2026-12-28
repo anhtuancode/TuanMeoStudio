@@ -1,0 +1,38 @@
+﻿[Script Info]
+Title: TuanMeoStudio Subtitles
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Be Vietnam Pro,82,&H00FFFFFF,&H000000FF,&H00000000,&H99000000,-1,0,0,0,100,100,0,0,1,6,3,2,97,97,360,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.03,Default,,0,0,0,,{\an5\pos(540,499)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}VẼ BỊA {\c&H00FFF000&\fscx122\fscy122}NGÔI{\c&H00FFFFFF&\fscx100\fscy100}\N{\c&H00FFF000&\fscx122\fscy122}LÀNG{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}GIẢ{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.03,0:00:01.74,Default,,0,0,0,,{\an5\pos(540,499)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}ĐỂ BẪY KẺ TRỘM
+Dialogue: 0,0:00:01.74,0:00:02.97,Default,,0,0,0,,{\an5\pos(540,499)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}AI NGỜ NÓ\N{\c&H00FFF000&\fscx122\fscy122}THÀNH{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}THẬT!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.20,0:00:04.38,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}CHƯA CÓ VỆ TINH
+Dialogue: 0,0:00:04.38,0:00:05.07,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}VẼ{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}CẢ{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}NĂM{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:05.07,0:00:06.50,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}ĐỐI THỦ\N{\c&H00FFF000&\fscx122\fscy122}CHÉP{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}TRỘM{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:06.53,0:00:07.90,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}GÀI{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}BẪY{\c&H00FFFFFF&\fscx100\fscy100}\N{\c&H00FFF000&\fscx122\fscy122}BẢN{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}QUYỀN{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:07.90,0:00:08.69,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}GHÉP 2 TÊN
+Dialogue: 0,0:00:08.69,0:00:09.81,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}LÀNG{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}ẢO{\c&H00FFFFFF&\fscx100\fscy100}\N{\c&H00FFF000&\fscx122\fscy122}AGLOE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:09.90,0:00:11.05,Default,,0,0,0,,{\an5\pos(540,1440)\fs63\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}CHẤM LÊN {\c&H00FFF000&\fscx122\fscy122}ĐẤT{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}TRỐNG{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:11.05,0:00:11.89,Default,,0,0,0,,{\an5\pos(540,1440)\fs63\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}TOÀN RỪNG CÂY
+Dialogue: 0,0:00:11.89,0:00:12.79,Default,,0,0,0,,{\an5\pos(540,1440)\fs63\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}CHỜ{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}CÁ{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}CẮN{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}CÂU{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:12.90,0:00:13.89,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}CHÉP{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}Y{\c&H00FFFFFF&\fscx100\fscy100}\N{\c&H00FFF000&\fscx122\fscy122}HỆT{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}AGLOE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:13.89,0:00:14.65,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}BẮT QUẢ TANG
+Dialogue: 0,0:00:14.65,0:00:15.77,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}LÔI{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}RA{\c&H00FFFFFF&\fscx100\fscy100}\N{\c&H00FFF000&\fscx122\fscy122}TÒA{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}NGAY!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:15.97,0:00:16.97,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}CÚ{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}LẬT{\c&H00FFFFFF&\fscx100\fscy100}\N{\c&H00FFF000&\fscx122\fscy122}GÂY{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}SỐC:{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:16.97,0:00:17.80,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}MỌC LÊN THẬT
+Dialogue: 0,0:00:17.80,0:00:18.94,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}TẠP{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}HÓA{\c&H00FFFFFF&\fscx100\fscy100}\N{\c&H00FFF000&\fscx122\fscy122}AGLOE!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:19.27,0:00:20.41,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}CHỦ QUÁN\N{\c&H00FFF000&\fscx122\fscy122}XEM{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}BẢN{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}ĐỒ{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:20.41,0:00:21.10,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}THẤY TÊN LẠ
+Dialogue: 0,0:00:21.10,0:00:22.38,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}ĐẶT{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}TÊN{\c&H00FFFFFF&\fscx100\fscy100}\N{\c&H00FFF000&\fscx122\fscy122}TIỆM{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}LUÔN!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:22.50,0:00:23.60,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}{\c&H00FFF000&\fscx122\fscy122}LÀNG{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}GIẢ{\c&H00FFFFFF&\fscx100\fscy100}\N{\c&H00FFF000&\fscx122\fscy122}THÀNH{\c&H00FFFFFF&\fscx100\fscy100} {\c&H00FFF000&\fscx122\fscy122}THẬT{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:23.60,0:00:24.07,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}KẺ ĂN CẮP
+Dialogue: 0,0:00:24.07,0:00:25.30,Default,,0,0,0,,{\an5\pos(540,442)\fscx85\fscy85\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)}THOÁT ÁN\NNGOẠN MỤC!

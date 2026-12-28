@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Tuấn Mèo Studio — Săn Threads</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0F1117;
+      --card: #181B24;
+      --input: #11141C;
+      --border: #262B38;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --accent: #FF6B35;
+      --accent-hover: #FF7E4F;
+      --ok: #10B981;
+      --err: #F43F5E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 360px;
+      padding: 14px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(255, 107, 53, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    select, input, textarea {
+      width: 100%;
+      background: var(--input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.4;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(255, 107, 53, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sec {
+      width: 100%;
+      margin-top: 7px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #1E222E;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+    .msg {
+      margin-top: 9px;
+      font-size: 12px;
+      line-height: 1.4;
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: none;
+    }
+    .msg.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+    }
+    .msg.err {
+      display: block;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #FDA4AF;
+    }
+    details {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    summary { cursor: pointer; user-select: none; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="brand">
+      <div class="dot">TM</div>
+      <span>Săn Bình Luận Threads</span>
+    </div>
+    <span id="captureBadge" class="badge">Đang quét...</span>
+  </div>
+
+  <div class="box">
+    <label for="topicSelect">Chủ đề phân loại</label>
+    <select id="topicSelect">
+      <option value="">✨ Tự nhận diện theo nội dung</option>
+      <option value="hai_huoc">😂 Hài hước / Quê độ</option>
+      <option value="cong_so">💼 Công sở / Đi làm</option>
+      <option value="tinh_cam">❤️ Tình cảm / Gia đình</option>
+      <option value="hoc_duong">🎓 Học đường / Sinh viên</option>
+      <option value="doi_song">💸 Tài chính / Đời sống</option>
+      <option value="khac">📌 Chủ đề khác</option>
+    </select>
+
+    <div style="margin-top: 9px;">
+      <label for="rootPreview">Bài gốc / Nội dung thu thập (có thể sửa nhanh)</label>
+      <textarea id="rootPreview" placeholder="Mở một bài viết trên threads.net hoặc dán nhanh chuỗi bình luận vào đây..."></textarea>
+    </div>
+
+    <div class="stats">
+      <span id="replyCountTxt">0 bình luận đi kèm</span>
+      <button id="rescanBtn" type="button" style="background:none;border:none;color:#FF6B35;cursor:pointer;padding:0;font-weight:600;">↻ Quét lại trang</button>
+    </div>
+  </div>
+
+  <button id="sendBtn" class="btn-primary" type="button">Gửi vào Kho Chủ Đề Studio →</button>
+  <button id="openStudioBtn" class="btn-sec" type="button">Mở Bàn Dựng Threads trong Studio</button>
+
+  <div id="statusMsg" class="msg"></div>
+
+  <details>
+    <summary>Kết nối máy chủ Studio</summary>
+    <div style="margin-top:6px;">
+      <input id="studioUrl" type="text" value="http://127.0.0.1:8000" />
+    </div>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>

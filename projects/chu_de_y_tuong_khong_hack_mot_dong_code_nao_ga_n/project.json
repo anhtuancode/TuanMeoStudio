@@ -1,0 +1,1028 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "meta": {
+    "title": "Không Hack Code, Lừa Google & Facebook 121 Triệu Đô!",
+    "language": "vi",
+    "voice": "vieneu:Thiện Minh",
+    "voiceRate": "+12%",
+    "targetDurationSec": 45,
+    "motion_mode": "hybrid",
+    "media_cleaned_at": "2026-12-24T01:20:00.281354+00:00",
+    "media_tier": "backgrounds_only",
+    "youtube_video_id": "x2_4O8w81kw"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    },
+    "budget": {
+      "max_project_cost": 0.0
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/dark_suspense.mp3",
+    "bgm_twist": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -19
+  },
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Nhân vật chính / linh vật kênh — người dẫn chuyện tò mò, hài hước",
+      "appearance": "2D stick figure with a big round pure-white head, thick black outline, cheerful expressive face",
+      "hair": "bald round head, no hair",
+      "outfit": "bright orange hoodie with hood and drawstrings",
+      "accessories": "large round black-rimmed glasses",
+      "proportions": "big round head, thin black stick limbs",
+      "locked": true,
+      "seed": 1285935427
+    },
+    "ke_toan_tap_doan": {
+      "id": "ke_toan_tap_doan",
+      "appearance": "2D flat hand-drawn stickman with grey outline, wearing corporate work attire and headphones",
+      "hair": "short black hair",
+      "outfit": "crisp white office shirt with dark blue tie and grey trousers",
+      "proportions": "slim corporate stick figure proportions",
+      "name": "Nhân viên Kế toán",
+      "accessories": "grey headphones over ears",
+      "role": "Corporate Accountant",
+      "locked": true,
+      "seed": 1577238102
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "giant_tech_vault",
+      "shot_type": "wide_world",
+      "camera_angle": "low_angle",
+      "scene_mood_light": "dramatic_dusk",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "smug",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "prop": "invoice",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: High-tech massive corporate vault interior with glowing red and green laser security grids, polished metallic floor, massive steel door, and wooden side service door in the background. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Low angle view of a giant high-tech corporate steel vault door guarded by crisscrossing red and green laser beams, with a small wooden side service door slightly ajar in the back leaking floating golden paper bills. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Subtle dust motes, flat 2D cartoon illustration. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, atmospheric warm amber dusk sky or twilight room with warm desk lamp, flat 2D cartoon, no magenta neon, subtle low-angle perspective looking slightly upward. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle. Strictly no text, no hex codes, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animating directly from the first frame. Low angle shot of a giant tech vault with red and green laser beams. In clear open empty floor space in the foreground at center, the orange hoodie stickman holds a fake invoice and red stamp with a smug grin as money bills fly from a side door. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "sfx": "boom_deep",
+      "ground_level_ratio": 0.78,
+      "animate": true,
+      "hero_reason": "Hook scene establishing the core paradox and brand mascot with high visual impact.",
+      "reaction_icon": "exclamation",
+      "phase": "hook_horror",
+      "narration": "Gã này chẳng hack code, gửi hóa đơn giả lừa Google, Facebook đúng trăm hai mốt triệu đô!",
+      "subtitle_text": "KHÔNG HACK CODE | HÓA ĐƠN GIẢ | 121 TRIỆU ĐÔ!",
+      "highlight_words": [
+        "KHÔNG HACK CODE",
+        "121 TRIỆU ĐÔ"
+      ],
+      "counter_badge": {
+        "label": "TIỀN BỊ LỪA",
+        "start_value": 0,
+        "end_value": 121,
+        "suffix": "TRIỆU $"
+      },
+      "location_key": "giant_tech_vault",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "to_hoa_don_gia",
+        "con_dau_do"
+      ],
+      "visual_action": "Góc thấp kịch tính trước két sắt công nghệ cao chằng chịt laser đỏ xanh; Người Que áo hoodie cam đeo kính tròn và ria giả cười tinh quái, tay trái cầm tờ hóa đơn giả, tay phải giơ con dấu đỏ, sau lưng cánh cửa gỗ phụ hé mở phun xấp tiền bay tán loạn",
+      "is_hero_candidate": true,
+      "pause_after_ms": 300,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "boom_deep",
+          "anchor_word": "chẳng"
+        },
+        {
+          "type": "beat",
+          "sfx": "coin_money",
+          "anchor_word": "triệu"
+        }
+      ],
+      "beat": "hook",
+      "image_prompt_context": {
+        "description": "Low angle view of a giant high-tech corporate steel vault door guarded by crisscrossing red and green laser beams, with a small wooden side service door slightly ajar in the back leaking floating golden paper bills. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Subtle dust motes, flat 2D cartoon illustration.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "60d511e3edcd68aefe8415870c6cc573b40da48008e59939238f57b5363717ad"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, animating directly from the first frame. Low angle shot of a giant tech vault with red and green laser beams. In clear open empty floor space in the foreground at center, the orange hoodie stickman holds a fake invoice and red stamp with a smug grin as money bills fly from a side door. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_02",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "tiny_desk_laptop",
+      "shot_type": "close_reaction",
+      "camera_angle": "medium",
+      "scene_mood_light": "night_blue",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "grit_teeth",
+          "pose": "leaning",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: Cozy minimalist desk setup with an old glowing laptop, stack of papers, and a warm desk lamp. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Dim cozy home office room at evening; a compact wooden desk pushed far against the back wall with three monitors glowing soft deep blue and cyan abstract geometric lines and bars (NO solid green screen). Full open empty wooden floor in the foreground at center along the lower floor plane. Flat 2D cartoon illustration. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, moody deep indigo night scene with one warm glowing amber lamp or lantern accent, clean flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered. Strictly no text, no hex codes, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animating directly from the first frame. Medium shot of the orange hoodie stickman typing intensely at a glowing laptop in a dark room. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks.",
+      "motion": "pan_left",
+      "transition": "cut",
+      "sfx": "ui_glitch",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "phase": "tension",
+      "narration": "Ai cũng tưởng muốn rút tiền ông lớn công nghệ phải là siêu hacker gõ code xuyên đêm.",
+      "subtitle_text": "MUỐN RÚT TIỀN? | PHẢI SIÊU HACKER | GÕ CODE XUYÊN ĐÊM",
+      "highlight_words": [
+        "SIÊU HACKER",
+        "XUYÊN ĐÊM"
+      ],
+      "counter_badge": null,
+      "location_key": "tiny_desk_laptop",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "laptop_cu"
+      ],
+      "visual_action": "Trong căn phòng tối hắt ánh xanh từ màn hình laptop cũ, Người Que áo cam trùm mũ hoodie giả làm siêu hacker gõ bàn phím điên cuồng với vẻ mặt cực kỳ nghiêm trọng",
+      "is_hero_candidate": false,
+      "pause_after_ms": 50,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ui_glitch",
+          "anchor_word": "hacker"
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Dim cozy home office room at evening; a compact wooden desk pushed far against the back wall with three monitors glowing soft deep blue and cyan abstract geometric lines and bars (NO solid green screen). Full open empty wooden floor in the foreground at center along the lower floor plane. Flat 2D cartoon illustration.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "d8ff274078e67ce00a26485dd16f40e01375edfee9ceefbfb17cfb6a412e1280"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, animating directly from the first frame. Medium shot of the orange hoodie stickman typing intensely at a glowing laptop in a dark room. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks."
+      },
+      "pose": "leaning"
+    },
+    {
+      "id": "scene_03",
+      "character_ids": [],
+      "location_id": "whiteboard_invoice_trap",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "daylight",
+      "stickman_overlay": [],
+      "image_prompt": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Strictly vertical 9:16 top-to-bottom stacked minimal flat 2D vector illustration centered with generous 20% empty off-white margins on both left and right edges. Top half: simple dark grey laptop icon crossed with a bold red X mark. Thin downward orange arrow in middle. Bottom half: clean white envelope icon with a small red round seal. Zero text, zero letters, zero words. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy. clean flat 2D vector cartoon close-up illustration, empty background only, zero people, no characters, no humans, no stick figures, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. Strictly no text, no hex codes, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animating directly from the first frame. Close up shot of whiteboard diagrams showing a crossed-out laptop on the left and a glowing red-stamped invoice on the right. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks.",
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "pencil_tick",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "phase": "tension",
+      "narration": "Nhưng một gã ở Lithuania chỉ dùng đúng một chiêu cực cũ mà hiểm không ngờ tới.",
+      "subtitle_text": "GÃ Ở LITHUANIA | CHIÊU CỰC CŨ | MÀ HIỂM KHÓ TIN",
+      "highlight_words": [
+        "LITHUANIA",
+        "CHIÊU CỰC CŨ"
+      ],
+      "counter_badge": null,
+      "location_key": "whiteboard_invoice_trap",
+      "cast_ids": [],
+      "required_props": [
+        "to_hoa_don_gia",
+        "con_dau_do"
+      ],
+      "visual_action": "Bảng trắng vẽ tay tối giản chia đôi: bên trái chiếc laptop hacker bị gạch chữ X đỏ phăng; bên phải tờ hóa đơn giả đi kèm con dấu đỏ phát tia sáng vàng nổi bật",
+      "is_hero_candidate": false,
+      "pause_after_ms": 50,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "pencil_tick",
+          "anchor_word": "chiêu"
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Strictly vertical 9:16 top-to-bottom stacked minimal flat 2D vector illustration centered with generous 20% empty off-white margins on both left and right edges. Top half: simple dark grey laptop icon crossed with a bold red X mark. Thin downward orange arrow in middle. Bottom half: clean white envelope icon with a small red round seal. Zero text, zero letters, zero words.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "50947e7d22b60602c3a1814872e2124c5212d003125061b62720ff2dee4797a3"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, animating directly from the first frame. Close up shot of whiteboard diagrams showing a crossed-out laptop on the left and a glowing red-stamped invoice on the right. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_04",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "tiny_desk_laptop",
+      "shot_type": "close_reaction",
+      "camera_angle": "medium",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "happy",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "prop": "stamp",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: Cozy minimalist desk setup with an old glowing laptop, stack of papers, and a warm desk lamp. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Softly blurred warm amber evening study wall and out-of-focus bookshelf background, warm cozy glow, clean uncluttered backdrop for close reaction shot (NO desk in foreground, NO table legs). Flat 2D cartoon illustration. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. Strictly no text, no hex codes, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animating directly from the first frame. Medium shot of the orange hoodie stickman with a fake mustache stamping a document under warm desk lamp light as a lightbulb icon appears. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks.",
+      "motion": "pan_right",
+      "transition": "cut",
+      "sfx": "ding_idea",
+      "ground_level_ratio": 0.78,
+      "animate": true,
+      "hero_reason": "Rising tension metaphor showing the clever setup phase of the scam.",
+      "reaction_icon": "none",
+      "phase": "tension",
+      "narration": "Hắn mở công ty ở Latvia, đặt tên trùng y hệt đối tác phần cứng thật.",
+      "subtitle_text": "MỞ CÔNG TY GIẢ | TRÙNG TÊN Y HỆT | ĐỐI TÁC THẬT",
+      "highlight_words": [
+        "TRÙNG TÊN Y HỆT",
+        "ĐỐI TÁC THẬT"
+      ],
+      "counter_badge": null,
+      "location_key": "tiny_desk_laptop",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "con_dau_do",
+        "laptop_cu"
+      ],
+      "visual_action": "Dưới đèn bàn vàng ấm cạnh laptop cũ, Người Que áo cam đeo ria mép giả nhếch mép cười gian, dập mạnh con dấu đỏ xuống giấy đăng ký công ty khi bóng đèn ý tưởng bật sáng trên đầu",
+      "is_hero_candidate": true,
+      "pause_after_ms": 50,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ding_idea",
+          "anchor_word": "mở"
+        },
+        {
+          "type": "beat",
+          "sfx": "paper_flip",
+          "anchor_word": "trùng"
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Softly blurred warm amber evening study wall and out-of-focus bookshelf background, warm cozy glow, clean uncluttered backdrop for close reaction shot (NO desk in foreground, NO table legs). Flat 2D cartoon illustration.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "7debdd18fd180fea65a74c082a6b450947dd69c8fea9deeb7242e5168dc450d4"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, animating directly from the first frame. Medium shot of the orange hoodie stickman with a fake mustache stamping a document under warm desk lamp light as a lightbulb icon appears. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_05",
+      "character_ids": [],
+      "location_id": "whiteboard_invoice_trap",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "daylight",
+      "stickman_overlay": [],
+      "image_prompt": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Strictly vertical 9:16 top-to-bottom 3-step stacked minimal flat 2D vector diagram centered with generous 20% empty off-white margins on both left and right edges. Top: two identical small building icons (blue and orange). Middle: simple paper plane icon flying downward. Bottom: glowing golden coin bag icon. Connected by short vertical orange arrows. Zero text, zero letters, zero words. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy. clean flat 2D vector cartoon close-up illustration, empty background only, zero people, no characters, no humans, no stick figures, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. Strictly no text, no hex codes, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animating directly from the first frame. Close up shot of whiteboard infographic showing paper airplanes flying invoices toward a money bag. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "sfx": "phone_ping",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "phase": "tension",
+      "narration": "Suốt hai năm liền, hắn đều đặn gửi email hóa đơn kèm con dấu giả như thật.",
+      "subtitle_text": "SUỐT 2 NĂM | GỬI EMAIL | HÓA ĐƠN & DẤU GIẢ",
+      "highlight_words": [
+        "SUỐT 2 NĂM",
+        "DẤU GIẢ"
+      ],
+      "counter_badge": {
+        "label": "THỜI GIAN LỪA",
+        "start_value": 1,
+        "end_value": 24,
+        "suffix": "THÁNG"
+      },
+      "location_key": "whiteboard_invoice_trap",
+      "cast_ids": [],
+      "required_props": [
+        "to_hoa_don_gia",
+        "con_dau_do"
+      ],
+      "visual_action": "Bảng trắng vẽ sơ đồ ba bước nối mũi tên cam: hai biểu tượng công ty giống hệt nhau, dãy máy bay giấy email bay liên tục mang tờ hóa đơn giả và con dấu đỏ đến túi tiền phồng to",
+      "is_hero_candidate": false,
+      "pause_after_ms": 50,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "phone_ping",
+          "anchor_word": "email"
+        },
+        {
+          "type": "beat",
+          "sfx": "whoosh_soft",
+          "anchor_word": "gửi"
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Strictly vertical 9:16 top-to-bottom 3-step stacked minimal flat 2D vector diagram centered with generous 20% empty off-white margins on both left and right edges. Top: two identical small building icons (blue and orange). Middle: simple paper plane icon flying downward. Bottom: glowing golden coin bag icon. Connected by short vertical orange arrows. Zero text, zero letters, zero words.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "82f9fbe9971d86e5de0a63cf5a6690930a0df036f375d354330cdcf4d448e1d7"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, animating directly from the first frame. Close up shot of whiteboard infographic showing paper airplanes flying invoices toward a money bag. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_06",
+      "character_ids": [
+        "ke_toan_tap_doan"
+      ],
+      "location_id": "giant_tech_vault",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "dramatic_dusk",
+      "stickman_overlay": [
+        {
+          "character_id": "ke_toan_tap_doan",
+          "expression": "neutral",
+          "pose": "standing",
+          "position": "center",
+          "facing": "left",
+          "prop": "stamp",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: High-tech massive corporate vault interior with glowing red and green laser security grids, polished metallic floor, massive steel door, and wooden side service door in the background. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Massive corporate vault hall interior with thick red laser security grid behind glass on the left wall, and a clearly visible cracked-open small warm wooden back service door on the right wall leaking soft amber light. Wide empty polished floor space across the foreground at center. Flat 2D cartoon illustration. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, atmospheric warm amber dusk sky or twilight room with warm desk lamp, flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette. Strictly no text, no hex codes, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animating directly from the first frame. Medium shot of the corporate accountant stickman standing near laser beams while a mustache-wearing invoice sneaks through a side door. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks.",
+      "motion": "pan_left",
+      "transition": "cut",
+      "sfx": "suspense_riser",
+      "ground_level_ratio": 0.78,
+      "animate": false,
+      "phase": "tension",
+      "narration": "Tường lửa tỷ đô canh cổng trước, còn hóa đơn giả lẻn thẳng qua cửa gỗ sau.",
+      "subtitle_text": "TƯỜNG LỬA TỶ ĐÔ | HÓA ĐƠN GIẢ | LẺN CỬA GỖ SAU",
+      "highlight_words": [
+        "TƯỜNG LỬA TỶ ĐÔ",
+        "CỬA GỖ SAU"
+      ],
+      "counter_badge": null,
+      "location_key": "giant_tech_vault",
+      "cast_ids": [
+        "ke_toan_tap_doan"
+      ],
+      "required_props": [
+        "to_hoa_don_gia",
+        "con_dau_do"
+      ],
+      "visual_action": "Ẩn dụ trực quan trước két sắt laser đỏ chằng chịt canh cổng trước: tờ hóa đơn giả gắn bộ ria mép nhỏ rón rén lách qua cánh cửa gỗ hé mở phía sau, tiến thẳng tới bàn Nhân viên Kế toán mặc sơ mi trắng cầm sẵn con dấu đỏ",
+      "is_hero_candidate": false,
+      "pause_after_ms": 50,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "suspense_riser",
+          "anchor_word": "Tường"
+        },
+        {
+          "type": "beat",
+          "sfx": "door_knock",
+          "anchor_word": "cửa"
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Massive corporate vault hall interior with thick red laser security grid behind glass on the left wall, and a clearly visible cracked-open small warm wooden back service door on the right wall leaking soft amber light. Wide empty polished floor space across the foreground at center. Flat 2D cartoon illustration.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "ec68eedf0e9be5e6b021b46ffd46f2da80e26eee092f8851222f969c5320b8ac"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, animating directly from the first frame. Medium shot of the corporate accountant stickman standing near laser beams while a mustache-wearing invoice sneaks through a side door. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_07",
+      "character_ids": [
+        "ke_toan_tap_doan"
+      ],
+      "location_id": "giant_tech_vault",
+      "shot_type": "medium_scene",
+      "camera_angle": "close_up",
+      "scene_mood_light": "cool_tech_clean",
+      "stickman_overlay": [
+        {
+          "character_id": "ke_toan_tap_doan",
+          "expression": "neutral",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "prop": "stamp",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: High-tech massive corporate vault interior with glowing red and green laser security grids, polished metallic floor, massive steel door, and wooden side service door in the background. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Clean minimalist corporate vault hallway interior with glowing red laser grid on the right and a small warm wooden side service door slightly ajar on the left leaking subtle amber light. Completely empty polished floor, NO floating paper, NO white triangle shapes, NO desks in foreground. Flat 2D cartoon illustration. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, clean bright modern flat 2D vector cartoon studio, soft cyan accents, no cyberpunk neon, tight close-up framing with soft blurred background. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stic. Strictly no text, no hex codes, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animating directly from the first frame. Medium close-up shot of the accountant stickman mechanically stamping a document as gold coins burst from a vault. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "sfx": "whoosh_fast",
+      "ground_level_ratio": 0.81,
+      "animate": true,
+      "hero_reason": "Key twist reaction showing the mechanical approval flaw that enabled the multi-million dollar fraud.",
+      "reaction_icon": "none",
+      "phase": "twist",
+      "narration": "Chỉ thấy quen tên, kế toán dập dấu đỏ duyệt tiền cái rụp không thèm kiểm tra!",
+      "subtitle_text": "QUEN TÊN ĐỐI TÁC | DẬP DẤU ĐỎ | DUYỆT CÁI RỤP!",
+      "highlight_words": [
+        "DẬP DẤU ĐỎ",
+        "DUYỆT CÁI RỤP!"
+      ],
+      "counter_badge": null,
+      "location_key": "giant_tech_vault",
+      "cast_ids": [
+        "ke_toan_tap_doan"
+      ],
+      "required_props": [
+        "to_hoa_don_gia",
+        "con_dau_do"
+      ],
+      "visual_action": "Nhân viên Kế toán đeo tai nghe mắt dán cứng màn hình vô hồn, tay cầm con dấu đỏ dập mạnh xuống tờ hóa đơn giả theo nhịp máy móc khiến dòng tiền xu vàng bắn vọt ra ngoài két sắt",
+      "is_hero_candidate": true,
+      "pause_after_ms": 300,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "whoosh_fast",
+          "anchor_word": "dập"
+        },
+        {
+          "type": "beat",
+          "sfx": "coin_money",
+          "anchor_word": "tiền"
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Clean minimalist corporate vault hallway interior with glowing red laser grid on the right and a small warm wooden side service door slightly ajar on the left leaking subtle amber light. Completely empty polished floor, NO floating paper, NO white triangle shapes, NO desks in foreground. Flat 2D cartoon illustration.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "a1c669ba0d3dba8ddb17dcd7a7542b4c11043ea01d9ee4af288e6989be7f28d9"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, animating directly from the first frame. Medium close-up shot of the accountant stickman mechanically stamping a document as gold coins burst from a vault. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_08",
+      "character_ids": [],
+      "location_id": "whiteboard_invoice_trap",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "daylight",
+      "stickman_overlay": [],
+      "image_prompt": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Strictly vertical 9:16 top-to-bottom 3-step stacked minimal flat 2D vector diagram centered with generous 20% empty off-white margins on both left and right edges. Top: simple steel handcuffs icon. Middle: small golden money bag with curved red return arrow icon. Bottom: open golden padlock next to bold red exclamation symbol. Zero text, zero English labels, zero letters, zero words. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy. clean flat 2D vector cartoon close-up illustration, empty background only, zero people, no characters, no humans, no stick figures, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. Strictly no text, no hex codes, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animating directly from the first frame. Close up shot of whiteboard infographics showing handcuffs, money recovery arrows, and a circled invoice with an open padlock. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks.",
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "boom_deep",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "phase": "twist",
+      "narration": "Hắn bị bắt và trả gần hết tiền, nhưng cú bẽ mặt lớn nhất lại nằm ở đây.",
+      "subtitle_text": "BỊ BẮT | THU HỒI TIỀN | CÚ BẼ MẶT LỚN NHẤT",
+      "highlight_words": [
+        "BỊ BẮT",
+        "CÚ BẼ MẶT"
+      ],
+      "counter_badge": null,
+      "location_key": "whiteboard_invoice_trap",
+      "cast_ids": [],
+      "required_props": [
+        "to_hoa_don_gia"
+      ],
+      "visual_action": "Bảng trắng vẽ sơ đồ ba bước nét đen nhấn đỏ: chiếc còng tay cạnh đèn còi, mũi tên thu hồi túi tiền quay ngược lại, và tờ hóa đơn giả bị khoanh tròn đỏ kèm ổ khóa mở toang",
+      "is_hero_candidate": false,
+      "pause_after_ms": 300,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "boom_deep",
+          "anchor_word": "bắt"
+        },
+        {
+          "type": "beat",
+          "sfx": "shock_hit",
+          "anchor_word": "đây"
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Strictly vertical 9:16 top-to-bottom 3-step stacked minimal flat 2D vector diagram centered with generous 20% empty off-white margins on both left and right edges. Top: simple steel handcuffs icon. Middle: small golden money bag with curved red return arrow icon. Bottom: open golden padlock next to bold red exclamation symbol. Zero text, zero English labels, zero letters, zero words.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "6f2fb34396951dc124e2dc38e7a09a5ddfe81fcca49da8bc9bf33aece59a9c36"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, animating directly from the first frame. Close up shot of whiteboard infographics showing handcuffs, money recovery arrows, and a circled invoice with an open padlock. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_09",
+      "character_ids": [
+        "nguoi_que_giai_ma",
+        "ke_toan_tap_doan"
+      ],
+      "location_id": "giant_tech_vault",
+      "shot_type": "wide_world",
+      "camera_angle": "wide",
+      "scene_mood_light": "dramatic_dusk",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "smug",
+          "pose": "pointing_side",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.74
+        },
+        {
+          "character_id": "ke_toan_tap_doan",
+          "expression": "angry_purple",
+          "pose": "leaning",
+          "position": "right",
+          "facing": "left",
+          "prop": "stamp",
+          "scale": 0.74
+        }
+      ],
+      "image_prompt": "Setting: High-tech massive corporate vault interior with glowing red and green laser security grids, polished metallic floor, massive steel door, and wooden side service door in the background. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Dramatic twilight contrast inside a massive corporate vault: towering locked steel bank door crisscrossed with glowing red security lasers on the left, while a small plain wooden back service door swings wide open on the right glowing warm amber. Clear open empty floor space in the foreground at left and right along the lower floor plane. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, atmospheric warm amber dusk sky or twilight room with warm desk lamp, flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait.Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy f. Strictly no text, no hex codes, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animating directly from the first frame. Wide shot of the orange hoodie stickman pointing at a side door while defeated accountants slouch with stamps in hand. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks.",
+      "motion": "shake",
+      "transition": "cut",
+      "sfx": "comic_cut",
+      "ground_level_ratio": 0.78,
+      "animate": true,
+      "hero_reason": "Climax pay-off scene highlighting the humorous absurdity of corporate habit after the arrest.",
+      "reaction_icon": "none",
+      "phase": "twist",
+      "narration": "Cả phòng kế toán tím mặt sụp vai, tay vẫn quen cầm con dấu đỏ giữa sảnh.",
+      "subtitle_text": "KẾ TOÁN TÍM MẶT | TAY VẪN CẦM | CON DẤU ĐỎ",
+      "highlight_words": [
+        "TÍM MẶT",
+        "CON DẤU ĐỎ"
+      ],
+      "counter_badge": null,
+      "location_key": "giant_tech_vault",
+      "cast_ids": [
+        "nguoi_que_giai_ma",
+        "ke_toan_tap_doan"
+      ],
+      "required_props": [
+        "con_dau_do"
+      ],
+      "visual_action": "Trong sảnh két sắt laser, Người Que áo cam đã tháo ria giả nghiêm mặt chỉ sang cánh cửa gỗ phụ mở toang; bên cạnh, hai Nhân viên Kế toán tím mặt sụp vai bất lực nhưng tay phải vẫn vô thức giơ sẵn con dấu đỏ lên cao như thói quen máy móc",
+      "is_hero_candidate": true,
+      "pause_after_ms": 450,
+      "bgm_mode": "comedy_silence",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "comic_cut",
+          "anchor_word": "tím"
+        },
+        {
+          "type": "beat",
+          "sfx": "shock_hit",
+          "anchor_word": "dấu"
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Dramatic twilight contrast inside a massive corporate vault: towering locked steel bank door crisscrossed with glowing red security lasers on the left, while a small plain wooden back service door swings wide open on the right glowing warm amber. Clear open empty floor space in the foreground at left and right along the lower floor plane.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "ddefdadfbd7c03fae12b5bbc352f62a4a4e695d4406322fb0301060081fe3270"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, animating directly from the first frame. Wide shot of the orange hoodie stickman pointing at a side door while defeated accountants slouch with stamps in hand. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks."
+      }
+    },
+    {
+      "id": "scene_10",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "tiny_desk_laptop",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "wink",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "prop": "invoice",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Setting: Cozy minimalist desk setup with an old glowing laptop, stack of papers, and a warm desk lamp. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third. Scene: Soft blurred bokeh background of a warm cozy amber-lit evening study room wall and subtle wooden shelf out of focus behind center frame, clean uncluttered backdrop for waist-up close reaction shot. Flat 2D cartoon illustration. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. Strictly no text, no hex codes, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, animating directly from the first frame. Medium close-up shot of the orange hoodie stickman holding a fake invoice and winking at the camera by a warm desk lamp. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "sfx": "whoosh_fast",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "phase": "twist",
+      "narration": "Lỗ hổng chí mạng của công nghệ là thói quen chủ quan, điển hình là...",
+      "subtitle_text": "LỖ HỔNG CHÍ MẠNG | THÓI QUEN CHỦ QUAN | ĐIỂN HÌNH LÀ...",
+      "highlight_words": [
+        "LỖ HỔNG CHÍ MẠNG",
+        "CHỦ QUAN"
+      ],
+      "counter_badge": null,
+      "location_key": "tiny_desk_laptop",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "to_hoa_don_gia"
+      ],
+      "visual_action": "Cận cảnh Người Que áo cam bên bàn đèn vàng ấm, một tay cầm tờ hóa đơn giả giơ nhẹ ngang vai, nháy mắt đầy ẩn ý nhìn thẳng ống kính sẵn sàng nối vòng về cánh cửa két sắt",
+      "is_hero_candidate": false,
+      "pause_after_ms": 400,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "whoosh_fast",
+          "anchor_word": "điển"
+        }
+      ],
+      "beat": "loop_ending",
+      "image_prompt_context": {
+        "description": "Soft blurred bokeh background of a warm cozy amber-lit evening study room wall and subtle wooden shelf out of focus behind center frame, clean uncluttered backdrop for waist-up close reaction shot. Flat 2D cartoon illustration.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Bright natural stylized 3D animated environment (clean Blender/Pixar storybook diorama style), soft global illumination, crisp daylight or warm cozy indoor lighting, clean pastel-to-vibrant natural colors, soft atmospheric depth, painterly stylized textures, uncluttered composition, eye-level straight-on camera perspective, flat horizontal ground plane in lower third.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for a human-scale character, bright clean stylized 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "0b43cb42919d492876a9403db7d2e5cac38fb5a40c94bd6772aafb860eb27408"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, animating directly from the first frame. Medium close-up shot of the orange hoodie stickman holding a fake invoice and winking at the camera by a warm desk lamp. Match image prompt 1-to-1. Strictly no text, no letters, no numbers, no hex codes, no logos, no watermarks."
+      }
+    }
+  ],
+  "story_blueprint": {
+    "archetype": "true_story_twist",
+    "hook_paradox": "Không viết một dòng code nào, một gã lừa cả Google lẫn Facebook chuyển thẳng 121 triệu đô chỉ nhờ tờ hóa đơn giả.",
+    "core_visual_metaphor": "Tường lửa laser tỷ đô canh chặt trước cổng két sắt, nhưng tờ hóa đơn giả gắn bộ ria mép tí hon lại rón rén lẻn qua cánh cửa gỗ phụ để hé phía sau rồi được đóng con dấu đỏ duyệt tiền cái rụp.",
+    "twist_payoff": "Dù kẻ lừa bị bắt và thu hồi gần hết tiền, vụ án phơi bày sự thật bẽ mặt: cả phòng kế toán tím mặt sụp vai vì mắc kẹt trong thói quen giơ con dấu đỏ duyệt máy móc.",
+    "loop_bridge_check": "Lỗ hổng chí mạng của công nghệ là thói quen chủ quan, điển hình là gã này chẳng hack code, gửi hóa đơn giả lừa Google, Facebook đúng trăm hai mốt triệu đô!"
+  },
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "location_bible": [
+    {
+      "id": "giant_tech_vault",
+      "name": "Giant Tech Vault",
+      "environment": "High-tech massive corporate vault interior with glowing red and green laser security grids, polished metallic floor, massive steel door, and wooden side service door in the background. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement.",
+      "lighting": "Dramatic cool cyan and neon red tech lighting zones",
+      "palette_notes": "Deep navy, metallic silver, glowing cyan, laser red"
+    },
+    {
+      "id": "tiny_desk_laptop",
+      "name": "Tiny Desk Laptop Station",
+      "environment": "Cozy minimalist desk setup with an old glowing laptop, stack of papers, and a warm desk lamp. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement.",
+      "lighting": "Warm golden indoor desk light mixed with monitor blue glow",
+      "palette_notes": "Warm yellow, deep amber, soft blue screen glow"
+    },
+    {
+      "id": "whiteboard_invoice_trap",
+      "name": "Whiteboard Diagram Area",
+      "environment": "Clean minimalist whiteboard wall with hand-drawn vector diagrams, charts, and arrows. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement.",
+      "lighting": "Bright neutral daylight studio lighting",
+      "palette_notes": "Pure white background, marker black, vibrant orange accents"
+    }
+  ],
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses"
+    },
+    {
+      "id": "ke_toan_tap_doan",
+      "outfit_type": "suit",
+      "outfit_color": "#F8FAFC",
+      "headgear": "headphones",
+      "facial_hair": "none"
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Thiện Minh",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Gã này chẳng hack code, gửi hóa đơn giả lừa Google, Facebook đúng trăm hai mốt triệu đô!",
+          "subtitle_text": "KHÔNG HACK CODE | HÓA ĐƠN GIẢ | 121 TRIỆU ĐÔ!",
+          "highlight_words": [
+            "KHÔNG HACK CODE",
+            "121 TRIỆU ĐÔ"
+          ]
+        },
+        "scene_02": {
+          "narration": "Ai cũng tưởng muốn rút tiền ông lớn công nghệ phải là siêu hacker gõ code xuyên đêm.",
+          "subtitle_text": "MUỐN RÚT TIỀN? | PHẢI SIÊU HACKER | GÕ CODE XUYÊN ĐÊM",
+          "highlight_words": [
+            "SIÊU HACKER",
+            "XUYÊN ĐÊM"
+          ]
+        },
+        "scene_03": {
+          "narration": "Nhưng một gã ở Lithuania chỉ dùng đúng một chiêu cực cũ mà hiểm không ngờ tới.",
+          "subtitle_text": "GÃ Ở LITHUANIA | CHIÊU CỰC CŨ | MÀ HIỂM KHÓ TIN",
+          "highlight_words": [
+            "LITHUANIA",
+            "CHIÊU CỰC CŨ"
+          ]
+        },
+        "scene_04": {
+          "narration": "Hắn mở công ty ở Latvia, đặt tên trùng y hệt đối tác phần cứng thật.",
+          "subtitle_text": "MỞ CÔNG TY GIẢ | TRÙNG TÊN Y HỆT | ĐỐI TÁC THẬT",
+          "highlight_words": [
+            "TRÙNG TÊN Y HỆT",
+            "ĐỐI TÁC THẬT"
+          ]
+        },
+        "scene_05": {
+          "narration": "Suốt hai năm liền, hắn đều đặn gửi email hóa đơn kèm con dấu giả như thật.",
+          "subtitle_text": "SUỐT 2 NĂM | GỬI EMAIL | HÓA ĐƠN & DẤU GIẢ",
+          "highlight_words": [
+            "SUỐT 2 NĂM",
+            "DẤU GIẢ"
+          ]
+        },
+        "scene_06": {
+          "narration": "Tường lửa tỷ đô canh cổng trước, còn hóa đơn giả lẻn thẳng qua cửa gỗ sau.",
+          "subtitle_text": "TƯỜNG LỬA TỶ ĐÔ | HÓA ĐƠN GIẢ | LẺN CỬA GỖ SAU",
+          "highlight_words": [
+            "TƯỜNG LỬA TỶ ĐÔ",
+            "CỬA GỖ SAU"
+          ]
+        },
+        "scene_07": {
+          "narration": "Chỉ thấy quen tên, kế toán dập dấu đỏ duyệt tiền cái rụp không thèm kiểm tra!",
+          "subtitle_text": "QUEN TÊN ĐỐI TÁC | DẬP DẤU ĐỎ | DUYỆT CÁI RỤP!",
+          "highlight_words": [
+            "DẬP DẤU ĐỎ",
+            "DUYỆT CÁI RỤP!"
+          ]
+        },
+        "scene_08": {
+          "narration": "Hắn bị bắt và trả gần hết tiền, nhưng cú bẽ mặt lớn nhất lại nằm ở đây.",
+          "subtitle_text": "BỊ BẮT | THU HỒI TIỀN | CÚ BẼ MẶT LỚN NHẤT",
+          "highlight_words": [
+            "BỊ BẮT",
+            "CÚ BẼ MẶT"
+          ]
+        },
+        "scene_09": {
+          "narration": "Cả phòng kế toán tím mặt sụp vai, tay vẫn quen cầm con dấu đỏ giữa sảnh.",
+          "subtitle_text": "KẾ TOÁN TÍM MẶT | TAY VẪN CẦM | CON DẤU ĐỎ",
+          "highlight_words": [
+            "TÍM MẶT",
+            "CON DẤU ĐỎ"
+          ]
+        },
+        "scene_10": {
+          "narration": "Lỗ hổng chí mạng của công nghệ là thói quen chủ quan, điển hình là...",
+          "subtitle_text": "LỖ HỔNG CHÍ MẠNG | THÓI QUEN CHỦ QUAN | ĐIỂN HÌNH LÀ...",
+          "highlight_words": [
+            "LỖ HỔNG CHÍ MẠNG",
+            "CHỦ QUAN"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "Không Hack Code, Lừa Google & Facebook 121 Triệu Đô!",
+        "title_options": [],
+        "description": "",
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [],
+        "rendered_at": 1798074397.709
+      }
+    }
+  },
+  "generation_meta": {
+    "writer_model": "gemini-4-helium",
+    "critic_model": "gemini-4-helium",
+    "storyboard_model": "gemini-3.5-flash-lite"
+  }
+}

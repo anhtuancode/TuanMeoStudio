@@ -1,0 +1,49 @@
+{
+  "id": "skill_amber_retro_noir",
+  "label_vi": "Tâm lý đêm / Amber Retro Noir",
+  "suitable_topics": [
+    "nửa đêm",
+    "mất ngủ",
+    "1 giờ sáng",
+    "1h sáng",
+    "thói quen xấu",
+    "cô đơn",
+    "bí ẩn",
+    "ký ức",
+    "tâm lý sâu",
+    "overthinking",
+    "lo âu",
+    "midnight",
+    "noir",
+    "mystery",
+    "habit"
+  ],
+  "allowed_hooks": [
+    "retro_flashback",
+    "dramatic_action",
+    "interactive_challenge"
+  ],
+  "bg_image_style_prompt": "cinematic atmospheric 2D editorial cartoon illustration background, deep midnight navy blue ambient shadows contrasting with warm amber desk lamp rim-lighting and golden dust motes, cozy late-night bedroom or moody quiet hallway or vintage rainy window, rich layered depth and subtle halftone film grain, clean empty floor space for character overlay, no text, no letters, no watermark",
+  "ffmpeg_color_vfx": "colorbalance=rs=-0.05:gs=-0.02:bs=0.07,vignette=PI/4",
+  "vignette": "PI/4",
+  "default_transition": "dissolve",
+  "xfade_duration": 0.24,
+  "allowed_motions": [
+    "arc_dolly_in",
+    "slow_zoom_in",
+    "zoom_out"
+  ],
+  "subtitle_highlight_bgr": "&H0080E5FF&",
+  "subtitle_pop_ms": 170,
+  "subtitle_highlight_scale": 120,
+  "bgm_mood": "dark_suspense",
+  "sfx_intensity": "soft",
+  "use_counter_badge": false,
+  "use_paper_stop_motion": false,
+  "retro_scanlines": true,
+  "layout_rules": {
+    "preferred_layouts": ["retro_tv", "standard"],
+    "note_vi": "Dùng tương phản xanh đêm và đèn vàng amber; các cảnh hồi tưởng/retro_tv tự phủ CRT scanline nhẹ qua FFmpeg."
+  },
+  "max_infographic_slides": 1
+}

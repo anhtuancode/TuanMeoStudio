@@ -1,0 +1,1178 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "edit_style": "science_explainer",
+  "director_skill": "skill_whiteboard_explainer",
+  "hook_type": "interactive_challenge",
+  "flow_hook_prompt": "2D flat stickman character wearing round black glasses and orange hoodie looking shocked at a 2026 desk calendar whose pages rapidly blow away in wind, dark night blue background with crisp white whiteboard style accents, clean bold black outlines",
+  "meta": {
+    "title": "Tại sao càng lớn 1 năm trôi càng nhanh đến đáng sợ?",
+    "language": "vi",
+    "voice": "vieneu:Thiện Minh",
+    "voiceRate": "+12%",
+    "targetDurationSec": 45,
+    "motion_mode": "hybrid"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    },
+    "budget": {
+      "max_project_cost": 0.0
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/upbeat_quirky.mp3",
+    "bgm_twist": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -21
+  },
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Nhân vật chính / linh vật kênh — người dẫn chuyện tò mò, hài hước",
+      "appearance": "2D stick figure with a big round pure-white head, thick black outline, cheerful expressive face",
+      "hair": "bald round head, no hair",
+      "outfit": "bright orange hoodie with hood and drawstrings",
+      "accessories": "large round black-rimmed glasses",
+      "proportions": "big round head, thin black stick limbs",
+      "locked": true,
+      "seed": 1285935427
+    },
+    "thu_kho_nao": {
+      "id": "thu_kho_nao",
+      "appearance": "2D flat hand-drawn white stickman with thick crisp black outlines, bald smooth white head, wearing a crisp violet vest with a glowing white brain icon emblem on the chest, wearing smart metal-rimmed glasses.",
+      "hair": "none",
+      "outfit": "solid violet vest over white shirt, black pants",
+      "proportions": "slightly shorter agile stickman proportions",
+      "name": "Thủ Kho Não",
+      "accessories": "smart metal-rimmed glasses, brain icon vest",
+      "role": "archivist",
+      "locked": true,
+      "seed": 1842889702
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "study_desk_night",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "night_blue",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 framing, cozy midnight study desk with a glowing desk lamp, minimalist dark blue night walls, clean white whiteboard style sketch lines. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, moody deep indigo night scene with one warm glowing amber lamp or lantern accent, clean flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants looking shocked with hands on head at a desk, dark night blue background with crisp white whiteboard style accents. Animate directly from the first frame.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "sfx": "whoosh_fast",
+      "ground_level_ratio": 0.81,
+      "animate": true,
+      "hero_reason": "Strong interactive hook opening with character panic expression and fast zoom motion.",
+      "reaction_icon": "none",
+      "style_override": "",
+      "layout_type": "standard",
+      "skill_override": "skill_whiteboard_explainer",
+      "phase": "hook_horror",
+      "narration": "Thử đoán xem vì sao một năm có 365 ngày nhưng qua tuổi hai lăm bạn thấy trôi nhanh gấp ba lần?",
+      "subtitle_text": "HỒI BÉ DÀI CẢ THẾ KỶ | CHỚP MẮT | HẾT SẠCH NĂM?!",
+      "highlight_words": [
+        "HẾT SẠCH NĂM?!"
+      ],
+      "counter_badge": {
+        "label": "THÁNG TRÔI QUA",
+        "start_value": 1,
+        "end_value": 12,
+        "suffix": "THÁNG",
+        "color": "#FACC15"
+      },
+      "location_key": "study_desk_night",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "calendar_2026"
+      ],
+      "visual_action": "Que mặc hoodie cam đeo kính tròn đen ôm đầu sốc nặng khi cuốn lịch bàn 2026 bị gió thổi bay vèo sạch tờ từ tháng 01 đến tháng 12, bảng câu đố tương tác thử thách trí nhớ nháy bật trên góc",
+      "is_hero_candidate": true,
+      "pause_after_ms": 280,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "whoosh_fast",
+          "anchor_word": "Sao"
+        },
+        {
+          "type": "beat",
+          "sfx": "boom_deep",
+          "anchor_word": "hết sạch năm"
+        }
+      ],
+      "beat": "hook",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 framing, cozy midnight study desk with a glowing desk lamp, minimalist dark blue night walls, clean white whiteboard style sketch lines. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "9a3a7b19193f4ef84cd13978bcbacf9a20063329511c57de2c5b88587b763507"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric, black pants looking shocked with hands on head at a desk, dark night blue background with crisp white whiteboard style accents. Animate directly from the first frame."
+      }
+    },
+    {
+      "id": "scene_02",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "living_room_window",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "dramatic_dusk",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "sweating",
+          "pose": "standing",
+          "position": "right",
+          "facing": "left",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 framing, modern living room interior next to a large full-height window overlooking a city skyline at dusk, twilight purple and warm orange sunset glow. Clear open empty floor space in the foreground at right along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, atmospheric warm amber dusk sky or twilight room with warm desk lamp, flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, b. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, 2D flat hand-drawn white stickman with thick crisp black outlines, solid bright orange pullover hoodie, black pants standing near window looking outside with sweat drop, twilight purple lighting. Animate directly from the first frame.",
+      "motion": "pan_left",
+      "transition": "cut",
+      "sfx": "paper_flip",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "style_override": "",
+      "layout_type": "standard",
+      "phase": "tension",
+      "narration": "Mới hôm qua bạn còn háo hức đón đầu năm, ngoảnh lại ngoài phố đã sắp giao thừa.",
+      "subtitle_text": "MỚI ĐÓN ĐẦU NĂM | NGOẢNH LẠI | ĐÃ SẮP GIAO THỪA",
+      "highlight_words": [
+        "ĐÃ SẮP GIAO THỪA"
+      ],
+      "counter_badge": null,
+      "location_key": "living_room_window",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "wall_clock",
+        "calendar_2026"
+      ],
+      "visual_action": "Que đứng cạnh đồng hồ tường quay đúng nhịp bình thường, ngoảnh mặt ra cửa sổ thấy pháo hoa cuối năm nổ sáng rực, giọt mồ hôi rơi trên trán",
+      "is_hero_candidate": false,
+      "pause_after_ms": 60,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "paper_flip",
+          "anchor_word": "đón đầu năm"
+        },
+        {
+          "type": "beat",
+          "sfx": "pop",
+          "anchor_word": "giao thừa"
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 framing, modern living room interior next to a large full-height window overlooking a city skyline at dusk, twilight purple and warm orange sunset glow. Clear open empty floor space in the foreground at right along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "20d75de67c828cee9ed46c8573d6418e89b476daaaa84d988a2bf38da7baaa84"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, 2D flat hand-drawn white stickman with thick crisp black outlines, solid bright orange pullover hoodie, black pants standing near window looking outside with sweat drop, twilight purple lighting. Animate directly from the first frame."
+      }
+    },
+    {
+      "id": "scene_03",
+      "character_ids": [],
+      "location_id": "whiteboard_studio",
+      "shot_type": "macro_object_only",
+      "camera_angle": "wide",
+      "scene_mood_light": "daylight",
+      "stickman_overlay": [],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 top-to-bottom stacked infographic composition with generous 20% empty margins on both left and right edges, clean bright minimalist 2D hand-drawn whiteboard sketchbook studio background, crisp white and warm cream paper board surfaces, subtle pencil marker accent lines in sky blue and warm amber. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy. clean flat 2D vector cartoon close-up illustration, empty background only, zero people, no characters, no humans, no stick figures, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 top-to-bottom stacked diagram composition with generous 20% empty margins, clean white whiteboard sketchbook style background showing abstract glowing blue ui lines pointing down to a glowing golden memory icon. Animate directly from the first frame.",
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "ding_idea",
+      "ground_level_ratio": 0.78,
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "style_override": "",
+      "layout_type": "standard",
+      "phase": "tension",
+      "narration": "Đồng hồ không hề chạy nhanh hơn, chính bộ não đang đo thời gian bằng ký ức mới!",
+      "subtitle_text": "ĐỒNG HỒ KHÔNG NHANH | NÃO ĐO BẰNG | KÝ ỨC MỚI!",
+      "highlight_words": [
+        "KÝ ỨC MỚI!"
+      ],
+      "counter_badge": null,
+      "location_key": "whiteboard_studio",
+      "cast_ids": [],
+      "required_props": [
+        "whiteboard_diagram",
+        "stopwatch"
+      ],
+      "visual_action": "Slide Infographic duy nhất trên nền bảng trắng hiện tuần tự: đồng hồ bấm giờ ghi 24 giờ cố định mờ đi, mũi tên chỉ xuống biểu tượng bộ não phát sáng viền vàng ghi dòng ĐẾM KÝ ỨC MỚI",
+      "is_hero_candidate": false,
+      "pause_after_ms": 80,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ding_idea",
+          "anchor_word": "bộ não"
+        },
+        {
+          "type": "beat",
+          "sfx": "ui_click",
+          "anchor_word": "ký ức mới"
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 top-to-bottom stacked infographic composition with generous 20% empty margins on both left and right edges, clean bright minimalist 2D hand-drawn whiteboard sketchbook studio background, crisp white and warm cream paper board surfaces, subtle pencil marker accent lines in sky blue and warm amber. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "ac075fce3792ac4cc8f3bb0bcc4ab889fcbc87562252d270cda0aba3923ab2db"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 top-to-bottom stacked diagram composition with generous 20% empty margins, clean white whiteboard sketchbook style background showing abstract glowing blue ui lines pointing down to a glowing golden memory icon. Animate directly from the first frame."
+      }
+    },
+    {
+      "id": "scene_04",
+      "character_ids": [
+        "thu_kho_nao"
+      ],
+      "location_id": "brain_archive_bright",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "thu_kho_nao",
+          "expression": "happy",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 framing, vast glowing golden library archive filled with endless colorful memory albums and sparkling dust motes, warm golden yellow lighting. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, 2D flat hand-drawn white stickman archivist wearing violet vest with white brain emblem on chest and glasses, pointing up happily inside a glowing golden archive filled with colorful books and sparkle effects. Animate directly from the first frame.",
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "sfx": "pencil_tick",
+      "ground_level_ratio": 0.81,
+      "animate": true,
+      "hero_reason": "Key rising tension character moment with arc dolly in camera movement.",
+      "reaction_icon": "none",
+      "style_override": "",
+      "layout_type": "standard",
+      "phase": "tension",
+      "narration": "Hồi mười tuổi, thứ gì cũng mới lạ nên thủ kho não ghi chép dày đặc từng ngày.",
+      "subtitle_text": "10 TUỔI: TOÀN ĐỒ LẠ | NÃO GHI CHÉP | DÀY ĐẶC TỪNG NGÀY",
+      "highlight_words": [
+        "10 TUỔI",
+        "DÀY ĐẶC TỪNG NGÀY"
+      ],
+      "counter_badge": {
+        "label": "KÝ ỨC MỚI",
+        "start_value": 1,
+        "end_value": 365,
+        "suffix": "CUỐN",
+        "color": "#FACC15"
+      },
+      "location_key": "brain_archive_bright",
+      "cast_ids": [
+        "thu_kho_nao"
+      ],
+      "required_props": [
+        "memory_album",
+        "clipboard"
+      ],
+      "visual_action": "Thủ kho Não mặc áo tím có icon bộ não trắng trên ngực cầm bảng kẹp giấy ghi chép liên tục, xung quanh là kho lưu trữ sáng rực đầy tia lấp lánh",
+      "is_hero_candidate": true,
+      "pause_after_ms": 50,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "pencil_tick",
+          "anchor_word": "ghi chép"
+        },
+        {
+          "type": "beat",
+          "sfx": "sparkle",
+          "anchor_word": "dày đặc"
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 framing, vast glowing golden library archive filled with endless colorful memory albums and sparkling dust motes, warm golden yellow lighting. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "45f6d2ef25eaa0ff7df24f452d365d081539f05156dd48b681307ef7e364fc46"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, 2D flat hand-drawn white stickman archivist wearing violet vest with white brain emblem on chest and glasses, pointing up happily inside a glowing golden archive filled with colorful books and sparkle effects. Animate directly from the first frame."
+      }
+    },
+    {
+      "id": "scene_05",
+      "character_ids": [
+        "nguoi_que_giai_ma",
+        "thu_kho_nao"
+      ],
+      "location_id": "brain_archive_bright",
+      "shot_type": "wide_world",
+      "camera_angle": "wide",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "bliss_smile",
+          "pose": "standing",
+          "position": "left",
+          "facing": "right",
+          "prop": "none",
+          "scale": 0.74
+        },
+        {
+          "character_id": "thu_kho_nao",
+          "expression": "smug",
+          "pose": "pointing_side",
+          "position": "right",
+          "facing": "left",
+          "prop": "none",
+          "scale": 0.74
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 framing, vast glowing golden library archive filled with endless colorful memory albums and sparkling dust motes, warm golden yellow lighting. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, two 2D stickmen (one in bright orange hoodie, one in violet vest) standing together inside a glowing golden archive stacking bright colorful memory books onto tall shelves with sparkling dust motes. Animate directly from the first frame.",
+      "motion": "pan_right",
+      "transition": "cut",
+      "sfx": "paper_flip",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "style_override": "",
+      "layout_type": "standard",
+      "phase": "tension",
+      "narration": "Mỗi chuyến đi hay món ngon lạ đều biến thành một cuốn nhật ký rực rỡ sắc màu.",
+      "subtitle_text": "MỖI TRẢI NGHIỆM LẠ | THÀNH 1 CUỐN | NHẬT KÝ RỰC RỠ",
+      "highlight_words": [
+        "NHẬT KÝ RỰC RỠ"
+      ],
+      "counter_badge": null,
+      "location_key": "brain_archive_bright",
+      "cast_ids": [
+        "nguoi_que_giai_ma",
+        "thu_kho_nao"
+      ],
+      "required_props": [
+        "memory_album",
+        "bookshelf"
+      ],
+      "visual_action": "Que hào hứng đưa trải nghiệm mới vào băng chuyền, Thủ kho Não hăng hái xếp hàng chục cuốn album đủ màu sắc lên kệ sách cao ngất",
+      "is_hero_candidate": false,
+      "pause_after_ms": 50,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "paper_flip",
+          "anchor_word": "nhật ký"
+        },
+        {
+          "type": "beat",
+          "sfx": "sparkle",
+          "anchor_word": "rực rỡ"
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 framing, vast glowing golden library archive filled with endless colorful memory albums and sparkling dust motes, warm golden yellow lighting. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "45f6d2ef25eaa0ff7df24f452d365d081539f05156dd48b681307ef7e364fc46"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, two 2D stickmen (one in bright orange hoodie, one in violet vest) standing together inside a glowing golden archive stacking bright colorful memory books onto tall shelves with sparkling dust motes. Animate directly from the first frame."
+      }
+    },
+    {
+      "id": "scene_06",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "gray_routine_split",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "cool_tech_clean",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "neutral",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 framing, monotone triple-split minimalist gray minimalist office cubicle and gray sidewalk backdrop, flat slate gray and charcoal lighting. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, clean bright modern flat 2D vector cartoon studio, soft cyan accents, no cyberpunk neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low cont. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, 2D flat hand-drawn white stickman in bright orange hoodie and black pants standing expressionless in a monotone gray split-screen office and sidewalk setting with flat lighting. Animate directly from the first frame.",
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "footstep",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "style_override": "",
+      "layout_type": "split_screen",
+      "phase": "tension",
+      "narration": "Nhưng lớn lên rồi, ngày nào bạn cũng đi đúng một đường, làm một việc lặp lại.",
+      "subtitle_text": "LỚN LÊN: ĐI 1 ĐƯỜNG | LÀM 1 VIỆC | LẶP ĐI LẶP LẠI",
+      "highlight_words": [
+        "ĐI 1 ĐƯỜNG",
+        "LẶP ĐI LẶP LẠI"
+      ],
+      "counter_badge": null,
+      "location_key": "gray_routine_split",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "office_desk",
+        "smartphone"
+      ],
+      "visual_action": "Khung hình chia ba chuyển dần sang tông xám đơn điệu: Que đi đúng một đoạn đường, ngồi một bàn máy tính rồi nằm lướt điện thoại với ánh mắt đờ đẫn",
+      "is_hero_candidate": false,
+      "pause_after_ms": 80,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "footstep",
+          "anchor_word": "đi đúng một đường"
+        },
+        {
+          "type": "beat",
+          "sfx": "ui_click",
+          "anchor_word": "lặp lại"
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 framing, monotone triple-split minimalist gray minimalist office cubicle and gray sidewalk backdrop, flat slate gray and charcoal lighting. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "3696c6736ad5314467f9b423a159eef91f997b314632370c97f5e0450692b693"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, 2D flat hand-drawn white stickman in bright orange hoodie and black pants standing expressionless in a monotone gray split-screen office and sidewalk setting with flat lighting. Animate directly from the first frame."
+      }
+    },
+    {
+      "id": "scene_07",
+      "character_ids": [
+        "thu_kho_nao"
+      ],
+      "location_id": "brain_archive_dark",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "night_blue",
+      "stickman_overlay": [
+        {
+          "character_id": "thu_kho_nao",
+          "expression": "suspicious",
+          "pose": "pushing",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 framing, shadowy subterranean archive basement with heavy steel hydraulic press machinery and dark blue ambient shadows, visibly warped melted plastic drooping like wax, NOT glossy or intact. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, moody deep indigo night scene with one warm glowing amber lamp or lantern accent, clean flat 2D cartoon, no magenta neon. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish l. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, 2D flat stickman archivist in violet vest yawning and pressing a large red button on a heavy steel hydraulic press machine that crushes stacked calendar papers into a tiny compressed zip folder icon, dark blue shadows. Animate directly from the first frame.",
+      "motion": "punch_shake",
+      "transition": "cut",
+      "sfx": "comic_cut",
+      "ground_level_ratio": 0.81,
+      "animate": true,
+      "hero_reason": "Major comedic twist payoff scene with punch shake impact and silence mode.",
+      "reaction_icon": "none",
+      "style_override": "comedy_fast",
+      "layout_type": "standard",
+      "phase": "twist",
+      "narration": "Thấy chán quá, thủ kho não ngáp dài rồi ép sạch cả năm thành tệp nén bé xíu!",
+      "subtitle_text": "NÉN SẠCH 365 NGÀY | THÀNH ĐÚNG | 1 FILE .ZIP BÉ XÍU!",
+      "highlight_words": [
+        "1 FILE .ZIP BÉ XÍU!"
+      ],
+      "counter_badge": null,
+      "location_key": "brain_archive_dark",
+      "cast_ids": [
+        "thu_kho_nao"
+      ],
+      "required_props": [
+        "hydraulic_press",
+        "zip_folder"
+      ],
+      "visual_action": "Thủ kho Não ngáp dài vẻ chán nản rồi nhấn nút đỏ máy ép thủy lực, ép bẹp cả chồng lịch 365 ngày cái rụp thành đúng một biểu tượng thư mục .ZIP bé xíu rơi xuống bàn",
+      "is_hero_candidate": true,
+      "pause_after_ms": 380,
+      "bgm_mode": "comedy_silence",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "comic_cut",
+          "anchor_word": "ép sạch"
+        },
+        {
+          "type": "beat",
+          "sfx": "pop",
+          "anchor_word": "bé xíu"
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 framing, shadowy subterranean archive basement with heavy steel hydraulic press machinery and dark blue ambient shadows, visibly warped melted plastic drooping like wax, NOT glossy or intact. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "95fe801fadf9bd49dac0f64c7dce62b53e81a8df22a9b5682be5414b7545bce4"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, 2D flat stickman archivist in violet vest yawning and pressing a large red button on a heavy steel hydraulic press machine that crushes stacked calendar papers into a tiny compressed zip folder icon, dark blue shadows. Animate directly from the first frame."
+      }
+    },
+    {
+      "id": "scene_08",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "whiteboard_studio",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "daylight",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "pose": "leaning",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 framing, clean bright minimalist 2D hand-drawn whiteboard sketchbook studio background, crisp white and warm cream paper board surfaces, subtle pencil marker accent lines in sky blue and warm amber. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black b. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, 2D flat stickman in bright orange hoodie standing beside a balance scale with one heavy side of old albums and one empty lightweight zip folder side, looking shocked with dropped shoulders against a white sketchbook background. Animate directly from the first frame.",
+      "motion": "zoom_in",
+      "transition": "cut",
+      "sfx": "whoosh_soft",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "style_override": "",
+      "layout_type": "standard",
+      "phase": "twist",
+      "narration": "Cuối năm ngoảnh lại chỉ thấy mỗi thư mục trống rỗng, bạn tưởng thời gian vừa bay vèo.",
+      "subtitle_text": "NGOẢNH LẠI THẤY RỖNG | TƯỞNG CẢ NĂM | VỪA BAY VÈO!",
+      "highlight_words": [
+        "TƯỞNG CẢ NĂM",
+        "VỪA BAY VÈO!"
+      ],
+      "counter_badge": null,
+      "location_key": "whiteboard_studio",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "balance_scale",
+        "zip_folder"
+      ],
+      "visual_action": "Que đứng cạnh chiếc cân thăng bằng: một đĩa cân chất đầy núi album 10 tuổi nặng trĩu, đĩa cân còn lại chỉ có một tệp .ZIP nhẹ bẫng khiến Que sụp vai ngơ ngác",
+      "is_hero_candidate": false,
+      "pause_after_ms": 320,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "whoosh_soft",
+          "anchor_word": "trống rỗng"
+        },
+        {
+          "type": "beat",
+          "sfx": "fail_buzz",
+          "anchor_word": "bay vèo"
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 framing, clean bright minimalist 2D hand-drawn whiteboard sketchbook studio background, crisp white and warm cream paper board surfaces, subtle pencil marker accent lines in sky blue and warm amber. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "ebe37ce2a7616fdb96fe3bc56395ef2e2d5b2f1d274987e57a897d61aa808fe5"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, 2D flat stickman in bright orange hoodie standing beside a balance scale with one heavy side of old albums and one empty lightweight zip folder side, looking shocked with dropped shoulders against a white sketchbook background. Animate directly from the first frame."
+      }
+    },
+    {
+      "id": "scene_09",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "sunny_street",
+      "shot_type": "wide_world",
+      "camera_angle": "wide",
+      "scene_mood_light": "daylight",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "happy",
+          "pose": "celebrating",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 framing, vibrant cheerful suburban street lined with minimalist green trees, bright golden sunlight, and colorful storefronts. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, 2D flat stickman in bright orange hoodie smiling cheerfully and holding an acoustic guitar while stepping out onto a bright sunny street with warm golden sunlight. Animate directly from the first frame.",
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "sfx": "success_chime",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "hero_reason": "",
+      "reaction_icon": "none",
+      "style_override": "",
+      "layout_type": "standard",
+      "phase": "twist",
+      "narration": "Muốn năm mới trôi chậm lại? Hãy phá thói quen bằng cách đi đường mới, học món lạ!",
+      "subtitle_text": "MUỐN CHẬM LẠI? | PHÁ THÓI QUEN | ĐƯỜNG MỚI · MÓN LẠ!",
+      "highlight_words": [
+        "PHÁ THÓI QUEN",
+        "ĐƯỜNG MỚI · MÓN LẠ!"
+      ],
+      "counter_badge": null,
+      "location_key": "sunny_street",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "city_map",
+        "acoustic_guitar"
+      ],
+      "visual_action": "Nền phố bừng sáng nắng ấm rực rỡ, Que cười tươi mở bản đồ bước ra con đường mới và hào hứng cầm đàn tập chơi kỹ năng lạ",
+      "is_hero_candidate": false,
+      "pause_after_ms": 300,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "success_chime",
+          "anchor_word": "phá thói quen"
+        },
+        {
+          "type": "beat",
+          "sfx": "sparkle",
+          "anchor_word": "món lạ"
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 framing, vibrant cheerful suburban street lined with minimalist green trees, bright golden sunlight, and colorful storefronts. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "25311d27fa1a2c32cb842ffc22d9969ceafe26e7ef7bff0ecfae3ba3e37d8385"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Vertical 9:16 framing, 2D flat stickman in bright orange hoodie smiling cheerfully and holding an acoustic guitar while stepping out onto a bright sunny street with warm golden sunlight. Animate directly from the first frame."
+      }
+    },
+    {
+      "id": "scene_10",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "study_desk_night",
+      "shot_type": "medium_scene",
+      "camera_angle": "close_up",
+      "scene_mood_light": "night_blue",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "wink",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "prop": "none",
+          "scale": 0.86
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Vertical 9:16 framing, cozy midnight study desk with a glowing desk lamp, minimalist dark blue night walls, clean white whiteboard style sketch lines. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, moody deep indigo night scene with one warm glowing amber lamp or lantern accent, clean flat 2D cartoon, no magenta neon, tight close-up framing with soft blurred background. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttere. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "Vertical 9:16 framing, close-up of 2D flat stickman in bright orange hoodie and glasses winking playfully and pointing up next to a desk calendar under warm lamp light against a dark navy blue background. Animate directly from the first frame.",
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "ui_open",
+      "ground_level_ratio": 0.81,
+      "animate": true,
+      "hero_reason": "Kết lặp ấn tượng",
+      "reaction_icon": "none",
+      "style_override": "",
+      "layout_type": "standard",
+      "phase": "twist",
+      "narration": "Đừng để thói quen lặp lại nén mất tuổi trẻ của bạn, kẻo rồi lại phải tự hỏi...",
+      "subtitle_text": "ĐỪNG ĐỂ NÃO NÉN | TUỔI TRẺ CỦA BẠN | KẺO LẠI TỰ HỎI...",
+      "highlight_words": [
+        "ĐỪNG ĐỂ NÃO NÉN",
+        "TUỔI TRẺ CỦA BẠN"
+      ],
+      "counter_badge": null,
+      "location_key": "study_desk_night",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "calendar_2026"
+      ],
+      "visual_action": "Cận cảnh Que nháy mắt tinh nghịch, giơ ngón trỏ lên bên cạnh cuốn lịch năm mới chuẩn bị lật sang tờ đầu tiên để nối vòng mượt về cảnh mở đầu",
+      "is_hero_candidate": false,
+      "pause_after_ms": 400,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ui_open",
+          "anchor_word": "tuổi trẻ"
+        },
+        {
+          "type": "beat",
+          "sfx": "whoosh_fast",
+          "anchor_word": "tự hỏi"
+        }
+      ],
+      "beat": "loop_ending",
+      "image_prompt_context": {
+        "description": "Vertical 9:16 framing, cozy midnight study desk with a glowing desk lamp, minimalist dark blue night walls, clean white whiteboard style sketch lines. Clear open empty floor space in the foreground at center along the lower floor plane for clean character placement. Strictly no text, no letters, no numbers, no rubber stamp lettering, no signs, no hex codes, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "93bd22510bf327181433f1b9b73cfa44ba9562ada191efe1d9d4c25251faa0e7"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Vertical 9:16 framing, close-up of 2D flat stickman in bright orange hoodie and glasses winking playfully and pointing up next to a desk calendar under warm lamp light against a dark navy blue background. Animate directly from the first frame."
+      }
+    }
+  ],
+  "story_blueprint": {
+    "archetype": "psychology_relatable",
+    "hook_paradox": "Hồi bé nghỉ hè dài như cả thế kỷ nhưng lớn lên chớp mắt đã hết sạch một năm dù đồng hồ vẫn chạy 24 giờ mỗi ngày.",
+    "core_visual_metaphor": "Thủ kho Não trong kho lưu trữ xếp hàng trăm cuốn album ký ức rực rỡ khi còn nhỏ, nhưng lớn lên lại lười biếng bấm nút máy ép nén sạch 365 ngày lặp lại thành 1 tệp .ZIP bé xíu.",
+    "twist_payoff": "Não đo thời gian bằng mật độ ký ức mới chứ không đo bằng đồng hồ; phá thói quen cũ bằng trải nghiệm mới sẽ làm thời gian giãn chậm lại.",
+    "loop_bridge_check": "Cảnh 10 kết thúc bằng 'kẻo rồi lại phải tự hỏi...' nối mượt tự nhiên vào Cảnh 01 'Sao hồi bé nghỉ hè dài cả thế kỷ, mà lớn lên chớp mắt đã hết sạch năm?'"
+  },
+  "render_mode": "sprite_overlay",
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "location_bible": [
+    {
+      "id": "study_desk_night",
+      "name": "Study Desk Night",
+      "environment": "Cozy midnight study desk with a glowing desk lamp, minimalist dark blue night walls, clean white whiteboard style sketch lines",
+      "lighting": "night_blue",
+      "palette_notes": "Deep navy blue, crisp white accent lines, warm golden pool of light from desk lamp"
+    },
+    {
+      "id": "living_room_window",
+      "name": "Living Room Window",
+      "environment": "Modern living room interior next to a large full-height window overlooking a city skyline at dusk",
+      "lighting": "dramatic_dusk",
+      "palette_notes": "Twilight purple, warm orange sunset glow, dark silhouettes"
+    },
+    {
+      "id": "whiteboard_studio",
+      "name": "Whiteboard Studio",
+      "environment": "Clean bright minimalist 2D hand-drawn whiteboard sketchbook studio background, crisp white and warm cream paper board surfaces",
+      "lighting": "daylight",
+      "palette_notes": "Pure white paper board, sky blue marker accents, warm amber highlights"
+    },
+    {
+      "id": "brain_archive_bright",
+      "name": "Brain Archive Bright",
+      "environment": "Vast glowing golden library archive filled with endless colorful memory albums and sparkling dust motes",
+      "lighting": "warm_indoor",
+      "palette_notes": "Warm golden yellow, rich amber, vibrant multi-color book spines, clean white outlines"
+    },
+    {
+      "id": "gray_routine_split",
+      "name": "Gray Routine Split",
+      "environment": "Monotone triple-split minimalist gray minimalist office cubicle and gray sidewalk backdrop",
+      "lighting": "cool_tech_clean",
+      "palette_notes": "Flat slate gray, charcoal, muted ash, zero warm tones"
+    },
+    {
+      "id": "brain_archive_dark",
+      "name": "Brain Archive Dark",
+      "environment": "Shadowy subterranean archive basement with heavy steel hydraulic press machinery and dark blue ambient shadows",
+      "lighting": "night_blue",
+      "palette_notes": "Dark navy blue, steel gray, stark red button accent"
+    },
+    {
+      "id": "sunny_street",
+      "name": "Sunny Street",
+      "environment": "Vibrant cheerful suburban street lined with minimalist green trees, bright golden sunlight, and colorful storefronts",
+      "lighting": "daylight",
+      "palette_notes": "Bright sunshine yellow, fresh grass green, warm sky blue"
+    }
+  ],
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses"
+    },
+    {
+      "id": "thu_kho_nao",
+      "outfit_type": "vest",
+      "outfit_color": "#7C3AED",
+      "headgear": "glasses",
+      "facial_hair": "none"
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Thiện Minh",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Thử đoán xem vì sao một năm có 365 ngày nhưng qua tuổi hai lăm bạn thấy trôi nhanh gấp ba lần?",
+          "subtitle_text": "HỒI BÉ DÀI CẢ THẾ KỶ | CHỚP MẮT | HẾT SẠCH NĂM?!",
+          "highlight_words": [
+            "HẾT SẠCH NĂM?!"
+          ]
+        },
+        "scene_02": {
+          "narration": "Mới hôm qua bạn còn háo hức đón đầu năm, ngoảnh lại ngoài phố đã sắp giao thừa.",
+          "subtitle_text": "MỚI ĐÓN ĐẦU NĂM | NGOẢNH LẠI | ĐÃ SẮP GIAO THỪA",
+          "highlight_words": [
+            "ĐÃ SẮP GIAO THỪA"
+          ]
+        },
+        "scene_03": {
+          "narration": "Đồng hồ không hề chạy nhanh hơn, chính bộ não đang đo thời gian bằng ký ức mới!",
+          "subtitle_text": "ĐỒNG HỒ KHÔNG NHANH | NÃO ĐO BẰNG | KÝ ỨC MỚI!",
+          "highlight_words": [
+            "KÝ ỨC MỚI!"
+          ]
+        },
+        "scene_04": {
+          "narration": "Hồi mười tuổi, thứ gì cũng mới lạ nên thủ kho não ghi chép dày đặc từng ngày.",
+          "subtitle_text": "10 TUỔI: TOÀN ĐỒ LẠ | NÃO GHI CHÉP | DÀY ĐẶC TỪNG NGÀY",
+          "highlight_words": [
+            "10 TUỔI",
+            "DÀY ĐẶC TỪNG NGÀY"
+          ]
+        },
+        "scene_05": {
+          "narration": "Mỗi chuyến đi hay món ngon lạ đều biến thành một cuốn nhật ký rực rỡ sắc màu.",
+          "subtitle_text": "MỖI TRẢI NGHIỆM LẠ | THÀNH 1 CUỐN | NHẬT KÝ RỰC RỠ",
+          "highlight_words": [
+            "NHẬT KÝ RỰC RỠ"
+          ]
+        },
+        "scene_06": {
+          "narration": "Nhưng lớn lên rồi, ngày nào bạn cũng đi đúng một đường, làm một việc lặp lại.",
+          "subtitle_text": "LỚN LÊN: ĐI 1 ĐƯỜNG | LÀM 1 VIỆC | LẶP ĐI LẶP LẠI",
+          "highlight_words": [
+            "ĐI 1 ĐƯỜNG",
+            "LẶP ĐI LẶP LẠI"
+          ]
+        },
+        "scene_07": {
+          "narration": "Thấy chán quá, thủ kho não ngáp dài rồi ép sạch cả năm thành tệp nén bé xíu!",
+          "subtitle_text": "NÉN SẠCH 365 NGÀY | THÀNH ĐÚNG | 1 FILE .ZIP BÉ XÍU!",
+          "highlight_words": [
+            "1 FILE .ZIP BÉ XÍU!"
+          ]
+        },
+        "scene_08": {
+          "narration": "Cuối năm ngoảnh lại chỉ thấy mỗi thư mục trống rỗng, bạn tưởng thời gian vừa bay vèo.",
+          "subtitle_text": "NGOẢNH LẠI THẤY RỖNG | TƯỞNG CẢ NĂM | VỪA BAY VÈO!",
+          "highlight_words": [
+            "TƯỞNG CẢ NĂM",
+            "VỪA BAY VÈO!"
+          ]
+        },
+        "scene_09": {
+          "narration": "Muốn năm mới trôi chậm lại? Hãy phá thói quen bằng cách đi đường mới, học món lạ!",
+          "subtitle_text": "MUỐN CHẬM LẠI? | PHÁ THÓI QUEN | ĐƯỜNG MỚI · MÓN LẠ!",
+          "highlight_words": [
+            "PHÁ THÓI QUEN",
+            "ĐƯỜNG MỚI · MÓN LẠ!"
+          ]
+        },
+        "scene_10": {
+          "narration": "Đừng để thói quen lặp lại nén mất tuổi trẻ của bạn, kẻo rồi lại phải tự hỏi...",
+          "subtitle_text": "ĐỪNG ĐỂ NÃO NÉN | TUỔI TRẺ CỦA BẠN | KẺO LẠI TỰ HỎI...",
+          "highlight_words": [
+            "ĐỪNG ĐỂ NÃO NÉN",
+            "TUỔI TRẺ CỦA BẠN"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "Tại sao càng lớn 1 năm trôi càng nhanh đến đáng sợ?",
+        "title_options": [],
+        "description": "",
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4"
+      }
+    }
+  },
+  "content_analysis": {
+    "core_angle": "Giải thích hiện tượng tâm lý học thời gian (Holiday Paradox / nén ký ức) qua ẩn dụ Thủ kho Não nén file .ZIP.",
+    "twist_point": "Não lười ghi chép ngày lặp lại và ép sạch 365 ngày thành một tệp .ZIP bé xíu khiến năm trôi vèo.",
+    "retention_plan": "Mở đầu bằng nghịch lý ai cũng nhột, đẩy nhịp ở kho ký ức tuổi thơ rồi cắt ngắt tiếng (comedy_silence) đúng cú ép file .ZIP.",
+    "cta_strategy": "Loop liền mạch về câu hỏi đầu video và kích thích người xem tự tìm việc mới để phá thói quen trong năm mới."
+  },
+  "hook_candidates": [
+    {
+      "hook": "Thử đoán xem vì sao một năm có 365 ngày nhưng qua tuổi hai lăm bạn thấy trôi nhanh gấp ba lần?",
+      "score": 100,
+      "passed": true,
+      "issues": [],
+      "breakdown": {
+        "length": 100,
+        "no_cliche": 100,
+        "anchor": 100,
+        "conciseness": 100,
+        "front_load": 100
+      }
+    },
+    {
+      "hook": "Có phải càng lớn bạn càng hay tự hỏi mới đón Tết hôm qua mà nay đã sắp giao thừa không?",
+      "score": 100,
+      "passed": true,
+      "issues": [],
+      "breakdown": {
+        "length": 100,
+        "no_cliche": 100,
+        "anchor": 100,
+        "conciseness": 100,
+        "front_load": 100
+      }
+    },
+    {
+      "hook": "Sao hồi bé nghỉ hè dài cả thế kỷ, mà lớn lên chớp mắt đã hết sạch năm?",
+      "score": 73,
+      "passed": true,
+      "issues": [
+        "Từ khóa gây tò mò nằm quá muộn (ngoài 8 từ đầu tiên)."
+      ],
+      "breakdown": {
+        "length": 100,
+        "no_cliche": 100,
+        "anchor": 72,
+        "conciseness": 100,
+        "front_load": 55
+      }
+    }
+  ],
+  "review_status": "script_approved",
+  "generation_meta": {
+    "writer_model": "gemini-4-hydrogen",
+    "critic_model": "gemini-3.8-flash",
+    "storyboard_model": "gemini-3.5-flash-lite",
+    "render_mode": "sprite_overlay",
+    "director_skill": "skill_whiteboard_explainer",
+    "hook_type": "interactive_challenge",
+    "recommend_flow_hook": true,
+    "hook_score": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    }
+  }
+}

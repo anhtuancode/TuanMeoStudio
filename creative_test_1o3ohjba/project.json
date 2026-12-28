@@ -1,0 +1,126 @@
+{
+  "engine": "media",
+  "meta": {
+    "width": 1080,
+    "height": 1920
+  },
+  "audio": {
+    "bgm_intro": "music.wav",
+    "bgm_twist": null,
+    "bgm_volume_db": -22
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "phase": "hook",
+      "narration": "Bạn đã bao giờ đóng cửa mà vẫn thấy lo?",
+      "highlight_words": [
+        "vẫn thấy lo"
+      ],
+      "motion": "arc_dolly_in",
+      "pause_after_ms": 240,
+      "voice_direction": {
+        "emphasis": "vẫn thấy lo",
+        "pause_before_ms": 240
+      },
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "hit.wav",
+          "anchor_word": "vẫn thấy lo"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "setup",
+      "narration": "Bạn quay lại kiểm tra ổ khóa.",
+      "highlight_words": [
+        "ổ khóa"
+      ],
+      "motion": "arc_dolly_in",
+      "pause_after_ms": 240,
+      "voice_direction": {
+        "emphasis": "ổ khóa",
+        "pause_before_ms": 240
+      },
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "hit.wav",
+          "anchor_word": "ổ khóa"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "setup",
+      "narration": "Vì sao trí nhớ lại đánh lừa mình?",
+      "highlight_words": [
+        "trí nhớ"
+      ],
+      "motion": "arc_dolly_in",
+      "pause_after_ms": 240,
+      "voice_direction": {
+        "emphasis": "trí nhớ",
+        "pause_before_ms": 240
+      },
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "hit.wav",
+          "anchor_word": "trí nhớ"
+        }
+      ]
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Hải Đăng",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "s1": {
+          "narration": "Bạn đã bao giờ đóng cửa mà vẫn thấy lo?",
+          "subtitle_text": "",
+          "highlight_words": [
+            "vẫn thấy lo"
+          ]
+        },
+        "s2": {
+          "narration": "Bạn quay lại kiểm tra ổ khóa.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "ổ khóa"
+          ]
+        },
+        "s3": {
+          "narration": "Vì sao trí nhớ lại đánh lừa mình?",
+          "subtitle_text": "",
+          "highlight_words": [
+            "trí nhớ"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "",
+        "title_options": [],
+        "description": "",
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [],
+        "rendered_at": 1798336811.571,
+        "render_inputs": "b8a50579a6590b65ba6b6f30a7a9e45a683efee728c0ceed2a27d06b9d3efef3"
+      }
+    }
+  },
+  "review_status": "rendered_review"
+}

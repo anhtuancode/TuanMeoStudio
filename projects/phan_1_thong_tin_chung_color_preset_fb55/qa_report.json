@@ -1,0 +1,151 @@
+{
+  "render_mode": "sprite_overlay",
+  "total_scenes": 8,
+  "passed_count": 2,
+  "retried_scenes": [
+    "scene_01",
+    "scene_02",
+    "scene_04"
+  ],
+  "scenes": {
+    "scene_01": {
+      "passed": false,
+      "score": 3,
+      "defects": [
+        "Missing required props: nhan_do_15k and nhan_xanh_0d",
+        "Missing visual focus areas or staging zones for props in the scene"
+      ],
+      "fix_instruction_en": "Add the required price tags nhan_do_15k and nhan_xanh_0d onto the background clearly visible for the character to look at.",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 3,
+      "history": [
+        {
+          "passed": false,
+          "score": 2,
+          "defects": [
+            "Missing required prop: nhan_do_15k",
+            "Missing required prop: nhan_xanh_0d",
+            "Background is completely empty and lacks necessary store price tags or environment setup"
+          ],
+          "fix_instruction_en": "Add the required props nhan_do_15k and nhan_xanh_0d visibly in the scene while keeping the floor area open for stickman placement.",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "passed": false,
+          "score": 3,
+          "defects": [
+            "Missing required prop nhan_do_15k",
+            "Missing required prop nhan_xanh_0d"
+          ],
+          "fix_instruction_en": "Add the required price tags nhan_do_15k and nhan_xanh_0d onto the background wall or surface, ensuring clear open floor space for the stickman on the left.",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "passed": false,
+          "score": 3,
+          "defects": [
+            "Missing required props: nhan_do_15k and nhan_xanh_0d",
+            "Missing visual focus areas or staging zones for props in the scene"
+          ],
+          "fix_instruction_en": "Add the required price tags nhan_do_15k and nhan_xanh_0d onto the background clearly visible for the character to look at.",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_02": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 3,
+      "history": [
+        {
+          "passed": false,
+          "score": 4,
+          "defects": [
+            "Missing required prop 'thanh_tien_trinh' (progress bar or billing interface)"
+          ],
+          "fix_instruction_en": "Add the required checkout progress bar prop ('thanh_tien_trinh') on the wall or board in the background.",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "passed": false,
+          "score": 4,
+          "defects": [
+            "Missing required prop: thanh_tien_trinh (progress bar/total amount indicator)",
+            "Missing required props for shopping context as specified in scene requirements"
+          ],
+          "fix_instruction_en": "Add the required thanh_tien_trinh progress bar and shopping elements to the background environment while keeping the floor space clear for character placement.",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_03": {
+      "passed": true,
+      "score": 10,
+      "defects": [],
+      "fix_instruction_en": "",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "history": [
+        {
+          "passed": true,
+          "score": 10,
+          "defects": [],
+          "fix_instruction_en": "",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "scene_04": {
+      "passed": false,
+      "score": 2,
+      "defects": [
+        "Missing required props: nut_bao_dong is missing or improperly rendered",
+        "Incomplete scene composition"
+      ],
+      "fix_instruction_en": "Render the complete empty 3D room environment including the required red alarm button (nut_bao_dong) on the right side while keeping the left foreground floor completely clear.",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 3,
+      "history": [
+        {
+          "passed": false,
+          "score": 4,
+          "defects": [
+            "Missing required prop: nut_bao_dong (alarm button)"
+          ],
+          "fix_instruction_en": "Add the required red alarm button prop (nut_bao_dong) on the wall or on a surface on the right side next to the stool.",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "passed": false,
+          "score": 5,
+          "defects": [
+            "Missing required prop 'nut_bao_dong' (alarm button).",
+            "Scene only shows a lock icon frame, a clock, and partial elements instead of an alarm/warning control station."
+          ],
+          "fix_instruction_en": "Add the required 'nut_bao_dong' (alarm button control panel prop) on the wall or surface to fully satisfy the background scene requirements.",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "passed": false,
+          "score": 2,
+          "defects": [
+            "Missing required props: nut_bao_dong is missing or improperly rendered",
+            "Incomplete scene composition"
+          ],
+          "fix_instruction_en": "Render the complete empty 3D room environment including the required red alarm button (nut_bao_dong) on the right side while keeping the left foreground floor completely clear.",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ]
+    }
+  }
+}

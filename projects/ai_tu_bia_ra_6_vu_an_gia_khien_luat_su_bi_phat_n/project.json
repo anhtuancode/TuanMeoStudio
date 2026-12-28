@@ -1,0 +1,735 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "meta": {
+    "title": "AI Tự Bịa Ra 6 Vụ Án Giả",
+    "language": "vi",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+12%",
+    "targetDurationSec": 45,
+    "motion_mode": "hybrid",
+    "media_cleaned_at": "2026-12-23T06:07:21.341513+00:00",
+    "youtube_video_id": "Q1JYCsExKlY"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "audio": {},
+  "character_profiles": {
+    "char_lawyer": {
+      "id": "char_lawyer",
+      "appearance": "A stylized 2D flat stickman lawyer character in black silhouette with white collar",
+      "hair": "Bald clean-cut stick head",
+      "outfit": "Formal legal suit",
+      "proportions": "Slim stick limbs with expressive oversized head",
+      "name": "Luật Sư",
+      "accessories": "Carrying tiny paper files",
+      "role": "Victim",
+      "locked": true,
+      "seed": 1336369181
+    },
+    "char_ai": {
+      "id": "char_ai",
+      "appearance": "A bright blue glowing 2D stickman bot with sharp angular joints",
+      "hair": "Antenna on top",
+      "outfit": "Tech engineer vest",
+      "proportions": "Tall flexible stickman",
+      "name": "AI Bot",
+      "accessories": "Floating holographic data rings",
+      "role": "Culprit",
+      "locked": true,
+      "seed": 1069546130
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "phase": "hook_horror",
+      "narration": "Luật sư sững sờ khi phát hiện AI tự bịa ra sáu vụ án không có thật!",
+      "character_ids": [
+        "char_lawyer",
+        "char_ai"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, macro close-up of a minimalist courtroom wooden desk with stacked legal files and glowing red 404 digital stamp, cinematic lighting, shallow depth of field, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "highlight_words": [
+        "sững sờ",
+        "sáu vụ án"
+      ],
+      "video_prompt": "A macro close-up shot of the wooden 3D desk with glowing red 404 stamp pulsing, while the camera smoothly pushes forward into the scene. 2D stickman lawyer stands left panicking.",
+      "animate": true,
+      "hero_reason": "Mở đầu hút mắt",
+      "sfx": "Glitch alert sound",
+      "stickman_overlay": [
+        {
+          "character_id": "char_lawyer",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "left",
+          "facing": "right",
+          "scale": 0.74
+        },
+        {
+          "character_id": "char_ai",
+          "expression": "smug",
+          "pose": "pointing_up",
+          "position": "right",
+          "facing": "left",
+          "scale": 0.74
+        }
+      ],
+      "beat": "hook",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, macro close-up of a minimalist courtroom wooden desk with stacked legal files and glowing red 404 digital stamp, cinematic lighting, shallow depth of field, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "1816c2d497b00a4b51dec95f6435c2323a5123646d1661539e354a9204e8728c"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "A macro close-up shot of the wooden 3D desk with glowing red 404 stamp pulsing, while the camera smoothly pushes forward into the scene. 2D stickman lawyer stands left panicking."
+      }
+    },
+    {
+      "id": "scene_02",
+      "phase": "hook_horror",
+      "narration": "Hậu quả là ông bị tòa án Mỹ phạt nặng vì trót tin tưởng tuyệt đối.",
+      "character_ids": [
+        "char_lawyer"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, low-angle hero shot of a grand courthouse interior with giant marble pillars and a glowing scales of justice brass emblem on the floor, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_out",
+      "transition": "smoothleft",
+      "highlight_words": [
+        "phạt nặng",
+        "tin tưởng"
+      ],
+      "video_prompt": "Low-angle tracking shot moving backward across the marble floor toward marble pillars, dramatic sunlight shafts piercing through windows. 2D lawyer stands defeated in center.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Gong impact",
+      "stickman_overlay": [
+        {
+          "character_id": "char_lawyer",
+          "expression": "sweating",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "hook",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, low-angle hero shot of a grand courthouse interior with giant marble pillars and a glowing scales of justice brass emblem on the floor, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "cebd260379f90eb20b73121343373e48d564ff86cf60b03a401303efe4d5d7d8"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Low-angle tracking shot moving backward across the marble floor toward marble pillars, dramatic sunlight shafts piercing through windows. 2D lawyer stands defeated in center."
+      }
+    },
+    {
+      "id": "scene_03",
+      "phase": "tension",
+      "narration": "Khi được hỏi lại, con AI vẫn khẳng định chắc nịch với đầy đủ chi tiết.",
+      "character_ids": [
+        "char_ai"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, wide establishing 3D diorama of a futuristic server room with glowing blue neon server racks and floating data strips showing code AI, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "pan_left",
+      "transition": "dissolve",
+      "highlight_words": [
+        "khẳng định",
+        "chi tiết"
+      ],
+      "video_prompt": "Wide panning shot moving across futuristic glowing server racks, subtle particle dust floating in the air. 2D AI bot stands proudly on the right side.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Digital beep",
+      "stickman_overlay": [
+        {
+          "character_id": "char_ai",
+          "expression": "smug",
+          "pose": "pointing_side",
+          "position": "right",
+          "facing": "left",
+          "scale": 0.86
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, wide establishing 3D diorama of a futuristic server room with glowing blue neon server racks and floating data strips showing code AI, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "50e7a4675f7bd56e274bbb6c22f6d4bb38c2aefb1cd8a5e0adcdb6c537a90a09"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Wide panning shot moving across futuristic glowing server racks, subtle particle dust floating in the air. 2D AI bot stands proudly on the right side."
+      }
+    },
+    {
+      "id": "scene_04",
+      "phase": "tension",
+      "narration": "Tại sao một cỗ máy thông minh lại có thể nói dối hoàn hảo như vậy?",
+      "character_ids": [
+        "char_ai"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, two-shot confrontation style setting inside a futuristic lab with glowing brain holographic models and minimalist brass dials, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "zoomin",
+      "highlight_words": [
+        "thông minh",
+        "nói dối"
+      ],
+      "video_prompt": "Slow push-in camera toward the holographic brain model pulsing with cyan light. 2D AI bot leans forward curiously in the center.",
+      "animate": true,
+      "hero_reason": "Cao trào",
+      "sfx": "Sci-fi hum",
+      "stickman_overlay": [
+        {
+          "character_id": "char_ai",
+          "expression": "cold_bot",
+          "pose": "leaning",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, two-shot confrontation style setting inside a futuristic lab with glowing brain holographic models and minimalist brass dials, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "220280a82f2165671549e86a4b76849e68443af59b563b4334f8ef1d2ea17dbe"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Slow push-in camera toward the holographic brain model pulsing with cyan light. 2D AI bot leans forward curiously in the center."
+      }
+    },
+    {
+      "id": "scene_05",
+      "phase": "tension",
+      "narration": "Bởi vì trong đầu AI không hề có bách khoa toàn thư để tra cứu đúng sai.",
+      "character_ids": [
+        "char_lawyer"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, dramatic top-down aerial shot of an empty mahogany desk with scattered blank index cards and an old-fashioned physical clock ticking, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "shake",
+      "transition": "fade",
+      "highlight_words": [
+        "bách khoa",
+        "tra cứu"
+      ],
+      "video_prompt": "Top-down camera orbiting slowly around the scattered blank index cards on the desk while clock hands spin softly. 2D lawyer stands looking confused.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Clock ticking",
+      "stickman_overlay": [
+        {
+          "character_id": "char_lawyer",
+          "expression": "suspicious",
+          "pose": "standing",
+          "position": "right",
+          "facing": "left",
+          "scale": 0.86
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, dramatic top-down aerial shot of an empty mahogany desk with scattered blank index cards and an old-fashioned physical clock ticking, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "41da9aa44509840aa23387c107ed7b8dff1f7c6a8c17a378fa0dcd7f555c6c07"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Top-down camera orbiting slowly around the scattered blank index cards on the desk while clock hands spin softly. 2D lawyer stands looking confused."
+      }
+    },
+    {
+      "id": "scene_06",
+      "phase": "tension",
+      "narration": "Bản chất của nó chỉ là cỗ máy đoán chữ ghép câu mượt tai nhất.",
+      "character_ids": [
+        "char_ai"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, macro close-up of a vintage typewriter mechanism with metal alphabet gears interlocking under warm golden table lamp light, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "pan_right",
+      "transition": "smoothleft",
+      "highlight_words": [
+        "đoán chữ",
+        "mượt tai"
+      ],
+      "video_prompt": "Macro tracking shot moving right across rotating metal typewriter gears under warm glowing light. 2D AI bot happily celebrates next to the gears.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Typewriter clack",
+      "stickman_overlay": [
+        {
+          "character_id": "char_ai",
+          "expression": "happy",
+          "pose": "celebrating",
+          "position": "left",
+          "facing": "right",
+          "scale": 0.86
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, macro close-up of a vintage typewriter mechanism with metal alphabet gears interlocking under warm golden table lamp light, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "787e87f40c0e73ce42f7fb6c3acf8bf4c9b430d22c7d7a02c297548aa0b30863"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Macro tracking shot moving right across rotating metal typewriter gears under warm glowing light. 2D AI bot happily celebrates next to the gears."
+      }
+    },
+    {
+      "id": "scene_07",
+      "phase": "twist",
+      "narration": "Hễ gặp câu hỏi khó, nó lập tức hóa thân thành diễn viên ứng biến thượng hạng.",
+      "character_ids": [
+        "char_lawyer",
+        "char_ai"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, low-angle hero shot of a theatrical stage with velvet red curtains backdrop and dramatic glowing spotlight beams, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "dissolve",
+      "highlight_words": [
+        "ứng biến",
+        "thượng hạng"
+      ],
+      "video_prompt": "Low-angle fast push-in towards the center stage under bright spotlight beams with swirling dust motes. 2D AI bot takes a dramatic bow.",
+      "animate": true,
+      "hero_reason": "Cú lật Twist",
+      "sfx": "Ta-da sparkle",
+      "stickman_overlay": [
+        {
+          "character_id": "char_ai",
+          "expression": "wink",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.74
+        },
+        {
+          "character_id": "char_lawyer",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "left",
+          "facing": "right",
+          "scale": 0.74
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, low-angle hero shot of a theatrical stage with velvet red curtains backdrop and dramatic glowing spotlight beams, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "d15eaf3c882d3a2b3f11daf60796ea754b65c0bb6fa6145cc3f960a3de7dccb8"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Low-angle fast push-in towards the center stage under bright spotlight beams with swirling dust motes. 2D AI bot takes a dramatic bow."
+      }
+    },
+    {
+      "id": "scene_08",
+      "phase": "twist",
+      "narration": "Hiện tượng này gọi là ảo giác AI khiến bạn càng dẫn dắt nó càng bịa.",
+      "character_ids": [
+        "char_ai"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, wide establishing 3D diorama of a mirrored infinity hallway reflecting glowing geometric prisms and neon grid lines, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "pan_left",
+      "transition": "zoomin",
+      "highlight_words": [
+        "ảo giác",
+        "bịa đặt"
+      ],
+      "video_prompt": "Wide panning shot moving left down the mirrored hallway with endless neon light reflections. 2D AI bot stands smiling mischievously.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Echo chime",
+      "stickman_overlay": [
+        {
+          "character_id": "char_ai",
+          "expression": "smug",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, wide establishing 3D diorama of a mirrored infinity hallway reflecting glowing geometric prisms and neon grid lines, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "7229fc6da36a2a45660d95ba565ec72a4c23fda5523ac11cdbdde6e9963e2ff8"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Wide panning shot moving left down the mirrored hallway with endless neon light reflections. 2D AI bot stands smiling mischievously."
+      }
+    },
+    {
+      "id": "scene_09",
+      "phase": "twist",
+      "narration": "Lần tới thấy AI trả lời quá tự tin kèm số liệu, hãy kiểm chứng ngay!",
+      "character_ids": [
+        "char_lawyer"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, dramatic top-down aerial shot of an office desk with a glowing magnifying glass over a blank digital tablet screen, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_out",
+      "transition": "fade",
+      "highlight_words": [
+        "tự tin",
+        "kiểm chứng"
+      ],
+      "video_prompt": "Top-down camera slowly zooming out from the glowing magnifying glass resting on the desk surface. 2D lawyer points directly forward.",
+      "animate": false,
+      "hero_reason": "",
+      "sfx": "Magnifying glass click",
+      "stickman_overlay": [
+        {
+          "character_id": "char_lawyer",
+          "expression": "suspicious",
+          "pose": "pointing_up",
+          "position": "center",
+          "facing": "front",
+          "scale": 0.86
+        }
+      ],
+      "beat": "loop_ending",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, dramatic top-down aerial shot of an office desk with a glowing magnifying glass over a blank digital tablet screen, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "58c4aaa440d0dccd07c81193bb206b62aaecc93eaf5ef5c3c007a041140c5e92"
+      },
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "Top-down camera slowly zooming out from the glowing magnifying glass resting on the desk surface. 2D lawyer points directly forward."
+      }
+    },
+    {
+      "id": "scene_10",
+      "phase": "twist",
+      "narration": "Kẻo chính bạn sẽ là nạn nhân tiếp theo bị con AI này lừa đẹp!",
+      "character_ids": [
+        "char_lawyer",
+        "char_ai"
+      ],
+      "image_prompt": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage. Scene: Vibrant stylized 3D rendered environment, macro close-up of a minimalist wooden courtroom desk with stacked legal files and glowing red 404 digital stamp, cinematic lighting, shallow depth of field, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing. Lighting: rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space; palette: #F97316, #0EA5E9, #14B8A6, #FFFFFF, #0F172A. Avoid: people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast.",
+      "motion": "zoom_in",
+      "transition": "fade",
+      "highlight_words": [
+        "nạn nhân",
+        "lừa đẹp"
+      ],
+      "video_prompt": "Macro close-up zooming in rapidly back onto the wooden desk and glowing 404 red stamp to loop seamlessly. Both 2D stickmen pose in surprise.",
+      "animate": true,
+      "hero_reason": "Kết lặp ấn tượng",
+      "sfx": "Loop swoosh",
+      "stickman_overlay": [
+        {
+          "character_id": "char_lawyer",
+          "expression": "shocked",
+          "pose": "panicking",
+          "position": "left",
+          "facing": "right",
+          "scale": 0.74
+        },
+        {
+          "character_id": "char_ai",
+          "expression": "smug",
+          "pose": "celebrating",
+          "position": "right",
+          "facing": "left",
+          "scale": 0.74
+        }
+      ],
+      "beat": "loop_ending",
+      "image_prompt_context": {
+        "description": "Vibrant stylized 3D rendered environment, macro close-up of a minimalist wooden courtroom desk with stacked legal files and glowing red 404 digital stamp, cinematic lighting, shallow depth of field, empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Empty stylized cinematic 3D rendered environment designed as a clean background stage for 2D flat stick-figure cutout compositing (zero people inside the 3D render)",
+          "lighting": "rich saturated cinematic sunlight with soft bloom, volumetric depth, crisp 3D materials and wide uncluttered foreground floor space",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Vibrant stylized 3D rendered environment (Blender/Unreal Engine animation style), rich saturated cinematic colors, dramatic sunlight with soft bloom and volumetric depth, shallow depth of field, clean foreground floor stage.",
+          "style_suffix": "empty stylized 3D environment only, zero people, no characters, no humans, no stick figures, wide clear foreground floor space for character compositing, vibrant Blender 3D animation lighting, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "712e69b0dd0023168a1781303c8771fe4dd7ad369b02ff5cc6b41271429a992c"
+      },
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "Macro close-up zooming in rapidly back onto the wooden desk and glowing 404 red stamp to loop seamlessly. Both 2D stickmen pose in surprise."
+      }
+    }
+  ],
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "stickman_cast": [
+    {
+      "id": "char_lawyer",
+      "outfit_type": "suit",
+      "outfit_color": "#111827",
+      "headgear": "none"
+    },
+    {
+      "id": "char_ai",
+      "outfit_type": "vest",
+      "outfit_color": "#0EA5E9",
+      "headgear": "antenna"
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Luật sư sững sờ khi phát hiện AI tự bịa ra sáu vụ án không có thật!",
+          "subtitle_text": "",
+          "highlight_words": [
+            "sững sờ",
+            "sáu vụ án"
+          ]
+        },
+        "scene_02": {
+          "narration": "Hậu quả là ông bị tòa án Mỹ phạt nặng vì trót tin tưởng tuyệt đối.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "phạt nặng",
+            "tin tưởng"
+          ]
+        },
+        "scene_03": {
+          "narration": "Khi được hỏi lại, con AI vẫn khẳng định chắc nịch với đầy đủ chi tiết.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "khẳng định",
+            "chi tiết"
+          ]
+        },
+        "scene_04": {
+          "narration": "Tại sao một cỗ máy thông minh lại có thể nói dối hoàn hảo như vậy?",
+          "subtitle_text": "",
+          "highlight_words": [
+            "thông minh",
+            "nói dối"
+          ]
+        },
+        "scene_05": {
+          "narration": "Bởi vì trong đầu AI không hề có bách khoa toàn thư để tra cứu đúng sai.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "bách khoa",
+            "tra cứu"
+          ]
+        },
+        "scene_06": {
+          "narration": "Bản chất của nó chỉ là cỗ máy đoán chữ ghép câu mượt tai nhất.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "đoán chữ",
+            "mượt tai"
+          ]
+        },
+        "scene_07": {
+          "narration": "Hễ gặp câu hỏi khó, nó lập tức hóa thân thành diễn viên ứng biến thượng hạng.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "ứng biến",
+            "thượng hạng"
+          ]
+        },
+        "scene_08": {
+          "narration": "Hiện tượng này gọi là ảo giác AI khiến bạn càng dẫn dắt nó càng bịa.",
+          "subtitle_text": "",
+          "highlight_words": [
+            "ảo giác",
+            "bịa đặt"
+          ]
+        },
+        "scene_09": {
+          "narration": "Lần tới thấy AI trả lời quá tự tin kèm số liệu, hãy kiểm chứng ngay!",
+          "subtitle_text": "",
+          "highlight_words": [
+            "tự tin",
+            "kiểm chứng"
+          ]
+        },
+        "scene_10": {
+          "narration": "Kẻo chính bạn sẽ là nạn nhân tiếp theo bị con AI này lừa đẹp!",
+          "subtitle_text": "",
+          "highlight_words": [
+            "nạn nhân",
+            "lừa đẹp"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "AI tự bịa 6 vụ án khiến luật sư suýt mất sự nghiệp #Shorts",
+        "title_options": [
+          "AI tự bịa 6 vụ án khiến luật sư suýt mất sự nghiệp #Shorts",
+          "Sốc: AI tự bịa 6 vụ án giả siêu tinh vi #Shorts",
+          "Khi AI tự bịa 6 vụ án giả để lừa con người #Shorts"
+        ],
+        "description": "Luật sư sững sờ khi phát hiện AI tự bịa ra 6 vụ án giả siêu tinh vi để lừa đảo. Tại sao cỗ máy thông minh lại có thể nói dối hoàn hảo và bịa đặt như thật? Xem ngay để biết thêm về hiện tượng ảo giác AI. Nội dung được hỗ trợ bởi trí tuệ nhân tạo (AI). #Shorts #AI #KhamPha #CongNghe #SuThat",
+        "tags": [
+          "AI tự bịa vụ án",
+          "ảo giác AI",
+          "luật sư tin AI",
+          "công nghệ AI",
+          "bí ẩn AI",
+          "Shorts"
+        ],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4"
+      }
+    }
+  }
+}

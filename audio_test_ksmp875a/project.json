@@ -1,0 +1,98 @@
+{
+  "engine": "media",
+  "meta": {
+    "width": 1080,
+    "height": 1920
+  },
+  "audio": {
+    "bgm_intro": "music.wav",
+    "bgm_twist": null,
+    "bgm_volume_db": -22
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "phase": "hook",
+      "narration": "Tại sao chiếc hộp lại trống? Hóa ra có quà!",
+      "highlight_words": [
+        "có quà"
+      ],
+      "motion": "zoom_in",
+      "pause_after_ms": 240,
+      "voice_direction": {
+        "emphasis": "có quà",
+        "pause_before_ms": 240
+      },
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "hit.wav",
+          "anchor_word": "có quà"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "twist",
+      "narration": "Tôi vừa bấm nút rồi!",
+      "highlight_words": [
+        "bấm nút"
+      ],
+      "motion": "zoom_in",
+      "pause_after_ms": 240,
+      "voice_direction": {
+        "emphasis": "bấm nút",
+        "pause_before_ms": 240
+      },
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "hit.wav",
+          "anchor_word": "bấm nút"
+        }
+      ]
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Hải Đăng",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "s1": {
+          "narration": "Tại sao chiếc hộp lại trống? Hóa ra có quà!",
+          "subtitle_text": "",
+          "highlight_words": [
+            "có quà"
+          ]
+        },
+        "s2": {
+          "narration": "Tôi vừa bấm nút rồi!",
+          "subtitle_text": "",
+          "highlight_words": [
+            "bấm nút"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "",
+        "title_options": [],
+        "description": "",
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [],
+        "rendered_at": 1798335416.095,
+        "render_inputs": "d65355ee27e0c285b39ee52970c4ccc3f623cbaf7fc29327ad658fdcf6c0649a"
+      }
+    }
+  },
+  "review_status": "rendered_review"
+}

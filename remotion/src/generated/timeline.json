@@ -1,0 +1,935 @@
+{
+  "meta": {
+    "title": "The Silent Baker Twist",
+    "language": "en",
+    "voice": "en-US-AndrewNeural",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "subtitleStyle": "phrase",
+    "totalDurationSec": 20.451,
+    "totalFrames": 614
+  },
+  "audio": {
+    "bgmSegments": [
+      {
+        "track": "dark_suspense.mp3",
+        "startScene": "scene_1",
+        "endScene": "scene_5",
+        "volume": 0.22
+      },
+      {
+        "track": "emotional_warm.mp3",
+        "startScene": "scene_6",
+        "endScene": "scene_8",
+        "volume": 0.25
+      }
+    ],
+    "sfxEvents": [
+      {
+        "file": "boom.mp3",
+        "sceneId": "scene_2",
+        "atOffsetSec": 0.0,
+        "volume": 0.85
+      },
+      {
+        "file": "whoosh.mp3",
+        "sceneId": "scene_4",
+        "atOffsetSec": 0.0,
+        "volume": 0.7
+      },
+      {
+        "file": "boom.mp3",
+        "sceneId": "scene_6",
+        "atOffsetSec": 0.0,
+        "volume": 0.8
+      },
+      {
+        "file": "sparkle.mp3",
+        "sceneId": "scene_7",
+        "atOffsetSec": 0.3,
+        "volume": 0.8
+      },
+      {
+        "file": "ding.mp3",
+        "sceneId": "scene_8",
+        "atOffsetSec": 0.2,
+        "volume": 0.75
+      }
+    ]
+  },
+  "characters": {
+    "baker": {
+      "id": "baker",
+      "name": "Mr. Leo",
+      "scale": 1.05,
+      "skinColor": "#d99b66",
+      "shirtColor": "#f5f5f5",
+      "pantsColor": "#263238",
+      "hairColor": "#1e1e1e",
+      "hairStyle": "bald_beard",
+      "accessories": [
+        "beard"
+      ]
+    },
+    "kid": {
+      "id": "kid",
+      "name": "Maya",
+      "scale": 0.72,
+      "skinColor": "#f1c27d",
+      "shirtColor": "#e91e63",
+      "pantsColor": "#1e88e5",
+      "hairColor": "#4e342e",
+      "hairStyle": "long"
+    },
+    "officer": {
+      "id": "officer",
+      "name": "Officer",
+      "scale": 1.0,
+      "skinColor": "#e0ac69",
+      "shirtColor": "#1565c0",
+      "pantsColor": "#0d47a1",
+      "hairColor": "#212121",
+      "hairStyle": "short",
+      "accessories": [
+        "glasses"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_1",
+      "narration": "Every night at midnight, this baker locked a stray kid inside his shop.",
+      "environment": "town_street",
+      "lightingPreset": "daylight",
+      "palette": {
+        "background": "#1080F0",
+        "wall": "#F0D020",
+        "floor": "#30B010",
+        "accent": "#E65100"
+      },
+      "camera": {
+        "angle": "front_medium",
+        "motion": "push_in"
+      },
+      "actors": [
+        {
+          "characterId": "baker",
+          "position": [
+            -0.7,
+            0,
+            0
+          ],
+          "rotationY": 0.2,
+          "pose": "idle",
+          "expression": "neutral"
+        },
+        {
+          "characterId": "kid",
+          "position": [
+            0.8,
+            0,
+            0.2
+          ],
+          "rotationY": -0.3,
+          "pose": "idle",
+          "expression": "sad"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "midnight",
+          "color": "#FFD020"
+        },
+        {
+          "word": "locked",
+          "color": "#FF3030"
+        }
+      ],
+      "overlayEffect": "none",
+      "startSec": 0.0,
+      "durationSec": 3.09,
+      "startFrame": 0,
+      "durationFrames": 93,
+      "words": [
+        {
+          "text": "Every",
+          "startSec": 0.1,
+          "endSec": 0.35
+        },
+        {
+          "text": "night",
+          "startSec": 0.361,
+          "endSec": 0.535
+        },
+        {
+          "text": "at",
+          "startSec": 0.546,
+          "endSec": 0.6
+        },
+        {
+          "text": "midnight",
+          "startSec": 0.611,
+          "endSec": 1.002
+        },
+        {
+          "text": "this",
+          "startSec": 1.317,
+          "endSec": 1.459
+        },
+        {
+          "text": "baker",
+          "startSec": 1.47,
+          "endSec": 1.763
+        },
+        {
+          "text": "locked",
+          "startSec": 1.774,
+          "endSec": 1.98
+        },
+        {
+          "text": "a",
+          "startSec": 1.991,
+          "endSec": 2.024
+        },
+        {
+          "text": "stray",
+          "startSec": 2.035,
+          "endSec": 2.35
+        },
+        {
+          "text": "kid",
+          "startSec": 2.361,
+          "endSec": 2.524
+        },
+        {
+          "text": "inside",
+          "startSec": 2.535,
+          "endSec": 2.872
+        },
+        {
+          "text": "his",
+          "startSec": 2.883,
+          "endSec": 2.959
+        },
+        {
+          "text": "shop",
+          "startSec": 2.97,
+          "endSec": 3.09
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "narration": "And not a single neighbor ever saw them leave.",
+      "environment": "hallway_door",
+      "lightingPreset": "horror_red",
+      "palette": {
+        "background": "#F05000",
+        "wall": "#E04010",
+        "floor": "#100000",
+        "accent": "#B03000"
+      },
+      "camera": {
+        "angle": "low_angle",
+        "motion": "whip_zoom"
+      },
+      "actors": [
+        {
+          "characterId": "baker",
+          "position": [
+            0,
+            0,
+            0.4
+          ],
+          "rotationY": 0,
+          "pose": "peek",
+          "expression": "creepy"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "single",
+          "color": "#FF2020"
+        },
+        {
+          "word": "leave",
+          "color": "#FF2020"
+        }
+      ],
+      "overlayEffect": "red_vignette",
+      "startSec": 3.09,
+      "durationSec": 1.788,
+      "startFrame": 93,
+      "durationFrames": 54,
+      "words": [
+        {
+          "text": "And",
+          "startSec": 3.19,
+          "endSec": 3.364
+        },
+        {
+          "text": "not",
+          "startSec": 3.375,
+          "endSec": 3.527
+        },
+        {
+          "text": "a",
+          "startSec": 3.538,
+          "endSec": 3.581
+        },
+        {
+          "text": "single",
+          "startSec": 3.592,
+          "endSec": 3.896
+        },
+        {
+          "text": "neighbor",
+          "startSec": 3.907,
+          "endSec": 4.179
+        },
+        {
+          "text": "ever",
+          "startSec": 4.19,
+          "endSec": 4.32
+        },
+        {
+          "text": "saw",
+          "startSec": 4.331,
+          "endSec": 4.516
+        },
+        {
+          "text": "them",
+          "startSec": 4.527,
+          "endSec": 4.657
+        },
+        {
+          "text": "leave",
+          "startSec": 4.668,
+          "endSec": 4.878
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "narration": "He only chose kids nobody in town was looking for.",
+      "environment": "cemetery_night",
+      "lightingPreset": "somber_dark",
+      "palette": {
+        "background": "#101418",
+        "wall": "#202020",
+        "floor": "#101000",
+        "accent": "#303020"
+      },
+      "camera": {
+        "angle": "high_angle",
+        "motion": "shake_subtle"
+      },
+      "actors": [
+        {
+          "characterId": "kid",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0,
+          "pose": "idle",
+          "expression": "sad"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "nobody",
+          "color": "#FFD020"
+        }
+      ],
+      "overlayEffect": "none",
+      "startSec": 4.878,
+      "durationSec": 2.363,
+      "startFrame": 146,
+      "durationFrames": 71,
+      "words": [
+        {
+          "text": "He",
+          "startSec": 4.978,
+          "endSec": 5.152
+        },
+        {
+          "text": "only",
+          "startSec": 5.163,
+          "endSec": 5.315
+        },
+        {
+          "text": "chose",
+          "startSec": 5.326,
+          "endSec": 5.619
+        },
+        {
+          "text": "kids",
+          "startSec": 5.63,
+          "endSec": 5.837
+        },
+        {
+          "text": "nobody",
+          "startSec": 5.848,
+          "endSec": 6.217
+        },
+        {
+          "text": "in",
+          "startSec": 6.228,
+          "endSec": 6.326
+        },
+        {
+          "text": "town",
+          "startSec": 6.337,
+          "endSec": 6.587
+        },
+        {
+          "text": "was",
+          "startSec": 6.598,
+          "endSec": 6.717
+        },
+        {
+          "text": "looking",
+          "startSec": 6.728,
+          "endSec": 6.978
+        },
+        {
+          "text": "for",
+          "startSec": 6.989,
+          "endSec": 7.241
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "narration": "One winter night, the police finally kicked down his front door.",
+      "environment": "hallway_door",
+      "lightingPreset": "somber_dark",
+      "palette": {
+        "background": "#202020",
+        "wall": "#37474f",
+        "floor": "#202010",
+        "accent": "#1565c0"
+      },
+      "camera": {
+        "angle": "over_shoulder",
+        "motion": "shake_impact"
+      },
+      "actors": [
+        {
+          "characterId": "officer",
+          "position": [
+            -0.6,
+            0,
+            0.4
+          ],
+          "rotationY": 0.4,
+          "pose": "shock",
+          "expression": "shock"
+        },
+        {
+          "characterId": "baker",
+          "position": [
+            0.7,
+            0,
+            -1.0
+          ],
+          "rotationY": -0.2,
+          "pose": "idle",
+          "expression": "neutral"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "police",
+          "color": "#20E0FF"
+        },
+        {
+          "word": "kicked",
+          "color": "#FF3030"
+        }
+      ],
+      "overlayEffect": "flash_white",
+      "startSec": 7.241,
+      "durationSec": 2.638,
+      "startFrame": 217,
+      "durationFrames": 79,
+      "words": [
+        {
+          "text": "One",
+          "startSec": 7.341,
+          "endSec": 7.558
+        },
+        {
+          "text": "winter",
+          "startSec": 7.569,
+          "endSec": 7.765
+        },
+        {
+          "text": "night",
+          "startSec": 7.776,
+          "endSec": 8.004
+        },
+        {
+          "text": "the",
+          "startSec": 8.243,
+          "endSec": 8.319
+        },
+        {
+          "text": "police",
+          "startSec": 8.33,
+          "endSec": 8.624
+        },
+        {
+          "text": "finally",
+          "startSec": 8.634,
+          "endSec": 9.037
+        },
+        {
+          "text": "kicked",
+          "startSec": 9.048,
+          "endSec": 9.265
+        },
+        {
+          "text": "down",
+          "startSec": 9.276,
+          "endSec": 9.461
+        },
+        {
+          "text": "his",
+          "startSec": 9.471,
+          "endSec": 9.569
+        },
+        {
+          "text": "front",
+          "startSec": 9.58,
+          "endSec": 9.787
+        },
+        {
+          "text": "door",
+          "startSec": 9.798,
+          "endSec": 9.879
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "narration": "What they found inside left every officer speechless.",
+      "environment": "living_room",
+      "lightingPreset": "sepia_flashback",
+      "palette": {
+        "background": "#605070",
+        "wall": "#9080A0",
+        "floor": "#484038",
+        "accent": "#FFD020"
+      },
+      "camera": {
+        "angle": "close_up",
+        "motion": "push_in"
+      },
+      "actors": [
+        {
+          "characterId": "officer",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0,
+          "pose": "shock",
+          "expression": "shock"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "speechless",
+          "color": "#FF2020"
+        }
+      ],
+      "overlayEffect": "sepia",
+      "startSec": 9.879,
+      "durationSec": 2.499,
+      "startFrame": 296,
+      "durationFrames": 75,
+      "words": [
+        {
+          "text": "What",
+          "startSec": 9.979,
+          "endSec": 10.153
+        },
+        {
+          "text": "they",
+          "startSec": 10.164,
+          "endSec": 10.251
+        },
+        {
+          "text": "found",
+          "startSec": 10.262,
+          "endSec": 10.522
+        },
+        {
+          "text": "inside",
+          "startSec": 10.533,
+          "endSec": 10.892
+        },
+        {
+          "text": "left",
+          "startSec": 10.903,
+          "endSec": 11.164
+        },
+        {
+          "text": "every",
+          "startSec": 11.218,
+          "endSec": 11.435
+        },
+        {
+          "text": "officer",
+          "startSec": 11.446,
+          "endSec": 11.816
+        },
+        {
+          "text": "speechless",
+          "startSec": 11.827,
+          "endSec": 12.378
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "narration": "Turns out the back room wasn't a prison, it was a warm shelter.",
+      "environment": "living_room",
+      "lightingPreset": "warm_twist",
+      "palette": {
+        "background": "#FFF0D0",
+        "wall": "#F0C060",
+        "floor": "#604010",
+        "accent": "#FF8F00"
+      },
+      "camera": {
+        "angle": "front_medium",
+        "motion": "push_in"
+      },
+      "actors": [
+        {
+          "characterId": "baker",
+          "position": [
+            -0.8,
+            0,
+            -0.5
+          ],
+          "rotationY": 0.3,
+          "pose": "wave",
+          "expression": "happy"
+        },
+        {
+          "characterId": "kid",
+          "position": [
+            0.7,
+            0,
+            -0.4
+          ],
+          "rotationY": -0.3,
+          "pose": "sit",
+          "expression": "happy"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "warm",
+          "color": "#FFD020"
+        },
+        {
+          "word": "shelter",
+          "color": "#30F090"
+        }
+      ],
+      "overlayEffect": "flash_white",
+      "startSec": 12.378,
+      "durationSec": 2.853,
+      "startFrame": 371,
+      "durationFrames": 86,
+      "words": [
+        {
+          "text": "Turns",
+          "startSec": 12.478,
+          "endSec": 12.804
+        },
+        {
+          "text": "out",
+          "startSec": 12.815,
+          "endSec": 12.935
+        },
+        {
+          "text": "the",
+          "startSec": 12.945,
+          "endSec": 13.021
+        },
+        {
+          "text": "back",
+          "startSec": 13.032,
+          "endSec": 13.271
+        },
+        {
+          "text": "room",
+          "startSec": 13.282,
+          "endSec": 13.445
+        },
+        {
+          "text": "wasn't",
+          "startSec": 13.456,
+          "endSec": 13.695
+        },
+        {
+          "text": "a",
+          "startSec": 13.706,
+          "endSec": 13.739
+        },
+        {
+          "text": "prison",
+          "startSec": 13.75,
+          "endSec": 14.108
+        },
+        {
+          "text": "it",
+          "startSec": 14.25,
+          "endSec": 14.304
+        },
+        {
+          "text": "was",
+          "startSec": 14.315,
+          "endSec": 14.424
+        },
+        {
+          "text": "a",
+          "startSec": 14.435,
+          "endSec": 14.489
+        },
+        {
+          "text": "warm",
+          "startSec": 14.5,
+          "endSec": 14.815
+        },
+        {
+          "text": "shelter",
+          "startSec": 14.826,
+          "endSec": 15.231
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "narration": "He fed them fresh bread and let them sleep safely until morning.",
+      "environment": "bedroom",
+      "lightingPreset": "warm_twist",
+      "palette": {
+        "background": "#FFF0E0",
+        "wall": "#F0C060",
+        "floor": "#604010",
+        "accent": "#E91E63"
+      },
+      "camera": {
+        "angle": "front_medium",
+        "motion": "push_in"
+      },
+      "actors": [
+        {
+          "characterId": "kid",
+          "position": [
+            0,
+            0,
+            -0.6
+          ],
+          "rotationY": 0,
+          "pose": "hug",
+          "expression": "happy",
+          "showCheckpointFlag": true
+        }
+      ],
+      "keywords": [
+        {
+          "word": "safely",
+          "color": "#30F090"
+        }
+      ],
+      "overlayEffect": "none",
+      "startSec": 15.231,
+      "durationSec": 2.851,
+      "startFrame": 457,
+      "durationFrames": 86,
+      "words": [
+        {
+          "text": "He",
+          "startSec": 15.331,
+          "endSec": 15.472
+        },
+        {
+          "text": "fed",
+          "startSec": 15.483,
+          "endSec": 15.668
+        },
+        {
+          "text": "them",
+          "startSec": 15.679,
+          "endSec": 15.777
+        },
+        {
+          "text": "fresh",
+          "startSec": 15.788,
+          "endSec": 16.081
+        },
+        {
+          "text": "bread",
+          "startSec": 16.092,
+          "endSec": 16.407
+        },
+        {
+          "text": "and",
+          "startSec": 16.461,
+          "endSec": 16.592
+        },
+        {
+          "text": "let",
+          "startSec": 16.603,
+          "endSec": 16.733
+        },
+        {
+          "text": "them",
+          "startSec": 16.744,
+          "endSec": 16.853
+        },
+        {
+          "text": "sleep",
+          "startSec": 16.864,
+          "endSec": 17.157
+        },
+        {
+          "text": "safely",
+          "startSec": 17.168,
+          "endSec": 17.559
+        },
+        {
+          "text": "until",
+          "startSec": 17.57,
+          "endSec": 17.809
+        },
+        {
+          "text": "morning",
+          "startSec": 17.82,
+          "endSec": 18.083
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "narration": "And they always left through the back gate with full backpacks.",
+      "environment": "town_street",
+      "lightingPreset": "warm_twist",
+      "palette": {
+        "background": "#81D4FA",
+        "wall": "#FFF0D0",
+        "floor": "#4CAF50",
+        "accent": "#FFD54F"
+      },
+      "camera": {
+        "angle": "front_medium",
+        "motion": "pan_left"
+      },
+      "actors": [
+        {
+          "characterId": "baker",
+          "position": [
+            -0.8,
+            0,
+            0
+          ],
+          "rotationY": 0.2,
+          "pose": "wave",
+          "expression": "happy"
+        },
+        {
+          "characterId": "kid",
+          "position": [
+            0.8,
+            0,
+            0.2
+          ],
+          "rotationY": -0.2,
+          "pose": "wave",
+          "expression": "happy",
+          "overheadText": "SAFE +1",
+          "overheadColor": "#30E030"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "full",
+          "color": "#E050E0"
+        }
+      ],
+      "overlayEffect": "none",
+      "startSec": 18.083,
+      "durationSec": 2.368,
+      "startFrame": 542,
+      "durationFrames": 71,
+      "words": [
+        {
+          "text": "And",
+          "startSec": 18.183,
+          "endSec": 18.335
+        },
+        {
+          "text": "they",
+          "startSec": 18.346,
+          "endSec": 18.433
+        },
+        {
+          "text": "always",
+          "startSec": 18.444,
+          "endSec": 18.781
+        },
+        {
+          "text": "left",
+          "startSec": 18.792,
+          "endSec": 18.987
+        },
+        {
+          "text": "through",
+          "startSec": 18.998,
+          "endSec": 19.074
+        },
+        {
+          "text": "the",
+          "startSec": 19.085,
+          "endSec": 19.15
+        },
+        {
+          "text": "back",
+          "startSec": 19.161,
+          "endSec": 19.4
+        },
+        {
+          "text": "gate",
+          "startSec": 19.411,
+          "endSec": 19.585
+        },
+        {
+          "text": "with",
+          "startSec": 19.596,
+          "endSec": 19.683
+        },
+        {
+          "text": "full",
+          "startSec": 19.694,
+          "endSec": 19.9
+        },
+        {
+          "text": "backpacks",
+          "startSec": 19.911,
+          "endSec": 20.451
+        }
+      ]
+    }
+  ]
+}

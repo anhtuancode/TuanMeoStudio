@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Tuấn Mèo Studio — Săn Bình Luận Threads 1-Click",
+  "version": "1.0.0",
+  "description": "Thu thập bài đăng và bình luận nổi bật trên Threads gửi thẳng về Kho chủ đề Tuấn Mèo Studio để dựng video Shorts / TikTok / Reels.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Gửi bài Threads về Tuấn Mèo Studio",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ]
+}

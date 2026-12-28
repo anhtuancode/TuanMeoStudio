@@ -1,0 +1,9 @@
+from abc import ABC, abstractmethod
+
+class BaseI2VDriver(ABC):
+    @abstractmethod
+    def submit(self, image, prompt): ...
+    @abstractmethod
+    def poll(self, job): ...
+    @abstractmethod
+    def download(self, job, destination): ...

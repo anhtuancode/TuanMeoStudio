@@ -1,0 +1,579 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "composite_mode": "stickman_2d_on_3d",
+  "render_mode": "sprite_overlay",
+  "director_skill": "skill_meme_story",
+  "hook_type": "dramatic_action",
+  "edit_style": "comedy_fast",
+  "review_status": "images_ready",
+  "flow_hook_prompt": "Vertical 9:16 2D flat cartoon hook, angry shadow mom bursts into flames behind shelf shooting golden eye beams at key while orange-hoodie glasses stickman panics and ghost soul floats out of head, zero watermark",
+  "story_blueprint": {
+    "archetype": "visual_psychology_lifehack",
+    "hook_paradox": "Mắt bạn nhìn thẳng vào chìa khóa, mà mẹ nhìn một giây đã thấy — vì sao?",
+    "core_visual_metaphor": "Bộ não lười biếng ngồi ghế bấm nút đỏ xóa chìa khóa trên màn hình dù đôi mắt hớt hải chỉ thẳng vào",
+    "twist_payoff": "Đọc to tên món đồ và đổi hướng quét mắt để ngắt bộ lọc tự động",
+    "loop_bridge_check": "Nhớ lưu mẹo này, kẻo sáng mai vội lại thắc mắc vì sao... -> Mắt bạn nhìn thẳng vào chìa khóa, mà mẹ nhìn một giây đã thấy — vì sao?"
+  },
+  "content_analysis": {
+    "core_angle": "Nỗi nhột cực quen: tìm chìa khóa cả tiếng không thấy nhưng mẹ nhìn 1 giây là ra, dàn dựng bằng Director Skill mới (Flow Hook + Split-Screen + Ẩn dụ 2 nhân vật + Whiteboard Side).",
+    "twist_point": "Bộ não lười biếng dán băng keo đen xóa chi tiết quen thuộc (mù vô ý) + mẹo đọc to tên đồ.",
+    "retention_plan": "Google Flow Hook 4s -> Split-Screen MẮT BẠN/MẮT MẸ -> Ẩn dụ phòng điều khiển não 2 nhân vật + comedy_silence -> 1 cảnh whiteboard_side smoothleft -> Mẹo thực tế + Loop 80ms.",
+    "cta_strategy": "Loop ending 80ms nối mượt về câu mở đầu."
+  },
+  "meta": {
+    "title": "Vì sao mẹ nhìn một giây là thấy thứ bạn tìm cả tiếng? #Shorts",
+    "language": "vi",
+    "voice": "vieneu:Hải Đăng",
+    "voiceRate": "+12%",
+    "durationSec": 28,
+    "motion_mode": "hybrid",
+    "category": "27",
+    "media_cleaned_at": "2026-12-25T16:36:31.374053+00:00",
+    "media_tier": "backgrounds_only",
+    "youtube_video_id": "uHLkJrM3Mmc"
+  },
+  "audio": {
+    "bgm_intro": "bgm/upbeat_quirky.mp3",
+    "bgm_twist": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -19
+  },
+  "pipeline": {
+    "budget": {
+      "max_project_cost": 0.0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Chính / Người dẫn chuyện",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none",
+      "proportions": "round bald white head with zero hair strands, crisp thick black outline"
+    },
+    {
+      "id": "doi_mat",
+      "name": "Đôi mắt",
+      "role": "Phụ / Nhân vật đôi mắt hớt hải trong phòng điều khiển não",
+      "outfit_type": "tshirt",
+      "outfit_color": "#0EA5E9",
+      "headgear": "none",
+      "facial_hair": "none",
+      "chest_icon": "eye",
+      "proportions": "round bald white head, sky-blue shirt, no hat"
+    },
+    {
+      "id": "bo_nao_luoi",
+      "name": "Bộ não lười biếng",
+      "role": "Phụ / Nhân vật lười biếng bấm nút xóa chi tiết quen thuộc",
+      "outfit_type": "hoodie",
+      "outfit_color": "#7C3AED",
+      "headgear": "none",
+      "facial_hair": "none",
+      "chest_icon": "brain",
+      "proportions": "round bald white head, purple hoodie, no hat"
+    }
+  ],
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Chính / Người dẫn chuyện",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses",
+      "facial_hair": "none",
+      "proportions": "round bald white head with zero hair strands, crisp thick black outline"
+    },
+    "doi_mat": {
+      "id": "doi_mat",
+      "name": "Đôi mắt",
+      "role": "Phụ / Nhân vật đôi mắt hớt hải trong phòng điều khiển não",
+      "outfit_type": "tshirt",
+      "outfit_color": "#0EA5E9",
+      "headgear": "none",
+      "facial_hair": "none",
+      "proportions": "round bald white head, sky-blue shirt, no hat"
+    },
+    "bo_nao_luoi": {
+      "id": "bo_nao_luoi",
+      "name": "Bộ não lười biếng",
+      "role": "Phụ / Nhân vật lười biếng bấm nút xóa chi tiết quen thuộc",
+      "outfit_type": "hoodie",
+      "outfit_color": "#7C3AED",
+      "headgear": "none",
+      "facial_hair": "none",
+      "proportions": "round bald white head, purple hoodie, no hat"
+    }
+  },
+  "location_bible": [
+    {
+      "id": "messy_desk_split",
+      "name": "Bàn làm việc bừa bộn POV Split-Screen",
+      "environment": "Cozy cluttered 2D pastel wooden desk and bookshelf with notebooks, coffee mug, headphones, blue book hiding key",
+      "lighting": "warm_indoor",
+      "palette_notes": "warm pastel wood, sky blue book, golden key glow"
+    },
+    {
+      "id": "brain_control_room",
+      "name": "Phòng điều khiển bên trong bộ não",
+      "environment": "Whimsical 2D flat pastel teal, coral and cream cartoon brain control room with monitor displaying key and console red button",
+      "lighting": "cool_tech_clean",
+      "palette_notes": "pastel teal, coral, warm cream, red alert button"
+    },
+    {
+      "id": "whiteboard_studio",
+      "name": "Studio bảng trắng sáng tối giản",
+      "environment": "Bright airy off-white minimalist sketchbook studio with soft daylight beam and pale wooden floor",
+      "lighting": "daylight",
+      "palette_notes": "clean white, sky tint, warm orange accent"
+    },
+    {
+      "id": "sunlit_living_room",
+      "name": "Phòng khách & cửa ra vào nắng sáng",
+      "environment": "Detailed sunlit 2D pastel modern living room and wooden doorway opening to blue morning sky",
+      "lighting": "daylight",
+      "palette_notes": "warm sunlit wood, cream wall, sky blue"
+    }
+  ],
+  "generation_meta": {
+    "writer_model": "curated_director_skill_v2",
+    "critic_model": "manual_director_audit",
+    "storyboard_model": "director_skill_router_ai_bg",
+    "render_mode": "sprite_overlay",
+    "director_skill": "skill_meme_story",
+    "hook_type": "dramatic_action",
+    "recommend_flow_hook": true
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "phase": "hook",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "standard",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "dramatic_dusk",
+      "location_key": "messy_desk_split",
+      "visual": {
+        "source": "web_dropin",
+        "clip_trim_start": 0.0,
+        "apply_motion": false
+      },
+      "narration": "Mắt bạn nhìn thẳng vào chìa khóa không thấy, mà mẹ nhìn một giây đã ra — vì sao?",
+      "subtitle_text": "NHÌN THẲNG CHÌA KHÓA | KHÔNG THẤY | MẸ NHÌN 1 GIÂY ĐÃ RA!",
+      "subtitle_y_ratio": 0.87,
+      "highlight_words": [
+        "KHÔNG THẤY",
+        "1 GIÂY ĐÃ RA!"
+      ],
+      "counter_badge": null,
+      "motion": "static",
+      "transition": "cut",
+      "sfx": "none",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "whoosh_fast",
+          "offset_sec": 1.2,
+          "volume": 0.72
+        },
+        {
+          "type": "beat",
+          "sfx": "shock_hit",
+          "offset_sec": 2.35,
+          "volume": 0.78
+        },
+        {
+          "type": "beat",
+          "sfx": "comic_cut",
+          "offset_sec": 2.45,
+          "volume": 0.82
+        },
+        {
+          "type": "beat",
+          "sfx": "pop",
+          "offset_sec": 3.35,
+          "volume": 0.74
+        }
+      ],
+      "pause_after_ms": 500,
+      "bgm_mode": "comedy_silence",
+      "comedy_silence_offset_sec": 2.45,
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": []
+    },
+    {
+      "id": "scene_02",
+      "phase": "setup",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "split_screen",
+      "split_top_path": "d:/TuanMeoStudio/projects/vi_sao_me_nhin_mot_giay_la_thay_29a9/scenes/scene_02_top.png",
+      "split_bottom_path": "d:/TuanMeoStudio/projects/vi_sao_me_nhin_mot_giay_la_thay_29a9/scenes/scene_02_bottom.png",
+      "split_labels": [
+        "MẮT BẠN",
+        "MẮT MẸ"
+      ],
+      "shot_type": "wide_world",
+      "camera_angle": "wide",
+      "scene_mood_light": "warm_indoor",
+      "location_key": "messy_desk_split",
+      "narration": "Cùng một góc bàn bừa bộn: mắt bạn lướt qua chẳng thấy gì, còn mắt mẹ sáng rực ngay!",
+      "subtitle_text": "CÙNG GÓC BÀN | MẸ THẤY SÁNG RỰC!",
+      "subtitle_y_ratio": 0.5,
+      "highlight_words": [
+        "SÁNG RỰC!"
+      ],
+      "counter_badge": null,
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "ui_click",
+      "pause_after_ms": 120,
+      "bgm_mode": "normal",
+      "cast_ids": [],
+      "stickman_overlay": []
+    },
+    {
+      "id": "scene_03",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "standard",
+      "shot_type": "medium_scene",
+      "camera_angle": "wide",
+      "ground_level_ratio": 0.785,
+      "scene_mood_light": "cool_tech_clean",
+      "location_key": "brain_control_room",
+      "narration": "Bên trong não, đôi mắt hớt hải chỉ thẳng màn hình: chìa khóa nằm ngay đây nè!",
+      "subtitle_text": "ĐÔI MẮT HỚT HẢI | NẰM NGAY ĐÂY NÈ!",
+      "subtitle_y_ratio": 0.12,
+      "highlight_words": [
+        "HỚT HẢI",
+        "NGAY ĐÂY NÈ!"
+      ],
+      "counter_badge": null,
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "sfx": "alarm_alert",
+      "pause_after_ms": 100,
+      "bgm_mode": "build_tension",
+      "cast_ids": [
+        "doi_mat",
+        "bo_nao_luoi"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "doi_mat",
+          "position": "left",
+          "facing": "right",
+          "ground_level_ratio": 0.8,
+          "expression": "shocked",
+          "pose": "pointing_up",
+          "prop": "none"
+        },
+        {
+          "character_id": "bo_nao_luoi",
+          "position": "right",
+          "facing": "left",
+          "ground_level_ratio": 0.8,
+          "expression": "smug",
+          "pose": "leaning",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "phase": "rising_tension",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "standard",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "ground_level_ratio": 0.805,
+      "scene_mood_light": "cool_tech_clean",
+      "location_key": "brain_control_room",
+      "narration": "Nhưng bộ não lười biếng liền bấm nút xóa, dán băng keo đen che khuất luôn!",
+      "subtitle_text": "NÃO BẤM NÚT XÓA | DÁN BĂNG KEO ĐEN!",
+      "subtitle_y_ratio": 0.12,
+      "highlight_words": [
+        "NÚT XÓA",
+        "BĂNG KEO ĐEN!"
+      ],
+      "counter_badge": null,
+      "motion": "punch_shake",
+      "transition": "cut",
+      "sfx": "comic_cut",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "fail_buzz",
+          "anchor_word": "xóa",
+          "volume": 0.65
+        }
+      ],
+      "pause_after_ms": 220,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "doi_mat",
+        "bo_nao_luoi"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "doi_mat",
+          "position": "left",
+          "facing": "right",
+          "ground_level_ratio": 0.8,
+          "expression": "shocked",
+          "pose": "hands_on_head",
+          "prop": "none"
+        },
+        {
+          "character_id": "bo_nao_luoi",
+          "position": "right",
+          "facing": "left",
+          "ground_level_ratio": 0.8,
+          "expression": "bliss_smile",
+          "pose": "pointing_side",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "phase": "twist",
+      "scene_style": "stickman_2d_on_3d",
+      "skill_override": "skill_whiteboard_explainer",
+      "layout_type": "whiteboard_side",
+      "board_title": "MÙ VÔ Ý (Inattentional Blindness)",
+      "board_bullets": [
+        "Não quen cảnh → Tự động lọc bỏ chi tiết",
+        "Đồ lệch chỗ hoặc bị che là biến mất"
+      ],
+      "board_diagram": [
+        "QUEN CẢNH",
+        "LỌC BỎ",
+        "KHÔNG THẤY!"
+      ],
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "daylight",
+      "location_key": "whiteboard_studio",
+      "narration": "Đó gọi là mù vô ý: hễ quen cảnh, não tự động lọc bỏ chi tiết ngay trước mắt.",
+      "subtitle_text": "",
+      "subtitle_y_ratio": 0.86,
+      "highlight_words": [],
+      "counter_badge": null,
+      "motion": "slow_zoom_in",
+      "transition": "smoothleft",
+      "sfx": "paper_flip",
+      "pause_after_ms": 140,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "right",
+          "facing": "left",
+          "ground_level_ratio": 0.8,
+          "expression": "smug",
+          "pose": "pointing_up",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "phase": "twist",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "standard",
+      "shot_type": "medium_scene",
+      "camera_angle": "wide",
+      "ground_level_ratio": 0.785,
+      "scene_mood_light": "daylight",
+      "location_key": "sunlit_living_room",
+      "narration": "Hãy vừa đọc to tên món đồ, vừa quét mắt từ phải sang trái!",
+      "subtitle_text": "ĐỌC TO: CHÌA KHÓA! | QUÉT TỪ PHẢI → TRÁI!",
+      "subtitle_y_ratio": 0.16,
+      "highlight_words": [
+        "ĐỌC TO:",
+        "PHẢI → TRÁI!"
+      ],
+      "desk_scan_effect": true,
+      "key_xy_ratio": [
+        0.905,
+        0.545
+      ],
+      "counter_badge": null,
+      "reaction_icon": "bulb",
+      "motion": "static",
+      "flash_in": true,
+      "transition": "cut",
+      "sfx": "ding_idea",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "success_chime",
+          "anchor_word": "thấy",
+          "volume": 0.7
+        }
+      ],
+      "pause_after_ms": 180,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "left",
+          "facing": "right",
+          "ground_level_ratio": 0.785,
+          "expression": "happy",
+          "pose": "pointing_side",
+          "prop": "none"
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "phase": "loop_ending",
+      "scene_style": "stickman_2d_on_3d",
+      "layout_type": "standard",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "warm_indoor",
+      "location_key": "sunlit_living_room",
+      "narration": "Thử ngay đi, đỡ phải gọi mẹ cứu mỗi khi...",
+      "subtitle_text": "THỬ NGAY ĐI | ĐỠ PHẢI GỌI MẸ CỨU | MỖI KHI...",
+      "subtitle_y_ratio": 0.16,
+      "highlight_words": [
+        "THỬ NGAY ĐI",
+        "MỖI KHI..."
+      ],
+      "counter_badge": null,
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "sparkle",
+      "pause_after_ms": 380,
+      "loop_ending": true,
+      "bgm_mode": "normal",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "position": "center",
+          "ground_level_ratio": 0.785,
+          "expression": "wink",
+          "pose": "standing",
+          "prop": "car_key"
+        }
+      ]
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Hải Đăng",
+      "voiceRate": "+12%",
+      "metadata": {
+        "title": "Vì sao mẹ nhìn một giây là thấy thứ bạn tìm cả tiếng? #Shorts",
+        "description": "Chìa khóa nằm ngay trên bàn mà bạn lục tung cả nhà vẫn không thấy — đến lúc mẹ bước vào nhìn đúng 1 giây đã chỉ thẳng vào!\nLý do nằm ở hiện tượng mù vô ý và cơ chế lọc bỏ chi tiết quen thuộc trong não. Xem hết video để lưu ngay mẹo đọc to tên đồ cực nhanh!\n\nMón đồ nào bạn tìm cả buổi không ra nhưng mẹ chỉ nhìn một giây là thấy? Kể tên ở bình luận nhé!\n\n#Shorts #NguoiQueGiaiMa #TamLyHoc #MuVoY #MeoVatDoiSong #KienThucThuVi",
+        "tags": [
+          "shorts",
+          "người que giải mã",
+          "tâm lý học",
+          "mù vô ý",
+          "inattentional blindness",
+          "mẹo tìm đồ",
+          "tìm chìa khóa",
+          "mẹ tìm đồ"
+        ],
+        "default_language": "vi",
+        "title_options": [
+          "Chìa khóa ngay trên bàn sao bạn không thấy? #Shorts",
+          "Mắt nhìn thẳng vẫn không thấy đồ ngay trước mũi! #Shorts",
+          "Mẹo tìm đồ thất lạc cực nhanh nhờ tâm lý học #Shorts"
+        ],
+        "first_comment_text": "Món đồ nào bạn tìm cả buổi không ra nhưng mẹ chỉ nhìn một giây là thấy? Kể tên đi!",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Mắt bạn nhìn thẳng vào chìa khóa không thấy, mà mẹ nhìn một giây đã ra — vì sao?",
+          "subtitle_text": "NHÌN THẲNG CHÌA KHÓA | KHÔNG THẤY | MẸ NHÌN 1 GIÂY ĐÃ RA!",
+          "highlight_words": [
+            "KHÔNG THẤY",
+            "1 GIÂY ĐÃ RA!"
+          ]
+        },
+        "scene_02": {
+          "narration": "Cùng một góc bàn bừa bộn: mắt bạn lướt qua chẳng thấy gì, còn mắt mẹ sáng rực ngay!",
+          "subtitle_text": "CÙNG GÓC BÀN | MẸ THẤY SÁNG RỰC!",
+          "highlight_words": [
+            "SÁNG RỰC!"
+          ]
+        },
+        "scene_03": {
+          "narration": "Bên trong não, đôi mắt hớt hải chỉ thẳng màn hình: chìa khóa nằm ngay đây nè!",
+          "subtitle_text": "ĐÔI MẮT HỚT HẢI | NẰM NGAY ĐÂY NÈ!",
+          "highlight_words": [
+            "HỚT HẢI",
+            "NGAY ĐÂY NÈ!"
+          ]
+        },
+        "scene_04": {
+          "narration": "Nhưng bộ não lười biếng liền bấm nút xóa, dán băng keo đen che khuất luôn!",
+          "subtitle_text": "NÃO BẤM NÚT XÓA | DÁN BĂNG KEO ĐEN!",
+          "highlight_words": [
+            "NÚT XÓA",
+            "BĂNG KEO ĐEN!"
+          ]
+        },
+        "scene_05": {
+          "narration": "Đó gọi là mù vô ý: hễ quen cảnh, não tự động lọc bỏ chi tiết ngay trước mắt.",
+          "subtitle_text": "",
+          "highlight_words": []
+        },
+        "scene_06": {
+          "narration": "Hãy vừa đọc to tên món đồ, vừa quét mắt từ phải sang trái!",
+          "subtitle_text": "ĐỌC TO: CHÌA KHÓA! | QUÉT TỪ PHẢI → TRÁI!",
+          "highlight_words": [
+            "ĐỌC TO:",
+            "PHẢI → TRÁI!"
+          ]
+        },
+        "scene_07": {
+          "narration": "Thử ngay đi, đỡ phải gọi mẹ cứu mỗi khi...",
+          "subtitle_text": "THỬ NGAY ĐI | ĐỠ PHẢI GỌI MẸ CỨU | MỖI KHI...",
+          "highlight_words": [
+            "THỬ NGAY ĐI",
+            "MỖI KHI..."
+          ]
+        }
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [
+          "scene_01.mp4"
+        ],
+        "rendered_at": 1798216430.425
+      }
+    }
+  }
+}

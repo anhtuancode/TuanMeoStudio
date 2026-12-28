@@ -1,0 +1,9 @@
+=== scene_02 ===
+Image: scenes/scene_02.png
+Output: scenes/scene_02.mp4
+Prompt: Slow ominous push-in toward the dark unlit glass tower of a rocky cliffside lighthouse as storm fog swirls past and waves crash below, cinematic 3D CGI animation, no morphing, no text, smooth cinematic motion, consistent character proportions, no morphing, no text
+
+=== scene_05 ===
+Image: scenes/scene_05.png
+Output: scenes/scene_05.mp4
+Prompt: Massive foaming Atlantic storm waves smash dramatically against wet dark rocky cliffs below bent iron railings under moody slate clouds, smooth cinematic 3D CGI animation, no morphing, no text, smooth cinematic motion, consistent character proportions, no morphing, no text

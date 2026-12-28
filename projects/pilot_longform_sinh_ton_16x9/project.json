@@ -1,0 +1,430 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "director_skill": "skill_whiteboard_explainer",
+  "meta": {
+    "title": "Zombie Bùng Phát: 30 Ngày Kẹt Trong Trường Đại Học (Bản Kể Chuyện Chậm 3 Chương)",
+    "language": "vi",
+    "aspect_ratio": "16:9",
+    "format": "long_16_9",
+    "pacing": "storytelling",
+    "width": 1920,
+    "height": 1080,
+    "voice": "vieneu:Thiện Minh",
+    "voiceRate": "-2%",
+    "targetDurationSec": 180
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    },
+    "budget": {
+      "max_project_cost": 0.0
+    }
+  },
+  "audio": {
+    "bgm_volume_db": -23,
+    "bgm_segments": [
+      {
+        "track": "bgm/dark_suspense.mp3",
+        "start_scene": "scene_01"
+      },
+      {
+        "track": "bgm/upbeat_quirky.mp3",
+        "start_scene": "scene_04"
+      },
+      {
+        "track": "bgm/emotional_warm.mp3",
+        "start_scene": "scene_06"
+      }
+    ]
+  },
+  "stickman_cast": [
+    {
+      "id": "huy",
+      "character_archetype": "host_cam",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses"
+    },
+    {
+      "id": "chu_danh",
+      "outfit_type": "apron",
+      "outfit_color": "#1E3A8A",
+      "headgear": "chef_hat",
+      "facial_hair": "mustache"
+    },
+    {
+      "id": "mai_anh",
+      "outfit_type": "tshirt",
+      "outfit_color": "#0EA5E9",
+      "headgear": "ponytail"
+    }
+  ],
+  "location_bible": [
+    {
+      "id": "library_night",
+      "name": "Thư viện tầng 5 (Đêm)"
+    },
+    {
+      "id": "board_room",
+      "name": "Bảng kế hoạch sinh tồn"
+    },
+    {
+      "id": "canteen_kitchen",
+      "name": "Căn bếp của chú Danh"
+    },
+    {
+      "id": "hilltop_fork",
+      "name": "Ngã rẽ Đồi Thông"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "beat": "hook",
+      "phase": "tension",
+      "location_id": "library_night",
+      "calm_story": true,
+      "chapter_card": {
+        "eyebrow": "CHƯƠNG 1 · ĐÊM ĐẦU TIÊN",
+        "title": "Kẹt Trong Thư Viện Tầng Năm",
+        "subtitle": "11 giờ đêm · 3 chai nước · Nửa ổ bánh mì",
+        "accent": "#F97316"
+      },
+      "narration": "Chương một: Đêm đầu tiên. Mười một giờ đêm... cả khuôn viên trường đại học đột ngột chìm vào bóng tối. Không tiếng chuông báo cháy, chỉ có tiếng kính vỡ vọng lại từ phía sân cỏ.",
+      "subtitle_text": "Chương một: Đêm đầu tiên. 11 giờ đêm, cả trường đột ngột chìm vào bóng tối.",
+      "sfx": "boom_deep",
+      "pause_after_ms": 500
+    },
+    {
+      "id": "scene_02",
+      "beat": "setup",
+      "phase": "tension",
+      "location_id": "library_night",
+      "shot_type": "wide_world",
+      "scene_mood_light": "night_blue",
+      "motion": "static",
+      "transition": "cut",
+      "calm_story": true,
+      "active_speaker_id": "huy",
+      "survival_hud": {
+        "day": "NGÀY 0 / 30",
+        "resources": [
+          "Nước: 3 chai",
+          "Bánh mì: 1/2"
+        ]
+      },
+      "stickman_overlay": [
+        {
+          "character_id": "huy",
+          "expression": "suspicious",
+          "pose": "standing",
+          "position": "left",
+          "facing": "right",
+          "prop": "phone"
+        }
+      ],
+      "narration": "Trong căn thư viện ẩm mùi giấy cũ, Huy đứng nép sát dãy kệ gỗ tầng năm. Ngoài hành lang tối đen, có tiếng bước chân kéo lê chậm rãi... rồi móng tay cào nhẹ lên cánh cửa thép ở cầu thang tầng hai. Cậu theo phản xạ định bấm đèn pin rọi ra cửa sổ, nhưng rồi chợt khựng lại. Ánh sáng trắng trong đêm giống như ngọn hải đăng — chỉ một tia lọt xuống sân là đủ để cả đám bên dưới ngước nhìn lên.",
+      "subtitle_text": "Huy nép sau kệ gỗ tầng 5, không dám bật đèn pin vì sợ lộ vị trí giữa đêm tối.",
+      "sfx": "footstep",
+      "pause_after_ms": 480
+    },
+    {
+      "id": "scene_03",
+      "beat": "setup",
+      "phase": "tension",
+      "location_id": "library_night",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "night_blue",
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "calm_story": true,
+      "active_speaker_id": "huy",
+      "survival_hud": {
+        "day": "NGÀY 0 / 30",
+        "resources": [
+          "Nước: 3 chai",
+          "Pin: 38%"
+        ]
+      },
+      "stickman_overlay": [
+        {
+          "character_id": "huy",
+          "expression": "neutral",
+          "pose": "leaning",
+          "position": "center",
+          "facing": "right",
+          "prop": "phone"
+        }
+      ],
+      "narration": "Huy tắt màn hình điện thoại, chuyển sang chế độ máy bay để giữ lại ba mươi tám phần trăm pin cuối cùng. Cậu đổ toàn bộ đồ trong ba lô ra mặt sàn lạnh: đúng ba chai nước lọc nhỏ loại năm trăm mi-li-lít, nửa ổ bánh mì nguội khô cứng, và một chiếc chìa khóa phòng đọc không ai dùng tới. Từng giây trôi qua chậm như kéo dài vô tận... vì cậu hiểu, sai một bước tối nay sẽ không còn sáng mai.",
+      "subtitle_text": "Huy kiểm kê đồ: 3 chai nước 500ml, nửa ổ bánh mì và 38% pin điện thoại.",
+      "pause_after_ms": 520
+    },
+    {
+      "id": "scene_04",
+      "beat": "setup",
+      "phase": "tension",
+      "location_id": "board_room",
+      "calm_story": true,
+      "chapter_card": {
+        "eyebrow": "CHƯƠNG 2 · NGÀY 1",
+        "title": "Ba Luật Sống Còn",
+        "subtitle": "Nguyên tắc 3-3-3 giữ mạng trong 72 giờ đầu",
+        "accent": "#38BDF8"
+      },
+      "narration": "Chương hai: Ngày một. Khi ánh nắng xám đầu tiên lọt qua khe cửa sổ... Huy nhận ra hoảng loạn là thứ giết người nhanh hơn cả cơn đói. Cậu lấy phấn viết xuống ba luật sống còn.",
+      "subtitle_text": "Chương hai: Ngày 1. Huy ghi xuống 3 luật sống còn để giữ bình tĩnh.",
+      "sfx": "ui_chime",
+      "pause_after_ms": 480
+    },
+    {
+      "id": "scene_05",
+      "beat": "rising_tension",
+      "phase": "tension",
+      "location_id": "board_room",
+      "layout_type": "whiteboard_side",
+      "calm_story": true,
+      "board_title": "BA LUẬT SỐNG CÒN",
+      "board_diagram": [
+        "KHÓA CHẶT CỬA",
+        "CHIA NƯỚC 3 NGÀY",
+        "TUYỆT ĐỐI IM LẶNG"
+      ],
+      "diagram_steps": [
+        "KHÓA CHẶT CỬA",
+        "CHIA NƯỚC 3 NGÀY",
+        "TUYỆT ĐỐI IM LẶNG"
+      ],
+      "board_hide_bullets": true,
+      "survival_hud": {
+        "day": "NGÀY 1 / 30",
+        "resources": [
+          "Nước: 3 chai",
+          "Đèn pin: 38%"
+        ]
+      },
+      "stickman_overlay": [
+        {
+          "character_id": "huy",
+          "expression": "neutral",
+          "pose": "pointing_up",
+          "position": "right",
+          "facing": "left",
+          "prop": "pointer_stick"
+        }
+      ],
+      "narration": "Luật thứ nhất: khóa chặt cửa bằng bàn nặng, chèn thêm sách dày để giảm tiếng va đập nếu bên ngoài đẩy mạnh. Luật thứ hai: dựa theo nguyên tắc ba ba ba — con người chịu được ba tuần không ăn, nhưng chỉ ba ngày không có nước. Vì thế, ba chai nước phải chia thành từng ngụm nhỏ... tuyệt đối không uống hết vì lo sợ. Và luật thứ ba: im lặng là áo giáp dày nhất. Dù nghe ai gọi tên dưới hành lang, cũng không được mở cửa trước khi xác nhận an toàn.",
+      "subtitle_text": "1: Khóa chặt cửa · 2: Chia nước 3 ngày · 3: Tuyệt đối im lặng trước khi mở cửa.",
+      "sfx": "soft_pop",
+      "pause_after_ms": 540
+    },
+    {
+      "id": "scene_06",
+      "beat": "twist",
+      "phase": "twist",
+      "location_id": "canteen_kitchen",
+      "calm_story": true,
+      "chapter_card": {
+        "eyebrow": "CHƯƠNG 3 · NGÀY 8",
+        "title": "Tiếng Muỗng Gõ Nồi & Ngã Rẽ Đồi Thông",
+        "subtitle": "Căn bếp ấm cuối cùng trong tòa nhà",
+        "accent": "#FACC15"
+      },
+      "narration": "Chương ba: Ngày tám. Giữa lúc lương thực gần cạn kiệt... ba tiếng gõ nồi đều đặn vang lên qua đường ống thông gió. Ting... ting... ting. Không phải tiếng động ngẫu nhiên — đó là tín hiệu của con người.",
+      "subtitle_text": "Chương ba: Ngày 8. Ba tiếng gõ nồi vang lên qua ống thông gió.",
+      "sfx": "door_knock",
+      "pause_after_ms": 500
+    },
+    {
+      "id": "scene_07",
+      "beat": "twist",
+      "phase": "twist",
+      "location_id": "canteen_kitchen",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "warm_indoor",
+      "motion": "static",
+      "transition": "cut",
+      "calm_story": true,
+      "active_speaker_id": "chu_danh",
+      "survival_hud": {
+        "day": "NGÀY 8 / 30",
+        "resources": [
+          "Đồng đội: 3",
+          "Cơm nóng: Còn"
+        ]
+      },
+      "stickman_overlay": [
+        {
+          "character_id": "chu_danh",
+          "voice": "vieneu:Hải Đăng",
+          "expression": "happy",
+          "pose": "standing",
+          "position": "left",
+          "facing": "right",
+          "prop": "frying_pan"
+        },
+        {
+          "character_id": "mai_anh",
+          "expression": "bliss_smile",
+          "pose": "standing",
+          "position": "right",
+          "facing": "left",
+          "prop": "coffee"
+        }
+      ],
+      "narration": "Khép lại cánh cửa thông gió, chú Danh đẩy hai chén cơm nóng còn bốc khói về phía Huy và Mai Anh. Giọng chú trầm mà ấm đến lạ... Vào ăn đi hai đứa. Chú giữ cái bếp này tám ngày nay chỉ bằng đúng một nguyên tắc: nồi nóng thì không để mở lâu, và còn hơi người là còn đường thoát khỏi cái trường này.",
+      "subtitle_text": "Chú Danh: Vào ăn chén cơm nóng đi hai đứa, còn hơi người là còn đường thoát.",
+      "sfx": "ui_chime",
+      "pause_after_ms": 500
+    },
+    {
+      "id": "scene_08",
+      "beat": "twist",
+      "phase": "twist",
+      "location_id": "canteen_kitchen",
+      "shot_type": "medium_scene",
+      "scene_mood_light": "warm_indoor",
+      "motion": "static",
+      "transition": "cut",
+      "calm_story": true,
+      "active_speaker_id": "mai_anh",
+      "survival_hud": {
+        "day": "NGÀY 8 / 30",
+        "resources": [
+          "Đồng đội: 3",
+          "Nước: 6 chai"
+        ]
+      },
+      "stickman_overlay": [
+        {
+          "character_id": "chu_danh",
+          "expression": "neutral",
+          "pose": "standing",
+          "position": "left",
+          "facing": "right",
+          "prop": "none"
+        },
+        {
+          "character_id": "mai_anh",
+          "voice": "vieneu:Trúc Ly",
+          "expression": "neutral",
+          "pose": "pointing_side",
+          "position": "right",
+          "facing": "left",
+          "prop": "book"
+        }
+      ],
+      "narration": "Mai Anh mở cuốn sổ tay cũ kỹ đã vẽ sẵn sơ đồ tầng hầm. Chú ơi, cửa chính căng tin bị kẹt hết rồi... nhưng nếu cả ba theo đường ống gió lớn qua nhà xe, mình có thể ra tới chân Đồi Thông trước khi trời tối. Vấn đề duy nhất là mình chỉ được phép chọn đúng một con đường để rời khỏi thị trấn này.",
+      "subtitle_text": "Mai Anh: Cửa chính kẹt rồi, mình phải qua ống gió để tới Đồi Thông trước khi tối.",
+      "pause_after_ms": 540
+    },
+    {
+      "id": "scene_09",
+      "beat": "loop_ending",
+      "phase": "twist",
+      "location_id": "hilltop_fork",
+      "shot_type": "wide_world",
+      "scene_mood_light": "dramatic_dusk",
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "calm_story": true,
+      "active_speaker_id": "huy",
+      "survival_hud": {
+        "day": "NGÀY 30 / 30",
+        "resources": [
+          "Lối A: Quốc lộ 9",
+          "Lối B: Tỉnh lộ"
+        ]
+      },
+      "stickman_overlay": [
+        {
+          "character_id": "huy",
+          "expression": "suspicious",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "prop": "magnifier"
+        }
+      ],
+      "narration": "Đứng trên đỉnh Đồi Thông khi mặt trời sắp lặn, trước mắt cả ba là hai ngả đường. Phương án A là Quốc lộ chín — chạy rất nhanh, nhưng đầy xe chết máy và tầm nhìn bị che khuất. Phương án B là tỉnh lộ ven rừng vắng hơn, đổi lại phải dừng lại giữa đêm ở một trạm xăng bỏ hoang. Nếu bạn đang có đúng hai ngày nước và ba người đồng đội... bạn sẽ chọn A hay B? Hãy viết lựa chọn của bạn xuống phần bình luận, để xem số phận của cả ba trong phần tiếp theo.",
+      "subtitle_text": "Bạn chọn A (Quốc lộ 9) hay B (Tỉnh lộ ven rừng)? Bình luận để đón Phần 2.",
+      "sfx": "soft_pop",
+      "pause_after_ms": 600
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Thiện Minh",
+      "voiceRate": "-2%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Chương một: Đêm đầu tiên. Mười một giờ đêm... cả khuôn viên trường đại học đột ngột chìm vào bóng tối. Không tiếng chuông báo cháy, chỉ có tiếng kính vỡ vọng lại từ phía sân cỏ.",
+          "subtitle_text": "Chương một: Đêm đầu tiên. 11 giờ đêm, cả trường đột ngột chìm vào bóng tối.",
+          "highlight_words": {}
+        },
+        "scene_02": {
+          "narration": "Trong căn thư viện ẩm mùi giấy cũ, Huy đứng nép sát dãy kệ gỗ tầng năm. Ngoài hành lang tối đen, có tiếng bước chân kéo lê chậm rãi... rồi móng tay cào nhẹ lên cánh cửa thép ở cầu thang tầng hai. Cậu theo phản xạ định bấm đèn pin rọi ra cửa sổ, nhưng rồi chợt khựng lại. Ánh sáng trắng trong đêm giống như ngọn hải đăng — chỉ một tia lọt xuống sân là đủ để cả đám bên dưới ngước nhìn lên.",
+          "subtitle_text": "Huy nép sau kệ gỗ tầng 5, không dám bật đèn pin vì sợ lộ vị trí giữa đêm tối.",
+          "highlight_words": {}
+        },
+        "scene_03": {
+          "narration": "Huy tắt màn hình điện thoại, chuyển sang chế độ máy bay để giữ lại ba mươi tám phần trăm pin cuối cùng. Cậu đổ toàn bộ đồ trong ba lô ra mặt sàn lạnh: đúng ba chai nước lọc nhỏ loại năm trăm mi-li-lít, nửa ổ bánh mì nguội khô cứng, và một chiếc chìa khóa phòng đọc không ai dùng tới. Từng giây trôi qua chậm như kéo dài vô tận... vì cậu hiểu, sai một bước tối nay sẽ không còn sáng mai.",
+          "subtitle_text": "Huy kiểm kê đồ: 3 chai nước 500ml, nửa ổ bánh mì và 38% pin điện thoại.",
+          "highlight_words": {}
+        },
+        "scene_04": {
+          "narration": "Chương hai: Ngày một. Khi ánh nắng xám đầu tiên lọt qua khe cửa sổ... Huy nhận ra hoảng loạn là thứ giết người nhanh hơn cả cơn đói. Cậu lấy phấn viết xuống ba luật sống còn.",
+          "subtitle_text": "Chương hai: Ngày 1. Huy ghi xuống 3 luật sống còn để giữ bình tĩnh.",
+          "highlight_words": {}
+        },
+        "scene_05": {
+          "narration": "Luật thứ nhất: khóa chặt cửa bằng bàn nặng, chèn thêm sách dày để giảm tiếng va đập nếu bên ngoài đẩy mạnh. Luật thứ hai: dựa theo nguyên tắc ba ba ba — con người chịu được ba tuần không ăn, nhưng chỉ ba ngày không có nước. Vì thế, ba chai nước phải chia thành từng ngụm nhỏ... tuyệt đối không uống hết vì lo sợ. Và luật thứ ba: im lặng là áo giáp dày nhất. Dù nghe ai gọi tên dưới hành lang, cũng không được mở cửa trước khi xác nhận an toàn.",
+          "subtitle_text": "1: Khóa chặt cửa · 2: Chia nước 3 ngày · 3: Tuyệt đối im lặng trước khi mở cửa.",
+          "highlight_words": {}
+        },
+        "scene_06": {
+          "narration": "Chương ba: Ngày tám. Giữa lúc lương thực gần cạn kiệt... ba tiếng gõ nồi đều đặn vang lên qua đường ống thông gió. Ting... ting... ting. Không phải tiếng động ngẫu nhiên — đó là tín hiệu của con người.",
+          "subtitle_text": "Chương ba: Ngày 8. Ba tiếng gõ nồi vang lên qua ống thông gió.",
+          "highlight_words": {}
+        },
+        "scene_07": {
+          "narration": "Khép lại cánh cửa thông gió, chú Danh đẩy hai chén cơm nóng còn bốc khói về phía Huy và Mai Anh. Giọng chú trầm mà ấm đến lạ... Vào ăn đi hai đứa. Chú giữ cái bếp này tám ngày nay chỉ bằng đúng một nguyên tắc: nồi nóng thì không để mở lâu, và còn hơi người là còn đường thoát khỏi cái trường này.",
+          "subtitle_text": "Chú Danh: Vào ăn chén cơm nóng đi hai đứa, còn hơi người là còn đường thoát.",
+          "highlight_words": {}
+        },
+        "scene_08": {
+          "narration": "Mai Anh mở cuốn sổ tay cũ kỹ đã vẽ sẵn sơ đồ tầng hầm. Chú ơi, cửa chính căng tin bị kẹt hết rồi... nhưng nếu cả ba theo đường ống gió lớn qua nhà xe, mình có thể ra tới chân Đồi Thông trước khi trời tối. Vấn đề duy nhất là mình chỉ được phép chọn đúng một con đường để rời khỏi thị trấn này.",
+          "subtitle_text": "Mai Anh: Cửa chính kẹt rồi, mình phải qua ống gió để tới Đồi Thông trước khi tối.",
+          "highlight_words": {}
+        },
+        "scene_09": {
+          "narration": "Đứng trên đỉnh Đồi Thông khi mặt trời sắp lặn, trước mắt cả ba là hai ngả đường. Phương án A là Quốc lộ chín — chạy rất nhanh, nhưng đầy xe chết máy và tầm nhìn bị che khuất. Phương án B là tỉnh lộ ven rừng vắng hơn, đổi lại phải dừng lại giữa đêm ở một trạm xăng bỏ hoang. Nếu bạn đang có đúng hai ngày nước và ba người đồng đội... bạn sẽ chọn A hay B? Hãy viết lựa chọn của bạn xuống phần bình luận, để xem số phận của cả ba trong phần tiếp theo.",
+          "subtitle_text": "Bạn chọn A (Quốc lộ 9) hay B (Tỉnh lộ ven rừng)? Bình luận để đón Phần 2.",
+          "highlight_words": {}
+        }
+      },
+      "metadata": {
+        "title": "Zombie Bùng Phát: 30 Ngày Kẹt Trong Trường Đại Học (Bản Kể Chuyện Chậm 3 Chương)",
+        "title_options": [],
+        "description": "",
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [],
+        "rendered_at": 1798332143.463,
+        "render_inputs": "3be38fd122c3af004994ac08fd451607075924d6046d87a9773b2677e3720d35"
+      }
+    }
+  },
+  "review_status": "rendered_review"
+}

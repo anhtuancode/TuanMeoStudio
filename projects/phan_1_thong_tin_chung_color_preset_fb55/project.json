@@ -1,0 +1,1039 @@
+{
+  "engine": "media",
+  "style_ref": "stickman_2d_on_3d",
+  "edit_style": "science_explainer",
+  "director_skill": "skill_whiteboard_explainer",
+  "hook_type": "interactive_challenge",
+  "flow_hook_prompt": "A 2D stickman in an orange hoodie looking shocked at a floating 15k fee icon, then switching to smug joy when a 100k cart icon appears.",
+  "meta": {
+    "title": "Bẫy Freeship: Tưởng lời hóa ra lỗ nặng!",
+    "language": "vi",
+    "voice": "vieneu:Thiện Minh",
+    "voiceRate": "+12%",
+    "targetDurationSec": 30,
+    "motion_mode": "hybrid"
+  },
+  "pipeline": {
+    "i2v": {
+      "missing_clip_policy": "camera_fallback"
+    },
+    "budget": {
+      "max_project_cost": 0.0
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/upbeat_quirky.mp3",
+    "bgm_twist": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -21
+  },
+  "character_profiles": {
+    "nguoi_que_giai_ma": {
+      "id": "nguoi_que_giai_ma",
+      "name": "Người Que Giải Mã",
+      "role": "Nhân vật chính / linh vật kênh — người dẫn chuyện tò mò, hài hước",
+      "appearance": "2D stick figure with a big round pure-white head, thick black outline, cheerful expressive face",
+      "hair": "bald round head, no hair",
+      "outfit": "bright orange hoodie with hood and drawstrings",
+      "accessories": "large round black-rimmed glasses",
+      "proportions": "big round head, thin black stick limbs",
+      "locked": true,
+      "seed": 1285935427
+    },
+    "brain_staff": {
+      "id": "brain_staff",
+      "appearance": "2D flat hand-drawn pink brain-shaped character with stick limbs, thick black outlines, expressive face.",
+      "hair": "none",
+      "outfit": "none",
+      "proportions": "small floating character",
+      "locked": true,
+      "seed": 1581201088
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "studio_navy",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "daylight",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "opening_pose": "standing",
+          "pose": "pointing_side",
+          "position": "center",
+          "facing": "front",
+          "prop": "phone"
+        }
+      ],
+      "image_prompt": "Setting: Deep navy blue studio background with soft paper texture. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Empty studio background with deep navy walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: empty background stage only, strictly NO people, NO humans, NO characters, NO faces, NO silhouettes, NO text, NO letters, NO readable signage, NO gibberish words, NO watermark, 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, standing in a navy studio, looking shocked at a phone, pointing at a floating 15k icon, animate directly from the first frame, 9:16 vertical framing.",
+      "motion": "punch_in",
+      "transition": "cut",
+      "sfx": "shock_hit",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.81,
+      "animate": true,
+      "phase": "hook_horror",
+      "narration": "Mua thêm trăm nghìn để được miễn phí mười lăm nghìn tiền ship, bạn thấy lời không?",
+      "subtitle_text": "Mua thêm trăm nghìn để được miễn phí 15.000 tiền ship, bạn thấy lời không?",
+      "highlight_words": [
+        "Mua thêm trăm"
+      ],
+      "counter_badge": null,
+      "location_key": "studio_navy",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "nhan_do_15k",
+        "nhan_xanh_0d"
+      ],
+      "visual_action": "Người que cầm ví nhìn hai nhãn giá, mặt biểu cảm bối rối rồi chuyển sang quyết tâm.",
+      "is_hero_candidate": true,
+      "pause_after_ms": 300,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "shock_hit",
+          "anchor_word": "Thà"
+        },
+        {
+          "type": "beat",
+          "sfx": "coin_money",
+          "anchor_word": "ship"
+        }
+      ],
+      "beat": "hook",
+      "image_prompt_context": {
+        "description": "Empty studio background with deep navy walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "fcb51bcd396f466d18507fa0cb75591e55e0d636d66f81b7db2fbde95d11686a"
+      },
+      "hero_reason": "Mở đầu hút mắt",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, standing in a navy studio, looking shocked at a phone, pointing at a floating 15k icon, animate directly from the first frame, 9:16 vertical framing."
+      },
+      "layout_type": "standard",
+      "flow_pro_prompt": "1) FIRST-FRAME LOCK: Vertical 9:16 2D flat bold cel-shaded cartoon animation, locked strictly to the uploaded first frame (preserve exact round white bald stickman head, thick black outline, round black glasses, bright orange hoodie proportions). 2) TIMED MICRO-ACTING (3.5s): 0.0s–1.7s expressive anticipation pose holding clear eye contact and body silhouette; 1.7s–3.5s snappy cartoon reaction and gesture peak on the 'hook' beat. 3) PROPS & ACTION: Empty studio background with deep navy walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.. Focus physical motion on: nhan_do_15k, nhan_xanh_0d. Mood: daylight. 4) CAMERA: crisp dynamic 12% dolly push-in toward the focal subject on the key beat, steady horizon. 5) CONSTRAINTS: Strictly NO morphing limbs, NO realistic human fingers or photorealistic faces on 2D stick figures, NO extra characters entering frame, NO floating subtitles, NO gibberish text, NO watermarks, NO letterbox or aspect ratio bars.",
+      "flow_bg_prompt": "1) FIRST-FRAME LOCK: Vertical 9:16 2D flat cel-shaded cartoon background animation, locked strictly to the uploaded empty background first frame (exact palette, lighting, and flat vector art style). 2) TIMED ENVIRONMENT MOTION (3.5s): 0.0s–1.7s subtle atmospheric life (gentle light flicker, floating dust motes, natural ambient depth); 1.7s–3.5s key visual reveal/prop motion matching the 'hook' beat. 3) PROPS & SETTING: Empty studio background with deep navy walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.. Focus physical motion on: nhan_do_15k, nhan_xanh_0d. Mood: daylight. 4) CAMERA: crisp dynamic 12% dolly push-in toward the focal subject on the key beat, steady horizon. 5) CONSTRAINTS: EMPTY BACKGROUND STAGE ONLY — strictly NO people, NO humans, NO stick figures, NO faces, NO hands, NO readable text, NO gibberish signage, NO watermarks, NO letterbox bars."
+    },
+    {
+      "id": "scene_02",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "van_phong_xanh",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "daylight",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "smug",
+          "opening_pose": "standing",
+          "pose": "leaning",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Modern minimalist office with soft blue walls. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Minimalist office background with soft blue walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: empty background stage only, strictly NO people, NO humans, NO characters, NO faces, NO silhouettes, NO text, NO letters, NO readable signage, NO gibberish words, NO watermark, 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, leaning in a blue office, animate directly from the first frame, 9:16 vertical framing.",
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "ui_click",
+      "active_speaker_id": "",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "phase": "tension",
+      "narration": "Thấy báo thiếu chút nữa được miễn phí ship, tay bạn lại tự động nhặt thêm đồ vô tội vạ.",
+      "subtitle_text": "THIẾU FREESHIP | TAY TỰ NHẶT ĐỒ!",
+      "highlight_words": [
+        "FREESHIP",
+        "NHẶT ĐỒ"
+      ],
+      "counter_badge": null,
+      "location_key": "van_phong_xanh",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "thanh_tien_trinh"
+      ],
+      "visual_action": "Người que lướt điện thoại, các icon hàng hóa bay vào giỏ ảo tự động.",
+      "is_hero_candidate": false,
+      "pause_after_ms": 100,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ui_click",
+          "anchor_word": "thấy"
+        },
+        {
+          "type": "beat",
+          "sfx": "pop",
+          "anchor_word": "đồ"
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Minimalist office background with soft blue walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "b720e8043caf853abd3be14d3fd10674fe2964381490b3c40767ce2c930e7909"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, leaning in a blue office, animate directly from the first frame, 9:16 vertical framing."
+      },
+      "layout_type": "standard"
+    },
+    {
+      "id": "scene_03",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "blueprint_navy",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "cool_tech_clean",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "neutral",
+          "opening_pose": "standing",
+          "pose": "pointing_up",
+          "position": "left",
+          "facing": "right",
+          "prop": "pointer_stick"
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Dark navy background with white chalk-style diagrams of scales, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, clean bright modern flat 2D vector cartoon studio, soft cyan accents, no cyberpunk neon, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: empty background stage only, strictly NO people, NO humans, NO characters, NO faces, NO silhouettes, NO text, NO letters, NO readable signage, NO gibberish words, NO watermark, 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, standing next to a chalk-drawn scale, animate directly from the first frame, 9:16 vertical framing.",
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "sfx": "ding_idea",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "phase": "tension",
+      "narration": "Tâm lý học gọi đây là Hiệu ứng Giá Không Đồng khiến não bạn tính toán sai bét.",
+      "subtitle_text": "HIỆU ỨNG GIÁ 0 ĐỒNG | NÃO TÍNH SAI!",
+      "highlight_words": [
+        "GIÁ 0 ĐỒNG"
+      ],
+      "counter_badge": null,
+      "location_key": "blueprint_navy",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "can_can"
+      ],
+      "visual_action": "Người que đứng cạnh cán cân, não bộ treo lơ lửng phía trên vẽ sơ đồ sai lệch.",
+      "is_hero_candidate": false,
+      "pause_after_ms": 150,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ding_idea",
+          "anchor_word": "tâm"
+        },
+        {
+          "type": "beat",
+          "sfx": "ui_click",
+          "anchor_word": "sai"
+        }
+      ],
+      "beat": "setup",
+      "image_prompt_context": {
+        "description": "Dark navy background with white chalk-style diagrams of scales, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "e28f0e694762909e30eb355c9166db09285a77724ef3748eb29136a4683910ae"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, standing next to a chalk-drawn scale, animate directly from the first frame, 9:16 vertical framing."
+      },
+      "layout_type": "standard"
+    },
+    {
+      "id": "scene_04",
+      "character_ids": [
+        "brain_staff"
+      ],
+      "location_id": "phong_nao_xanh",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "brain_staff",
+          "expression": "angry_purple",
+          "opening_pose": "standing",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Abstract soft blue room with floating icons, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: empty background stage only, strictly NO people, NO humans, NO characters, NO faces, NO silhouettes, NO text, NO letters, NO readable signage, NO gibberish words, NO watermark, 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signa. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "A 2D flat hand-drawn pink brain-shaped character with stick limbs, panicking in a soft blue room, animate directly from the first frame, 9:16 vertical framing.",
+      "motion": "punch_shake",
+      "transition": "cut",
+      "sfx": "alarm_alert",
+      "active_speaker_id": "brain_staff",
+      "ground_level_ratio": 0.81,
+      "animate": true,
+      "phase": "tension",
+      "narration": "Với não, tiền ship là khoản mất trắng nên bạn cực kỳ đau ví khi phải trả.",
+      "subtitle_text": "TIỀN SHIP LÀ MẤT TRẮNG | ĐAU VÍ!",
+      "highlight_words": [
+        "MẤT TRẮNG",
+        "ĐAU VÍ"
+      ],
+      "counter_badge": null,
+      "location_key": "phong_nao_xanh",
+      "cast_ids": [
+        "brain_staff"
+      ],
+      "required_props": [
+        "nut_bao_dong"
+      ],
+      "visual_action": "Nhân vật não hồng nhấn nút báo động khi thấy đồng xu bốc hơi.",
+      "is_hero_candidate": true,
+      "pause_after_ms": 100,
+      "bgm_mode": "build_tension",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "alarm_alert",
+          "anchor_word": "não"
+        },
+        {
+          "type": "beat",
+          "sfx": "whoosh_soft",
+          "anchor_word": "mất"
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Abstract soft blue room with floating icons, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "dd0a2e4f9ceb217bf59a379eedcc1eea36f0e09be645e6fa96c7aeef834afc51"
+      },
+      "hero_reason": "Cao trào",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "A 2D flat hand-drawn pink brain-shaped character with stick limbs, panicking in a soft blue room, animate directly from the first frame, 9:16 vertical framing."
+      },
+      "layout_type": "standard",
+      "flow_pro_prompt": "1) FIRST-FRAME LOCK: Vertical 9:16 2D flat bold cel-shaded cartoon animation, locked strictly to the uploaded first frame (preserve exact round white bald stickman head, thick black outline, round black glasses, bright orange hoodie proportions). 2) TIMED MICRO-ACTING (3.5s): 0.0s–1.7s expressive anticipation pose holding clear eye contact and body silhouette; 1.7s–3.5s snappy cartoon reaction and gesture peak on the 'rising_tension' beat. 3) PROPS & ACTION: Abstract soft blue room with floating icons, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.. Focus physical motion on: nut_bao_dong. Mood: warm_indoor. 4) CAMERA: quick micro camera impact shake (0.15s) on the reveal beat, then steady. 5) CONSTRAINTS: Strictly NO morphing limbs, NO realistic human fingers or photorealistic faces on 2D stick figures, NO extra characters entering frame, NO floating subtitles, NO gibberish text, NO watermarks, NO letterbox or aspect ratio bars.",
+      "flow_bg_prompt": "1) FIRST-FRAME LOCK: Vertical 9:16 2D flat cel-shaded cartoon background animation, locked strictly to the uploaded empty background first frame (exact palette, lighting, and flat vector art style). 2) TIMED ENVIRONMENT MOTION (3.5s): 0.0s–1.7s subtle atmospheric life (gentle light flicker, floating dust motes, natural ambient depth); 1.7s–3.5s key visual reveal/prop motion matching the 'rising_tension' beat. 3) PROPS & SETTING: Abstract soft blue room with floating icons, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.. Focus physical motion on: nut_bao_dong. Mood: warm_indoor. 4) CAMERA: quick micro camera impact shake (0.15s) on the reveal beat, then steady. 5) CONSTRAINTS: EMPTY BACKGROUND STAGE ONLY — strictly NO people, NO humans, NO stick figures, NO faces, NO hands, NO readable text, NO gibberish signage, NO watermarks, NO letterbox bars."
+    },
+    {
+      "id": "scene_05",
+      "character_ids": [
+        "brain_staff"
+      ],
+      "location_id": "phong_nao_xanh",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "warm_indoor",
+      "stickman_overlay": [
+        {
+          "character_id": "brain_staff",
+          "expression": "bliss_smile",
+          "opening_pose": "standing",
+          "pose": "celebrating",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Abstract soft blue room with floating icons, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, warm cozy sunlit indoor lighting, clean flat 2D vector cartoon interior, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: empty background stage only, strictly NO people, NO humans, NO characters, NO faces, NO silhouettes, NO text, NO letters, NO readable signage, NO gibberish words, NO watermark, 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signa. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "A 2D flat hand-drawn pink brain-shaped character with stick limbs, celebrating in a soft blue room, animate directly from the first frame, 9:16 vertical framing.",
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "sparkle",
+      "active_speaker_id": "brain_staff",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "reuse_bg_from": "scene_04",
+      "phase": "tension",
+      "narration": "Nhưng mua thêm trăm nghìn lại tạo ảo giác bạn đang săn được kèo hời cực lớn.",
+      "subtitle_text": "MUA 100K | TẠO ẢO GIÁC KÈO HỜI!",
+      "highlight_words": [
+        "100K",
+        "KÈO HỜI"
+      ],
+      "counter_badge": null,
+      "location_key": "phong_nao_le_hoi",
+      "cast_ids": [
+        "brain_staff"
+      ],
+      "required_props": [
+        "phao_giay"
+      ],
+      "visual_action": "Nhân vật não hồng bắn pháo giấy, nhảy múa ăn mừng ảo giác.",
+      "is_hero_candidate": false,
+      "pause_after_ms": 150,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sparkle",
+          "anchor_word": "nhưng"
+        },
+        {
+          "type": "beat",
+          "sfx": "pop",
+          "anchor_word": "hời"
+        }
+      ],
+      "beat": "rising_tension",
+      "image_prompt_context": {
+        "description": "Abstract soft blue room with floating icons, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "dd0a2e4f9ceb217bf59a379eedcc1eea36f0e09be645e6fa96c7aeef834afc51"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "A 2D flat hand-drawn pink brain-shaped character with stick limbs, celebrating in a soft blue room, animate directly from the first frame, 9:16 vertical framing."
+      },
+      "layout_type": "standard"
+    },
+    {
+      "id": "scene_06",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "studio_navy",
+      "shot_type": "close_reaction",
+      "camera_angle": "close_up",
+      "scene_mood_light": "night_blue",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "shocked",
+          "opening_pose": "standing",
+          "pose": "panicking",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Deep navy blue studio background with soft paper texture. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Dark navy studio background, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, moody deep indigo night scene with one warm glowing amber lamp or lantern accent, clean flat 2D cartoon, no magenta neon, tight close-up framing with soft blurred background. eye-level clean flat 2D cartoon background, soft blurred depth matching the scene setting, uncluttered center frame, empty background only, zero people, no characters, no humans, no stick figures, vertical 9:16 portrait. Avoid: empty background stage only, strictly NO people, NO humans, NO characters, NO faces, NO silhouettes, NO text, NO letters, NO readable signage, NO gibberish words, NO watermark, 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contr. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, looking shocked in a dark navy studio, animate directly from the first frame, 9:16 vertical framing.",
+      "motion": "punch_in",
+      "transition": "cut",
+      "sfx": "comic_cut",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.81,
+      "animate": true,
+      "style_override": "paper_thriller",
+      "reuse_bg_from": "scene_01",
+      "phase": "twist",
+      "narration": "Sàn tặng mười lăm nghìn để moi trăm nghìn — tính ra bạn lỗ tám mươi lăm nghìn!",
+      "subtitle_text": "TẶNG 15K MOI 100K | LỖ 85K!",
+      "highlight_words": [
+        "LỖ 85K"
+      ],
+      "counter_badge": null,
+      "location_key": "navy_toi",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "vi_rong"
+      ],
+      "visual_action": "Người que mở ví trống rỗng, mặt tím tái bất lực nhìn tiền bay mất.",
+      "is_hero_candidate": true,
+      "pause_after_ms": 450,
+      "bgm_mode": "comedy_silence",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "heavy_stomp",
+          "anchor_word": "lỗ"
+        },
+        {
+          "type": "beat",
+          "sfx": "comic_cut",
+          "anchor_word": "nghìn"
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Dark navy studio background, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "e6887a7ebcf036ae1777558b1a116f61f5738610e122918d3c31c2f71d007f02"
+      },
+      "hero_reason": "Cú lật Twist",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, looking shocked in a dark navy studio, animate directly from the first frame, 9:16 vertical framing."
+      },
+      "layout_type": "standard",
+      "flow_pro_prompt": "1) FIRST-FRAME LOCK: Vertical 9:16 2D flat bold cel-shaded cartoon animation, locked strictly to the uploaded first frame (preserve exact round white bald stickman head, thick black outline, round black glasses, bright orange hoodie proportions). 2) TIMED MICRO-ACTING (3.5s): 0.0s–1.7s expressive anticipation pose holding clear eye contact and body silhouette; 1.7s–3.5s snappy cartoon reaction and gesture peak on the 'twist' beat. 3) PROPS & ACTION: Dark navy studio background, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.. Focus physical motion on: vi_rong. Mood: night_blue. 4) CAMERA: crisp dynamic 12% dolly push-in toward the focal subject on the key beat, steady horizon. 5) CONSTRAINTS: Strictly NO morphing limbs, NO realistic human fingers or photorealistic faces on 2D stick figures, NO extra characters entering frame, NO floating subtitles, NO gibberish text, NO watermarks, NO letterbox or aspect ratio bars.",
+      "flow_bg_prompt": "1) FIRST-FRAME LOCK: Vertical 9:16 2D flat cel-shaded cartoon background animation, locked strictly to the uploaded empty background first frame (exact palette, lighting, and flat vector art style). 2) TIMED ENVIRONMENT MOTION (3.5s): 0.0s–1.7s subtle atmospheric life (gentle light flicker, floating dust motes, natural ambient depth); 1.7s–3.5s key visual reveal/prop motion matching the 'twist' beat. 3) PROPS & SETTING: Dark navy studio background, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.. Focus physical motion on: vi_rong. Mood: night_blue. 4) CAMERA: crisp dynamic 12% dolly push-in toward the focal subject on the key beat, steady horizon. 5) CONSTRAINTS: EMPTY BACKGROUND STAGE ONLY — strictly NO people, NO humans, NO stick figures, NO faces, NO hands, NO readable text, NO gibberish signage, NO watermarks, NO letterbox bars."
+    },
+    {
+      "id": "scene_07",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "van_phong_xanh",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "daylight",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "bliss_smile",
+          "opening_pose": "standing",
+          "pose": "standing",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Modern minimalist office with soft blue walls. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Minimalist office background with soft blue walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: empty background stage only, strictly NO people, NO humans, NO characters, NO faces, NO silhouettes, NO text, NO letters, NO readable signage, NO gibberish words, NO watermark, 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, standing confidently in a blue office, animate directly from the first frame, 9:16 vertical framing.",
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "sfx": "success_chime",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.81,
+      "animate": true,
+      "reuse_bg_from": "scene_02",
+      "phase": "twist",
+      "narration": "Cứ trả thẳng mười lăm nghìn phí ship, là bạn vừa bảo toàn tám mươi lăm nghìn!",
+      "subtitle_text": "TRẢ SHIP 15K | BẢO TOÀN 85K!",
+      "highlight_words": [
+        "TRẢ SHIP 15K",
+        "BẢO TOÀN 85K"
+      ],
+      "counter_badge": null,
+      "location_key": "phong_bac_ha",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "khiên_vang"
+      ],
+      "visual_action": "Người que cầm khiên vàng bảo vệ ví, gật đầu thông thái.",
+      "is_hero_candidate": true,
+      "pause_after_ms": 150,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "ui_click",
+          "anchor_word": "trả"
+        },
+        {
+          "type": "beat",
+          "sfx": "success_chime",
+          "anchor_word": "lãi"
+        }
+      ],
+      "beat": "twist",
+      "image_prompt_context": {
+        "description": "Minimalist office background with soft blue walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "b720e8043caf853abd3be14d3fd10674fe2964381490b3c40767ce2c930e7909"
+      },
+      "hero_reason": "Cú lật Twist",
+      "visual": {
+        "mode": "i2v",
+        "motion_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, standing confidently in a blue office, animate directly from the first frame, 9:16 vertical framing."
+      },
+      "layout_type": "standard",
+      "flow_pro_prompt": "1) FIRST-FRAME LOCK: Vertical 9:16 2D flat bold cel-shaded cartoon animation, locked strictly to the uploaded first frame (preserve exact round white bald stickman head, thick black outline, round black glasses, bright orange hoodie proportions). 2) TIMED MICRO-ACTING (3.5s): 0.0s–1.7s expressive anticipation pose holding clear eye contact and body silhouette; 1.7s–3.5s snappy cartoon reaction and gesture peak on the 'twist' beat. 3) PROPS & ACTION: Minimalist office background with soft blue walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.. Focus physical motion on: khiên_vang. Mood: daylight. 4) CAMERA: smooth, subtle 8% forward dolly push-in, locked steady horizon. 5) CONSTRAINTS: Strictly NO morphing limbs, NO realistic human fingers or photorealistic faces on 2D stick figures, NO extra characters entering frame, NO floating subtitles, NO gibberish text, NO watermarks, NO letterbox or aspect ratio bars.",
+      "flow_bg_prompt": "1) FIRST-FRAME LOCK: Vertical 9:16 2D flat cel-shaded cartoon background animation, locked strictly to the uploaded empty background first frame (exact palette, lighting, and flat vector art style). 2) TIMED ENVIRONMENT MOTION (3.5s): 0.0s–1.7s subtle atmospheric life (gentle light flicker, floating dust motes, natural ambient depth); 1.7s–3.5s key visual reveal/prop motion matching the 'twist' beat. 3) PROPS & SETTING: Minimalist office background with soft blue walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.. Focus physical motion on: khiên_vang. Mood: daylight. 4) CAMERA: smooth, subtle 8% forward dolly push-in, locked steady horizon. 5) CONSTRAINTS: EMPTY BACKGROUND STAGE ONLY — strictly NO people, NO humans, NO stick figures, NO faces, NO hands, NO readable text, NO gibberish signage, NO watermarks, NO letterbox bars."
+    },
+    {
+      "id": "scene_08",
+      "character_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "location_id": "studio_navy",
+      "shot_type": "medium_scene",
+      "camera_angle": "medium",
+      "scene_mood_light": "daylight",
+      "stickman_overlay": [
+        {
+          "character_id": "nguoi_que_giai_ma",
+          "expression": "wink",
+          "opening_pose": "standing",
+          "pose": "pointing_side",
+          "position": "center",
+          "facing": "front",
+          "prop": "none"
+        }
+      ],
+      "image_prompt": "Setting: Deep navy blue studio background with soft paper texture. Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter. Scene: Empty studio background with deep navy walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks. Lighting: crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta clean bright natural); palette: bright orange, bright sky blue, bright teal, pure white, deep navy, crisp bright natural daylight, clean flat 2D vector cartoon animation background, 3-zone vertical composition: atmospheric upper header, story focal prop on the right, slightly darker grounded lower floor for subtitle contrast. eye-level straight-on camera perspective, clear flat horizontal ground plane in the lower 20% to 30% of the frame, uncluttered foreground floor space for character compositing, clean flat 2D vector cartoon animation background, empty background only, zero people, no characters, no humans, no stick figures, no signage, no readable text, vertical 9:16 portrait. Avoid: empty background stage only, strictly NO people, NO humans, NO characters, NO faces, NO silhouettes, NO text, NO letters, NO readable signage, NO gibberish words, NO watermark, 3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character. EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, NO silhouettes anywhere in the frame. Strictly no text, no letters, no numbers, no rubber stamp lettering, no hex codes, no logos, no watermarks.",
+      "video_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, winking in a navy studio, animate directly from the first frame, 9:16 vertical framing.",
+      "motion": "zoom_out",
+      "transition": "cut",
+      "sfx": "whoosh_fast",
+      "active_speaker_id": "nguoi_que_giai_ma",
+      "ground_level_ratio": 0.81,
+      "animate": false,
+      "reuse_bg_from": "scene_01",
+      "phase": "twist",
+      "narration": "Nhớ nhìn lại ví trước khi mua, kẻo lại tự hỏi sao mình...",
+      "subtitle_text": "NHÌN LẠI VÍ | SAO MÌNH...",
+      "highlight_words": [
+        "NHÌN LẠI VÍ",
+        "SAO MÌNH"
+      ],
+      "counter_badge": null,
+      "location_key": "bokeh_dem",
+      "cast_ids": [
+        "nguoi_que_giai_ma"
+      ],
+      "required_props": [
+        "vi_day"
+      ],
+      "visual_action": "Người que nháy mắt, chỉ tay vào ví rồi chuẩn bị vòng lặp.",
+      "is_hero_candidate": false,
+      "pause_after_ms": 400,
+      "bgm_mode": "normal",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "sfx": "whoosh_fast",
+          "anchor_word": "mình"
+        }
+      ],
+      "beat": "loop_ending",
+      "image_prompt_context": {
+        "description": "Empty studio background with deep navy walls, clear open empty floor space in the center along the lower floor plane, subtle paper grain, strictly no text, no letters, no numbers, no signs, no logos, no watermarks.",
+        "visual_style": {
+          "composite_mode": "stickman_2d_over_3d_bg",
+          "graphics": "Clean flat 2D vector cartoon animation background with cel-shaded colors designed for flat 2D stick-figure compositing (zero people inside the background)",
+          "lighting": "crisp daylight, warm cozy indoor light, clean modern flat studio, or warm amber sunset/dusk (never harsh magenta cyberpunk neon)",
+          "palette": [
+            "#F97316",
+            "#0EA5E9",
+            "#14B8A6",
+            "#FFFFFF",
+            "#0F172A"
+          ],
+          "negative_prompt": "3D render, photorealistic, neon cyberpunk, heavy magenta pink lighting, macro close-up object filling frame, giant smartphone floor, abstract background, floating void, top-down angle, distorted perspective, people, person, human, character, stick figure, stickman, doll, toy figure, crowd, silhouette, mannequin, signage, storefront lettering, readable words, cluttered text, gibberish letters, watermark, logo, letterbox, black bars, blurry, low contrast",
+          "style_prefix": "Clean flat 2D vector cartoon animation background illustration, bold simple shapes, cel-shaded flat colors, crisp daylight or warm cozy indoor lighting, uncluttered composition, eye-level straight-on camera perspective, clear flat horizontal ground plane in lower quarter.",
+          "style_suffix": "empty flat 2D cartoon background only, zero people, no characters, no humans, no stick figures, open clear foreground floor space for character compositing, no signage, no storefront lettering, no readable text, vertical 9:16 portrait, full-bleed edge-to-edge framing."
+        },
+        "original_prompt_hash": "fcb51bcd396f466d18507fa0cb75591e55e0d636d66f81b7db2fbde95d11686a"
+      },
+      "hero_reason": "",
+      "visual": {
+        "mode": "camera",
+        "motion_prompt": "A 2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head, simple black round-framed glasses, solid bright orange pullover hoodie, black pants, winking in a navy studio, animate directly from the first frame, 9:16 vertical framing."
+      },
+      "layout_type": "standard"
+    }
+  ],
+  "story_blueprint": {
+    "archetype": "psychology_relatable",
+    "hook_paradox": "Thà mua thêm đồ vô dụng trăm nghìn còn hơn trả mười lăm nghìn tiền ship.",
+    "core_visual_metaphor": "Cán cân tâm lý giữa phí ship và giá trị đơn hàng.",
+    "twist_payoff": "Trả phí ship 15k thực chất giúp bảo toàn 85k.",
+    "loop_bridge_check": "Nhớ nhìn lại ví trước khi mua, kẻo lại tự hỏi sao mình..."
+  },
+  "render_mode": "sprite_overlay",
+  "composite_mode": "stickman_2d_over_3d_bg",
+  "location_bible": [
+    {
+      "id": "studio_navy",
+      "name": "Navy Studio",
+      "environment": "Deep navy blue studio background with soft paper texture.",
+      "lighting": "Warm spotlight on center stage.",
+      "palette_notes": "Deep navy, bright orange, white."
+    },
+    {
+      "id": "van_phong_xanh",
+      "name": "Blue Office",
+      "environment": "Modern minimalist office with soft blue walls.",
+      "lighting": "Bright daylight.",
+      "palette_notes": "Sky blue, white, grey."
+    },
+    {
+      "id": "blueprint_navy",
+      "name": "Blueprint Room",
+      "environment": "Dark navy background with white chalk-style diagrams.",
+      "lighting": "Cool tech clean.",
+      "palette_notes": "Navy, white, cyan."
+    },
+    {
+      "id": "phong_nao_xanh",
+      "name": "Brain Room",
+      "environment": "Abstract soft blue room with floating icons.",
+      "lighting": "Warm indoor.",
+      "palette_notes": "Soft blue, pink, yellow."
+    }
+  ],
+  "stickman_cast": [
+    {
+      "id": "nguoi_que_giai_ma",
+      "character_archetype": "host_cam",
+      "outfit_type": "hoodie",
+      "outfit_color": "#F97316",
+      "headgear": "glasses"
+    },
+    {
+      "id": "brain_staff",
+      "character_archetype": "friend_blue",
+      "outfit_type": "tshirt",
+      "outfit_color": "#2563EB",
+      "headgear": "none",
+      "facial_hair": "none"
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Thiện Minh",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Mua thêm trăm nghìn để được miễn phí mười lăm nghìn tiền ship, bạn thấy lời không?",
+          "subtitle_text": "Mua thêm trăm nghìn để được miễn phí 15.000 tiền ship, bạn thấy lời không?",
+          "highlight_words": [
+            "Mua thêm trăm"
+          ]
+        },
+        "scene_02": {
+          "narration": "Thấy báo thiếu chút nữa được miễn phí ship, tay bạn lại tự động nhặt thêm đồ vô tội vạ.",
+          "subtitle_text": "THIẾU FREESHIP | TAY TỰ NHẶT ĐỒ!",
+          "highlight_words": [
+            "FREESHIP",
+            "NHẶT ĐỒ"
+          ]
+        },
+        "scene_03": {
+          "narration": "Tâm lý học gọi đây là Hiệu ứng Giá Không Đồng khiến não bạn tính toán sai bét.",
+          "subtitle_text": "HIỆU ỨNG GIÁ 0 ĐỒNG | NÃO TÍNH SAI!",
+          "highlight_words": [
+            "GIÁ 0 ĐỒNG"
+          ]
+        },
+        "scene_04": {
+          "narration": "Với não, tiền ship là khoản mất trắng nên bạn cực kỳ đau ví khi phải trả.",
+          "subtitle_text": "TIỀN SHIP LÀ MẤT TRẮNG | ĐAU VÍ!",
+          "highlight_words": [
+            "MẤT TRẮNG",
+            "ĐAU VÍ"
+          ]
+        },
+        "scene_05": {
+          "narration": "Nhưng mua thêm trăm nghìn lại tạo ảo giác bạn đang săn được kèo hời cực lớn.",
+          "subtitle_text": "MUA 100K | TẠO ẢO GIÁC KÈO HỜI!",
+          "highlight_words": [
+            "100K",
+            "KÈO HỜI"
+          ]
+        },
+        "scene_06": {
+          "narration": "Sàn tặng mười lăm nghìn để moi trăm nghìn — tính ra bạn lỗ tám mươi lăm nghìn!",
+          "subtitle_text": "TẶNG 15K MOI 100K | LỖ 85K!",
+          "highlight_words": [
+            "LỖ 85K"
+          ]
+        },
+        "scene_07": {
+          "narration": "Cứ trả thẳng mười lăm nghìn phí ship, là bạn vừa bảo toàn tám mươi lăm nghìn!",
+          "subtitle_text": "TRẢ SHIP 15K | BẢO TOÀN 85K!",
+          "highlight_words": [
+            "TRẢ SHIP 15K",
+            "BẢO TOÀN 85K"
+          ]
+        },
+        "scene_08": {
+          "narration": "Nhớ nhìn lại ví trước khi mua, kẻo lại tự hỏi sao mình...",
+          "subtitle_text": "NHÌN LẠI VÍ | SAO MÌNH...",
+          "highlight_words": [
+            "NHÌN LẠI VÍ",
+            "SAO MÌNH"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "Bẫy Freeship: Tưởng lời hóa ra lỗ nặng!",
+        "title_options": [
+          "Bẫy Freeship: Săn sale kiểu này chỉ có lỗ nặng! #Shorts",
+          "Tại sao bạn cứ thích mua thêm đồ chỉ vì được freeship?…",
+          "Sai lầm chết người khi gom đơn để được freeship #Shorts",
+          "Mẹo né bẫy freeship thông minh không phải ai cũng biết…",
+          "Bản chất thật của tính năng freeship trên sàn thương mại……"
+        ],
+        "description": "Video này vạch trần bẫy tâm lý freeship khiến bạn tưởng lời to nhưng thực ra lại mất tiền oan mỗi khi chốt đơn.\n\nNão bạn đang lừa bạn mỗi ngày — và Người Que sẽ bóc trần tất cả chỉ trong 45 giây! 🧠💡\n\nChào mừng đến với Que Xưởng Phím: nơi biến những câu chuyện có thật khó tin, tâm lý đời thường và bí mật công nghệ thành video hoạt hình ngắn sắc bén, hài hước và dễ hiểu ngay lần xem đầu.\n\n📌 Mỗi ngày 1 sự thật khiến bạn phải \"À! Hóa ra là vậy\":\n• Chuyện thật & Cú lách luật: Những vụ án, kẽ hở lịch sử và mẹo thông minh nghe như phim nhưng có thật 100%.\n• Tâm lý đời thường: Giải mã vì sao não hay \"đứng hình\", trì hoãn và những phản xạ cực nhột quanh bạn.\n• Bí mật công nghệ & Đồ vật: Bóc tách cơ chế ẩn sau những thứ bạn chạm vào mỗi ngày mà chưa từng để ý.\n\n⏰ Video mới lên sóng mỗi ngày lúc 19:30!\n👉 Bấm Đăng ký (Subscribe) & bật chuông để không bỏ lỡ cú lật bất ngờ tiếp theo.\n\n📩 Liên hệ công việc / Hợp tác: nguyenanhtuan.forwork@gmail.com\n\n#Shorts #QueXuongPhim #NguoiQueGiaiMa #Freeship #MeoMuaSam #TamLyHoc #GiaiMa",
+        "tags": [
+          "bay freeship",
+          "hieu ung gia khong dong",
+          "meo mua sam tiet kiem",
+          "tam ly hoc hanh vi",
+          "giai ma meo ban hang",
+          "nguoi que giai ma"
+        ],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [],
+        "rendered_at": 1798446412.416,
+        "render_inputs": "73865b9c82e0a27a4cbc47ff824763899c29fb502b99c2ec443e248e0454e25d"
+      }
+    }
+  },
+  "fact_ledger": {
+    "numbers": [
+      "1",
+      "15",
+      "85",
+      "0",
+      "9",
+      "16",
+      "1080",
+      "1920",
+      "24",
+      "2",
+      "100%",
+      "04",
+      "05",
+      "01",
+      "02",
+      "100",
+      "03",
+      "06",
+      "07",
+      "8"
+    ],
+    "is_long_source": true,
+    "word_count": 4077
+  },
+  "content_analysis": {
+    "core_angle": "Bẫy Freeship: Mất 100k để né 15k ship",
+    "twist_point": "Nhận ra việc săn freeship khiến bạn lỗ 85k thực tế.",
+    "retention_plan": "Dùng ẩn dụ não bộ và các biểu tượng tiền bạc để giữ nhịp độ nhanh.",
+    "cta_strategy": "Câu hỏi cuối video thúc đẩy tương tác về thói quen mua sắm."
+  },
+  "hook_candidates": [
+    {
+      "hook": "Mua thêm trăm nghìn để được miễn phí mười lăm nghìn tiền ship, bạn thấy lời không?",
+      "score": 100,
+      "passed": true,
+      "issues": [],
+      "breakdown": {
+        "length": 100,
+        "no_cliche": 100,
+        "anchor": 100,
+        "conciseness": 100,
+        "front_load": 100
+      }
+    },
+    {
+      "hook": "Tại sao bạn thà mua đồ vô dụng trăm nghìn còn hơn trả mười lăm nghìn phí ship?",
+      "score": 100,
+      "passed": true,
+      "issues": [],
+      "breakdown": {
+        "length": 100,
+        "no_cliche": 100,
+        "anchor": 100,
+        "conciseness": 100,
+        "front_load": 100
+      }
+    },
+    {
+      "hook": "Nghịch lý: Mất một trăm nghìn để né mười lăm nghìn tiền ship, bạn có đang bị lừa?",
+      "score": 100,
+      "passed": true,
+      "issues": [],
+      "breakdown": {
+        "length": 100,
+        "no_cliche": 100,
+        "anchor": 100,
+        "conciseness": 100,
+        "front_load": 100
+      }
+    }
+  ],
+  "review_status": "visual_approved",
+  "generation_meta": {
+    "writer_model": "gemini-3.1-flash-lite",
+    "critic_model": "deterministic_fast",
+    "storyboard_model": "gemini-3.1-flash-lite",
+    "render_mode": "sprite_overlay",
+    "director_skill": "skill_whiteboard_explainer",
+    "hook_type": "interactive_challenge",
+    "recommend_flow_hook": true,
+    "hook_score": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "script_review": {
+      "angles": [
+        {
+          "angle": "Bẫy Freeship: Mất 100k để né 15k ship",
+          "audience": "Người trẻ hay săn sale Shopee/TikTok Shop",
+          "payoff": "Nhận ra mình đang bị hiệu ứng tâm lý dắt mũi",
+          "reason": "Đánh vào nỗi đau thực tế và sự vô lý của việc mua hàng thừa để được freeship",
+          "score": 10
+        },
+        {
+          "angle": "Tính toán sai lầm: Bạn đang lỗ 85k mỗi đơn hàng",
+          "audience": "Người muốn tiết kiệm tiền mua sắm",
+          "payoff": "Công thức tính chi phí thực tế",
+          "reason": "Con số cụ thể gây sốc và thúc đẩy thay đổi hành vi",
+          "score": 9
+        },
+        {
+          "angle": "Nên trả phí ship hay mua thêm đồ?",
+          "audience": "Người mua sắm thực dụng",
+          "payoff": "Lợi ích tài chính của việc trả phí ship",
+          "reason": "Lời khuyên trực tiếp, dễ áp dụng",
+          "score": 9
+        },
+        {
+          "angle": "Nghịch lý 0 đồng: Tại sao não thích freeship hơn giảm giá?",
+          "audience": "Người thích phân tích tâm lý tiêu dùng",
+          "payoff": "Giải mã Hiệu ứng giá 0 đồng",
+          "reason": "Giải thích cơ chế khoa học đằng sau hành vi sai lầm",
+          "score": 8
+        },
+        {
+          "angle": "Sự thật về nút Freeship: Công cụ thao túng tâm lý",
+          "audience": "Người dùng thương mại điện tử thông minh",
+          "payoff": "Cách vượt qua bẫy tâm lý",
+          "reason": "Cảnh báo về các mẹo của sàn thương mại điện tử",
+          "score": 7
+        }
+      ],
+      "issues": [
+        "scene_02 narration dài 20 từ (vượt hard_max 18).",
+        "Góp ý bản đầu — scene_01 narration dài 19 từ (vượt hard_max 18).",
+        "Góp ý bản đầu — scene_02 narration dài 19 từ (vượt hard_max 18).",
+        "Góp ý bản đầu — scene_07 narration dài 20 từ (vượt hard_max 18)."
+      ]
+    }
+  },
+  "first_comment_text": "Bạn đã bao giờ tốn thêm tiền mua đồ chỉ vì để được freeship chưa?"
+}

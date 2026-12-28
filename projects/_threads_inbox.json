@@ -1,0 +1,141 @@
+{
+  "items": [
+    {
+      "id": "thr_4bc695767c",
+      "title": "@a: test câu hỏi? @b: bình luận trả lời dài hơn mười ký tự",
+      "topic": "hai_huoc",
+      "topic_label": "Hài hước / Quê độ",
+      "source_url": "",
+      "root_post": {
+        "handle": "@chu_thot",
+        "text": "@a: test câu hỏi? @b: bình luận trả lời dài hơn mười ký tự",
+        "likes": "",
+        "comments": ""
+      },
+      "replies": [],
+      "replies_count": 0,
+      "engagement_score": 0,
+      "created_at": "2026-12-27T06:45:22.060313+00:00"
+    },
+    {
+      "id": "thr_b9003a98e5",
+      "title": "Kể lại khoảnh khắc quê độ nhất ngoài quán cà phê khiến bạn muốn độn...",
+      "topic": "hai_huoc",
+      "topic_label": "Hài hước / Quê độ",
+      "source_url": "",
+      "root_post": {
+        "handle": "@pha_que_do",
+        "text": "Kể lại khoảnh khắc quê độ nhất ngoài quán cà phê khiến bạn muốn độn thổ ngay tại chỗ đi mn!",
+        "likes": "6.2K",
+        "comments": "518"
+      },
+      "replies": [
+        {
+          "handle": "@vy_hay_quen",
+          "text": "Đeo tai nghe bluetooth tưởng đã kết nối, bật nhạc remix giật đùng đùng cả quán quay lại nhìn còn mình vẫn gật gù thưởng thức.",
+          "likes": "3.1K",
+          "comments": "74"
+        },
+        {
+          "handle": "@khoa_lat_dat",
+          "text": "Thấy cửa kính sạch quá tưởng lối đi mở sẵn, bước dứt khoát một phát cụng trán kêu cái cốp vang cả tầng trệt.",
+          "likes": "2.5K",
+          "comments": "52"
+        },
+        {
+          "handle": "@anh_thu",
+          "text": "Khách bàn bên vẫy nhân viên tính tiền, mình tưởng người quen lâu ngày ko gặp nên cười tươi vẫy lại tận 10 giây.",
+          "likes": "1.8K",
+          "comments": "29"
+        }
+      ],
+      "replies_count": 3,
+      "engagement_score": 14681,
+      "created_at": "2026-12-27T06:43:09.302694+00:00"
+    },
+    {
+      "id": "thr_627d0d9e53",
+      "title": "Câu nói kinh điển nhất của sếp lúc 5h25 chiều thứ Sáu làm bạn nhớ...",
+      "topic": "cong_so",
+      "topic_label": "Công sở / Đi làm",
+      "source_url": "",
+      "root_post": {
+        "handle": "@chuyen_cong_so",
+        "text": "Câu nói kinh điển nhất của sếp lúc 5h25 chiều thứ Sáu làm bạn nhớ mãi không quên là gì?",
+        "likes": "4.8K",
+        "comments": "342"
+      },
+      "replies": [
+        {
+          "handle": "@minh_dev",
+          "text": "hóng",
+          "likes": "2",
+          "comments": ""
+        },
+        {
+          "handle": "@linh_design",
+          "text": "Em ơi sửa nhẹ giúp anh cái banner này 5 phút thôi, thứ Hai khách xem rồi mà tới Chủ nhật anh mới gửi feedback.",
+          "likes": "1.9K",
+          "comments": "46"
+        },
+        {
+          "handle": "@tuan_ke_toan",
+          "text": "Cty mình là gia đình mà em, cuối tuần rảnh ôm laptop lên cty ngồi cho vui chứ ở nhà làm j.",
+          "likes": "1.4K",
+          "comments": "31"
+        },
+        {
+          "handle": "@ha_marketing",
+          "text": "Anh ko ép làm cuối tuần đâu, sáng thứ Hai 8h có bản hoàn chỉnh trên bàn anh là đc.",
+          "likes": "2.2K",
+          "comments": "58"
+        },
+        {
+          "handle": "@nam_intern",
+          "text": "Đợt trc sếp nhắn câu y hệt lúc mình đang dắt xe ra hầm, kết quả nguyên phòng nhìn nhau tắt đt giả vờ mất sóng trong thang máy.",
+          "likes": "980",
+          "comments": "19"
+        }
+      ],
+      "replies_count": 5,
+      "engagement_score": 12041,
+      "created_at": "2026-12-27T06:43:09.302578+00:00"
+    },
+    {
+      "id": "thr_ef88f9d062",
+      "title": "Lương 12 triệu ở thành phố lớn có thật sự để dành được 5 triệu mỗi...",
+      "topic": "doi_song",
+      "topic_label": "Tài chính / Đời sống",
+      "source_url": "",
+      "root_post": {
+        "handle": "@goc_tai_chinh",
+        "text": "Lương 12 triệu ở thành phố lớn có thật sự để dành được 5 triệu mỗi tháng không mọi người?",
+        "likes": "3.5K",
+        "comments": "410"
+      },
+      "replies": [
+        {
+          "handle": "@hieu_tro",
+          "text": "Để dành đc chứ, miễn là ăn cơm nhà bố mẹ, ở nhà bố mẹ và đi xe xăng bố mẹ đổ đầy bình.",
+          "likes": "2.7K",
+          "comments": "63"
+        },
+        {
+          "handle": "@ngoc_chi_tieu",
+          "text": "Mình tự nấu ăn mang đi làm, thuê phòng ghép 2tr2, cắt hẳn trà sữa chiều là cuối tháng vẫn cất gọn đc 4tr5.",
+          "likes": "940",
+          "comments": "41"
+        },
+        {
+          "handle": "@bao_real",
+          "text": "Tháng nào cx lập bảng Excel tiết kiệm 5 triệu rất chi tiết, xong đám cưới bạn thân 3 cái thiệp là âm luôn vào tháng sau.",
+          "likes": "1.6K",
+          "comments": "28"
+        }
+      ],
+      "replies_count": 3,
+      "engagement_score": 9605,
+      "created_at": "2026-12-27T06:43:09.302771+00:00"
+    }
+  ]
+}

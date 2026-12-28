@@ -1,0 +1,110 @@
+{
+  "style_ref": "stickman_2d_on_3d",
+  "engine": "media",
+  "meta": {
+    "width": 540,
+    "height": 960
+  },
+  "audio": {
+    "bgm_intro": null,
+    "bgm_twist": null
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "phase": "hook",
+      "beat": "hook",
+      "narration": "Tại sao chiếc hộp lại trống?",
+      "highlight_words": [
+        "lại trống"
+      ],
+      "shot_type": "medium_scene",
+      "motion": "zoom_in",
+      "pause_after_ms": 230,
+      "active_speaker_id": "a",
+      "stickman_overlay": [
+        {
+          "character_id": "a",
+          "facing": "right",
+          "position": "left",
+          "outfit_color": "#f97316"
+        },
+        {
+          "character_id": "b",
+          "facing": "left",
+          "position": "right",
+          "outfit_color": "#2075ca"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "twist",
+      "beat": "twist",
+      "narration": "Tớ tưởng nó trống, nhưng hóa ra có quà!",
+      "highlight_words": [
+        "hóa ra"
+      ],
+      "shot_type": "medium_scene",
+      "motion": "zoom_in",
+      "pause_after_ms": 230,
+      "active_speaker_id": "b",
+      "stickman_overlay": [
+        {
+          "character_id": "a",
+          "facing": "right",
+          "position": "left",
+          "outfit_color": "#f97316"
+        },
+        {
+          "character_id": "b",
+          "facing": "left",
+          "position": "right",
+          "outfit_color": "#2075ca"
+        }
+      ]
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "enabled": true,
+      "voice": "vieneu:Hải Đăng",
+      "voiceRate": "+12%",
+      "scenes_text": {
+        "s1": {
+          "narration": "Tại sao chiếc hộp lại trống?",
+          "subtitle_text": "",
+          "highlight_words": [
+            "lại trống"
+          ]
+        },
+        "s2": {
+          "narration": "Tớ tưởng nó trống, nhưng hóa ra có quà!",
+          "subtitle_text": "",
+          "highlight_words": [
+            "hóa ra"
+          ]
+        }
+      },
+      "metadata": {
+        "title": "",
+        "title_options": [],
+        "description": "",
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [],
+        "rendered_at": 1798334565.516,
+        "render_inputs": "bfabb73c2ef9e53c10173e022959130780c7e43a0f80a192bcfb1cbc30223aaa"
+      }
+    }
+  },
+  "review_status": "rendered_review"
+}

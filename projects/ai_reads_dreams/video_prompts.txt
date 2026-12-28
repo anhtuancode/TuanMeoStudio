@@ -1,0 +1,9 @@
+=== scene_02 ===
+Image: scenes/scene_02.png
+Output: scenes/scene_02.mp4
+Prompt: Dynamic slow push-in toward a glowing cyan-and-indigo futuristic brain hologram firing pulsing light waves inside a clean sleek lab, smooth 3D CGI motion, no morphing, no text, smooth cinematic motion, consistent character proportions, no morphing, no text
+
+=== scene_04 ===
+Image: scenes/scene_04.png
+Output: scenes/scene_04.mp4
+Prompt: Glowing cyan neural wave particles morph smoothly through sparkling light rings into crisp floating 3D objects, clean futuristic animation, no morphing glitches, no text, smooth cinematic motion, consistent character proportions, no morphing, no text
