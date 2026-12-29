@@ -330,6 +330,18 @@ class JobManager:
                 dispatch_schedule(self.db, self.paths, schedule)
             return
 
+        if job.get("stage") == "render" and job.get("project_slug"):
+            path = self.paths.projects_dir / job["project_slug"] / "project.json"
+            if path.is_file():
+                project = json.loads(path.read_text(encoding="utf-8-sig"))
+                if project.get("pipeline", {}).get("stage3d"):
+                    from stage3d import usage
+                    with self.db._connect() as conn:
+                        conn.execute("DELETE FROM stage_usage WHERE project=?", (job["project_slug"],))
+                        conn.executemany("INSERT INTO stage_usage(asset,project,version) VALUES (?,?,?)",
+                                         [(key,job["project_slug"],"1") for key in usage(project)])
+                        conn.commit()
+            return
         if job["kind"] != "project_generate":
             return
         slug = params.get("slug") or job.get("project_slug")

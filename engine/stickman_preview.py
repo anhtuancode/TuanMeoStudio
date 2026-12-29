@@ -76,13 +76,18 @@ def has_caption_risk(project, scene, meta):
     if not captions:
         return False
     chars = resolve_scene_characters(project, scene)
-    faces = []
+    regions = []
     for spec, pos in zip(chars, placements(chars, scene.get("shot_type"), scene.get("ground_level_ratio"), width, height, scene.get("camera_angle"))):
         if spec["crowd"]:
             continue
         sprite = render_stickman_rgba(spec, target_height=pos.height, supersample=1)
-        faces.append(face_box(sprite, pos.x - sprite.width // 2, pos.top(sprite.height, height)))
-    return _motion_warning(scene, faces, captions, width, height)
+        x, y = pos.x - sprite.width // 2, pos.top(sprite.height, height)
+        # Include the hands and held objects, but exclude transparent sprite padding.
+        bounds = sprite.getchannel("A").point(lambda a: 255 if a > 32 else 0).getbbox()
+        if bounds:
+            left, top, right, bottom = bounds
+            regions.append((x + left, y + top, x + right, y + bottom))
+    return _motion_warning(scene, regions, captions, width, height)
 
 
 def preview_shorts(project: dict, scene: dict, background: Path) -> dict:
@@ -99,12 +104,14 @@ def preview_shorts(project: dict, scene: dict, background: Path) -> dict:
             round(width * SAFE_ZONE_X_MAX_RATIO), round(height * SAFE_ZONE_Y_MAX_RATIO))
     warnings = []
     faces = []
+    silhouettes = []
     for spec, pos in zip(chars, placements(chars, scene.get("shot_type"), scene.get("ground_level_ratio"), width, height, scene.get("camera_angle"))):
         sprite = render_stickman_rgba(spec, target_height=pos.height, supersample=2,
                                      lighting=lighting, talk_open=spec["is_speaking"])
         x, y = pos.x - sprite.width // 2, pos.top(sprite.height, height)
         if not spec["crowd"]:
             face = face_box(sprite, x, y)
+            silhouettes.append((sprite.getchannel("A"), x, y))
             if face[0] < safe[0] or face[2] > safe[2] or face[1] < safe[1] or face[3] > safe[3]:
                 warnings.append("Mặt nhân vật có thể bị giao diện Shorts che. Đổi vị trí hoặc góc máy.")
             for other in faces:
@@ -125,6 +132,9 @@ def preview_shorts(project: dict, scene: dict, background: Path) -> dict:
             warnings.append("Phụ đề che mặt nhân vật. Hãy đổi độ cao phụ đề hoặc góc máy.")
         elif _motion_warning(scene, faces, captions, width, height):
             warnings.append("Phụ đề có thể che mặt khi camera chuyển động. Kiểm tra bản xem thử.")
+        elif any(alpha.crop((l - x, t - y, r - x, b - y)).getbbox()
+                 for alpha, x, y in silhouettes for (l, t, r, b), *_ in captions):
+            warnings.append("Phụ đề che thân, tay hoặc đạo cụ. Hãy đổi độ cao phụ đề hoặc góc máy.")
         if any(b[0] < safe[0] or b[2] > safe[2] or b[1] < safe[1] or b[3] > safe[3] for b, *_ in captions):
             warnings.append("Phụ đề có thể bị nút hoặc tiêu đề Shorts che. Hãy rút ngắn câu hoặc đổi độ cao.")
         box, lines, font, line_h = max(captions, key=lambda c: (covers_face(c), c[0][2] - c[0][0]))

@@ -35,6 +35,7 @@ class StudioPaths:
     def __init__(self, root: Path | None = None):
         self.root = (root or ROOT).resolve()
         self.projects_dir = self.root / "projects"
+        self.library_dir = self.root / "data" / "library"
         self.styles_dir = self.root / "styles"
         self.example_video_dir = self.root / "example_video"
         self.env_file = self.root / ".env"

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { GlobalJobWidget } from "./components/GlobalJobWidget";
 import { TopProgressBar } from "./components/LoadingUI";
@@ -6,6 +6,8 @@ import { readNavMode, StudioNav, type NavMode } from "./components/StudioNav";
 import { useJobEvents } from "./hooks/useJobEvents";
 import { useTheme } from "./hooks/useTheme";
 import AnalyticsDashboardPage from "./pages/AnalyticsDashboardPage";
+import LibraryPage from "./pages/LibraryPage";
+const StageLibrary = lazy(() => import('./pages/StageLibrary'));
 import DashboardPage from "./pages/DashboardPage";
 import StylesPage from "./pages/StylesPage";
 import ContentStudioPage from "./pages/ContentStudioPage";
@@ -37,6 +39,8 @@ export default function App() {
       >
         <Routes>
           <Route path="/" element={<AnalyticsDashboardPage />} />
+          <Route path="/library" element={<LibraryPage />} />
+          <Route path="/library/3d" element={<Suspense fallback={<p>Đang tải kho 3D…</p>}><StageLibrary /></Suspense>} />
           <Route path="/videos" element={<DashboardPage />} />
           <Route path="/styles" element={<StylesPage />} />
           <Route path="/new" element={<ContentStudioPage />} />

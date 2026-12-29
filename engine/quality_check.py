@@ -404,7 +404,93 @@ def validate_script_quality(project: dict[str, Any]) -> list[dict[str, Any]]:
         })
     return findings
 
-def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, project=None):
+
+def check_full_bleed_images(project_dir: Path, scenes: list[dict[str, Any]], border_px: int = 20) -> list[dict[str, Any]]:
+    """Return letterbox/edge-bar findings for scene *_bg.png or .png files inside project_dir/scenes."""
+    from stickman_compositor import detect_letterbox_edges
+
+    scenes_dir = Path(project_dir) / "scenes"
+    issues: list[dict[str, Any]] = []
+    for idx, sc in enumerate(scenes or [], 1):
+        sid = str((sc or {}).get("id") or f"scene_{idx:02d}")
+        for suffix in ("_bg.png", ".png"):
+            p = scenes_dir / f"{sid}{suffix}"
+            if p.is_file():
+                bad = detect_letterbox_edges(p, border_px=border_px)
+                if bad:
+                    issues.append({"scene_id": sid, "file": p.name, "edges": bad})
+                break
+    return issues
+
+
+def check_audio_subtitle_parity(scenes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Flag subtitle content tokens missing from spoken narration (excluding numbers/fillers/synonyms)."""
+    skip = {
+        "k", "đ", "vnd", "siêu", "thì", "là", "và", "được", "một", "các", "những", "ra", "vào",
+        "đi", "cho", "lên", "để", "này", "đó", "của", "với", "bạn", "họ", "nó", "nhé", "rồi",
+        "không", "chẳng", "hề", "còn", "mà", "thật", "rất", "quá", "lại", "tới", "từ", "đến",
+        "chỉ", "hơn", "mua", "bị", "vừa", "tự", "sao", "nhớ", "ngay", "nhất", "trên", "dưới",
+        "freeship",
+    }
+    findings: list[dict[str, Any]] = []
+    for idx, sc in enumerate(scenes or [], 1):
+        nar = str((sc or {}).get("narration") or "").lower()
+        sub = str((sc or {}).get("subtitle_text") or "").replace("|", " ").lower()
+        if not nar.strip() or not sub.strip():
+            continue
+        nar_words = set(re.findall(r"[a-zà-ỹđ]+", nar))
+        sub_words = re.findall(r"[a-zà-ỹđ]+", sub)
+        missing = [w for w in dict.fromkeys(sub_words) if len(w) >= 3 and w not in skip and w not in nar_words]
+        if missing:
+            findings.append({"scene_id": str((sc or {}).get("id") or f"scene_{idx:02d}"), "missing_in_narration": missing})
+    return findings
+
+
+def check_background_anti_repeat(
+    scenes: list[dict[str, Any]],
+    max_per_location: int = 2,
+    max_consecutive: int = 2,
+) -> list[dict[str, Any]]:
+    """Flag reused background locations (> max_per_location total or >= max_consecutive in a row)."""
+    issues: list[dict[str, Any]] = []
+    counts: dict[str, list[str]] = {}
+    prev_loc = ""
+    run_len = 0
+    for idx, sc in enumerate(scenes or [], 1):
+        sid = str((sc or {}).get("id") or f"scene_{idx:02d}")
+        loc = str((sc or {}).get("reuse_bg_from") or (sc or {}).get("location_id") or (sc or {}).get("location_key") or "").strip().lower()
+        if not loc:
+            prev_loc, run_len = "", 0
+            continue
+        counts.setdefault(loc, []).append(sid)
+        if loc == prev_loc:
+            run_len += 1
+            if run_len >= max_consecutive:
+                issues.append({"type": "consecutive_bg_repeat", "location_id": loc, "scene_id": sid, "run_len": run_len})
+        else:
+            prev_loc, run_len = loc, 1
+    for loc, sids in counts.items():
+        if len(sids) > max_per_location:
+            issues.append({"type": "total_bg_repeat", "location_id": loc, "scene_ids": sids, "count": len(sids)})
+    return issues
+
+
+def validate_expression_rig(scenes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Flag happy/smiling expressions paired with panicking poses."""
+    bad_exprs = {"happy", "bliss_smile", "wink", "smug"}
+    issues: list[dict[str, Any]] = []
+    for idx, sc in enumerate(scenes or [], 1):
+        sid = str((sc or {}).get("id") or f"scene_{idx:02d}")
+        for ch in (sc or {}).get("stickman_overlay") or []:
+            if not isinstance(ch, dict):
+                continue
+            pose = str(ch.get("pose") or "").strip().lower()
+            expr = str(ch.get("expression") or "").strip().lower()
+            if pose in {"panicking", "hands_on_head", "om_dau"} and expr in bad_exprs:
+                issues.append({"scene_id": sid, "pose": pose, "expression": expr})
+    return issues
+
+def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, project=None, reference=None):
     from render_short import find_binary, write_json
     issues=[]
     def issue(kind,start=None,end=None,severity="failed"):
@@ -559,13 +645,17 @@ def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, projec
         from content_intelligence import verify_fact_ledger_integrity
 
         try:
-            creative_res = evaluate(project, timeline, result, sample_media(path, timeline))
+            samples = sample_media(path, timeline, reference=reference)
+            creative_res = evaluate(project, timeline, result, samples)
+            result["content_check"] = "compared" if reference else "samples_only"
             result["creative"] = creative_res
             fact_check = verify_fact_ledger_integrity(project.get("fact_ledger"), project.get("scenes") or [])
             c_score = int(creative_res.get("score") or 0)
             scene_scores = [int(r.get("score") or 0) for r in (creative_res.get("scenes") or [])]
             weakest_sc = min(scene_scores) if scene_scores else c_score
             gate_reasons: list[str] = []
+            for scene, metrics in zip(scenes, samples):
+                gate_reasons.extend(f"{scene['id']}:{defect}" for defect in metrics["defects"])
             if status != "passed":
                 gate_reasons.append(f"technical_status:{status}")
             if c_score < 85:
@@ -585,6 +675,9 @@ def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, projec
             }
         except (OSError, subprocess.CalledProcessError, ValueError) as exc:
             result["creative_error"] = f"Không đo được hình hoặc âm thanh ({type(exc).__name__})."
+            result["content_check"] = "unverified"
+            result["release_gate"] = {"passed": False, "creative_score": 0, "weakest_scene_score": 0,
+                                      "reasons": ["creative_measurement_failed"]}
             if timeline.get("renderer") == "threads_gameplay":
                 result["status"] = "failed"
                 issue("creative_measurement_failed")

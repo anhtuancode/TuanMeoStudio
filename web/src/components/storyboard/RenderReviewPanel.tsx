@@ -44,6 +44,7 @@ export function RenderReviewPanel({
   const slug = detail.slug;
   const qa = detail.qa_report;
   const player = useRef<HTMLVideoElement>(null);
+  const [showPreview, setShowPreview] = useState(false);
   const seo = detail.seo;
   const firstNar = detail.project.scenes?.[0]?.narration || "";
 
@@ -51,7 +52,7 @@ export function RenderReviewPanel({
   const [description, setDescription] = useState(
     seo?.description || detail.localizations?.vi?.metadata?.description || ""
   );
-  const [firstComment, setFirstComment] = useState(detail.first_comment_text || seo?.pinned_comment || "");
+  const [firstComment, setFirstComment] = useState(detail.first_comment_text ?? seo?.pinned_comment ?? "");
   const [acceptWarning, setAcceptWarning] = useState(false);
   const [lint, setLint] = useState<LintPreviewResponse | null>(null);
   const [qaOpen, setQaOpen] = useState(false);
@@ -62,7 +63,7 @@ export function RenderReviewPanel({
     hydratedRef.current = false;
     setTitle(detail.project.meta?.title || detail.seo?.selected_title || detail.slug);
     setDescription(detail.seo?.description || detail.localizations?.vi?.metadata?.description || "");
-    setFirstComment(detail.first_comment_text || detail.seo?.pinned_comment || "");
+    setFirstComment(detail.first_comment_text ?? detail.seo?.pinned_comment ?? "");
     setAutoSaveState("saved");
     const t = window.setTimeout(() => {
       hydratedRef.current = true;
@@ -113,7 +114,7 @@ export function RenderReviewPanel({
     onSuccess: (next) => {
       qc.setQueryData(["project", slug], next);
       const nextDesc = next.seo?.description || next.localizations?.vi?.metadata?.description || "";
-      const nextComment = next.first_comment_text || next.seo?.pinned_comment || "";
+      const nextComment = next.first_comment_text ?? next.seo?.pinned_comment ?? "";
       setDescription(nextDesc);
       setFirstComment(nextComment);
       if (!title.trim() && (next.project.meta?.title || next.seo?.selected_title)) {
@@ -136,7 +137,7 @@ export function RenderReviewPanel({
       }),
     onSuccess: (next) => {
       qc.setQueryData(["project", slug], next);
-      onNotify("Đã duyệt video! Chọn kênh để đăng lên YouTube.");
+      onNotify("Đã duyệt video. Chọn kênh và giờ đăng trên YouTube.");
       qc.invalidateQueries({ queryKey: ["project", slug] });
       onApproveAndPublish();
     },
@@ -148,6 +149,8 @@ export function RenderReviewPanel({
     ? `${videoUrl}${videoUrl.includes("?") ? "&" : "?"}v=${renderBust || detail.lang_status?.vi?.mtime || 0}`
     : null;
   const tl = lint?.title_lint;
+  const preview = !isRendering && detail.commercial_preview_url;
+  const playerUrl = showPreview && preview ? preview : srcWithBust;
   const issueCount = qa?.issues?.length ?? 0;
   const qaPassed = qa?.status === "passed";
   const qaFailed = qa?.status === "failed";
@@ -186,7 +189,7 @@ export function RenderReviewPanel({
             )}
             <span>
               {detail.needs_rerender ? "Cần dựng lại" : qaPassed ? "QA kỹ thuật đạt" : `${issueCount} lưu ý cần xem`}
-              {qa?.creative && !detail.needs_rerender && ` · Creative QA ${qa.creative.score}/100`}
+              {qa?.creative && !detail.needs_rerender && ` · Điểm tự động ${qa.creative.score}/100`}
             </span>
           </span>
           <span className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[var(--studio-muted)]">
@@ -213,6 +216,11 @@ export function RenderReviewPanel({
                 {detail.needs_rerender ? "Báo cáo thuộc bản dựng trước." : "Không phát hiện lỗi kỹ thuật."}
               </div>
             )}
+            {qa && !detail.needs_rerender && <p>
+              {qa.content_check === "compared" ? "Đã đối chiếu mẫu hình và tiếng với bản dựng." :
+                qa.content_check === "samples_only" ? "Chỉ kiểm tra mẫu từ MP4." : "Chưa xác minh nội dung."}
+              {" "}Cần xem diễn xuất và nội dung trước khi duyệt.
+            </p>}
             {qa?.creative && !detail.needs_rerender && (
               <div className="space-y-2">
                 <p>Điểm thấp nhất {qa.release_gate?.weakest_scene_score ?? "—"}/100 · Mức phát hành 85 tổng, 75 mỗi {isThreads ? "thẻ" : "cảnh"}.</p>
@@ -241,12 +249,23 @@ export function RenderReviewPanel({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: True 9:16 Player + Quick Action Bar */}
         <div className="lg:col-span-5 studio-card p-5 space-y-4">
-          {srcWithBust ? (
+          {preview && (
+            <div className="flex items-center justify-center gap-2">
+              <button className="studio-btn-secondary aria-pressed:!bg-[var(--studio-accent)] aria-pressed:!text-white px-3 py-2 text-xs rounded-lg" aria-pressed={!showPreview}
+                onClick={() => setShowPreview(false)}>Bản duyệt</button>
+              <button className="studio-btn-secondary aria-pressed:!bg-[var(--studio-accent)] aria-pressed:!text-white px-3 py-2 text-xs rounded-lg" aria-pressed={showPreview}
+                onClick={() => setShowPreview(true)}>Thử 2D-on-3D</button>
+            </div>
+          )}
+          {showPreview && preview && <p className="text-center text-xs text-[var(--studio-muted)]">
+            Điểm QA, nút duyệt và tải MP4 áp dụng cho bản duyệt.
+          </p>}
+          {playerUrl ? (
             <div className="mx-auto w-full max-w-[300px] aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-[var(--studio-border-strong)] shadow-2xl">
               <video
                 ref={player}
-                key={srcWithBust}
-                src={srcWithBust}
+                key={playerUrl}
+                src={playerUrl}
                 controls
                 playsInline
                 className="w-full h-full object-cover"
@@ -382,7 +401,7 @@ export function RenderReviewPanel({
               onClick={() => approveMut.mutate()}
             >
               <span className="inline-flex items-center gap-2">
-                Duyệt và chọn kênh phát hành
+                Duyệt và chọn giờ đăng YouTube
                 <ArrowRight className="w-4 h-4" />
               </span>
             </LoadingButton>

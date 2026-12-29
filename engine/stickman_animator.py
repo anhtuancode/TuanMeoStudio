@@ -17,6 +17,7 @@ from stickman_compositor import (
     actor_placements,
     scene_lighting,
     _sample_ground_shadow_color,
+    avoid_subtitle_overlap,
     clamp_box_to_safe_zone,
     fit_cover_rgba,
     render_stickman_rgba,
@@ -874,6 +875,11 @@ def render_animated_stickman_clip(
         overscan_bg = overscan_bg.filter(ImageFilter.GaussianBlur(radius=6))
     overscan_bg = overscan_bg.convert("RGB")
 
+    from stage_2d import layers, position_actor, rig_frame, validate_tracks, effects
+    tracks = scene.get("action_tracks") or []
+    validate_tracks(tracks)
+    use_stage = bool(tracks or any(scene.get(k) for k in ("anchors","mask","window","vehicle","effect","transfer")))
+    stage_bg = base_bg.convert("RGB") if use_stage else None
     lighting = scene_lighting(base_bg, chars)
     is_hook = _is_hook_scene(scene, project, phase)
     from director_skill_router import direct_scene
@@ -907,7 +913,7 @@ def render_animated_stickman_clip(
     actors: list[dict[str, Any]] = []
     for spec, placement in zip(chars, actor_placements(chars, eff_shot, ground_ratio, width, height, camera_angle=eff_angle)):
         char_h = placement.height
-        foot_cx, foot_y = placement.x, placement.foot_y
+        foot_cx, foot_y = position_actor(scene, spec, placement, width, height) if use_stage else (placement.x, placement.foot_y)
         peak_expr = str(spec.get("expression") or "neutral")
         immediate = is_hook and (not marks or reaction_frame < fps * .3)
         start_expr = peak_expr if immediate else _OPENING_EXPR_MAP.get(peak_expr, peak_expr)
@@ -926,7 +932,19 @@ def render_animated_stickman_clip(
             talk = sprite(talk_open=True) if spec["is_speaking"] else normal
             return normal, blink, talk
 
-        peak_open, peak_blink, peak_talk = variants(spec)
+        rigged = bool(scene.get("vehicle") or scene.get("transfer")) or any(t["actor"] == spec["id"] for t in tracks)
+        if rigged and not tracks:
+            scene = {**scene, "action_tracks": []}
+        if scene.get("vehicle"):
+            char_h = round(min(width,height)*.45)
+        if rigged:
+            body = {**spec, "pose":"standing", "prop":"none", "_rig_body":True, "_profile":scene.get("_view") == "side"}
+            if scene.get("_view") == "front":
+                body["facing"] = "front"
+            peak_open, peak_blink, peak_talk = variants(body)
+            shock_sprite = render_stickman_rgba({**body, "expression":"shocked"}, target_height=char_h, supersample=3)
+        else:
+            peak_open, peak_blink, peak_talk = variants(spec)
         if start_expr == peak_expr and start_pose == peak_pose:
             start_open, start_blink, start_talk = peak_open, peak_blink, peak_talk
         else:
@@ -936,6 +954,9 @@ def render_animated_stickman_clip(
         shadow_patch = _make_shadow_patch(base_bg, foot_cx, foot_y, sw, sh)
         actors.append(
             {
+                "id": spec["id"],
+                "rigged": rigged,
+                "shock_sprite": shock_sprite if rigged else None,
                 "world_x": foot_cx - width * 0.5,
                 "world_y": foot_y - height * 0.5,
                 "char_h": char_h,
@@ -1042,7 +1063,7 @@ def render_animated_stickman_clip(
 
         stderr = b""
         static_frame_cache: dict[tuple, bytes] = {}
-        use_static_cache = calm_story and motion == "static" and not (counter_cfg and counter_font is not None)
+        use_static_cache = not use_stage and calm_story and motion == "static" and not (counter_cfg and counter_font is not None)
         try:
             assert proc.stdin is not None
             denom = max(1, frames - 1)
@@ -1154,12 +1175,16 @@ def render_animated_stickman_clip(
                     bg_zoom_override=bg_zoom_override,
                     bg_offset_x=bg_offset_x,
                 )
+                if use_stage:
+                    frame, stage_front = layers(stage_bg, scene, t_rel + scene.get("_shot_offset", 0) / fps)
                 if dim_black is not None and bg_dim > 0.005:
                     frame = Image.blend(frame, dim_black, bg_dim)
                 level = levels[i]
 
                 for idx_a, a in enumerate(actors):
                     sx, sy, pz = cam.project_actor(a["world_x"], a["world_y"])
+                    if use_stage:
+                        sx, sy, pz = width / 2 + a["world_x"], height / 2 + a["world_y"], 1.0
                     elapsed = i - a["reaction"]
                     is_peak = elapsed >= 0
                     blink_phase = (i + a["blink_offset"]) % 78
@@ -1170,6 +1195,13 @@ def render_animated_stickman_clip(
                     else:
                         sp = a["start_blink"] if is_blink else (a["start_talk"] if is_talk else a["start_open"])
 
+                    if a["rigged"]:
+                        from stage_2d import action_state
+                        seconds = t_rel + scene.get("_shot_offset", 0) / fps
+                        action = action_state(tracks, a["id"], seconds)["action"]
+                        sprite = a["shock_sprite"] if action == "shock" else a["peak_blink"] if is_blink else a["peak_talk"] if is_talk else a["peak_open"]
+                        rig_frame(frame, sprite, a, scene, seconds)
+                        continue
                     pop_scale = 1.0
                     if not quiet and not a["crowd"] and 0 <= elapsed < 10:
                         pop_scale += (.025 if a["listener"] or dialogue else .06) * math.sin(elapsed / 9 * math.pi)
@@ -1195,7 +1227,7 @@ def render_animated_stickman_clip(
                         sh_draw = sh_img.resize((sh_w, sh_h), Image.Resampling.BILINEAR)
                     else:
                         sh_draw = sh_img
-                    if not a["placement"].close_up and not a["crowd"]:
+                    if not a["placement"].close_up and not a["crowd"] and not (use_stage and a["pose"] == "sitting"):
                         frame.paste(sh_draw, (int(round(sx - sh_draw.width / 2)), int(round(sy - sh_draw.height / 2))), sh_draw)
 
                     bounce = ((level * 1.0 if calm_story else level * 3.5) if a["is_speaking"] else 0.0)
@@ -1203,7 +1235,7 @@ def render_animated_stickman_clip(
                         bounce -= 4.0 * math.sin(elapsed / 9 * math.pi)
                     paste_x = int(round(sx - sp_draw.width / 2))
                     if a["placement"].close_up:
-                        paste_y = round(height - sp_draw.height * .62 - bounce)
+                        paste_y = round(a["placement"].top(sp_draw.height, height) - bounce)
                     else:
                         paste_y = round(sy - sp_draw.height * .94 - bounce)
                     if burst_img is not None and idx_a == lead_index and burst_start <= i < burst_start + 18:
@@ -1218,6 +1250,12 @@ def render_animated_stickman_clip(
                         frame.paste(b_cur, (bx_b, by_b), b_cur)
                     frame.paste(sp_draw, (paste_x, paste_y), sp_draw)
 
+                if use_stage:
+                    frame.paste(stage_front, (0, 0), stage_front)
+                    if scene.get("effect") != "steam" or not any(a["rigged"] for a in actors):
+                        effects(frame, scene, t_rel + scene.get("_shot_offset", 0) / fps)
+                    if motion != "static":
+                        frame = cam.render_bg(frame, base_fit=.92)
                 if badge_img is not None and i >= badge_start:
                     lead = actors[lead_index]
                     sx, sy, pz = cam.project_actor(lead["world_x"], lead["world_y"])
@@ -1233,7 +1271,13 @@ def render_animated_stickman_clip(
                     b_y_off = 0.96 if has_raised_prop else 0.88
                     bx = int(round(sx + side * lead["char_h"] * b_x_off * pz - bw / 2))
                     by = int(round(sy - lead["char_h"] * b_y_off * pz - bh / 2))
-                    bx, by = clamp_box_to_safe_zone(bx, by, bw, bh, width, height)
+                    # Icon & Badge Collision Guard: never enter the portrait subtitle safe band (y ≈ 14%..26%).
+                    sub_box = (
+                        (int(round(width * 0.08)), int(round(height * 0.14)), int(round(width * 0.92)), int(round(height * 0.27)))
+                        if height > width
+                        else None
+                    )
+                    bx, by = avoid_subtitle_overlap(bx, by, bw, bh, sub_box, width, height, min_gap_px=24)
                     frame.paste(b_draw, (bx, by), b_draw)
 
                 if fg_layer_img is not None:

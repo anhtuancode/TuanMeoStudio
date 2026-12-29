@@ -13,7 +13,7 @@ from api.db import JobDB
 from api.job_manager import JobManager
 from api.paths import StudioPaths, safe_resolve
 from api.publish_scheduler import PublishScheduler
-from api.routes import dashboard, jobs, multichannel, projects, settings, styles, threads, youtube
+from api.routes import library, dashboard, jobs, multichannel, projects, settings, styles, threads, youtube
 from api.version import APP_VERSION
 
 
@@ -60,6 +60,7 @@ def create_app(
 
     app.include_router(styles.router)
     app.include_router(projects.router)
+    app.include_router(library.router)
     app.include_router(jobs.router)
     app.include_router(settings.router)
     app.include_router(youtube.router)
@@ -69,7 +70,7 @@ def create_app(
 
     @app.get("/api/health")
     def health():
-        return {"ok": True, "version": APP_VERSION, "render_concurrency": manager.render_concurrency}
+        return {"ok": True, "version": APP_VERSION, "render_concurrency": manager.render_concurrency, "cafe_3d": True, "stage3d": True}
 
     @app.get("/api/health/preflight")
     def health_preflight(channel_id: str | None = None, require_youtube: bool = True):

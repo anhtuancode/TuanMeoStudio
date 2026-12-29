@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import io
 import json
 import math
@@ -42,6 +43,15 @@ from style_presets import slugify_vi
 
 router = APIRouter(prefix="/api/projects", tags=["projects"])
 
+
+@router.get("/stage-usage/{asset}")
+def stage_usage(asset: str, request: Request):
+    with request.app.state.db._connect() as db:
+        return [row[0] for row in db.execute(
+            "SELECT project FROM stage_usage WHERE asset=? ORDER BY project", (asset,)
+        )]
+
+
 IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp")
 VIDEO_EXTS = (".mp4", ".mov", ".webm")
 MAX_IMAGE_UPLOAD_BYTES = 20 * 1024 * 1024
@@ -49,6 +59,11 @@ MAX_CLIP_UPLOAD_BYTES = 150 * 1024 * 1024
 
 
 class GenerateProjectRequest(BaseModel):
+    local_2d: bool = False
+    cafe_3d: bool = False
+    stage3d: bool = False
+    character: int | None = Field(default=None, ge=0, le=15)
+    unit_price: int = Field(default=30000,ge=1000,le=999000,multiple_of=1000)
     idea: str = Field(..., min_length=3)
     style: str = Field(..., min_length=1)
     slug: str | None = Field(default=None)
@@ -106,6 +121,11 @@ class VoiceDirection(BaseModel):
 
 
 class ScenePatchRequest(BaseModel):
+    stage3d: dict | None = None
+    shots: list[dict] | None = None
+    action_tracks: list[dict] | None = None
+    shot_revision: str | None = None
+    location_id: str | None = Field(None, max_length=80)
     voice_direction: VoiceDirection | None = None
     active_speaker_id: str | None = Field(default=None, max_length=100)
     subtitle_y_ratio: float | None = Field(default=None, ge=.12, le=.88)
@@ -243,6 +263,13 @@ def _summarize_project(slug: str, proj_dir: Path) -> dict[str, Any]:
         sid = sc.get("id") or f"scene_{idx:02d}"
         img = _find_scene_image(scenes_dir, sc, sid)
         clip = _find_scene_clip(scenes_dir, sc, sid)
+        if sc.get("shots"):
+            from shots import shot_paths
+            try:
+                files = shot_paths(scenes_dir, sc["shots"])
+                img = files[0] if all(p.is_file() for p in files) else None
+            except (ValueError, TypeError, OSError):
+                img = None
         if img:
             images_ready += 1
             if thumbnail_url is None:
@@ -351,6 +378,57 @@ def generate_project(body: GenerateProjectRequest, request: Request) -> dict[str
             clean_slug = f"{base}_{idx_s}"
     else:
         clean_slug = slugify_vi(body.idea, existing_slugs=existing)
+
+    if body.cafe_3d or body.stage3d:
+        from cafe_studio import cafe_project, idea_to_cafe_lines
+        from stage3d import stage_project
+        if body.cafe_3d and body.stage3d:
+            raise HTTPException(422, "Chọn một skill 3D.")
+        if body.max_project_cost or body.local_2d:
+            raise HTTPException(422, "Chọn riêng skill cà phê và giữ ngân sách 0đ.")
+        try:
+            if body.stage3d:
+                project = stage_project(body.idea, body.character)
+            else:
+                lines = ([line.strip() for line in body.idea.splitlines()] if body.style == "local"
+                         else idea_to_cafe_lines(body.idea, body.unit_price))
+                project = cafe_project(lines, body.unit_price)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        project["meta"]["targetDurationSec"] = body.duration
+        project["meta"]["idea"] = body.idea.strip()[:300]
+        folder = _project_dir(paths, clean_slug)
+        try:
+            folder.mkdir(parents=True, exist_ok=False)
+        except FileExistsError as exc:
+            raise HTTPException(409, "Tên dự án đã tồn tại.") from exc
+        (folder / "scenes").mkdir()
+        if not body.auto_produce:
+            project["review_status"] = "draft"
+            atomic_json(folder / "project.json", project)
+            return {"slug": clean_slug, "auto_produce": False}
+        atomic_json(folder / "project.json", project)
+        job = request.app.state.job_manager.enqueue(
+            kind="stage",
+            project_slug=clean_slug,
+            stage="render",
+            params={"lang": "vi"},
+        )
+        return {"job": job, "job_id": job["id"], "slug": clean_slug, "auto_produce": True}
+
+    if body.local_2d:
+        from shots import local_project
+        lines = [line.strip() for line in body.idea.splitlines() if line.strip()]
+        if not lines or body.max_project_cost:
+            raise HTTPException(422, "Nhập lời thoại và giữ ngân sách 0đ.")
+        folder = _project_dir(paths, clean_slug)
+        try:
+            folder.mkdir(parents=True, exist_ok=False)
+        except FileExistsError as exc:
+            raise HTTPException(409, "Tên dự án đã tồn tại.") from exc
+        (folder / "scenes").mkdir()
+        atomic_json(folder / "project.json", local_project(lines[0][:100], lines))
+        return {"slug": clean_slug, "auto_produce": False}
 
     try:
         clean_style = safe_name(body.style)
@@ -685,19 +763,26 @@ def get_project(slug: str, request: Request) -> dict[str, Any]:
         clip = _find_scene_clip(scenes_dir, sc, sid)
         try:
             selected = scene_media(scenes_dir, sc, idx - 1, check_video=False)[0]
+            if sc.get("shots") and selected.suffix.lower() not in VIDEO_EXTS:
+                img = selected if selected.is_file() else None
             source = "clip" if selected.suffix.lower() in VIDEO_EXTS else "image"
         except (OSError, ValueError, TypeError):
             source = "missing"
         i2v_info = i2v_jobs.get(sid) or i2v_jobs.get(f"{sid}#web_dropin") or {}
         img_info = image_state.get(sid) if isinstance(image_state, dict) else {}
 
+        shot_data = _shot_data(sc, scenes_dir, slug)
+        if any(s.get("asset_id") for s in sc.get("shots", [])):
+            from api.routes.library import sync_usage
+            sync_usage(request, slug, sc)
         normalized_scenes.append(
             {
                 **sc,
                 "id": sid,
                 "visual": visual,
                 "render_source": source,
-                "has_image": img is not None,
+                **shot_data,
+                "has_image": img is not None and (not sc.get("shots") or bool(shot_data.get("shot_urls")) and all(shot_data["shot_urls"])),
                 "image_url": f"/api/projects/{slug}/media/scenes/{img.name}" if img else None,
                 "has_bg_layer": (scenes_dir / f"{sid}_bg.png").is_file(),
                 "has_clip": clip is not None,
@@ -805,6 +890,7 @@ def get_project(slug: str, request: Request) -> dict[str, Any]:
         "state": state,
         "image_state": image_state,
         "qa_report": effective_qa,
+        "commercial_preview_url": commercial_preview(proj_dir, slug),
         "has_output": has_output,
         "output_url": f"/api/projects/{slug}/media/output.mp4" if output_mp4.is_file() else next(
             (loc_summary["lang_status"][lg]["output_url"] for lg in SUPPORTED_LANGS if loc_summary["lang_status"][lg]["video_ready"]),
@@ -813,6 +899,22 @@ def get_project(slug: str, request: Request) -> dict[str, Any]:
         "total_cost": _compute_total_cost(state),
         "archived": bool(meta.get("archived", False)),
     }
+
+
+def commercial_preview(folder: Path, slug: str) -> str | None:
+    cache = folder / ".build_tmp" / "commercial"
+    manifest = cache / "preview.json"
+    if not manifest.is_file():
+        return None
+    entry = _read_json(manifest)
+    digest = entry.get("video_sha256", "")
+    if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+        return None
+    if entry.get("project_sha256") != hashlib.sha256((folder / "project.json").read_bytes()).hexdigest():
+        return None
+    if not (cache / f"{digest}.mp4").is_file():
+        return None
+    return f"/api/projects/{slug}/media/.build_tmp/commercial/{digest}.mp4"
 
 
 VALID_REVIEW_STATUSES = {"draft_script", "script_approved", "images_ready", "visual_approved", "rendered_review", "approved"}
@@ -936,7 +1038,7 @@ def patch_review_state(slug: str, body: ReviewStatePatchRequest, request: Reques
             detail = get_project(slug, request)
             if body.review_status == "visual_approved":
                 scenes = detail["project"]["scenes"]
-                if not scenes or not all(s["has_image"] or s["has_clip"] for s in scenes):
+                if not scenes or not all(s["has_clip"] if s.get("render_source") == "clip" else s["has_image"] for s in scenes):
                     raise HTTPException(status_code=409, detail="Bổ sung ảnh hoặc clip cho các cảnh còn thiếu.")
             else:
                 qa = detail["qa_report"] or {}
@@ -1705,6 +1807,67 @@ async def upload_scene_images_batch(
     }
 
 
+@router.post("/{slug}/scenes/{scene_id}/voice")
+async def upload_scene_voice(slug: str, scene_id: str, request: Request, file: UploadFile = File(...)):
+    from hashlib import sha256
+    from render_short import find_binary, probe_stream, render_lock
+    from shots import is_local
+
+    root = _project_dir(_paths(request), slug)
+    project_file = root / "project.json"
+    content = await file.read(MAX_IMAGE_UPLOAD_BYTES + 1)
+    ext = Path(file.filename or "").suffix.lower()
+    if not content or len(content) > MAX_IMAGE_UPLOAD_BYTES or ext not in {".wav", ".mp3", ".ogg", ".m4a"}:
+        raise HTTPException(422, "Chọn tệp lời thoại WAV, MP3, OGG hoặc M4A tối đa 20 MB.")
+    name = "voice_" + sha256(content).hexdigest() + ext
+    try:
+        with render_lock(root):
+            data = _read_json(project_file)
+            scene = next((s for s in data.get("scenes", []) if s.get("id") == scene_id), None)
+            if not scene or not is_local(data):
+                raise HTTPException(404, "Không tìm thấy cảnh 2D local.")
+            folder = root / "audio"
+            folder.mkdir(exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=folder) as tmp:
+                staged = Path(tmp) / name
+                staged.write_bytes(content)
+                probe_stream(find_binary("ffprobe"), staged, "a")
+                os.replace(staged, folder / name)
+            scene["voice_file"] = name
+            ensure_localizations(data)
+            data["localizations"]["vi"]["scenes_text"][scene_id]["voice_file"] = name
+            atomic_json(project_file, data)
+    except RuntimeError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        raise HTTPException(422, "Không đọc được tệp âm thanh.") from exc
+    return {"voice_file": name}
+
+
+@router.post("/{slug}/scenes/{scene_id}/shot-image")
+async def upload_shot_image(slug: str, scene_id: str, request: Request, file: UploadFile = File(...)):
+    from hashlib import sha256
+    from render_short import render_lock
+    root = _project_dir(_paths(request), slug)
+    data = _read_json(root / "project.json")
+    if not any(s.get("id") == scene_id for s in data.get("scenes", [])):
+        raise HTTPException(404, "Không tìm thấy cảnh.")
+    content = await file.read(MAX_IMAGE_UPLOAD_BYTES + 1)
+    if not content or len(content) > MAX_IMAGE_UPLOAD_BYTES:
+        raise HTTPException(422, "Chọn ảnh có dung lượng tối đa 20 MB.")
+    name = f"shot_{sha256(content).hexdigest()}.png"
+    destination = safe_resolve(root, "scenes", name)
+    try:
+        with render_lock(root):
+            if not destination.is_file():
+                install_image(content, destination)
+    except RuntimeError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        raise HTTPException(422, "Không đọc được ảnh 2D.") from exc
+    return {"image": name, "url": f"/api/projects/{slug}/media/scenes/{name}"}
+
+
 @router.patch("/{slug}/localization")
 def patch_localization(slug: str, body: LocalizationPatchRequest, request: Request) -> dict[str, Any]:
     paths = _paths(request)
@@ -1763,8 +1926,33 @@ def shorts_preview(slug: str, scene_id: str, body: ScenePatchRequest, request: R
         raise HTTPException(422, "Kiểm tra dữ liệu nhân vật và ảnh nền của cảnh.") from exc
 
 
+def _shot_data(scene, folder, slug):
+    from phase2_common import digest
+    from shots import shot_paths
+
+    shots = scene.get("shots", [])
+    result = {"shot_revision": digest(shots)}
+    if shots:
+        try:
+            paths = shot_paths(folder, shots)
+        except (ValueError, TypeError, OSError):
+            return {**result, "shot_urls": []}
+        result["shot_urls"] = [f"/api/projects/{slug}/media/scenes/{p.name}" if p.is_file() else None
+                               for p in paths]
+    return result
+
+
 @router.patch("/{slug}/scenes/{scene_id}")
-def patch_scene(slug: str, scene_id: str, body: ScenePatchRequest, request: Request) -> dict[str, Any]:
+def patch_scene(slug: str, scene_id: str, body: ScenePatchRequest, request: Request):
+    from render_short import render_lock
+    try:
+        with render_lock(_project_dir(_paths(request), slug)):
+            return _patch_scene(slug, scene_id, body, request)
+    except RuntimeError as exc:
+        raise HTTPException(409, str(exc)) from exc
+
+
+def _patch_scene(slug: str, scene_id: str, body: ScenePatchRequest, request: Request) -> dict[str, Any]:
     paths = _paths(request)
     proj_dir = _project_dir(paths, slug)
     proj_path = proj_dir / "project.json"
@@ -1781,6 +1969,54 @@ def patch_scene(slug: str, scene_id: str, body: ScenePatchRequest, request: Requ
             break
     if target_scene is None:
         raise HTTPException(status_code=404, detail=f"Scene '{scene_id}' not found")
+
+    if body.stage3d is not None:
+        if not data.get("pipeline", {}).get("stage3d"):
+            raise HTTPException(422, "Cần dự án 3D đa chủ đề.")
+        from stage_qa import validate_scene
+        try:
+            validate_scene(body.stage3d)
+        except (KeyError, TypeError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        if body.narration is not None and not 0 < len(body.narration.strip()) <= 350:
+            raise HTTPException(422, "Lời thoại cần từ 1 đến 350 ký tự.")
+        target_scene["stage3d"] = body.stage3d
+        data["review_status"] = "script_approved"
+        data.pop("approved_video_sha256", None)
+    if body.action_tracks is not None:
+        from stage_2d import validate_tracks
+        try:
+            validate_tracks(body.action_tracks)
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        target_scene["action_tracks"] = body.action_tracks
+    if body.location_id is not None:
+        target_scene["location_id"] = body.location_id.strip()
+    if body.shots is not None:
+        from phase2_common import digest
+        from shots import shot_paths
+        if data.get("engine", "media") != "media" or data.get("render_mode") == "integrated_ai":
+            raise HTTPException(422, "Chọn dự án hoạt hình 2D.")
+        if body.shot_revision is not None and body.shot_revision != digest(target_scene.get("shots", [])):
+            raise HTTPException(409, "Góc quay đã thay đổi. Tải lại cảnh.")
+        try:
+            from api.routes.library import snapshot
+            current = {s["id"]: s for s in target_scene.get("shots", [])}
+            for shot in body.shots:
+                if shot.get("asset_id"):
+                    original = current.get(shot.get("id"), {})
+                    if original.get("asset_id") != shot["asset_id"] or original.get("image") != shot.get("image"):
+                        snapshot(request, proj_dir, shot)
+            images = shot_paths(proj_dir / "scenes", body.shots)
+            if any(not p.is_file() for p in images):
+                raise ValueError("Thiếu ảnh cho góc quay.")
+            if not images and not _find_scene_image(proj_dir / "scenes", target_scene, scene_id):
+                raise ValueError("Cần ảnh gốc để trở về một góc.")
+        except (TypeError, ValueError, OSError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        target_scene["shots"] = body.shots
+        body.visual_source = "image"
+        body.visual_mode = "camera"
 
     if data.get("engine") == "threads_gameplay":
         from api.routes.threads import save_threads_project
@@ -1954,6 +2190,8 @@ def patch_scene(slug: str, scene_id: str, body: ScenePatchRequest, request: Requ
     if any(
         val is not None
         for val in (
+            body.shots,
+            body.action_tracks,
             body.scene_style,
             body.shot_type,
             body.camera_angle,
@@ -1969,7 +2207,10 @@ def patch_scene(slug: str, scene_id: str, body: ScenePatchRequest, request: Requ
         _invalidate_scene_clip_cache(proj_dir, data, scene_id)
 
     atomic_json(proj_path, data)
-    if actor_changed and data.get("render_mode") != "integrated_ai" and (proj_dir / "scenes" / f"{scene_id}_bg.png").is_file():
+    if body.shots is not None:
+        from api.routes.library import sync_usage
+        sync_usage(request, slug, target_scene)
+    if actor_changed and not target_scene.get("shots") and data.get("render_mode") != "integrated_ai" and (proj_dir / "scenes" / f"{scene_id}_bg.png").is_file():
         from image_engine import recomposite_stickman_scene
 
         recomposite_stickman_scene(proj_path, scene_id)
@@ -2004,6 +2245,23 @@ def preview_hook(slug: str, request: Request, hook: str = Body(embed=True, min_l
     return {"preview_url": f"/api/projects/{slug}/media/{output.relative_to(root).as_posix()}"}
 
 
+@router.post("/{slug}/preflight")
+def check_before_export(slug: str, request: Request) -> dict[str, Any]:
+    from render_short import render_lock, render_project
+
+    root = _project_dir(_paths(request), slug)
+    if not (root / "project.json").is_file():
+        raise HTTPException(404, "Không tìm thấy dự án.")
+    try:
+        with render_lock(root):
+            result = render_project(root / "project.json", lang="vi", review_only=True)
+            return _read_json(result)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(409, str(exc)) from exc
+
+
 @router.post("/{slug}/scenes/{scene_id}/preview")
 def preview_scene_endpoint(slug: str, scene_id: str, request: Request,
                            subtitle: str = Query(default="ass", pattern="^(ass|remotion)$")) -> dict[str, Any]:
@@ -2031,9 +2289,14 @@ def preview_scene_endpoint(slug: str, scene_id: str, request: Request,
         raise HTTPException(status_code=500, detail=f"Preview render failed: {exc}") from exc
 
     stamp = int(_time.time() * 1000)
+    timeline = _read_json(out_mp4.parent / "preview" / "resolved_timeline.json") if (out_mp4.parent / "preview" / "resolved_timeline.json").is_file() else {}
+    timing = next((sc for sc in timeline.get("scenes", []) if sc["id"] == clean_scene), {})
     return {
         "ok": True,
         "scene_id": clean_scene,
+        "shot_frames": timing.get("sub_image_frames", []),
+        "missing_phrases": timing.get("missing_shot_phrases", []),
+        "short_shots": timing.get("short_shots", []),
         "preview_url": f"/api/projects/{slug}/media/.build_tmp/vi/{out_mp4.name}?v={stamp}",
     }
 

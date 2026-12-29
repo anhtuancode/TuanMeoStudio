@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
+const StageEditor = lazy(() => import('../components/storyboard/StageEditor'));
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertCircle,
@@ -26,13 +27,15 @@ import { MultichannelSyncCard } from "../components/MultichannelSyncCard";
 import { GoogleFlowPanel } from "../components/GoogleFlowPanel";
 import { LoadingButton, PageSkeleton } from "../components/LoadingUI";
 import { PublishResultModal, type PublishModalState } from "../components/PublishResultModal";
-import { YouTubeStatus } from "../components/YouTubeStatus";
+import { YouTubeStatus, vnTime } from "../components/YouTubeStatus";
 import { StatusBadge, type BadgeTone } from "../components/StatusBadge";
 import { ToastStack, useToast, type ToastTone } from "../components/Toast";
+import { ShotStrip } from "../components/storyboard/ShotStrip";
 import { RenderReviewPanel } from "../components/storyboard/RenderReviewPanel";
 import { WorkflowStepper, defaultStepFromStatus, type WorkflowStep } from "../components/storyboard/WorkflowStepper";
 import { formatQaIssueVi, formatSceneNumber, formatVoiceLabel } from "../lib/viLabels";
-import type { LocalizationBlock, SceneItem, StickmanCastItem, VoicePreset } from "../types";
+import { youtubeSchedule } from "../lib/youtubeSchedule";
+import type { LocalizationBlock, ProjectDetail, SceneItem, StickmanCastItem, VoicePreset } from "../types";
 
 import { StickmanEditor, stickmanDraft } from "../components/storyboard/stickmanDraft";
 
@@ -79,10 +82,12 @@ function SceneCard({
   localizedSubtitle,
   localizedHighlights,
   subtitleRenderer,
+  initialShot,
   hasQaIssue,
   onDirty,
   isStickmanProject,
   integrated,
+  local2d,
   stickmanCast,
   voicePresets,
   onNotify,
@@ -94,10 +99,12 @@ function SceneCard({
   localizedSubtitle: string;
   localizedHighlights: string;
   subtitleRenderer: "ass" | "remotion";
+  initialShot?: string;
   hasQaIssue: boolean;
   onDirty: (id: string, dirty: boolean) => void;
   isStickmanProject: boolean;
   integrated: boolean;
+  local2d: boolean;
   stickmanCast: StickmanCastItem[];
   voicePresets: VoicePreset[];
   onNotify: (msg: string, tone?: ToastTone) => void;
@@ -127,6 +134,7 @@ function SceneCard({
     delivery.emphasis !== (scene.voice_direction?.emphasis ?? "") ||
     delivery.pause_before_ms !== (scene.voice_direction?.pause_before_ms ?? 0);
   const [reactionIcon, setReactionIcon] = useState(scene.reaction_icon ?? "none");
+  const [shotFrames, setShotFrames] = useState<number[]>();
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const hasChanges = source !== (scene.visual.source ?? "auto") || actorsChanged || narration !== localizedNarration || subtitleText !== localizedSubtitle ||
     highlights !== localizedHighlights || imagePrompt !== (scene.image_prompt ?? "") ||
@@ -145,6 +153,15 @@ function SceneCard({
     staleTime: 5 * 60_000,
   });
 
+  const importVoice = useMutation({
+    mutationFn: (file: File) => api.uploadSceneVoice(slug, scene.id, file),
+    onSuccess: () => {
+      setPreviewUrl(null);
+      setShotFrames(undefined);
+      return qc.invalidateQueries({ queryKey: ["project", slug] });
+    },
+    onError: err => onNotify(err.message, "error"),
+  });
   const previewMut = useMutation({
     mutationFn: async () => {
       if (hasChanges) await saveMut.mutateAsync();
@@ -152,7 +169,10 @@ function SceneCard({
     },
     onSuccess: (res) => {
       setPreviewUrl(res.preview_url);
-      onNotify(`Đã dựng bản xem thử Cảnh ${index} (có tiếng & chuyển động).`);
+      setShotFrames(res.shot_frames);
+      onNotify(res.missing_phrases.length ? "Không tìm thấy cụm lời. Đã canh lại theo nhịp đọc."
+        : res.short_shots.length ? "Có góc ngắn hơn 0,8 giây. Kiểm tra nhịp cắt."
+        : `Đã dựng bản xem thử Cảnh ${index} (có tiếng & chuyển động).`);
     },
     onError: (err) => onNotify(`Chưa dựng được xem thử Cảnh ${index}: ${(err as Error).message}`, "error"),
   });
@@ -164,11 +184,15 @@ function SceneCard({
   const recompositeMut = useMutation({
     mutationFn: async () => {
       if (actorsChanged) await api.patchScene(slug, scene.id, actors);
-      if (!actorsChanged || !scene.has_bg_layer) await api.recompositeScene(slug, scene.id);
+      if (scene.shots?.length) {
+        if (!actorsChanged) return;
+      } else if (!actorsChanged || !scene.has_bg_layer) await api.recompositeScene(slug, scene.id);
     },
     onSuccess: () => {
       setImgBust(Date.now());
-      onNotify(`Đã ghép lại nhân vật 2D cho Cảnh ${index} ($0 — tức thì)!`);
+      setPreviewUrl(null);
+      onNotify(scene.shots?.length ? "Đã lưu nhân vật. Xem thử cảnh để kiểm tra các góc."
+        : `Đã ghép lại nhân vật 2D cho Cảnh ${index} ($0 — tức thì)!`);
       qc.invalidateQueries({ queryKey: ["project", slug] });
     },
     onError: (err) => onNotify(`Chưa ghép lại được: ${(err as Error).message}`, "error"),
@@ -202,6 +226,7 @@ function SceneCard({
       }),
     onSuccess: () => {
       setPreviewUrl(null);
+      setShotFrames(undefined);
       setAnchors({});
       if (actorsChanged) setImgBust(Date.now());
       onNotify(`Đã lưu Cảnh ${index}.`);
@@ -318,6 +343,17 @@ function SceneCard({
         </div>
       </div>
 
+      {local2d && <label className="inline-flex items-center gap-2 text-xs cursor-pointer">
+        <span className="studio-btn-secondary px-3 py-2 rounded-lg">{scene.voice_file ? "Đổi file lời thoại" : "Nhập lời thoại thu sẵn"}</span>
+        <input type="file" className="sr-only" disabled={importVoice.isPending} accept=".mp3,.wav,.ogg,.m4a"
+          onChange={e => { const file = e.target.files?.[0]; if (file) importVoice.mutate(file); e.target.value = ""; }} />
+        {importVoice.isPending ? "Đang nhập…" : scene.voice_file ? "Dùng giọng đã nhập" : "Giọng VieNeu trên máy"}
+      </label>}
+      {!integrated && sceneStyle !== "whiteboard_sketch" && (
+        <ShotStrip slug={slug} scene={scene} initialShot={initialShot} frames={shotFrames} onNotify={onNotify}
+          disabled={hasChanges || previewMut.isPending || saveMut.isPending}
+          onChange={() => { setSource("image"); setMode("camera"); setPreviewUrl(null); setShotFrames(undefined); }} />
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
         {/* 9:16 Media Column */}
         <div className="sm:col-span-4 space-y-2.5">
@@ -366,15 +402,15 @@ function SceneCard({
               </select>
             </label>
           )}
-          <button
+          {!scene.shots?.length && <button
             type="button"
-            onClick={() => imgInputRef.current?.click()}
+            onClick={() => imgInputRef.current?.click() }
             disabled={uploadImageMut.isPending}
             className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] text-xs font-semibold text-[#334155]"
           >
             <ImageIcon className="w-3.5 h-3.5" strokeWidth={1.75} />
             {uploadImageMut.isPending ? "Đang tải..." : "Đổi ảnh"}
-          </button>
+          </button>}
 
           <label
             onDragOver={(e) => {
@@ -608,7 +644,7 @@ function SceneCard({
                 />
               </div>
 
-              <button
+              {!local2d && !scene.shots?.length && <button
                 type="button"
                 onClick={() => regenMut.mutate()}
                 disabled={regenMut.isPending}
@@ -616,10 +652,11 @@ function SceneCard({
               >
                 <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.75} />
                 Tạo lại ảnh cảnh này bằng AI
-              </button>
+              </button>}
             </div>
           </Accordion>
 
+          {scene.visual_warnings?.map(message => <p key={message} role="alert" className="text-sm text-[var(--studio-warning)]">{message}</p>)}
           {!integrated && (isStickmanProject || scene.has_bg_layer || scene.stickman_overlay?.length) && scene.shot_type !== "macro_object_only" && (
             <Accordion title="Nhân vật 2D và khung Shorts">
               <div className="space-y-2.5 pt-1 text-xs">
@@ -640,7 +677,7 @@ function SceneCard({
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] disabled:opacity-60 text-white text-xs font-semibold"
                 >
                   <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
-                  {recompositeMut.isPending ? "Đang ghép..." : "Lưu và ghép lại nhân vật"}
+                  {recompositeMut.isPending ? "Đang lưu..." : scene.shots?.length ? "Lưu nhân vật" : "Lưu và ghép lại nhân vật"}
                 </button>
               </div>
             </Accordion>
@@ -649,6 +686,85 @@ function SceneCard({
       </div>
     </div>
   );
+}
+
+function Preflight({ slug, scenes, disabled, edit }: {
+  slug: string; scenes: SceneItem[]; disabled: boolean; edit: (id: string, shot?: string) => void;
+}) {
+  const check = useMutation({ mutationFn: () => api.preflight(slug) });
+  const data = check.data;
+  const media = `/api/projects/${encodeURIComponent(slug)}/media/.build_tmp/vi/`;
+  const [playing, setPlaying] = useState<string>();
+  return <section className="studio-card p-4 space-y-2 text-sm">
+    <LoadingButton loading={check.isPending} disabled={disabled} onClick={() => check.mutate()}>
+      Kiểm tra trước khi xuất
+    </LoadingButton>
+    {check.error && <p role="alert" className="text-red-600">{check.error.message}</p>}
+    {data?.scenes && <p>Dựng {data.rendered?.length} góc · Dùng lại {data.reused?.length} góc. Chọn ảnh để sửa góc.</p>}
+    {data?.issues.map((issue, i) => <button key={i} type="button" onClick={() => edit(issue.scene_id, issue.shot_id ?? undefined)}
+      className="block text-left rounded-lg p-2 bg-[var(--studio-input)]">
+      <strong>{formatSceneNumber(issue.scene_id, scenes)} · {(issue.frame / data.fps).toFixed(2)}s</strong>
+      {issue.shot_id && ` · Góc ${(scenes.find(s => s.id === issue.scene_id)?.shots?.findIndex(s => s.id === issue.shot_id) ?? -1) + 1}`}
+      <span className="block">{issue.message}</span>
+    </button>)}
+    {data?.scenes?.map(row => <details key={row.scene_id} open={data.issues.some(i => i.scene_id === row.scene_id)}>
+      <summary className="cursor-pointer font-medium">{formatSceneNumber(row.scene_id, scenes)} · {row.samples.length} mốc</summary>
+      <div className="flex gap-2 overflow-x-auto py-2">
+        {row.samples.map(sample => <div key={sample.frame} className="shrink-0 w-32">
+          <button type="button" onClick={() => edit(row.scene_id, sample.shot_id ?? undefined)}>
+            <img src={media + sample.image + "?v=" + check.submittedAt} alt={`Khung ${sample.frame}`} className="rounded-lg w-full" />
+            <span>{(sample.frame / data.fps).toFixed(2)}s</span>
+          </button>
+          {sample.motion && <button type="button" className="block text-[var(--studio-accent)]"
+            onClick={() => setPlaying(playing === sample.image ? undefined : sample.image)}>
+            {playing === sample.image ? "Đóng" : "Xem chuyển động"}
+          </button>}
+          {sample.motion && playing === sample.image && <video controls autoPlay muted playsInline
+            src={media + sample.motion.file + "?v=" + check.submittedAt + "#t=" + sample.motion.start + "," + sample.motion.end}
+            onTimeUpdate={e => { if (e.currentTarget.currentTime >= sample.motion!.end) e.currentTarget.pause(); }} />}
+        </div>)}
+      </div>
+    </details>)}
+  </section>;
+}
+
+function ProductionTime({ stats }: { stats?: ProjectDetail["qa_report"] }) {
+  const [elapsed, setElapsed] = useState(0);
+  const [started, setStarted] = useState<number>();
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    if (started === undefined) return;
+    const timer = window.setInterval(() => setNow(performance.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [started]);
+  const run = stats?.production;
+  const active = elapsed + (started === undefined ? 0 : now - started);
+  return <details className="studio-card px-4 py-2 text-sm">
+    <summary className="cursor-pointer">Thời gian sản xuất</summary>
+    <div className="mt-2 flex flex-wrap items-center gap-3">
+      <span>Thao tác trong phiên này {Math.floor(active / 1000)} giây</span>
+      <button type="button" className="studio-btn-secondary px-3 py-1 rounded-lg" onClick={() => {
+        const time = performance.now();
+        if (started !== undefined) setElapsed(elapsed + time - started);
+        setNow(time);
+        setStarted(started === undefined ? time : undefined);
+      }}>{started === undefined ? "Đo thời gian thao tác" : "Tạm dừng"}</button>
+      <button type="button" onClick={() => { setElapsed(0); setStarted(undefined); }}>Đặt lại</button>
+    </div>
+    {run && <div className="mt-2">
+      {run.pipeline && <p>Toàn quy trình {run.pipeline.total_seconds.toFixed(1)}s · {
+        Object.entries(run.pipeline.seconds).map(([stage, seconds]) =>
+          ({ preflight: "Kiểm tra", script: "Kịch bản", voice: "Giọng", images: "Hình", render: "Dựng", seo: "SEO" }[stage] ?? stage)
+          + " " + seconds.toFixed(1) + "s").join(" · ")
+      }</p>}
+      <p>Lần xuất gần nhất {run.total_seconds.toFixed(1)} giây · Dựng {run.rendered.length} · Dùng lại {run.reused.length}</p>
+      <p className="text-[var(--studio-muted)]">
+        {run.image_seconds !== undefined && `Chuẩn bị hình ${run.image_seconds.toFixed(1)}s · `}
+        Thoại {run.seconds.voice.toFixed(1)}s · Góc quay {run.seconds.shots.toFixed(1)}s · Ghép {run.seconds.assembly.toFixed(1)}s ·
+        Xuất {run.seconds.encode.toFixed(1)}s · QA {run.seconds.qa.toFixed(1)}s · Sửa {run.seconds.repair.toFixed(1)}s
+      </p>
+    </div>}
+  </details>;
 }
 
 export default function StoryboardPage() {
@@ -661,6 +777,7 @@ export default function StoryboardPage() {
 
   const [subtitle, setSubtitle] = useState<"ass" | "remotion">("ass");
   const [workflowStep, setWorkflowStep] = useState<WorkflowStep | null>(null);
+  const [editTarget, setEditTarget] = useState<{ id: string; shot?: string }>();
   const [pendingJobId, setPendingJobId] = useState<string>();
   const [dirtyScenes, setDirtyScenes] = useState<string[]>([]);
   const onDirty = useCallback((id: string, dirty: boolean) => {
@@ -995,14 +1112,15 @@ export default function StoryboardPage() {
     approveImages.isPending || batchImagesUploadMut.isPending || locPatchMut.isPending);
   const anyOutputReady = Boolean(viLoc?.has_output || data.has_output);
 
-  const imagesReadyCount = data.project.scenes.filter((s) => s.has_image || s.has_clip).length;
+  const imagesReadyCount = data.project.scenes.filter(s => s.render_source === "clip" ? s.has_clip : s.has_image).length;
   const totalScenesCount = data.project.scenes.length;
   const heroScenesCount = data.project.scenes.filter((s) => s.animate || s.visual?.mode === "i2v").length;
   const missingClips = data.project.scenes.filter(sc => sc.visual.mode === "i2v" && !sc.has_clip).length;
   const clipCount = data.project.scenes.filter(sc => sc.has_clip).length;
   const isThreadsProject = data.project.engine === "threads_gameplay";
   const threadsUrl = `/threads?project=${encodeURIComponent(slug)}`;
-  const allReady = isThreadsProject || (totalScenesCount > 0 && imagesReadyCount === totalScenesCount);
+  const isCafe = Boolean(data.project.pipeline?.cafe || data.project.pipeline?.stage3d);
+  const allReady = isCafe || isThreadsProject || (totalScenesCount > 0 && imagesReadyCount === totalScenesCount);
   const readyStep = defaultStepFromStatus(data.review_status, anyOutputReady);
   const selectedStep = workflowStep === "render" && readyStep === "motion" ? "render" : readyStep;
   const canApprove = anyOutputReady && !needsRerender && ["passed", "warning"].includes(previewQaStatus);
@@ -1080,6 +1198,14 @@ export default function StoryboardPage() {
         />}
       </div>
 
+      {(data.project.pipeline?.local_2d || previewQa?.production) && <ProductionTime key={slug} stats={previewQa} />}
+      {(data.project.pipeline?.local_2d || data.project.scenes.some(s => s.shots?.length)) && workflowStep === "render" &&
+        <Preflight key={JSON.stringify(data.project.scenes)} slug={slug} scenes={data.project.scenes}
+          disabled={busy || dirtyScenes.length > 0} edit={(id, shot) => {
+            setEditTarget({ id, shot });
+            selectStep("scenes");
+            requestAnimationFrame(() => document.getElementById("scene-card-" + id)?.scrollIntoView({ block: "center" }));
+          }} />}
       {/* Live 4-step tracker when full_auto is running */}
       {isFullAutoRunning &&
         renderFourStepBar(true, imagesReadyCount, totalScenesCount, anyOutputReady, overallStatus === "passed")}
@@ -1239,13 +1365,10 @@ export default function StoryboardPage() {
           {canPublish && !needsRerender ? (
             <YouTubePublishPanel
               key={slug}
-              slug={data.slug}
-              viLoc={viLoc}
+              detail={data}
               canPublish={!busy}
-              approvedWarning={data.approved_qa_warning}
               videoHash={previewQa?.video_sha256}
-              savedComment={data.first_comment_text}
-              defaultTitle={data.seo?.selected_title || data.project.meta?.title || data.slug}
+              onReview={() => selectStep("review")}
               onNotify={showToast}
             />
           ) : (
@@ -1265,7 +1388,18 @@ export default function StoryboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-8 space-y-4">
           {workflowStep === "motion" ? (
-            <GoogleFlowPanel key={slug} detail={data} onNotify={showToast} />
+            isCafe ? (
+              <section className="studio-card p-5 space-y-2">
+                <h2 className="text-[16px] font-semibold text-[var(--studio-title)]">Góc quay &amp; chuyển động 3D</h2>
+                <p className="text-[13.5px] text-[var(--studio-muted)] leading-relaxed">
+                  Skill 3D tự động chọn góc máy (toàn cảnh, qua vai, cận cảnh biểu cảm) và chuyển động nhân vật 2D-on-3D khớp thời lượng giọng đọc. Bạn có thể chuyển sang bước <strong>Âm thanh &amp; dựng</strong> để chọn giọng VieNeu và xuất MP4.
+                </p>
+              </section>
+            ) : data.project.pipeline?.local_2d || data.project.scenes.some(s => s.shots?.length) ?
+              data.project.scenes.map((scene, i) => <div key={scene.id} className="studio-card p-4 space-y-3">
+                <strong>Cảnh {i+1} · {scene.narration}</strong>
+                <ShotStrip slug={slug} scene={scene} disabled={busy} onNotify={showToast} onChange={() => {}} />
+              </div>) : <GoogleFlowPanel key={slug} detail={data} onNotify={showToast} />
           ) : workflowStep === "render" ? (
             <>
 
@@ -1282,7 +1416,7 @@ export default function StoryboardPage() {
                   onChange={(e) => locPatchMut.mutate({ voice: e.target.value })}
                   className="studio-input w-full px-3.5 py-2.5 text-[13.5px]"
                 >
-                  {voicePresets.map((v) => (
+                  {voicePresets.filter(v => !(data.project.pipeline?.local_2d || isCafe) || v.id.startsWith("vieneu:")).map((v) => (
                     <option key={v.id} value={v.id}>
                       {formatVoiceLabel(v.id, v.label)}
                     </option>
@@ -1363,6 +1497,15 @@ export default function StoryboardPage() {
             <p className="text-xs text-[#64748B]">Nghe giọng đọc, kiểm tra phụ đề và chuyển động ở từng cảnh trước khi dựng.</p>
           </div>
             </>
+          ) : data.project.pipeline?.stage3d ? (
+            <Suspense fallback={<p>Đang tải cảnh…</p>}><StageEditor slug={slug} scenes={data.project.scenes} disabled={busy} /></Suspense>
+          ) : isCafe ? (
+            <div className="studio-card p-5 space-y-2">
+              <h2 className="font-bold text-sm text-[var(--studio-title)]">Hình ảnh &amp; bối cảnh 3D</h2>
+              <p className="text-[13px] text-[var(--studio-muted)] leading-relaxed">
+                Hình ảnh và bối cảnh 3D được dựng tự động trên máy (0đ) theo từng cảnh. Bạn có thể rà soát lại lời thoại bên dưới rồi bấm <strong>Tiếp tục</strong>.
+              </p>
+            </div>
           ) : (
             <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
@@ -1418,7 +1561,7 @@ export default function StoryboardPage() {
               )}
             </div>
           )}
-          {workflowStep !== "motion" && data.project.scenes.map((sc, idx) => {
+          {workflowStep !== "motion" && !data.project.pipeline?.stage3d && data.project.scenes.map((sc, idx) => {
             const locEntry = viLoc?.scenes_text?.[sc.id];
             const locNarration = locEntry?.narration ?? sc.narration ?? "";
             const locSub = locEntry?.subtitle_text ?? "";
@@ -1429,6 +1572,7 @@ export default function StoryboardPage() {
                 slug={data.slug}
                 index={idx + 1}
                 scene={sc}
+                initialShot={editTarget?.id === sc.id ? editTarget.shot : undefined}
                 localizedNarration={locNarration}
                 localizedSubtitle={locSub}
                 localizedHighlights={locHw}
@@ -1436,6 +1580,7 @@ export default function StoryboardPage() {
                 hasQaIssue={qaSceneIds.has(sc.id)}
                 onDirty={onDirty}
                 integrated={data.project.render_mode === "integrated_ai"}
+                local2d={data.project.pipeline?.local_2d === true}
                 isStickmanProject={
                   data.project.composite_mode === "stickman_2d_over_3d_bg" ||
                   data.project.style_ref === "stickman_2d_on_3d"
@@ -1461,7 +1606,7 @@ export default function StoryboardPage() {
           ) : workflowStep === "motion" ? (
             <>
               <p className="text-[13px] text-[var(--studio-muted)] leading-relaxed">
-                Hệ thống mặc định <strong className="text-[var(--studio-success)]">tự tạo chuyển động mượt</strong> cho mọi cảnh. Bạn có thể nâng cấp thêm clip AI ở từng cảnh nếu muốn.
+                {isCafe ? "Chuyển động được dựng trên máy theo thời lượng lời thoại." : "Hệ thống tự tạo chuyển động cho mỗi cảnh. Bạn có thể bổ sung clip AI."}
               </p>
               <LoadingButton className="w-full" disabled={busy || !allReady} onClick={() => selectStep("render")}>
                 Tiếp tục → Âm thanh &amp; dựng
@@ -1602,63 +1747,33 @@ export default function StoryboardPage() {
 }
 
 function YouTubePublishPanel({
+  detail,
   canPublish,
-  approvedWarning,
   videoHash,
-  savedComment,
-  slug,
-  viLoc,
-  defaultTitle,
+  onReview,
   onNotify,
 }: {
-  slug: string;
-  viLoc?: LocalizationBlock;
+  detail: ProjectDetail;
   canPublish: boolean;
-  approvedWarning?: boolean;
   videoHash?: string;
-  savedComment?: string;
-  defaultTitle: string;
+  onReview: () => void;
   onNotify: (msg: string, tone?: ToastTone) => void;
 }) {
   const qc = useQueryClient();
-  const seoQ = useQuery({
-    queryKey: ["seo", slug, "vi"],
-    queryFn: () => api.getProjectSeo(slug, "vi"),
-  });
+  const { slug, seo, project } = detail;
+  const metadata = detail.localizations?.vi?.metadata;
+  const title = (project.meta?.title || seo?.selected_title || metadata?.title || slug).trim().slice(0, 100);
   const channelsQ = useQuery({ queryKey: ["youtube-channels"], queryFn: api.listYouTubeChannels });
-  const presetsQ = useQuery({ queryKey: ["schedule-presets"], queryFn: api.getSchedulePresets });
-  const [title, setTitle] = useState(defaultTitle);
-  const [description, setDescription] = useState("");
-  const [tagsText, setTagsText] = useState("");
-  const [firstComment, setFirstComment] = useState("");
-  const [autoComment, setAutoComment] = useState(true);
   const [selection, setSelection] = useState<import("../types").ChannelSelection | null>(null);
   const [params, setParams] = useSearchParams();
   const channelId = params.get("channel") || "";
   const [mode, setMode] = useState<"private_draft" | "unlisted" | "scheduled" | "public">("private_draft");
-  const [scheduledAt, setScheduledAt] = useState("");
-  const [warningMsg, setWarningMsg] = useState<string | null>(null);
+  const [date, setDate] = useState("");
+  const [hour, setHour] = useState("");
+  const [minute, setMinute] = useState("00");
   const [modalState, setModalState] = useState<PublishModalState | null>(null);
 
   const channels = channelsQ.data?.channels ?? [];
-  const presets = presetsQ.data?.presets ?? [];
-
-  useEffect(() => {
-    const locMeta = viLoc?.metadata;
-    const seo = seoQ.data?.seo;
-    if (seo) {
-      setTitle(seo.selected_title || seo.title_options?.[0] || locMeta?.title || defaultTitle);
-      setDescription(seo.description || locMeta?.description || "");
-      setTagsText((seo.tags || locMeta?.tags || []).join(", "));
-      setFirstComment(savedComment ?? seo.pinned_comment ?? "");
-    } else if (locMeta) {
-      setTitle(locMeta.title || defaultTitle);
-      setDescription(locMeta.description || "");
-      setTagsText((locMeta.tags || []).join(", "));
-      setFirstComment(savedComment || "");
-    }
-  }, [seoQ.data, savedComment, defaultTitle, viLoc?.metadata?.title, viLoc?.metadata?.description]);
-
   const selectedChannel = channels.find(c => c.id === channelId) || (!channelId ? channels[0] : undefined);
   const schedules = useQuery({
     queryKey: ["schedules", slug],
@@ -1672,8 +1787,12 @@ function YouTubePublishPanel({
   const previousAttempt = schedules.data?.schedules.find(s => s.channel_id === selectedChannel?.id &&
     s.status === "FAILED" && !s.idempotency_key && s.approved_video_sha256 === (videoHash ?? ""));
   const sameVideo = Boolean(videoHash && published?.approved_video_sha256 === videoHash);
-  const uploadBlocked = !selection || !canPublish || !selectedChannel?.id || selectedChannel.status !== "ACTIVE" ||
-    (selectedChannel.is_verified_audit && mode === "scheduled" && !scheduledAt) ||
+  const scheduling = selectedChannel?.is_verified_audit && mode === "scheduled";
+  const scheduledAt = scheduling ? youtubeSchedule(date, hour, minute) : "";
+  const past = Boolean(scheduledAt && Date.parse(scheduledAt + "+07:00") <= Date.now());
+  const today = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+  const uploadBlocked = !canPublish || !selectedChannel?.id || selectedChannel.status !== "ACTIVE" ||
+    (scheduling && (!scheduledAt || past)) ||
     sameVideo || Boolean(currentSchedule) || !schedules.data;
   const syncVideo = useMutation({
     mutationFn: () => api.syncYouTubeChannelVideos(selectedChannel!.id),
@@ -1686,33 +1805,20 @@ function YouTubePublishPanel({
     onError: err => onNotify(err.message, "error"),
   });
 
-  const seoMut = useMutation({
-    mutationFn: () => api.generateProjectSeo(slug, "vi"),
-    onSuccess: () => {
-      onNotify("AI đang viết tiêu đề, mô tả & từ khóa chuẩn SEO. Xem tiến độ ở Tiến trình chạy.", "info");
-      qc.invalidateQueries({ queryKey: ["jobs"] });
-    },
-    onError: (err) => onNotify(`Chưa tạo được SEO AI: ${(err as Error).message}`, "error"),
-  });
-
   const buildPayload = () => ({
     project_slug: slug,
     channel_id: selectedChannel?.id || "",
     language: "vi" as const,
-    title: (title.trim() || defaultTitle).slice(0, 100),
-    description,
-    tags: tagsText
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean),
+    title,
+    description: seo?.description ?? metadata?.description ?? "",
+    tags: seo?.tags ?? metadata?.tags ?? [],
     mode: selectedChannel?.is_verified_audit ? mode : "private_draft",
-    scheduled_at:
-      selectedChannel?.is_verified_audit && mode === "scheduled" && scheduledAt ? scheduledAt : null,
+    scheduled_at: scheduledAt || null,
     timezone: "Asia/Ho_Chi_Minh",
-    allow_qa_override: Boolean(approvedWarning),
-    first_comment_text: autoComment ? firstComment.trim() : "",
-    auto_sync_multichannel: Boolean(selectedChannel?.is_verified_audit && mode !== "private_draft" && selection?.targets.length),
-    sync_targets: selection?.targets || [],
+    allow_qa_override: Boolean(detail.approved_qa_warning),
+    first_comment_text: detail.first_comment_text ?? seo?.pinned_comment ?? "",
+    auto_sync_multichannel: selection ? Boolean(selectedChannel?.is_verified_audit && mode !== "private_draft" && selection.targets.length) : undefined,
+    sync_targets: selection?.targets,
     tiktok_caption: selection?.tiktok_caption,
     facebook_caption: selection?.facebook_caption,
   });
@@ -1720,7 +1826,6 @@ function YouTubePublishPanel({
   const uploadNowMut = useMutation({
     mutationFn: () => api.uploadToYouTube(buildPayload()),
     onSuccess: (res) => {
-      setWarningMsg(res.warning || null);
       qc.invalidateQueries({ queryKey: ["schedules"] });
       qc.invalidateQueries({ queryKey: ["jobs"] });
       setModalState({
@@ -1739,7 +1844,7 @@ function YouTubePublishPanel({
       qc.invalidateQueries({ queryKey: ["schedules"] });
       setModalState({
         phase: "failed",
-        title: (title.trim() || defaultTitle).slice(0, 100),
+        title,
         channelTitle: selectedChannel?.title || "Kênh YouTube",
         userMessageVi: (err as Error).message,
         suggestedAction: "Kiểm tra kênh, giờ công khai và trạng thái tải lên.",
@@ -1767,28 +1872,20 @@ function YouTubePublishPanel({
     }
   };
 
-  const fullPreviewDesc = selectedChannel?.default_description_footer?.trim()
-    ? description.trim()
-      ? `${description.trim()}\n\n---\n${selectedChannel.default_description_footer.trim()}`
-      : selectedChannel.default_description_footer.trim()
-    : description.trim();
-
   return (
-    <div className="studio-card p-5 space-y-3.5">
+    <div className="studio-card p-5 space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-bold text-sm text-[var(--studio-title)]">Đăng lên YouTube</h2>
-        <button
-          type="button"
-          onClick={() => seoMut.mutate()}
-          disabled={seoMut.isPending}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--studio-accent-soft)] hover:bg-[#E0E7FF] text-[11px] font-semibold text-[var(--studio-accent)]"
-        >
-          <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
-          Viết mô tả AI
+        <h2 className="font-bold text-base text-[var(--studio-title)]">Đăng lên YouTube</h2>
+        <button type="button" onClick={onReview} className="text-xs font-semibold text-[var(--studio-accent)]">
+          Duyệt lại video
         </button>
       </div>
 
-      {channels.length > 0 ? (
+      {channelsQ.isPending ? (
+        <p role="status" className="text-sm text-[var(--studio-muted)]">Đang tải kênh YouTube…</p>
+      ) : channelsQ.isError ? (
+        <p role="alert" className="text-sm text-[var(--studio-danger)]">{channelsQ.error.message}</p>
+      ) : channels.length > 0 ? (
         <div className="space-y-2">
           {channels.map((c) => {
             const checked = selectedChannel?.id === c.id;
@@ -1798,10 +1895,9 @@ function YouTubePublishPanel({
                 type="button"
                 aria-pressed={checked}
                 onClick={() => {
+                  if (checked) return;
                   setParams({ step: "publish", channel: c.id }, { replace: true });
                   setMode("private_draft");
-                  setScheduledAt("");
-                  setWarningMsg(null);
                 }}
                 className={`w-full rounded-xl border px-3 py-2.5 flex items-center gap-2.5 transition-colors ${
                   checked
@@ -1840,193 +1936,64 @@ function YouTubePublishPanel({
         </div>
       )}
 
-      {channelId && !selectedChannel && <p className="text-xs text-[var(--studio-warning)]">Chọn lại kênh để tiếp tục.</p>}
-      {/* Golden Hour Presets (GMT+7) */}
-      {selectedChannel?.is_verified_audit && presets.length > 0 && (
-        <div className="space-y-1.5">
-          <div className="text-[11px] font-semibold text-[var(--studio-muted)]">Khung giờ vàng (GMT+7):</div>
-          <div className="grid grid-cols-2 gap-1.5">
-            {presets.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => {
-                  setMode("scheduled");
-                  setScheduledAt(p.scheduled_at_vn);
-                  onNotify(`Đã chọn giờ vàng: ${p.label} (${p.default_time} GMT+7).`);
-                }}
-                className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold leading-tight text-center ${
-                  p.is_secondary
-                    ? "bg-[var(--studio-surface-2)] hover:bg-[var(--studio-surface)] border-[var(--studio-border)] text-[var(--studio-muted)]"
-                    : "bg-[var(--studio-accent-soft)] hover:bg-[var(--studio-accent-soft)] border-[var(--studio-accent-border)] text-[var(--studio-accent)]"
-                }`}
-              >
-                <div>{p.id === "vn_tech" ? "VN Công nghệ" : "VN Roblox"}</div>
-                <div className="mt-0.5">{p.default_time} GMT+7</div>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {warningMsg && (
-        <div className="rounded-xl bg-[var(--studio-warning-soft)] border border-[var(--studio-border)] px-3 py-2 text-[11px] font-medium text-[var(--studio-warning)] flex items-start gap-2">
-          <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" strokeWidth={1.75} />
-          <span>{warningMsg}</span>
-        </div>
-      )}
-
-      {(seoQ.data?.seo?.title_options?.length ?? 0) > 0 && (
-        <div className="space-y-1">
-          <div className="text-[11px] font-semibold text-[var(--studio-muted)]">
-            Gợi ý tiêu đề ({seoQ.data!.seo!.title_options.length} góc tâm lý):
-          </div>
-          {seoQ.data!.seo!.title_options.map((opt, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setTitle(opt)}
-              className={`w-full text-left text-[11px] px-2.5 py-1.5 rounded-lg border transition-colors ${
-                title === opt
-                  ? "bg-[var(--studio-accent-soft)] border-[var(--studio-accent)] text-[var(--studio-accent)] font-semibold"
-                  : "bg-[var(--studio-surface-2)] border-[var(--studio-border)] text-[var(--studio-text)]"
-              }`}
+      {channels.length > 0 && channelId && !selectedChannel && <p className="text-xs text-[var(--studio-warning)]">Chọn lại kênh để tiếp tục.</p>}
+      {selectedChannel?.status === "ACTIVE" && !sameVideo && !currentSchedule && (
+        <div className="space-y-4">
+          <label className="block text-sm font-semibold text-[var(--studio-text)]">
+            Chế độ đăng
+            <select
+              value={selectedChannel.is_verified_audit ? mode : "private_draft"}
+              onChange={e => setMode(e.target.value as typeof mode)}
+              className="studio-input mt-1.5 w-full px-3 py-2.5 font-normal"
             >
-              {opt}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="rounded-xl bg-[var(--studio-surface-2)] border border-[var(--studio-border)] p-3 space-y-2">
-        <div className="flex items-center justify-between gap-2">
-          <label className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--studio-text)] cursor-pointer">
-            <input
-              type="checkbox"
-              checked={autoComment}
-              onChange={(e) => setAutoComment(e.target.checked)}
-              className="rounded border-[#FDE047] text-[var(--studio-accent)] focus:ring-[#4F46E5]"
-            />
-            <span>Tự đăng bình luận đầu tiên</span>
+              <option value="private_draft">Riêng tư trên YouTube</option>
+              {selectedChannel.is_verified_audit && <>
+                <option value="public">Công khai ngay</option>
+                <option value="unlisted">Không công khai</option>
+                <option value="scheduled">Hẹn giờ trên YouTube</option>
+              </>}
+            </select>
           </label>
-          {firstComment.trim() && (
-            <button
-              type="button"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(firstComment.trim());
-                  onNotify("Đã chép bình luận đầu.");
-                } catch {
-                  onNotify("Trình duyệt không cho phép sao chép.", "error");
-                }
-              }}
-              className="text-xs font-semibold text-[var(--studio-accent)] hover:underline"
-            >
-              Chép nhanh
-            </button>
+
+          {scheduling && (
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-semibold text-[var(--studio-text)]">Giờ công khai tại Việt Nam (GMT+7)</legend>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+                <label className="col-span-2">
+                  Ngày
+                  <input type="date" min={today} value={date} onChange={e => setDate(e.target.value)}
+                    className="studio-input mt-1 w-full min-w-0 px-3 py-2.5" />
+                </label>
+                <label>
+                  Giờ
+                  <select value={hour} onChange={e => {
+                    setHour(e.target.value);
+                    if (e.target.value === "24") setMinute("00");
+                  }} className="studio-input mt-1 w-full px-3 py-2.5">
+                    <option value="">Chọn giờ</option>
+                    {Array.from({ length: 25 }, (_, i) => <option key={i}>{String(i).padStart(2, "0")}</option>)}
+                  </select>
+                </label>
+                <label>
+                  Phút
+                  <select value={minute} disabled={hour === "24"} onChange={e => setMinute(e.target.value)}
+                    className="studio-input mt-1 w-full px-3 py-2.5">
+                    {Array.from({ length: 60 }, (_, i) => <option key={i}>{String(i).padStart(2, "0")}</option>)}
+                  </select>
+                </label>
+              </div>
+              {past ? (
+                <p role="alert" className="text-sm text-[var(--studio-danger)]">Chọn giờ công khai trong tương lai.</p>
+              ) : (
+                <p role="status" className="text-sm text-[var(--studio-muted)]">
+                  {scheduledAt
+                    ? <>YouTube sẽ công khai video lúc <strong className="text-[var(--studio-title)]">{vnTime(scheduledAt + "+07:00")}</strong>.</>
+                    : "Chọn ngày và giờ công khai. 24:00 là 00:00 ngày hôm sau."}
+                </p>
+              )}
+            </fieldset>
           )}
         </div>
-        <textarea
-          rows={2}
-          maxLength={500}
-          disabled={!autoComment}
-          value={firstComment}
-          onChange={(e) => setFirstComment(e.target.value)}
-          placeholder="Nhập câu hỏi mở đầu để kích thích tương tác (tự lấy từ SEO khi có)..."
-          className="studio-input w-full px-3 py-2 text-[13px] leading-relaxed disabled:opacity-50"
-        />
-        <div className="text-xs text-[var(--studio-muted)] leading-snug">
-          Bình luận được gửi khi video công khai hoặc không công khai. Bạn có thể ghim trong YouTube Studio.
-        </div>
-      </div>
-
-      {(seoQ.data?.seo?.pre_publish_checklist?.length ?? 0) > 0 && (
-        <div className="rounded-xl bg-[var(--studio-surface-2)] border border-[var(--studio-border)] p-3 space-y-1">
-          <div className="text-[11px] font-semibold text-[var(--studio-muted)]">Kiểm tra trước khi đăng:</div>
-          {seoQ.data!.seo!.pre_publish_checklist!.map((item) => (
-            <div key={item.id} className="flex items-start gap-1.5 text-[11px] text-[var(--studio-text)]">
-              <Check className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" strokeWidth={2.4} />
-              <span>{item.label}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      <div>
-        <label className="block text-[11px] font-semibold text-[var(--studio-text)] mb-1">
-          Tiêu đề ({title.length}/100)
-        </label>
-        <input
-          value={title}
-          maxLength={100}
-          onChange={(e) => setTitle(e.target.value)}
-          className="w-full px-3 py-2 rounded-xl bg-[var(--studio-surface-2)] border border-[var(--studio-border)] text-xs text-[var(--studio-title)] focus:bg-[var(--studio-surface)] focus:outline-none focus:border-[var(--studio-accent)]"
-        />
-      </div>
-
-      <Accordion title="Chỉnh mô tả & từ khóa video">
-        <div className="space-y-2.5 pt-1">
-          <div>
-            <label className="block text-[11px] font-semibold text-[var(--studio-text)] mb-1">Mô tả riêng của video</label>
-            <textarea
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[var(--studio-surface-2)] border border-[var(--studio-border)] text-xs text-[var(--studio-title)]"
-            />
-          </div>
-          <div>
-            <label className="block text-[11px] font-semibold text-[var(--studio-text)] mb-1">Từ khóa (cách nhau dấu phẩy)</label>
-            <input
-              value={tagsText}
-              onChange={(e) => setTagsText(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[var(--studio-surface-2)] border border-[var(--studio-border)] text-xs text-[var(--studio-title)]"
-            />
-          </div>
-        </div>
-      </Accordion>
-
-      {fullPreviewDesc && (
-        <div className="rounded-xl bg-[var(--studio-surface-2)] border border-[var(--studio-border)] p-3 space-y-1">
-          <div className="text-[11px] font-semibold text-[var(--studio-muted)]">Xem trước mô tả đầy đủ</div>
-          <pre className="whitespace-pre-wrap font-sans text-[11px] text-[var(--studio-text)] leading-relaxed max-h-28 overflow-y-auto">
-            {fullPreviewDesc}
-          </pre>
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <div>
-          <label className="block text-[13px] font-semibold text-[var(--studio-text)] mb-1">Chế độ đăng</label>
-          <select
-            value={selectedChannel?.is_verified_audit ? mode : "private_draft"}
-            aria-label="Chế độ đăng"
-            onChange={(e) => setMode(e.target.value as "private_draft" | "unlisted" | "scheduled" | "public")}
-            className="w-full px-2.5 py-2 rounded-xl bg-[var(--studio-surface)] border border-[var(--studio-border)] text-xs text-[var(--studio-title)]"
-          >
-            <option value="private_draft">Riêng tư trên YouTube</option>
-            {selectedChannel?.is_verified_audit && <option value="public">Công khai ngay</option>}
-            {selectedChannel?.is_verified_audit && <option value="unlisted">Không công khai</option>}
-            {selectedChannel?.is_verified_audit && <option value="scheduled">Hẹn giờ trên YouTube</option>}
-          </select>
-        </div>
-
-        {selectedChannel?.is_verified_audit && mode === "scheduled" && (
-          <div>
-            <label className="block text-[11px] font-semibold text-[var(--studio-text)] mb-1">Giờ công khai (GMT+7)</label>
-            <input
-              aria-label="Giờ công khai (GMT+7)"
-              type="datetime-local"
-              value={scheduledAt}
-              onChange={(e) => setScheduledAt(e.target.value)}
-              className="w-full px-2.5 py-2 rounded-xl bg-[var(--studio-surface)] border border-[var(--studio-border)] text-xs text-[var(--studio-title)]"
-            />
-          </div>
-        )}
-      </div>
-
-      {mode === "scheduled" && selectedChannel?.is_verified_audit && (
-        <p className="text-xs leading-relaxed text-[#475569]">Studio tải video lên ngay. YouTube giữ video riêng tư đến giờ công khai đã chọn.</p>
       )}
       {published && (
         <div className="rounded-xl bg-[var(--studio-surface-2)] border border-[var(--studio-border)] p-3 text-xs space-y-2">
@@ -2050,25 +2017,27 @@ function YouTubePublishPanel({
         </div>
       )}
       {previousAttempt && !sameVideo && !currentSchedule && <p className="text-xs text-[var(--studio-warning)]">{previousAttempt.error}</p>}
-      <MultichannelSyncCard
-        slug={slug}
-        selection={selection}
-        onChange={setSelection}
-        videoHash={videoHash}
-        canSchedule={Boolean(selectedChannel?.is_verified_audit && mode !== "private_draft")}
-        published={sameVideo ? published : undefined}
-        onNotify={onNotify}
-      />
-
       <div className="flex items-center gap-3 flex-wrap">
         <LoadingButton className="flex-1" loading={uploadNowMut.isPending} disabled={uploadBlocked}
           icon={<UploadCloud size={16} />} onClick={() => uploadNowMut.mutate()}>
-          {sameVideo ? "Bản này đã tải lên" : mode === "scheduled" && selectedChannel?.is_verified_audit
+          {sameVideo ? "Bản này đã tải lên" : scheduling
             ? "Tải lên và hẹn giờ" : "Tải lên YouTube"}
         </LoadingButton>
         <Link to={`/youtube?channel=${encodeURIComponent(selectedChannel?.id ?? "")}`}
           className="text-xs font-semibold text-[var(--studio-accent)]">Theo dõi video</Link>
       </div>
+
+      <Accordion title="Đồng bộ sang nền tảng khác">
+        <MultichannelSyncCard
+          slug={slug}
+          selection={selection}
+          onChange={setSelection}
+          videoHash={videoHash}
+          canSchedule={Boolean(selectedChannel?.is_verified_audit && mode !== "private_draft")}
+          published={sameVideo ? published : undefined}
+          onNotify={onNotify}
+        />
+      </Accordion>
 
       <PublishResultModal
         state={modalState}

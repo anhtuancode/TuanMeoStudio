@@ -30,6 +30,7 @@ HEADGEARS = (
     "ponytail",
     "headphones",
     "iron_helmet",
+    "brain",
 )
 FACIAL_HAIRS = ("none", "mustache", "handlebar", "beard", "stubble")
 PROPS = ("none", "magnifier", "bulb", "phone", "pointer_stick", "book", "coffee", "stamp", "invoice", "blueprint", "car_key", "frying_pan", "remote", "map")
@@ -164,6 +165,97 @@ def clamp_box_to_safe_zone(
     min_y = int(math.ceil(height * SAFE_ZONE_Y_MIN_RATIO))
     max_y = max(min_y, int(math.floor(height * SAFE_ZONE_Y_MAX_RATIO)) - int(bh))
     return max(min_x, min(max_x, int(bx))), max(min_y, min(max_y, int(by)))
+
+
+def avoid_subtitle_overlap(
+    bx: int,
+    by: int,
+    bw: int,
+    bh: int,
+    subtitle_box: tuple[int, int, int, int] | None,
+    width: int = 1080,
+    height: int = 1920,
+    min_gap_px: int = 24,
+) -> tuple[int, int]:
+    """Push an overlay icon/badge box cleanly outside subtitle_box (zero overlap)."""
+    cx, cy = clamp_box_to_safe_zone(bx, by, bw, bh, width, height)
+    if not subtitle_box:
+        return cx, cy
+    sx0, sy0, sx1, sy1 = subtitle_box
+    overlaps = not (cx + bw <= sx0 - min_gap_px or cx >= sx1 + min_gap_px or cy + bh <= sy0 - min_gap_px or cy >= sy1 + min_gap_px)
+    if not overlaps:
+        return cx, cy
+    # Upper subtitle -> shift badge strictly below subtitle_box; lower subtitle -> shift above.
+    if (sy0 + sy1) * 0.5 < height * 0.5:
+        new_y = sy1 + min_gap_px
+    else:
+        new_y = sy0 - min_gap_px - bh
+    return clamp_box_to_safe_zone(cx, new_y, bw, bh, width, height)
+
+
+def deduplicate_props(props: list[Any], *, allow_duplicates: tuple[str, ...] = ("confetti", "phao_giay", "sparkle", "particles")) -> list[Any]:
+    """Keep at most 1 instance per non-particle prop_id (dict or string) preserving order."""
+    seen: set[str] = set()
+    out: list[Any] = []
+    allowed = {a.lower() for a in allow_duplicates}
+    for item in props or []:
+        if isinstance(item, dict):
+            key = str(item.get("prop_id") or item.get("id") or item.get("type") or "").strip().lower()
+            is_particle = bool(item.get("is_particle")) or key in allowed
+        else:
+            key = str(item or "").strip().lower()
+            is_particle = key in allowed
+        if not key or is_particle or key not in seen:
+            if key and not is_particle:
+                seen.add(key)
+            out.append(item)
+    return out
+
+
+def clamp_prop_box(
+    px: int,
+    py: int,
+    pw: int,
+    ph: int,
+    width: int = 1080,
+    height: int = 1920,
+) -> tuple[int, int]:
+    """Clamp vector prop bounding box cleanly within x: 6%..94%, y: 12%..88%."""
+    min_x = int(math.ceil(width * 0.06))
+    max_x = max(min_x, int(math.floor(width * 0.94)) - int(pw))
+    min_y = int(math.ceil(height * 0.12))
+    max_y = max(min_y, int(math.floor(height * 0.88)) - int(ph))
+    return max(min_x, min(max_x, int(px))), max(min_y, min(max_y, int(py)))
+
+
+def detect_letterbox_edges(
+    img_or_path: Any,
+    border_px: int = 20,
+    std_thresh: float = 20.0,
+    delta_thresh: float = 48.0,
+) -> list[str]:
+    """Detect flat contrasting letterbox/edge bars on top/bottom/left/right strips."""
+    import numpy as np
+
+    img = Image.open(img_or_path) if not isinstance(img_or_path, Image.Image) else img_or_path
+    arr = np.asarray(img.convert("RGB"), dtype=np.float32)
+    h, w, _ = arr.shape
+    bp = max(4, min(int(border_px), min(h, w) // 6))
+    if h < bp * 4 or w < bp * 4:
+        return []
+    edges: list[str] = []
+    checks = [
+        ("top", arr[:bp, :, :], arr[bp * 2 : bp * 4, :, :]),
+        ("bottom", arr[-bp:, :, :], arr[-bp * 4 : -bp * 2, :, :]),
+        ("left", arr[:, :bp, :], arr[:, bp * 2 : bp * 4, :]),
+        ("right", arr[:, -bp:, :], arr[:, -bp * 4 : -bp * 2, :]),
+    ]
+    for name, strip, inner in checks:
+        strip_std = float(strip.std(axis=(0, 1)).mean())
+        delta = float(np.linalg.norm(strip.mean(axis=(0, 1)) - inner.mean(axis=(0, 1))))
+        if strip_std < std_thresh and delta > delta_thresh:
+            edges.append(name)
+    return edges
 
 
 def extract_whiteboard_content(scene: dict[str, Any] | None) -> tuple[list[str], list[str]]:
@@ -847,7 +939,7 @@ def _draw_facial_hair(
     key = _norm_enum(facial_hair, FACIAL_HAIRS, "none")
     if key == "none":
         return
-    fx_shift = 0.0 if facing == "front" else hr * 0.14
+    fx_shift = 0.0 if facing == "front" else hr * (.43 if facing == "profile" else .14)
     mx = hcx + fx_shift
     my = hcy + hr * 0.20
     hair = (62, 42, 30, 255)
@@ -879,7 +971,7 @@ def _draw_face(
 ) -> None:
     fx_shift = 0.0 if facing == "front" else hr * 0.14
     eye_y = hcy - hr * 0.04
-    eye_dx = hr * 0.30
+    eye_dx = hr * (.12 if facing == "profile" else .30)
     lx = hcx + fx_shift - eye_dx
     rx = hcx + fx_shift + eye_dx
     brow_y = eye_y - hr * 0.25
@@ -946,11 +1038,11 @@ def _draw_face(
             (mouth_x + hr * 0.28, mouth_y + hr * 0.06),
         ]
         _draw_round_stroke(draw, pts, max(3, int(stroke * 0.85)))
-        # Comic white steam puffs from both sides of the head
+        # Comic white steam puffs pushed high/outer above ears so they never merge with panicking fists
         for side in (-1, 1):
-            px = hcx + side * hr * 1.18
-            py = hcy - hr * 0.12
-            for ox, oy, rr in ((0, 0, hr * 0.20), (side * hr * 0.18, -hr * 0.16, hr * 0.16), (side * hr * 0.30, hr * 0.04, hr * 0.13)):
+            px = hcx + side * hr * 1.32
+            py = hcy - hr * 0.72
+            for ox, oy, rr in ((0, 0, hr * 0.16), (side * hr * 0.16, -hr * 0.14, hr * 0.13), (side * hr * 0.28, -hr * 0.02, hr * 0.10)):
                 draw.ellipse((px + ox - rr, py + oy - rr, px + ox + rr, py + oy + rr), fill=STEAM_WHITE, outline=INK, width=max(2, stroke - 4))
     elif expression == "smug":
         for ex in (lx, rx):
@@ -1025,15 +1117,23 @@ def _draw_face(
         draw.arc((mouth_x - hr * 0.18, mouth_y - hr * 0.12, mouth_x + hr * 0.18, mouth_y + hr * 0.12), 20, 160, fill=INK, width=max(3, int(stroke * 0.8)))
 
     if talk_open and not blink:
-        if expression in ("shocked", "angry_purple", "happy", "grit_teeth"):
-            draw.ellipse((mouth_x - hr * .34, mouth_y - hr * .23, mouth_x + hr * .34, mouth_y + hr * .33),
-                         fill=WHITE)
-        t_box = (mouth_x - hr * 0.21, mouth_y - hr * 0.10, mouth_x + hr * 0.21, mouth_y + hr * 0.22)
-        draw.ellipse((mouth_x - hr * 0.24, mouth_y - hr * 0.14, mouth_x + hr * 0.24, mouth_y + hr * 0.25), fill=WHITE)
-        draw.pieslice(t_box, 0, 180, fill=(30, 41, 59, 255), outline=INK, width=max(3, int(stroke * 0.88)))
-        draw.ellipse((mouth_x - hr * 0.11, mouth_y + hr * 0.07, mouth_x + hr * 0.11, mouth_y + hr * 0.20), fill=(244, 114, 114, 255))
-        draw.arc(t_box, 0, 180, fill=INK, width=max(3, int(stroke * 0.88)))
-        draw.line((t_box[0], (t_box[1] + t_box[3]) / 2, t_box[2], (t_box[1] + t_box[3]) / 2), fill=INK, width=max(3, int(stroke * 0.82)))
+        if expression in ("shocked", "grit_teeth", "angry_purple", "sweating"):
+            # Panicked / angry talk mouth: tall alarmed oval or yelling D-shape (NEVER a happy smile!)
+            cover_fill = PURPLE_HEAD if expression == "angry_purple" else WHITE
+            draw.ellipse((mouth_x - hr * 0.34, mouth_y - hr * 0.24, mouth_x + hr * 0.34, mouth_y + hr * 0.34), fill=cover_fill)
+            mr_x, mr_y = hr * 0.20, hr * 0.24
+            draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.75, mouth_x + mr_x, mouth_y + mr_y * 1.05), fill=(30, 41, 59, 255), outline=INK, width=max(3, int(stroke * 0.90)))
+            # Small lower teeth/tongue hint for alarmed shout (no upbeat grin arc)
+            draw.rounded_rectangle((mouth_x - mr_x * 0.62, mouth_y - mr_y * 0.62, mouth_x + mr_x * 0.62, mouth_y - mr_y * 0.22), radius=max(2, int(hr * 0.04)), fill=WHITE)
+        else:
+            if expression == "happy":
+                draw.ellipse((mouth_x - hr * .34, mouth_y - hr * .23, mouth_x + hr * .34, mouth_y + hr * .33), fill=WHITE)
+            t_box = (mouth_x - hr * 0.21, mouth_y - hr * 0.10, mouth_x + hr * 0.21, mouth_y + hr * 0.22)
+            draw.ellipse((mouth_x - hr * 0.24, mouth_y - hr * 0.14, mouth_x + hr * 0.24, mouth_y + hr * 0.25), fill=WHITE)
+            draw.pieslice(t_box, 0, 180, fill=(30, 41, 59, 255), outline=INK, width=max(3, int(stroke * 0.88)))
+            draw.ellipse((mouth_x - hr * 0.11, mouth_y + hr * 0.07, mouth_x + hr * 0.11, mouth_y + hr * 0.20), fill=(244, 114, 114, 255))
+            draw.arc(t_box, 0, 180, fill=INK, width=max(3, int(stroke * 0.88)))
+            draw.line((t_box[0], (t_box[1] + t_box[3]) / 2, t_box[2], (t_box[1] + t_box[3]) / 2), fill=INK, width=max(3, int(stroke * 0.82)))
 
     _draw_facial_hair(draw, hcx, hcy, hr, facing, facial_hair, stroke)
     if headgear == "glasses":
@@ -1122,11 +1222,16 @@ def render_stickman_rgba(
     prop = _norm_enum(spec.get("prop"), PROPS, "none")
     expression = _norm_enum(spec.get("expression"), EXPRESSIONS, "neutral")
     pose = _norm_enum(spec.get("pose"), POSES, "standing")
+    # Expression Lock: never render a happy/smiling face on a panicking pose.
+    if pose == "panicking" and expression in ("happy", "bliss_smile", "wink", "smug"):
+        expression = "shocked"
     facing = _norm_enum(spec.get("facing"), FACINGS, "right")
 
     ss = max(1, int(supersample))
     base_h = max(180, int(target_height))
-    if pose == "sitting":
+    if pose == "faceplant":
+        w_ratio = 1.05
+    elif pose == "sitting":
         w_ratio = 0.96 if prop != "none" else 0.90
     elif prop == "map" or (prop != "none" and pose in ("pointing_side", "pushing")):
         w_ratio = 1.18
@@ -1179,9 +1284,10 @@ def render_stickman_rgba(
         l_pts = [(cx - torso_w * 0.22, hip_y), (cx - torso_w * 0.28, hip_y + (foot_y - hip_y) * 0.52), (cx - torso_w * 0.32, foot_y)]
         r_pts = [(cx + torso_w * 0.22, hip_y), (cx + torso_w * 0.30, hip_y + (foot_y - hip_y) * 0.52), (cx + torso_w * 0.36, foot_y)]
 
-    _draw_round_stroke(draw, l_pts, limb_w)
-    _draw_round_stroke(draw, r_pts, limb_w)
-    for fx, fy in (l_pts[-1], r_pts[-1]):
+    if not spec.get("_rig_body"):
+        _draw_round_stroke(draw, l_pts, limb_w)
+        _draw_round_stroke(draw, r_pts, limb_w)
+    for fx, fy in (() if spec.get("_rig_body") else (l_pts[-1], r_pts[-1])):
         draw.ellipse((fx - hr * 0.14, fy - hr * 0.11, fx + hr * 0.24, fy + hr * 0.09), fill=INK)
 
     # 2. Arms behind/around torso depending on pose
@@ -1232,42 +1338,97 @@ def render_stickman_rgba(
         _draw_chest_icon(draw, chest_icon, cx, torso_top + torso_h * 0.44, torso_w, stroke)
 
     # 4. Draw arms, optional hand-held prop & round white cartoon hands cleanly over torso edges
-    _draw_round_stroke(draw, la, limb_w)
-    _draw_round_stroke(draw, ra, limb_w)
-    _draw_hand(draw, la[-1][0], la[-1][1], hand_r, max(2, stroke - 3))
-    _draw_prop(draw, prop, ra[-1][0], ra[-1][1], hr, stroke)
-    _draw_hand(draw, ra[-1][0], ra[-1][1], hand_r, max(2, stroke - 3))
+    if not spec.get("_rig_body"):
+        _draw_round_stroke(draw, la, limb_w)
+        _draw_round_stroke(draw, ra, limb_w)
+        _draw_hand(draw, la[-1][0], la[-1][1], hand_r, max(2, stroke - 3))
+        _draw_prop(draw, prop, ra[-1][0], ra[-1][1], hr, stroke)
+        _draw_hand(draw, ra[-1][0], ra[-1][1], hand_r, max(2, stroke - 3))
 
-    # 5. Oversized flat round head (pure white or angry_purple) with subtle cardshade cel-shadow + rim light + variable ink weight
-    head_fill = PURPLE_HEAD if expression == "angry_purple" else WHITE
-    draw.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), fill=head_fill)
-    # Clipped soft crescent shadow on bottom-back + rim highlight on top-front
-    h_layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    hd = ImageDraw.Draw(h_layer)
-    sh_col = MOOD_SHADOW_TINTS[mood_key]
-    rim_col = MOOD_RIM_COLORS[mood_key]
-    hd.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), fill=sh_col)
-    hd.ellipse((hcx - hr * 0.84, hcy - hr * 1.12, hcx + hr * 1.24, hcy + hr * 0.90), fill=(0, 0, 0, 0))
-    rim_w = max(4, int(round(stroke * 0.85)))
-    hd.arc((hcx - hr + rim_w, hcy - hr + rim_w, hcx + hr - rim_w, hcy + hr - rim_w), 275, 355, fill=rim_col, width=rim_w)
-    h_mask = Image.new("L", img.size, 0)
-    ImageDraw.Draw(h_mask).ellipse((hcx - hr + stroke * 0.3, hcy - hr + stroke * 0.3, hcx + hr - stroke * 0.3, hcy + hr - stroke * 0.3), fill=255)
-    img.paste(Image.alpha_composite(img, h_layer), (0, 0), h_mask)
-    # Variable-weight ink outline (slightly thicker bottom arc like hand-inked pen)
-    draw.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), outline=INK, width=stroke)
-    draw.arc((hcx - hr, hcy - hr, hcx + hr, hcy + hr), 18, 162, fill=INK, width=int(round(stroke * 1.28)))
+    # 5. Oversized flat round head (pure white, angry_purple, or pink brain mascot)
+    is_brain_mascot = headgear == "brain" or str(spec.get("character_archetype") or "").strip().lower() == "brain_staff"
+    if is_brain_mascot:
+        brain_pink = (249, 168, 212, 255)
+        brain_deep = (236, 72, 153, 255)
+        # Cute lobed brain silhouette with thick black outline
+        lobes = [
+            (-0.56, -0.34, 0.62), (0.56, -0.34, 0.62),
+            (-0.26, -0.58, 0.56), (0.26, -0.58, 0.56),
+            (-0.52, 0.16, 0.58), (0.52, 0.16, 0.58),
+            (0.0, -0.02, 0.88),
+        ]
+        for ox, oy, rr in lobes:
+            lx0, ly0 = hcx + hr * (ox - rr), hcy + hr * (oy - rr)
+            lx1, ly1 = hcx + hr * (ox + rr), hcy + hr * (oy + rr)
+            draw.ellipse((lx0, ly0, lx1, ly1), fill=brain_pink, outline=INK, width=stroke)
+        for ox, oy, rr in lobes:
+            lx0, ly0 = hcx + hr * (ox - rr) + stroke * 0.6, hcy + hr * (oy - rr) + stroke * 0.6
+            lx1, ly1 = hcx + hr * (ox + rr) - stroke * 0.6, hcy + hr * (oy + rr) - stroke * 0.6
+            draw.ellipse((lx0, ly0, lx1, ly1), fill=brain_pink)
+        # Delicate brain sulci folds (top/side only so face stays clean)
+        fold_w = max(3, int(round(stroke * 0.62)))
+        draw.line((hcx, hcy - hr * 0.98, hcx, hcy - hr * 0.50), fill=brain_deep, width=fold_w)
+        draw.arc((hcx - hr * 0.86, hcy - hr * 0.72, hcx - hr * 0.16, hcy - hr * 0.20), 170, 350, fill=brain_deep, width=fold_w)
+        draw.arc((hcx + hr * 0.16, hcy - hr * 0.72, hcx + hr * 0.86, hcy - hr * 0.20), 190, 10, fill=brain_deep, width=fold_w)
+        draw.arc((hcx - hr * 0.92, hcy - hr * 0.08, hcx - hr * 0.56, hcy + hr * 0.42), 110, 250, fill=brain_deep, width=fold_w)
+        draw.arc((hcx + hr * 0.56, hcy - hr * 0.08, hcx + hr * 0.92, hcy + hr * 0.42), 290, 70, fill=brain_deep, width=fold_w)
+    else:
+        head_fill = PURPLE_HEAD if expression == "angry_purple" else WHITE
+        draw.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), fill=head_fill)
+        # Clipped soft crescent shadow on bottom-back + rim highlight on top-front
+        h_layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        hd = ImageDraw.Draw(h_layer)
+        sh_col = MOOD_SHADOW_TINTS[mood_key]
+        rim_col = MOOD_RIM_COLORS[mood_key]
+        hd.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), fill=sh_col)
+        hd.ellipse((hcx - hr * 0.84, hcy - hr * 1.12, hcx + hr * 1.24, hcy + hr * 0.90), fill=(0, 0, 0, 0))
+        rim_w = max(4, int(round(stroke * 0.85)))
+        hd.arc((hcx - hr + rim_w, hcy - hr + rim_w, hcx + hr - rim_w, hcy + hr - rim_w), 275, 355, fill=rim_col, width=rim_w)
+        h_mask = Image.new("L", img.size, 0)
+        ImageDraw.Draw(h_mask).ellipse((hcx - hr + stroke * 0.3, hcy - hr + stroke * 0.3, hcx + hr - stroke * 0.3, hcy + hr - stroke * 0.3), fill=255)
+        img.paste(Image.alpha_composite(img, h_layer), (0, 0), h_mask)
+        # Variable-weight ink outline (slightly thicker bottom arc like hand-inked pen)
+        draw.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), outline=INK, width=stroke)
+        draw.arc((hcx - hr, hcy - hr, hcx + hr, hcy + hr), 18, 162, fill=INK, width=int(round(stroke * 1.28)))
 
     # 6. Headgear + Face (with facial_hair + lip-sync talk_open)
-    _draw_headgear(draw, hcx, hcy, hr, headgear, stroke)
-    _draw_face(draw, hcx, hcy, hr, expression, facing, headgear, stroke, blink=blink, talk_open=talk_open, facial_hair=facial_hair)
+    if not is_brain_mascot:
+        _draw_headgear(draw, hcx, hcy, hr, headgear, stroke)
+    face_direction = "profile" if spec.get("_profile") else facing
+    _draw_face(draw, hcx, hcy, hr, expression, face_direction, "none" if is_brain_mascot else headgear, stroke, blink=blink, talk_open=talk_open, facial_hair=facial_hair)
+    if spec.get("sunglasses"):
+        sy_g = hcy - hr * 0.08
+        for ox in (-0.34, 0.34):
+            draw.rounded_rectangle(
+                (hcx + hr * (ox - 0.28), sy_g - hr * 0.20, hcx + hr * (ox + 0.28), sy_g + hr * 0.16),
+                radius=hr * 0.07, fill=(15, 23, 42, 255), outline=INK, width=max(3, stroke - 2),
+            )
+            draw.line((hcx + hr * (ox - 0.16), sy_g - hr * 0.08, hcx + hr * (ox + 0.02), sy_g - hr * 0.14),
+                      fill=(148, 163, 184, 255), width=max(2, stroke // 3))
+        draw.line((hcx - hr * 0.08, sy_g - hr * 0.05, hcx + hr * 0.08, sy_g - hr * 0.05), fill=INK, width=max(3, stroke - 2))
 
     draw_eyewear(draw, archetype, hcx, hcy, hr, facing, stroke, INK)
 
     # Rotation is strictly forbidden (rotation=0) unless pose is explicitly in AIRBORNE_POSES
     if pose in AIRBORNE_POSES:
         img = img.rotate(-18, expand=False, resample=Image.Resampling.BICUBIC)
+    elif pose == "faceplant":
+        turned = img.transpose(Image.Transpose.ROTATE_270)
+        bounds = turned.getbbox()
+        left = (cw - ch) // 2
+        top = round(ch * .94) - bounds[3]
+        img = Image.new("RGBA", (cw, ch))
+        img.paste(turned, (left, top))
     elif pose == "lying_down":
-        img = img.rotate(86, expand=False, resample=Image.Resampling.BICUBIC)
+        turned = img.transpose(Image.Transpose.ROTATE_90)
+        bounds = turned.getbbox()
+        turned = turned.crop(bounds)
+        scale = min(1., cw * .98 / turned.width)
+        turned = turned.resize((round(turned.width * scale), round(turned.height * scale)), Image.Resampling.LANCZOS)
+        left = (cw - turned.width) // 2
+        top = round(ch * .94) - turned.height
+        img = Image.new("RGBA", (cw, ch))
+        img.paste(turned, (left, top))
 
     # Mirror cleanly when facing left
     if facing == "left":
@@ -1284,8 +1445,16 @@ def render_stickman_rgba(
         return crowd_layer(sprite)
     head_x = hcx / ss if facing != "left" else base_w - hcx / ss
     head_y = hcy / ss
-    if pose == "lying_down":
-        head_x, head_y = base_w / 2 - (base_h / 2 - head_y) * (1 if facing != "left" else -1), base_h / 2
+    if pose == "faceplant":
+        head_x, head_y = (left + ch - hcy) / ss, (top + hcx) / ss
+        if facing == "left":
+            head_x = base_w - head_x
+    elif pose == "lying_down":
+        head_x = (left + (hcy - bounds[0]) * scale) / ss
+        head_y = (top + (cw - hcx - bounds[1]) * scale) / ss
+        hr *= scale
+        if facing == "left":
+            head_x = base_w - head_x
     sprite.info["face"] = (head_x, head_y, hr / ss)
     return sprite
 
@@ -1554,15 +1723,27 @@ def resolve_scene_characters(project: dict[str, Any], scene: dict[str, Any]) -> 
         default_scale = .86 if len(leads) == 1 else .74
         if preset:
             default_scale *= preset.scale
+        eff_chest = str(item.get("chest_icon") or base.get("chest_icon") or "").strip().lower()
+        eff_headgear = _norm_enum(item.get("headgear") or base.get("headgear"), HEADGEARS, "none")
+        eff_outfit_color = str(item.get("outfit_color") or base.get("outfit_color") or "#0EA5E9")
+        # Character Cast Lock: never allow brain_staff to appear as an anonymous blue stickman.
+        if cid == "brain_staff" or "brain" in cid.lower():
+            if not eff_chest:
+                eff_chest = "brain"
+            if eff_headgear == "none":
+                eff_headgear = "brain"
+            if eff_outfit_color.upper() == "#2563EB":
+                eff_outfit_color = "#F472B6"
         resolved.append(
             {
                 "id": cid or f"char_{len(resolved) + 1}",
                 "outfit_type": _norm_enum(item.get("outfit_type") or base.get("outfit_type"), OUTFIT_TYPES, "hoodie"),
-                "outfit_color": str(item.get("outfit_color") or base.get("outfit_color") or "#0EA5E9"),
-                "headgear": _norm_enum(item.get("headgear") or base.get("headgear"), HEADGEARS, "none"),
+                "outfit_color": eff_outfit_color,
+                "headgear": eff_headgear,
                 "facial_hair": _norm_enum(item.get("facial_hair") or base.get("facial_hair"), FACIAL_HAIRS, "none"),
                 "prop": resolve_prop_name(item.get("prop") or base.get("prop")),
-                "chest_icon": str(item.get("chest_icon") or base.get("chest_icon") or "").strip().lower(),
+                "chest_icon": eff_chest,
+                **({"sunglasses": True} if item.get("sunglasses") or base.get("sunglasses") else {}),
                 "expression": _norm_enum(item.get("expression"), EXPRESSIONS, "neutral"),
                 "pose": resolve_pose_name(item.get("pose")),
                 **({"opening_pose": resolve_pose_name(item.get("opening_pose") or item.get("setup_pose"))}

@@ -78,6 +78,27 @@ def _overlay_hash(project: dict, scene: dict) -> str:
     ])
 
 
+def _blank_background(path):
+    from PIL import Image, ImageChops
+
+    with Image.open(path) as image:
+        small = image.convert("RGB").resize((48, 80))
+    # shortcut: reject near-white empty plates, allow illustrated whiteboards.
+    red, green, blue = small.split()
+    darkest = ImageChops.darker(ImageChops.darker(red, green), blue)
+    return sum(darkest.histogram()[243:]) > 48 * 80 * .98
+
+
+def validate_local_image(path):
+    """Avoid two FFmpeg subprocesses per local still. The final renderer checks decoding."""
+    from PIL import Image
+
+    with Image.open(path) as image:
+        if image.format not in ("PNG", "JPEG", "WEBP"):
+            raise ValueError(f"Định dạng ảnh không hợp lệ · {path.name}")
+        image.verify()
+
+
 def _find_reuse_bg_source(
     scene: dict[str, Any],
     scenes: list[dict[str, Any]],
@@ -93,7 +114,7 @@ def _find_reuse_bg_source(
         src_id = safe_name(explicit_raw)
         if src_id and src_id != cur_name:
             for cand in (scenes_dir / f"{src_id}_bg.png", scenes_dir / f"{src_id}.png"):
-                if valid_image(cand):
+                if valid_image(cand) and not _blank_background(cand):
                     return src_id, cand
 
     reuse_same_loc = bool(scene.get("reuse_same_location_bg", project.get("reuse_same_location_bg", False)))
@@ -112,7 +133,7 @@ def _find_reuse_bg_source(
         if prev_loc == loc_id:
             prev_id = ids[prev_idx]
             cand = scenes_dir / f"{prev_id}_bg.png"
-            if valid_image(cand):
+            if valid_image(cand) and not _blank_background(cand):
                 return prev_id, cand
     return None
 
@@ -307,6 +328,24 @@ def process_project(
 ):
     project_path = Path(project_path).resolve()
     project = json.loads(project_path.read_text(encoding="utf-8-sig"))
+    from shots import is_local
+    if is_local(project):
+        from render_short import scene_media
+        for index, scene in enumerate(project["scenes"]):
+            sid = scene.get("id", f"scene_{index+1:02d}")
+            if scene_id and scene_id != sid:
+                continue
+            for path in scene_media(project_path.parent / "scenes", scene, index):
+                if not path.is_file():
+                    raise ValueError(f"Thiếu hình hợp lệ cho {sid} · {path.name}")
+                if path.suffix.lower() not in {".mp4", ".mov", ".webm"}:
+                    try:
+                        validate_local_image(path)
+                    except (OSError, ValueError, SyntaxError) as exc:
+                        raise ValueError(f"Thiếu hình hợp lệ cho {sid} · {path.name}") from exc
+            if progress_cb:
+                progress_cb(index + 1, len(project["scenes"]), sid, "cached")
+        return
     adapter = select_provider(project, provider)
     folder = project_path.parent
     scenes_dir = folder / "scenes"
@@ -338,6 +377,13 @@ def process_project(
         entries = state["scenes"]
         for idx, (name, scene) in enumerate(zip(ids, scenes), 1):
             if scene_id and name != scene_id:
+                continue
+            if scene.get("shots") and scene.get("visual", {}).get("source") == "image":
+                from shots import shot_paths
+                for path in shot_paths(scenes_dir, scene["shots"]):
+                    validate_local_image(path)
+                if progress_cb:
+                    progress_cb(idx, total_scenes, name, "cached")
                 continue
             output = scenes_dir / f"{name}.png"
             bg_path = scenes_dir / f"{name}_bg.png"
@@ -421,6 +467,7 @@ def process_project(
                     and previous.get("reuse_bg_sha256") == src_sha
                     and previous.get("overlay_hash") == overlay_hash
                     and valid_image(output)
+                    and bg_path.is_file() and not _blank_background(bg_path)
                 ):
                     print(f"[CACHE] {name}: reuse_bg_from={src_id}", flush=True)
                     if progress_cb:
@@ -480,6 +527,11 @@ def process_project(
                 and existing is not None
                 and previous.get("sha256") == signature(existing)
             )
+            if scene_is_stickman and bg_path.is_file() and _blank_background(bg_path):
+                if adapter.name == "manual":
+                    raise ValueError(f"{name}: nền trắng trống, hãy chọn lại ảnh nền.")
+                existing = None
+                is_exact_cache = is_auto_cache = False
             if not force and (is_exact_cache or is_auto_cache):
                 if scene_is_stickman and bg_path.is_file() and previous.get("overlay_hash") != overlay_hash:
                     chars = resolve_scene_characters(project, scene)
@@ -547,6 +599,10 @@ def process_project(
                             img_bytes = _gen_once(eff_prompt, image_seed + qa_try * 131)
                             install_image(img_bytes, target_for_qa)
                             apply_watermark_safe_crop(target_for_qa)
+                            if not is_integrated and _blank_background(target_for_qa):
+                                if qa_try + 1 < total_tries:
+                                    continue
+                                raise ValueError(f"{name}: nền trắng trống, cần ảnh có bối cảnh.")
                             if is_integrated:
                                 bg_path.unlink(missing_ok=True)
                                 fg_path.unlink(missing_ok=True)
@@ -560,7 +616,7 @@ def process_project(
                                 render_mode=qa_mode,
                             )
                             attempts_log.append(verdict)
-                            if verdict["passed"]:
+                            if verdict["passed"] or verdict.get("qa_skipped"):
                                 break
                             fix_msg = str(verdict.get("fix_instruction_en") or "").strip()
                             if qa_try + 1 < total_tries:

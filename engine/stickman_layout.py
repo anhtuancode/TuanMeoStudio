@@ -13,7 +13,7 @@ class Placement:
 
     def top(self, sprite_height: int, frame_height: int) -> int:
         if self.close_up:
-            return round(frame_height - sprite_height * .62)
+            return round(frame_height - sprite_height * .87)
         return self.foot_y - round(sprite_height * .94)
 
 

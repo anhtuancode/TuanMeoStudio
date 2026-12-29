@@ -21,6 +21,7 @@ ARCHETYPES = {
     "expert_coat": ArchetypeSpec("lab_coat", "#F8FAFC", "glasses", 1.03),
     "villain_dark": ArchetypeSpec("hoodie", "#1F2937", "none", 1.02),
     "crowd_npc": ArchetypeSpec("tshirt", "#64748B", "none", 0.82),
+    "brain_staff": ArchetypeSpec("tshirt", "#F472B6", "brain", 0.96),
 }
 
 

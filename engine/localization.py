@@ -236,7 +236,7 @@ def ensure_localizations(project: dict[str, Any], enable_bilingual: bool = False
             hl = sc.get("highlight_words")
             scenes_text[sid] = {
                 "narration": str(sc.get("narration") or ""),
-                "subtitle_text": str(sc.get("subtitle_text") or ""),
+                "subtitle_text": str(sc.get("subtitle_text", sc.get("narration") if project.get("pipeline", {}).get("local_2d") else "") or ""),
                 "highlight_words": deepcopy(hl) if isinstance(hl, (dict, list)) else {},
             }
             if sc.get("voice_file"):
@@ -337,7 +337,7 @@ def resolve_localized_project(project: dict[str, Any], lang: str | None = None) 
     for idx, sc in enumerate(project.get("scenes", [])):
         sid = _scene_id(sc, idx)
         entry = scenes_text.get(sid) if isinstance(scenes_text.get(sid), dict) else None
-        copied = dict(sc)
+        copied = deepcopy(sc)
 
         if entry is not None:
             narration = str(entry.get("narration") or "") or str(sc.get("narration") or "")
@@ -443,6 +443,8 @@ def _detect_output_staleness(
         if not isinstance(sc, dict):
             continue
         sid = _scene_id(sc, idx)
+        if sc.get("shots") and sc.get("visual", {}).get("source") == "image":
+            continue
         for ext in (".mp4", ".mov", ".webm"):
             cp = scenes_dir / f"{sid}{ext}"
             if cp.is_file():

@@ -115,7 +115,61 @@ export interface StickmanOverlayItem {
   scale?: number;
 }
 
+export interface LibraryAsset {
+  id: string;
+  name: string;
+  location: string;
+  view: string;
+  tags: string;
+  url: string;
+  state: string;
+  uses: number;
+  last_used?: string;
+  width: number;
+  height: number;
+}
+
+export interface Shot {
+  props?: string[];
+  focus?: number[];
+  allow_blank?: boolean;
+  slide?: { image: string; from: number[]; to: number[] };
+  id: string;
+  image: string;
+  view_id?: string;
+  shot_type?: string;
+  camera_angle?: string;
+  motion?: string;
+  cut_before?: { phrase: string };
+  locked?: boolean;
+  layered?: boolean;
+  anchors?: Record<string, number[]>;
+  mask?: number[];
+  window?: number[];
+  vehicle?: { mode: "tracking" | "exterior"; speed: number; door?: number };
+  effect?: string;
+  transfer?: { from: string; to: string; time: number };
+  asset_id?: string;
+  stickman_overlay?: StickmanOverlayItem[];
+}
+
+export interface ActionTrack {
+  prop?: "coffee" | "phone";
+  actor: string;
+  action: string;
+  start: number;
+  end: number;
+}
+
 export interface SceneItem {
+  stage3d?: import("../../remotion/src/stage3d/stage").Scene;
+  action_tracks?: ActionTrack[];
+  voice_file?: string;
+  shots?: Shot[];
+  shot_revision?: string;
+  location_id?: string;
+  visual_warnings?: string[];
+  shot_urls?: (string | null)[];
   id: string;
   phase?: string;
   beat?: string;
@@ -172,6 +226,16 @@ export interface QAIssue {
 }
 
 export interface QAReport {
+  content_check?: "compared" | "samples_only" | "unverified";
+  production?: {
+    seconds: Record<string, number>;
+    total_seconds: number;
+    image_seconds?: number;
+    pipeline?: { seconds: Record<string, number>; total_seconds: number };
+    rendered: string[];
+    reused: string[];
+    retry: number;
+  };
   release_gate?: { passed: boolean; reasons: string[]; creative_score: number; weakest_scene_score: number };
   creative_error?: string;
   creative?: {
@@ -195,6 +259,7 @@ export interface QAReport {
 
 export interface ProjectDetail {
   slug: string;
+  commercial_preview_url?: string | null;
   style_name?: string | null;
   overall_qa_status?: string;
   ready_outputs_count?: number;
@@ -415,6 +480,8 @@ export interface PreflightCheckResponse {
 
 export interface HealthResponse {
   ok: boolean;
+  cafe_3d?: boolean;
+  stage3d?: boolean;
   version?: string;
   render_concurrency?: number;
 }

@@ -122,6 +122,11 @@ export const api = {
       method: "POST",
     }),
   generateProject: (payload: {
+    local_2d?: boolean;
+    cafe_3d?: boolean;
+    stage3d?: boolean;
+    character?: number;
+    unit_price?: number;
     idea: string;
     style: string;
     slug?: string;
@@ -134,7 +139,7 @@ export const api = {
     image_provider?: string | null;
     max_project_cost: number;
   }) =>
-    apiFetch<{ job: JobRecord; job_id?: string; slug?: string; auto_produce?: boolean }>("/api/projects/generate", {
+    apiFetch<{ job?: JobRecord; job_id?: string; slug?: string; auto_produce?: boolean }>("/api/projects/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...payload, lang: "vi" }),
@@ -289,6 +294,7 @@ export const api = {
     slug: string,
     sceneId: string,
     payload: {
+      stage3d?: SceneItem["stage3d"];
       narration?: string;
       subtitle_text?: string;
       highlight_words?: Record<string, string> | string[];
@@ -303,6 +309,10 @@ export const api = {
       active_speaker_id?: string | null;
       subtitle_y_ratio?: number | null;
       scene_style?: string;
+      action_tracks?: import("./types").ActionTrack[];
+      shots?: import("./types").Shot[];
+      shot_revision?: string;
+      location_id?: string;
       sfx?: string;
       sfx_anchors?: Record<number, string>;
       pause_after_ms?: number;
@@ -332,8 +342,39 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ hook }),
     }),
+  suggestShots: (slug: string, scene: string, refresh: boolean) =>
+    apiFetch<{ shots: import("./types").Shot[]; labels: string[] }>(
+      `/api/library/assets/suggest/${encodeURIComponent(slug)}/${encodeURIComponent(scene)}?refresh=${refresh}`),
+  libraryAssets: (query = "") => apiFetch<{ items: import("./types").LibraryAsset[] }>(`/api/library/assets?${query}`),
+  addBackground: (form: FormData) => apiFetch("/api/library/assets", {method: "POST", body: form}),
+  editBackground: (id: string, patch: { state?: string; tags?: string }) =>
+    apiFetch(`/api/library/assets/${id}`, {method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(patch)}),
+  uploadSceneVoice: (slug: string, sceneId: string, file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+    return apiFetch<{ voice_file: string }>(
+      `/api/projects/${encodeURIComponent(slug)}/scenes/${encodeURIComponent(sceneId)}/voice`,
+      { method: "POST", body },
+    );
+  },
+  uploadShotImage: (slug: string, sceneId: string, file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+    return apiFetch<{ image: string; url: string }>(
+      `/api/projects/${encodeURIComponent(slug)}/scenes/${encodeURIComponent(sceneId)}/shot-image`,
+      { method: "POST", body },
+    );
+  },
+  preflight: (slug: string) =>
+    apiFetch<{ fps: number; rendered?: string[]; reused?: string[];
+      scenes?: { scene_id: string; samples: { frame: number; shot_id: string | null; image: string;
+        motion?: { file: string; start: number; end: number } }[] }[];
+      issues: { scene_id: string; shot_id: string | null; frame: number;
+      code: string; message: string; severity: "warning" | "error" }[] }>(
+      `/api/projects/${encodeURIComponent(slug)}/preflight`, { method: "POST" }
+    ),
   previewScene: (slug: string, sceneId: string, subtitle: "ass" | "remotion" = "ass") =>
-    apiFetch<{ ok: boolean; scene_id: string; preview_url: string }>(
+    apiFetch<{ ok: boolean; scene_id: string; preview_url: string; shot_frames: number[]; missing_phrases: string[]; short_shots: string[] }>(
       `/api/projects/${encodeURIComponent(slug)}/scenes/${encodeURIComponent(sceneId)}/preview?subtitle=${subtitle}`,
       { method: "POST" }
     ),

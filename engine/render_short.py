@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from contextlib import ExitStack, contextmanager
 from typing import Any
@@ -557,7 +558,26 @@ def build_scene_clip(
                 color_filter=color_filter, vignette_override=vignette_override,
                 retro_scanlines=retro_scanlines,
             )
-        elif (not is_integrated) and bg_path.is_file() and fg_path.is_file():
+        elif scene and scene.get("_slide"):
+            from camera_motion import encode
+
+            slide = scene["_slide"]
+            layer = media_path.with_name(slide["image"])
+            # Ease into the final pose and hold it for the last third of the shot.
+            progress = f"min(1,n/{max(1, round(frames * .65))})"
+            x, y = [f"({start} + ({end - start})*{progress})*{size}"
+                    for start, end, size in zip(slide["from"], slide["to"], (width, height))]
+            vf = (f"[0:v]scale={width}:{height}[bg];[1:v]scale={width}:{height},format=rgba[fg];"
+                  f"[bg][fg]overlay=x='{x}':y='{y}':format=auto,format=yuv420p")
+            encode(ffmpeg_bin, ["-loop", "1", "-framerate", str(FPS), "-i", str(media_path),
+                                "-i", str(layer), "-filter_complex", vf, "-frames:v", str(frames), "-an"], out_mp4)
+        elif scene and scene.get("_shot_layered"):
+            from stickman_animator import render_animated_stickman_clip
+            render_animated_stickman_clip(ffmpeg_bin, media_path, scene, project, out_mp4, frames,
+                                          motion=motion, phase=phase, speech_words=speech_words,
+                                          voice_path=voice_path, voice_offset=voice_offset,
+                                          width=width, height=height, fps=FPS)
+        elif (not is_integrated) and bg_path.is_file() and fg_path.is_file() and not (scene or {}).get("_shot_flat"):
             if scene is not None and project is not None and (eff_style == "stickman_2d_on_3d" or not str(scene.get("scene_style") or "").strip()):
                 from stickman_animator import render_animated_stickman_clip
 
@@ -762,7 +782,7 @@ def _speech_anchor(words, phrase):
     return next(iter(speech_anchors(words, [phrase])), None)
 
 
-def _sub_image_frames(timing, count, total_frames):
+def _sub_image_frames(timing, count, total_frames, shots=None):
     """Cut on spoken phrases, then word starts. Keep any transition tail on the last image."""
     duration = timing["end_frame"] - timing["start_frame"]
     if count > duration:
@@ -773,13 +793,30 @@ def _sub_image_frames(timing, count, total_frames):
     breaks = set(phrase_boundaries(words, FPS))
     boundaries = [(round(w["startSec"] * FPS), round(w["startSec"] * FPS) in breaks) for w in words[1:]]
     cuts = [0]
+    if shots:
+        timing["missing_shot_phrases"] = []
+        tokens = [re.findall(r"\w+", word["text"].casefold()) for word in words]
     for i in range(1, count):
         target = round(i * duration / count)
         # shortcut: keep each shot near its equal share until per-image anchors are available.
         radius = duration / (count * 3)
         nearby = [(frame, phrase) for frame, phrase in boundaries if abs(frame - target) <= radius]
         frame, _ = min(nearby, key=lambda item: (not item[1], abs(item[0] - target)), default=(target, False))
+        if shots:
+            phrase = re.findall(r"\w+", shots[i].get("cut_before", {}).get("phrase", "").casefold())
+            if phrase:
+                matches = [round(w["startSec"] * FPS) for j, w in enumerate(words)
+                           if tokens[j:j+len(phrase)] == [[token] for token in phrase]
+                           and cuts[-1] < round(w["startSec"] * FPS) <= duration - count + i]
+                if matches:
+                    frame = min(matches, key=lambda f: abs(f - target))
+                else:
+                    timing["missing_shot_phrases"].append(shots[i]["id"])
         cuts.append(max(cuts[-1] + 1, min(duration - count + i, frame)))
+    if shots and all(s["id"].startswith("view_") and not s.get("locked") for s in shots):
+        minimum = min(round(.8 * FPS), duration // count)
+        for i in range(1, count):
+            cuts[i] = max(cuts[i-1] + minimum, min(cuts[i], duration - (count-i)*minimum))
     cuts.append(total_frames)
     return [end - start for start, end in zip(cuts, cuts[1:])]
 
@@ -983,6 +1020,9 @@ def _build_subtitle_chunks(
                 "y_ratio": sc.get("subtitle_y_ratio"),
                 "subtitle_y_ratio": sc.get("subtitle_y_ratio"),
                 "is_infographic": bool(sc.get("is_infographic")),
+                "scene_end_sec": scene_end if scene_end < float("inf") else None,
+                "is_last_scene": bool(sc.get("is_last_scene")),
+                "subtitle_force_caps": sc.get("subtitle_force_caps"),
                 "layout_type": sc.get("layout_type"),
                 "shot_type": sc.get("shot_type"),
                 "camera_angle": sc.get("camera_angle"),
@@ -1103,6 +1143,24 @@ SUBTITLE_SAFE_MARGIN_X_RATIO = 0.09
 SUBTITLE_MAX_TEXT_WIDTH = int(1080 * (1.0 - 2 * SUBTITLE_SAFE_MARGIN_X_RATIO))  # 885px (<= 82% of 1080px)
 SUBTITLE_BASE_FONT_SIZE = 82  # +13.9% over 72, strictly clamped inside 885px
 SUBTITLE_MAX_LINE_CHARS = 20
+VI_COMPOUND_PHRASES: tuple[str, ...] = (
+    "MIỄN PHÍ", "TIỀN SHIP", "PHÍ SHIP", "ĐỒ VÔ DỤNG", "GIÁ 0 ĐỒNG",
+    "KÈO HỜI", "BẢO TOÀN", "MẤT TRẮNG", "ĐAU VÍ", "LỖ 85K", "LÃI 85K",
+    "LỖ 85.000Đ", "TÍNH SAI", "SAO MÌNH", "THỰC RA", "NHÌN LẠI",
+    "SỮA TRỨNG", "MÊ CUNG", "BÁNH KẸO", "XE ĐẨY", "GIỎ XÁCH", "MÉP TƯỜNG",
+    "TRỐNG HOÁC", "KHÔNG HỀ", "TẦM MẮT", "ĐỊNH MUA", "ÁP DỤNG",
+)
+
+
+def _splits_compound_phrase(plain_words: list[str], split_idx: int) -> bool:
+    if split_idx <= 0 or split_idx >= len(plain_words):
+        return False
+    pair = f"{plain_words[split_idx - 1]} {plain_words[split_idx]}".upper().strip(".,!?;:")
+    if pair in VI_COMPOUND_PHRASES:
+        return True
+    tri_left = f"{plain_words[split_idx - 2]} {pair}".upper().strip(".,!?;:") if split_idx >= 2 else ""
+    tri_right = f"{pair} {plain_words[split_idx + 1]}".upper().strip(".,!?;:") if split_idx + 1 < len(plain_words) else ""
+    return tri_left in VI_COMPOUND_PHRASES or tri_right in VI_COMPOUND_PHRASES
 
 
 def resolve_subtitle_y_ratio(scene_meta: dict[str, Any] | None) -> float | None:
@@ -1212,7 +1270,8 @@ def fit_subtitle_lines(
         cl = len(" ".join(plain_words[:k]))
         cr = len(" ".join(plain_words[k:]))
         cand_c = max(cl, cr)
-        cand_key = (1 if cand_w > max_width_px else 0, cand_c, cand_w)
+        breaks_compound = 1 if _splits_compound_phrase(plain_words, k) else 0
+        cand_key = (1 if cand_w > max_width_px else 0, breaks_compound, cand_c, cand_w)
         if cand_key < best_key:
             best_key = cand_key
             best_w = cand_w
@@ -1232,6 +1291,10 @@ def generate_ass_subtitles(
     from director_skill_router import check_hook_subtitle_gaps, normalize_arrow_text
     from quality_check import normalize_vietnamese_numbers_for_subtitle
     is_landscape = width > height
+    # ASS scales the design canvas to the encoded size, including the outline and minimum font.
+    if not is_landscape and width < WIDTH:
+        height = round(height * WIDTH / width)
+        width = WIDTH
     font_name = _subtitle_font_name()
     base_fs = 50 if is_landscape else SUBTITLE_BASE_FONT_SIZE
     margin_x = int(round(width * (0.08 if is_landscape else SUBTITLE_SAFE_MARGIN_X_RATIO)))
@@ -1254,6 +1317,19 @@ Style: Default,{font_name},{base_fs},&H00FFFFFF,&H000000FF,&H00000000,&H99000000
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     chunks = _build_subtitle_chunks(scenes_meta, chunk_size=10 if is_landscape else 3)
+    # Subtitle Gap Guard: on portrait Shorts, never leave blank gaps before scene_end (especially final loop frame).
+    if not is_landscape and chunks:
+        max_scene_end = max((float(s.get("endSec") or 0.0) for s in scenes_meta), default=0.0)
+        for ci, ch in enumerate(chunks):
+            sc_end = ch.get("scene_end_sec")
+            if ci + 1 < len(chunks):
+                nxt_start = float(chunks[ci + 1]["start_sec"])
+                if sc_end is not None and abs(nxt_start - float(sc_end)) < 0.08:
+                    ch["end_sec"] = max(float(ch["end_sec"]), nxt_start)
+                elif sc_end is not None and float(ch["end_sec"]) < nxt_start - 0.05 and float(chunks[ci + 1].get("scene_end_sec") or -1) == float(sc_end):
+                    ch["end_sec"] = nxt_start
+            elif sc_end is not None and ch.get("is_last_scene"):
+                ch["end_sec"] = max(float(ch["end_sec"]), float(sc_end), max_scene_end)
     hook_gaps = [] if is_landscape else check_hook_subtitle_gaps(chunks, hook_end_sec=3.5, max_gap_sec=0.30)
     if hook_gaps:
         print(f"[WARN] [HOOK_SUB_GUARD] Detected Hook subtitle gap > 0.3s: {hook_gaps}", flush=True)
@@ -1267,6 +1343,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         styled_parts: list[str] = []
         plain_words: list[str] = []
         hl_flags: list[bool] = []
+        force_caps = bool(item.get("subtitle_force_caps")) if item.get("subtitle_force_caps") is not None else (not is_landscape)
         style_hl_bgr = item.get("subtitle_highlight_bgr")
         try:
             hl_scale = 104 if is_landscape else max(105, min(140, int(item.get("subtitle_highlight_scale") or 122)))
@@ -1286,14 +1363,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 styled_parts[-1] = styled_parts[-1] + raw_txt
                 plain_words[-1] = plain_words[-1] + raw_txt
                 continue
+            disp_txt = raw_txt.upper() if force_caps else raw_txt
             col = style_hl_bgr if (w.get("hl_color") and style_hl_bgr) else w.get("hl_color")
             if col:
-                styled_parts.append(f"{{\\c{col}\\fscx{hl_scale}\\fscy{hl_scale}}}{raw_txt.upper()}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}")
-                plain_words.append(raw_txt)
+                styled_parts.append(f"{{\\c{col}\\fscx{hl_scale}\\fscy{hl_scale}}}{disp_txt}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}")
+                plain_words.append(disp_txt)
                 hl_flags.append(True)
             else:
-                styled_parts.append(raw_txt)
-                plain_words.append(raw_txt)
+                styled_parts.append(disp_txt)
+                plain_words.append(disp_txt)
                 hl_flags.append(False)
 
         is_info = bool(item.get("is_infographic"))
@@ -1423,6 +1501,9 @@ def scene_media(scenes_dir: Path, scene: dict, index: int, missing_policy="camer
     visual = scene.get("visual", {})
     wants_i2v = scene.get("animate") or visual.get("mode") == "i2v"
     source = visual.get("source", "auto")
+    if source == "image" and scene.get("shots"):
+        from shots import shot_paths
+        return shot_paths(scenes_dir, scene["shots"])
     if source == "image":
         names = [visual.get("image"), scene.get("media")]
         names.extend(f"{scene_id}{ext}" for ext in (".png", ".jpg", ".jpeg", ".webp"))
@@ -1454,6 +1535,9 @@ def scene_media(scenes_dir: Path, scene: dict, index: int, missing_policy="camer
             return [override]
         if missing_policy != "camera_fallback":
             raise ValueError(f"Invalid I2V clip: {override}")
+    if scene.get("shots") and (not wants_i2v or missing_policy == "camera_fallback"):
+        from shots import shot_paths
+        return shot_paths(scenes_dir, scene["shots"])
     if wants_i2v and missing_policy != "camera_fallback":
         raise FileNotFoundError(f"Missing valid I2V clip: {candidates[0]}")
     if visual.get("image"):
@@ -1524,10 +1608,16 @@ def validate_project(project: dict, project_dir: Path, ffprobe_bin: str, engine:
                 media.append(paths)
             else:
                 paths = scene_media(project_dir / "scenes", scene, index, project.get("pipeline", {}).get("i2v", {}).get("missing_clip_policy", "camera_fallback"))
-                for path in paths:
+                for position, path in enumerate(paths):
+                    if not path.is_file() and scene.get("shots"):
+                        raise FileNotFoundError(f"Thiếu hình · góc {position + 1} · {path.name}")
                     if not path.is_file():
                         raise FileNotFoundError(f"Missing media: {path}")
-                    probe_stream(ffprobe_bin, path, "v")
+                    if project.get("pipeline", {}).get("local_2d") and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+                        from image_engine import validate_local_image
+                        validate_local_image(path)
+                    else:
+                        probe_stream(ffprobe_bin, path, "v")
                 media.append(paths)
             if scene.get("sfx"):
                 raw_sfx = str(scene["sfx"]).strip()
@@ -1591,18 +1681,20 @@ def _trim_silence_and_adjust_words(
     scene_id: str,
     is_last: bool = False,
 ) -> list[dict[str, Any]]:
-    """Trim excess leading/trailing silence before timeline measurement, keeping +70ms safety tail on final scene."""
+    """Trim excess leading/trailing silence while keeping 120ms lead + 130ms tail safety padding."""
     if is_last:
-        # Never run trailing silenceremove on the final scene — keeps soft final syllables intact + 70ms tail.
+        # Never run trailing silenceremove on the final scene — keeps soft final syllables intact + 130ms tail.
         af_trim = (
-            "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-50dB,"
-            "apad=pad_dur=0.070"
+            "silenceremove=start_periods=1:start_duration=0.06:start_threshold=-56dB,"
+            "adelay=120|120,"
+            "apad=pad_dur=0.130"
         )
     else:
         af_trim = (
-            "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-50dB,"
-            "areverse,silenceremove=start_periods=1:start_duration=0.06:start_threshold=-54dB,areverse,"
-            "apad=pad_dur=0.040"
+            "silenceremove=start_periods=1:start_duration=0.06:start_threshold=-56dB,"
+            "areverse,silenceremove=start_periods=1:start_duration=0.08:start_threshold=-56dB,areverse,"
+            "adelay=120|120,"
+            "apad=pad_dur=0.130"
         )
     try:
         raw_dur = get_duration(ffprobe_bin, raw_mp3)
@@ -1666,14 +1758,15 @@ def _trim_silence_and_adjust_words(
         return words
 
     if words and trimmed_dur > 0:
+        lead_pad = 0.120
         shift = 0.0
-        if raw_dur > trimmed_dur and words[0]["startSec"] > 0.05:
-            shift = max(0.0, min(words[0]["startSec"] - 0.02, raw_dur - trimmed_dur))
+        if raw_dur > (trimmed_dur - lead_pad) and words[0]["startSec"] > 0.05:
+            shift = max(0.0, min(words[0]["startSec"] - 0.02, raw_dur - max(0.0, trimmed_dur - lead_pad)))
         shifted = [
             {
                 **w,
-                "startSec": max(0.0, w["startSec"] - shift),
-                "endSec": max(0.0, w["endSec"] - shift),
+                "startSec": max(0.0, w["startSec"] - shift + lead_pad),
+                "endSec": max(0.0, w["endSec"] - shift + lead_pad),
             }
             for w in words
         ]
@@ -1765,7 +1858,7 @@ def prepare_scene_voice(
 
     voice_manifest = work_dir / f"voice_{idx:02d}.json"
     pause_ms = resolve_scene_pause_ms(sc, is_last=is_last, next_sc=next_scene)
-    key_tag: Any = "voice-v5" if pause_ms == 0 else ["voice-v6", pause_ms]
+    key_tag: Any = "voice-v7" if pause_ms == 0 else ["voice-v8", pause_ms]
     if is_last:
         key_tag = [key_tag, "last-v1"]
     if storytelling:
@@ -1793,7 +1886,22 @@ def prepare_scene_voice(
             tts_kwargs = {"storytelling": True} if storytelling else {}
             if len(plan) > 1 and voice.lower().startswith("vieneu:"):
                 tts_kwargs = {"sentences": [item["text"] for item in plan]}
-            words = asyncio.run(synthesize_tts(narration, voice, voice_rate, raw_mp3, **tts_kwargs))
+            if sc.get("_local_2d"):
+                if not voice.lower().startswith("vieneu:"):
+                    raise ValueError("Chọn giọng VieNeu đã cài trên máy.")
+                previous = os.environ.get("HF_HUB_OFFLINE")
+                os.environ["HF_HUB_OFFLINE"] = "1"
+                try:
+                    words = synthesize_vieneu(narration, voice, voice_rate, raw_mp3, **tts_kwargs)
+                except Exception as exc:
+                    raise RuntimeError("Kiểm tra model VieNeu trên máy hoặc nhập file lời thoại.") from exc
+                finally:
+                    if previous is None:
+                        os.environ.pop("HF_HUB_OFFLINE", None)
+                    else:
+                        os.environ["HF_HUB_OFFLINE"] = previous
+            else:
+                words = asyncio.run(synthesize_tts(narration, voice, voice_rate, raw_mp3, **tts_kwargs))
             words = _trim_silence_and_adjust_words(
                 ffmpeg_bin, find_binary("ffprobe"), raw_mp3, trimmed_mp3, words, scene_id, is_last=is_last
             )
@@ -2153,9 +2261,26 @@ def _repair_creative(project_path, media, subtitle, lang, work_dir, timeline, vo
         report.update(candidate)
 
 
-def render_project(project_json_path: Path, validated_media: list[list[Path]] | None = None, scene_id=None, force=False, subtitle="ass", lang: str | None = None, _qa_retry: int = 0, *, preview_scene=None, preview_hook: str | None = None, _repair=None) -> Path:
+def subtitle_filter(ass_path):
+    escaped_ass = escape_ffmpeg_ass_path(ass_path)
+    if ASSETS_FONTS_DIR.is_dir() and any(ASSETS_FONTS_DIR.glob("*.ttf")):
+        return f"ass='{escaped_ass}':fontsdir='{escape_ffmpeg_ass_path(ASSETS_FONTS_DIR)}'"
+    return f"ass='{escaped_ass}'"
+
+
+def render_project(project_json_path: Path, validated_media: list[list[Path]] | None = None, scene_id=None, force=False, subtitle="ass", lang: str | None = None, _qa_retry: int = 0, *, preview_scene=None, preview_hook: str | None = None, _repair=None, review_only=False) -> Path:
     from localization import output_paths, resolve_localized_project
     from phase2_common import atomic_json
+
+    started = checkpoint = time.perf_counter()
+    seconds = {}
+    rendered, reused = [], []
+
+    def finish_stage(name):
+        nonlocal checkpoint
+        now = time.perf_counter()
+        seconds[name] = round(now - checkpoint, 3)
+        checkpoint = now
 
     with open(project_json_path, "r", encoding="utf-8-sig") as f:
         raw_project = json.load(f)
@@ -2171,6 +2296,16 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     paths_map = output_paths(project_dir, lang)
     work_dir = paths_map["work_dir"]
     project = resolve_localized_project(raw_project, lang)
+    from shots import is_local
+    if review_only and project.get("engine", "media") != "media":
+        raise ValueError("Kiểm tra theo góc cần dự án media.")
+    if is_local(project):
+        for scene in project["scenes"]:
+            scene["_local_2d"] = True
+            if scene.get("narration") and not scene.get("voice_file") and not project.get("meta", {}).get("voice", "").startswith("vieneu:"):
+                raise ValueError("Chọn giọng VieNeu trên máy hoặc nhập tệp lời thoại.")
+            if scene.get("voice_file") and not resolve_audio_file(project_dir, scene["voice_file"]):
+                raise ValueError("Thiếu tệp lời thoại đã chọn.")
     original_work_dir = work_dir
     previous_repair = {}
     if not _repair and not force and preview_scene is None and preview_hook is None:
@@ -2248,6 +2383,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     else:
         media = validated_media if validated_media is not None else validate_project(project, project_dir, ffprobe_bin)
     work_dir.mkdir(parents=True, exist_ok=True)
+    finish_stage("media")
 
     # Rule 5: Spellcheck Vietnamese infographic labels & Loop-check before render
     from director_skill_router import check_loop_word_repeat
@@ -2282,6 +2418,9 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     if not _repair:
         timeline, voice_files = resolve_timeline(project, voice_dir, ffmpeg_bin, ffprobe_bin, FPS,
                                                  preview_range=preview_range)
+        from shots import plan_actions
+        for scene, timing in zip(project["scenes"][start:stop] if preview_range else project["scenes"], timeline["scenes"]):
+            plan_actions(scene, timing)
         if preview_range is None:
             from copy import deepcopy
             from scene_unit_qa import verify_and_heal_scene_unit
@@ -2294,6 +2433,33 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
                 if _res["healed"]:
                     print(f"[SCENE_QA] {_sc.get('id', f'scene_{_idx+1:02d}')}: auto-healed {', '.join(_res['actions'])}", flush=True)
             base_timeline = deepcopy(timeline)
+    finish_stage("voice")
+    if preview_range is None and (is_local(project) or review_only or any(s.get("shots") for s in project["scenes"])):
+        from scene_unit_qa import preflight_2d
+        issues = preflight_2d(project, media, timeline)
+        finish_stage("preflight")
+        errors = [item for item in issues if item["severity"] == "error"]
+        if review_only and errors:
+            review_path = work_dir / "review.json"
+            atomic_json(review_path, {"issues": issues, "fps": FPS, "seconds": seconds})
+            return review_path
+        if errors:
+            raise ValueError("\n".join(f"{item['scene_id']} / {item['shot_id'] or 'cảnh'} · {item['message']}" for item in errors))
+        timeline["preflight"] = issues
+        if is_local(project) and not review_only and not force and not _qa_retry and not _repair and not scene_id:
+            from localization import render_inputs
+            previous = cached_json(paths_map["qa_report"])
+            output = paths_map["video"]
+            inputs = raw_project.get("localizations", {}).get(lang, {}).get("outputs", {})
+            saved = previous.get("production", {})
+            if (previous.get("status") == "passed" and previous.get("content_check") == "compared"
+                    and output.is_file()
+                    and saved.get("subtitle") == subtitle
+                    and saved.get("voices") == [media_signature(path) for path in voice_files]
+                    and inputs.get("render_inputs") == render_inputs(raw_project, project_dir)
+                    and previous.get("video_sha256") == media_signature(output)):
+                print("[CACHE] MP4 đã kiểm tra, dùng lại bản xuất.", flush=True)
+                return output
     if preview_range is not None:
         project = {**project, "scenes": all_scenes[start:stop]}
         raw_scenes = raw_scenes[start:stop]
@@ -2370,8 +2536,16 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
 
         paths = media[idx]
         timing["still_source"] = len(paths) == 1 and paths[0].suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
-        if len(paths) > 1:
-            timing["sub_image_frames"] = _sub_image_frames(timing, len(paths), round(clip_dur * FPS))
+        shots = sc.get("shots") if paths and paths[0].suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"} else None
+        if shots and len(paths) != len(shots):
+            raise ValueError(f"{scene_id}: số ảnh và số góc không khớp.")
+        if len(paths) > 1 or shots:
+            timing["sub_image_frames"] = _sub_image_frames(timing, len(paths), round(clip_dur * FPS), shots)
+        if shots:
+            timing["shot_ids"] = [shot["id"] for shot in shots]
+            timing["short_shots"] = [s["id"] for s, n in zip(shots, timing["sub_image_frames"]) if n < round(.8 * FPS)]
+            if timing.get("missing_shot_phrases"):
+                print(f"[WARN] {scene_id}: không tìm thấy cụm lời tại {timing['missing_shot_phrases']}", flush=True)
         layer_sigs = []
         for path in paths:
             if path.suffix.lower() not in {".mp4", ".mov", ".webm"}:
@@ -2437,6 +2611,11 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
                                   timing["speech_words"], sc.get("highlight_words")])
         if len(paths) > 1:
             craft_sig.extend([timing["sub_image_frames"], timing["speech_words"]])
+        if shots:
+            craft_sig.extend(["shots-v2", shots, project.get("stickman_cast"), media_signature(voice_files[idx]),
+                              sc.get("action_tracks")])
+            craft_sig.extend(media_signature(path.with_name(shot["slide"]["image"]))
+                             for path, shot in zip(paths, shots) if "slide" in shot)
         if motion == "punch_in" and sc.get("highlight_words"):
             craft_sig.extend([sc["highlight_words"], timing["speech_words"]])
         clip_key = None
@@ -2447,6 +2626,12 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             clip_manifest = original_work_dir / clip_manifest.name
         clip_cache = cached_json(clip_manifest)
         if clip_key and clip_cache.get("key") == clip_key and clip_mp4.is_file() and clip_cache.get("sha256") == media_signature(clip_mp4):
+            if shots:
+                reused.extend(f"{scene_id}/{s['id']}" for s in shots)
+            elif len(paths) > 1:
+                reused.extend(f"{scene_id}/{i}" for i in range(len(paths)))
+            else:
+                reused.append(scene_id)
             print(f"[CACHE] {scene_id}: video", flush=True)
         else:
             if _repair and scene_id not in changes:
@@ -2454,11 +2639,13 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             clip_manifest.unlink(missing_ok=True)
             print(f"[RENDER] {scene_id}: video", flush=True)
             if len(paths) == 0:
+                rendered.append(scene_id)
                 build_scene_clip(ffmpeg_bin, None, clip_mp4, clip_dur, motion, phase, warning_seconds,
                                  scene=sc, project=project, word_timestamps=global_words,
                                  speech_words=timing["speech_words"], voice_path=voice_files[idx],
                                  width=width, height=height)
-            elif len(paths) == 1:
+            elif len(paths) == 1 and not shots:
+                rendered.append(scene_id)
                 build_scene_clip(ffmpeg_bin, paths[0], clip_mp4, clip_dur, motion, phase, warning_seconds,
                                  scene=sc, project=project, word_timestamps=global_words,
                                  speech_words=timing["speech_words"], voice_path=voice_files[idx],
@@ -2475,9 +2662,45 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
                     local_motion = motion
                     if motion == "punch_in" and not any(offset <= f < offset + frames for f in direction["marks"] or [0]):
                         local_motion = "slow_zoom_in"
+                    shot_scene = sc
+                    shot_key = None
+                    if shots:
+                        from shots import effective_scene
+                        shot = shots[sub_index]
+                        shot_scene = effective_scene(sc, shot, offset)
+                        local_motion = shot.get("motion", local_motion)
+                        local_words = [
+                            {**word, "startSec": max(0, word["startSec"] - offset / FPS),
+                             "endSec": min(frames / FPS, word["endSec"] - offset / FPS)}
+                            for word in timing["speech_words"]
+                            if word["endSec"] * FPS > offset and word["startSec"] * FPS < offset + frames
+                        ]
+                        from phase2_common import safe_name
+                        sub_mp4 = work_dir / f"shot_{safe_name(scene_id)}_{shot['id']}.mp4"
+                        layer_sig = media_signature(path.with_name(shot["slide"]["image"])) if "slide" in shot else None
+                        shot_inputs = shot_scene
+                        if shot_scene.get("action_tracks"):
+                            from stage_2d import shot_action_signature
+                            shot_inputs = {**shot_scene, "action_tracks": shot_action_signature(
+                                shot_scene["action_tracks"], offset / FPS, (offset + frames) / FPS,
+                                show_table_prop=bool(shot_scene.get("anchors", {}).get("cup")))}
+                        shot_key = fingerprint(["shot-v2", shot_inputs, local_words, frames, local_motion,
+                                                width, height, FPS, media_signature(path), layer_sig,
+                                                media_signature(voice_files[idx]), project.get("stickman_cast"),
+                                                project.get("style_ref"), project.get("director_skill")])
+                        saved = cached_json(sub_mp4.with_suffix(".json"))
+                        if not force and saved.get("key") == shot_key and sub_mp4.is_file() and saved.get("sha256") == media_signature(sub_mp4):
+                            reused.append(f"{scene_id}/{shot['id']}")
+                            print(f"[CACHE] {scene_id}/{shot['id']}: video", flush=True)
+                            offset += frames
+                            sub_clips.append(sub_mp4)
+                            continue
+                    rendered.append(f"{scene_id}/{shot['id']}" if shots else f"{scene_id}/{sub_index}")
                     build_scene_clip(ffmpeg_bin, path, sub_mp4, frames / FPS, local_motion, phase, warning_seconds,
-                                     scene=sc, project=project, word_timestamps=local_words, speech_words=local_words,
+                                     scene=shot_scene, project=project, word_timestamps=local_words, speech_words=local_words,
                                      voice_path=voice_files[idx], voice_offset=offset / FPS, width=width, height=height)
+                    if shot_key:
+                        write_json(sub_mp4.with_suffix(".json"), {"key": shot_key, "sha256": media_signature(sub_mp4)})
                     offset += frames
                     sub_clips.append(sub_mp4)
                 sub_list = work_dir / f"sub_concat_{idx:02d}.txt"
@@ -2523,14 +2746,18 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         sfx_events.extend(events)
         timing["sfx_events"] = [{"file": path.name, "startSec": at} for path, at, _ in events]
 
-        # True comedy_silence wiring: dip BGM to -60 dB for exact 0.40s vacuum
+        # True comedy_silence wiring: dip BGM to -60 dB for exact 0.40s vacuum on punchline anchor
         sc_pause_ms = int(sc.get("pause_after_ms") or 0)
         if str(sc.get("bgm_mode") or "").strip().lower() == "comedy_silence" or raw_sfx_val.lower() == "comic_cut":
             raw_cs_off = sc.get("comedy_silence_offset_sec")
+            cs_anchor_word = str(sc.get("comedy_silence_anchor_word") or "").strip()
+            word_cs_off = _speech_anchor(timing["speech_words"], cs_anchor_word) if cs_anchor_word else None
             if raw_cs_off is not None and raw_cs_off != "":
                 cs = max(current_sec, current_sec + float(raw_cs_off))
-            elif cue_anchor_sec is not None and sc_pause_ms < 300:
-                cs = max(current_sec, min(current_sec + actual_dur - 0.1, cue_anchor_sec))
+            elif word_cs_off is not None:
+                cs = max(current_sec, min(current_sec + actual_dur - 0.15, current_sec + word_cs_off - 0.08))
+            elif cue_anchor_sec is not None:
+                cs = max(current_sec, min(current_sec + actual_dur - 0.15, cue_anchor_sec))
             else:
                 cs = max(current_sec, current_sec + actual_dur - 0.40)
             comedy_silence_windows.append((cs, cs + 0.40))
@@ -2547,6 +2774,18 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         raw_sc_orig = raw_scenes[idx] if idx < len(raw_scenes) else {}
         loc_entry = loc_scenes_text.get(scene_id) if isinstance(loc_scenes_text, dict) else None
         captions = _subtitle_scene_meta(sc, timing, active_skill, raw_sc_orig, loc_entry)
+        if shots and height > width:
+            from shots import effective_scene
+            from stickman_preview import has_caption_risk
+            views = [effective_scene(sc, shot, 0) for shot in shots if shot.get("layered")]
+            if sc.get("subtitle_y_ratio") is None:
+                captions["subtitle_y_ratio"] = .80
+                if any(has_caption_risk(project, view, captions) for view in views):
+                    captions["subtitle_y_ratio"] = .18
+            for view in views:
+                if has_caption_risk(project, view, captions):
+                    timing["caption_face_risk"] = True
+        captions["is_last_scene"] = (idx == len(scenes_list) - 1)
         scenes_meta.append(captions)
         if (subtitle == "ass" and layer_sigs and sc.get("stickman_overlay")
                 and project.get("render_mode") != "integrated_ai" and cur_layout_type == "standard"
@@ -2556,6 +2795,15 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             if has_caption_risk(project, sc, captions):
                 timing["caption_face_risk"] = True
 
+    finish_stage("shots")
+    if review_only:
+        from scene_unit_qa import review_frames
+        review_path = work_dir / "review.json"
+        rows = review_frames(project, timeline, [item[0] for item in video_clips], scenes_meta, work_dir, ffmpeg_bin)
+        finish_stage("samples")
+        atomic_json(review_path, {"issues": issues, "fps": FPS, "seconds": seconds,
+                                  "scenes": rows, "rendered": rendered, "reused": reused})
+        return review_path
     total_dur = timeline["total_frames"] / FPS
     # 1. Concatenate voiceovers + normalize speech.
     voice_full = work_dir / "voice_full.mp3"
@@ -2565,7 +2813,8 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     video_no_subs = work_dir / "video_concat.mp4"
     if len(video_clips) == 1:
         shutil.copy2(video_clips[0][0], video_no_subs)
-    elif len(video_clips) > 20 and all(t in {"cut", "none", "hard_cut"} for _, _, t, _ in video_clips[1:]):
+    elif (len(video_clips) > 20 or (is_local(project) and all(s.get("shots") for s in project["scenes"]))) and all(
+            t in {"cut", "none", "hard_cut"} for _, _, t, _ in video_clips[1:]):
         concat_txt = work_dir / "video_concat_list.txt"
         concat_txt.write_text(
             "\n".join(f"file '{p.resolve().as_posix()}'" for p, _, _, _ in video_clips) + "\n",
@@ -2786,15 +3035,11 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         desc="audio mix & ducking",
     )
 
+    finish_stage("assembly")
     # 5. Burn ASS Subtitles & Mux Final H.264 MP4
     output_mp4 = paths_map["video"]
     pending_output = work_dir / "output.pending.mp4"
-    escaped_ass = escape_ffmpeg_ass_path(ass_path)
-    if ASSETS_FONTS_DIR.is_dir() and any(ASSETS_FONTS_DIR.glob("*.ttf")):
-        escaped_fonts = escape_ffmpeg_ass_path(ASSETS_FONTS_DIR)
-        ass_filter = f"ass='{escaped_ass}':fontsdir='{escaped_fonts}'"
-    else:
-        ass_filter = f"ass='{escaped_ass}'"
+    ass_filter = subtitle_filter(ass_path)
     subtitle_inputs = ["-vf", ass_filter, "-map", "0:v:0"]
     if subtitle == "remotion":
         from subtitle_renderer import render_subtitles
@@ -2819,7 +3064,10 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         safe_replace_file(pending_output, output_mp4)
         return output_mp4
 
-    report = assess(pending_output, timeline, paths_map["qa_report"], width=width, height=height, fps=FPS, project=project)
+    finish_stage("encode")
+    report = assess(pending_output, timeline, paths_map["qa_report"], width=width, height=height, fps=FPS,
+                    project=project, reference=(video_no_subs, voice_full, ass_filter if subtitle == "ass" else ""))
+    finish_stage("qa")
     if _repair:
         return pending_output
     if report["status"] == "failed":
@@ -2859,7 +3107,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     from phase2_common import safe_replace_file
     import time as _time
 
-    if report.get("creative") and not _qa_retry:
+    if report.get("creative") and not _qa_retry and not any(sc.get("shots") for sc in project["scenes"]):
         from localization import render_inputs
 
         if previous_repair:
@@ -2867,8 +3115,16 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         else:
             _repair_creative(project_json_path, media, subtitle, lang, work_dir, base_timeline, voice_files, report)
             if report["creative"].get("repair", {}).get("applied"):
-                report["creative"]["repair"]["inputs"] = render_inputs(raw_project, project_dir)
-        write_json(paths_map["qa_report"], report)
+                report["creative"]["repair"]["inputs"] = render_inputs(
+                    json.loads(project_json_path.read_text(encoding="utf-8-sig")), project_dir
+                )
+    finish_stage("repair")
+    report["production"] = {
+        "seconds": seconds, "total_seconds": round(time.perf_counter() - started, 3),
+        "rendered": rendered, "reused": reused, "retry": _qa_retry,
+        "subtitle": subtitle, "voices": [media_signature(path) for path in voice_files],
+    }
+    write_json(paths_map["qa_report"], report)
     safe_replace_file(pending_output, output_mp4)
     if lang == "vi":
         from localization import ensure_localizations, render_inputs
@@ -2889,7 +3145,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             "video": output_mp4.name,
             "spliced_clips": spliced_clips,
             "rendered_at": round(_time.time(), 3),
-            "render_inputs": render_inputs(raw_project, project_dir),
+            "render_inputs": render_inputs(fresh, project_dir),
         }
         fresh["review_status"] = "rendered_review"
         fresh.pop("approved_video_sha256", None)

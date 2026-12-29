@@ -8,6 +8,7 @@ import {
   Clapperboard,
   FolderKanban,
   LayoutGrid,
+  Images,
   Moon,
   PanelBottom,
   PanelLeft,
@@ -37,6 +38,8 @@ const NAV_ITEMS = [
   { to: "/", label: "Tổng quan", icon: LayoutGrid, end: true },
   { to: "/new", label: "Tạo video mới", icon: Clapperboard, end: false },
   { to: "/videos", label: "Kho video", icon: FolderKanban, end: false },
+  { to: "/library", label: "Kho tài nguyên 2D", icon: Images, end: true },
+  { to: "/library/3d", label: "Kho tài nguyên 3D", icon: Images, end: true },
   { to: "/youtube", label: "Phát hành", icon: Youtube, end: false },
 ] as const;
 

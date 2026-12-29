@@ -113,6 +113,12 @@ def main():
         clean_lang = validate_lang(args.lang)
 
         proj_path = args.project_json.resolve()
+        from shots import is_local
+        project = json.loads(proj_path.read_text(encoding="utf-8-sig"))
+        cafe = bool(project.get("pipeline", {}).get("cafe") or project.get("pipeline", {}).get("stage3d"))
+        local = is_local(project) or cafe
+        if local and args.stage in {"seo", "localize"}:
+            raise ValueError("Chế độ 2D local dùng nội dung nhập trên máy.")
         if args.stage == "image":
             process_project(proj_path, args.provider, args.scene, args.force)
         elif args.stage == "i2v":
@@ -121,8 +127,12 @@ def main():
         elif args.stage == "render":
             from render_short import render_project, render_lock
             with render_lock(proj_path.parent):
-                render_project(proj_path, scene_id=args.scene, force=args.force, subtitle=args.subtitle, lang=clean_lang or "vi")
-            if not args.scene and not os.environ.get("STUDIO_SKIP_AUTO_SEO"):
+                if cafe:
+                    from cafe_studio import render_cafe
+                    render_cafe(proj_path, force=args.force)
+                else:
+                    render_project(proj_path, scene_id=args.scene, force=args.force, subtitle=args.subtitle, lang=clean_lang or "vi")
+            if not local and not args.scene and not os.environ.get("STUDIO_SKIP_AUTO_SEO"):
                 try:
                     eff_lang = clean_lang or "vi"
                     seo_path = output_paths(proj_path.parent, eff_lang)["seo"]
@@ -171,10 +181,20 @@ def main():
                 from localization import resolve_localized_project
                 previous = cached_json(pmap["qa_report"])
                 project = resolve_localized_project(raw, clean_lang or "vi")
-                report = assess(pmap["video"], timeline, pmap["qa_report"], timeline.get("width", 1080), timeline.get("height", 1920), timeline.get("fps", 30), project=project)
+                reference = None
+                production = previous.get("production", {})
+                if production and raw.get("engine", "media") == "media":
+                    from render_short import subtitle_filter
+                    work = pmap["work_dir"]
+                    reference = (work / "video_concat.mp4", work / "voice_full.mp3",
+                                 subtitle_filter(pmap["ass"]) if production.get("subtitle") == "ass" else "")
+                report = assess(pmap["video"], timeline, pmap["qa_report"], timeline.get("width", 1080), timeline.get("height", 1920), timeline.get("fps", 30), project=None if cafe else project, reference=reference)
                 repair = (previous.get("creative") or {}).get("repair")
-                if repair and report.get("creative") and previous.get("video_sha256") == report["video_sha256"]:
-                    report["creative"]["repair"] = repair
+                if previous.get("video_sha256") == report["video_sha256"]:
+                    if repair and report.get("creative"):
+                        report["creative"]["repair"] = repair
+                    if production:
+                        report["production"] = production
                     write_json(pmap["qa_report"], report)
                 print(f"[vi] {report['status']}")
                 if report["status"] == "failed":

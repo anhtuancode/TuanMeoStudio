@@ -408,6 +408,26 @@ class JobDB:
                 )
                 """
             )
+            conn.executescript("""
+                CREATE TABLE IF NOT EXISTS library_assets (
+                    id TEXT PRIMARY KEY, sha256 TEXT NOT NULL, name TEXT NOT NULL,
+                    location TEXT NOT NULL, view TEXT NOT NULL, tags TEXT NOT NULL,
+                    width INTEGER NOT NULL, height INTEGER NOT NULL, state TEXT NOT NULL,
+                    source TEXT NOT NULL, created_at TEXT NOT NULL,
+                    UNIQUE(sha256, location, view)
+                );
+                CREATE INDEX IF NOT EXISTS library_search ON library_assets(state,location,view);
+                CREATE TABLE IF NOT EXISTS stage_usage (
+                    asset TEXT NOT NULL, project TEXT NOT NULL, version TEXT NOT NULL,
+                    PRIMARY KEY(asset,project)
+                );
+                CREATE TABLE IF NOT EXISTS library_usage (
+                    project TEXT NOT NULL, scene TEXT NOT NULL, shot TEXT NOT NULL,
+                    asset TEXT NOT NULL, applied_at TEXT NOT NULL,
+                    PRIMARY KEY(project,scene,shot)
+                );
+                CREATE INDEX IF NOT EXISTS library_by_asset ON library_usage(asset);
+            """)
             conn.commit()
         self.migrate_duplicate_schedules()
 

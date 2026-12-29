@@ -11,29 +11,86 @@ from hook_linter import score_hook
 from edit_styles import speech_anchors
 
 
-def sample_media(path: Path, timeline: dict) -> list[dict]:
+def sample_media(path: Path, timeline: dict, *, reference=None) -> list[dict]:
     from render_short import find_binary
+    from PIL import Image, ImageChops, ImageStat
 
     ffmpeg = find_binary("ffmpeg")
     fps = timeline.get("fps", 30)
     scenes = timeline["scenes"]
     # shortcut: low-resolution luminance samples detect motion, not object identity.
     size = 80 * 80
-    frames = subprocess.run([ffmpeg, "-v", "error", "-i", str(path), "-an",
-                             "-vf", "fps=5,scale=80:80:flags=area,format=gray",
-                             "-f", "rawvideo", "pipe:1"], capture_output=True, check=True).stdout
-    pcm = array("h", subprocess.run([ffmpeg, "-v", "error", "-i", str(path), "-vn",
-                                    "-ac", "1", "-ar", "8000", "-f", "s16le", "pipe:1"],
-                                   capture_output=True, check=True).stdout)
+    def picture(source, overlay=""):
+        vf = f"{overlay}fps=5,scale=80:80:flags=area,format=gray"
+        return subprocess.check_output([ffmpeg, "-v", "error", "-i", str(source), "-an",
+                                        "-vf", vf, "-f", "rawvideo", "pipe:1"])
+
+    def audio(source):
+        return array("h", subprocess.check_output([ffmpeg, "-v", "error", "-i", str(source),
+                                                   "-vn", "-ac", "1", "-ar", "8000", "-f", "s16le", "pipe:1"]))
+
+    if reference:
+        from concurrent.futures import ThreadPoolExecutor
+        source, voice, overlay = reference
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            rendered = pool.submit(picture, path)
+            raw = pool.submit(picture, source)
+            captioned = pool.submit(picture, source, overlay + ",") if overlay else raw
+            pcm = audio(path)
+            speech = audio(voice)
+            frames, original, expected = rendered.result(), raw.result(), captioned.result()
+    else:
+        frames, pcm = picture(path), audio(path)
+
+    def difference(left, right):
+        a, b = (Image.frombytes("L", (80, 80), x) for x in (left, right))
+        return ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
+
     result = []
     for scene in scenes:
         start, end = scene["start_frame"] / fps, scene["end_frame"] / fps
         first, last = round(start * 5), round(end * 5)
         samples = [frames[i*size:(i+1)*size] for i in range(first, last) if (i+1)*size <= len(frames)]
         changes = [sum(abs(x-y) for x, y in zip(a, b)) / size for a, b in zip(samples, samples[1:])]
-        audio = pcm[round(start*8000):round(end*8000)]
-        rms = math.sqrt(sum(v*v for v in audio) / max(1, len(audio))) / 32768
+        lo, hi = round(start*8000), round(end*8000)
+        sound = pcm[lo:hi]
+        rms = math.sqrt(sum(v*v for v in sound) / max(1, len(sound))) / 32768
+        defects = []
+        # shortcut: detect sustained blank frames and a steady test tone, not semantic content.
+        if samples and sum(min(frame) >= 245 for frame in samples) >= .8 * len(samples):
+            defects.append("blank_white")
+        if scene.get("narration") and len(sound) >= 4000:
+            crossings = [sum((x < 0) != (y < 0) for x, y in zip(block, block[1:]))
+                         for block in (sound[i:i+800] for i in range(0, len(sound)-799, 800))]
+            if max(crossings) > 10 and max(crossings) - min(crossings) <= 3:
+                defects.append("steady_tone")
+        if reference:
+            misses = 0
+            captions = []
+            for i, frame in enumerate(samples, first):
+                a, b = original[i*size:(i+1)*size], expected[i*size:(i+1)*size]
+                if len(b) != size or len(a) != size:
+                    misses += 1
+                    continue
+                error = difference(frame, b)
+                misses += error > 18
+                if difference(a, b) > .08:
+                    # Ignore unrelated movement outside the pixels changed by the caption.
+                    changed = [(x, y, z) for x, y, z in zip(a, b, frame) if abs(x-y) > 24]
+                    if len(changed) >= 4:
+                        captions.append(sum(abs(z-y) < abs(z-x) for x, y, z in changed) > len(changed) / 2)
+            if not samples or misses >= max(1, len(samples) * .4):
+                defects.append("picture_mismatch")
+            if overlay and scene.get("narration") and (not captions or sum(captions) < len(captions) * .5):
+                defects.append("subtitle_mismatch")
+            if scene.get("narration"):
+                # Compare the original speech with the mix at the same timestamps.
+                pairs = list(zip(sound[::8], speech[lo:hi:8]))
+                power = math.sqrt(sum(a*a for a, b in pairs) * sum(b*b for a, b in pairs))
+                if not power or sum(a*b for a, b in pairs) / power < .12:
+                    defects.append("voice_mismatch")
         result.append({"motion": round(mean(changes), 2) if changes else None,
+                       "defects": defects,
                        "rms_db": round(20 * math.log10(max(rms, 1e-6)), 1),
                        "samples": len(samples)})
     return result
@@ -71,6 +128,14 @@ def evaluate(project: dict, timeline: dict, technical: dict, samples: list[dict]
             scores[key] = max(0, scores.get(key, 100) - points)
             issues.append({"category": key, "message": message, "suggestion": fix})
 
+        for defect in metrics.get("defects", []):
+            category = {"steady_tone": "voice", "voice_mismatch": "voice",
+                        "subtitle_mismatch": "subtitle"}.get(defect, "visual")
+            message = {"blank_white": "Khung hình trắng kéo dài.", "steady_tone": "Âm đơn kéo dài thay lời thoại.",
+                       "subtitle_mismatch": "Thiếu chữ hoặc chữ khác với lớp phụ đề.",
+                       "voice_mismatch": "Giọng trong MP4 lệch so với lời đọc.",
+                       "picture_mismatch": "Hình khác với cảnh đã dựng."}[defect]
+            flag(category, 100, message, "Đối chiếu hình, tiếng và phụ đề với cảnh đã dựng.")
         if idx == 0 and narration:
             if hook["score"] < 75:
                 issues.append({"category": "hook", "message": " ".join(hook["issues"]) or "Câu mở đầu thiếu điểm nhấn.",

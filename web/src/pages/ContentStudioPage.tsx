@@ -20,15 +20,15 @@ import { ToastStack, useToast } from "../components/Toast";
 import { sortStylesByPriority } from "../lib/styleMeta";
 import type { DuplicateCheckResponse, HookSeed, JobRecord, SequelSeed } from "../types";
 
-type SkillCategory = "all" | "stickman" | "whiteboard" | "mystery" | "comedy" | "threads";
+type SkillCategory = "all" | "stickman" | "3d";
+import {catalog} from "../../../remotion/src/stage3d/catalog";
+const CAFE = "que-cafe-2d-on-3d";
+const MULTI = "que-multi-topic";
 
 const SKILL_FILTERS: { id: SkillCategory; label: string }[] = [
   { id: "all", label: "Tất cả" },
-  { id: "stickman", label: "Người que 2D" },
-  { id: "whiteboard", label: "Bảng trắng" },
-  { id: "mystery", label: "Bí ẩn" },
-  { id: "comedy", label: "Hài nhanh" },
-  { id: "threads", label: "Threads + Game" },
+  { id: "stickman", label: "Người que" },
+  { id: "3d", label: "Skill 3D" },
 ];
 
 interface SkillCardDef {
@@ -37,7 +37,6 @@ interface SkillCardDef {
   tag: string;
   category: Exclude<SkillCategory, "all">;
   recommended?: boolean;
-  isThreads?: boolean;
   thumb?: string;
   gradient: string;
   accentDot: string;
@@ -46,54 +45,26 @@ interface SkillCardDef {
 const SKILL_CARDS: SkillCardDef[] = [
   {
     id: "",
-    title: "Tự chọn phù hợp nhất",
-    tag: "Khớp thông minh",
+    title: "Người que",
+    tag: "2D · Đa chủ đề · 0đ",
     category: "stickman",
     recommended: true,
-    gradient: "from-[#3B2647] via-[#1C2135] to-[#3B2318]",
+    thumb: "/style-thumbs/stickman_2d_on_3d.jpg?v=2",
+    gradient: "from-[#171F32] via-[#121724] to-[#2B1912]",
     accentDot: "#FF6B35",
   },
   {
-    id: "psych_explainer",
-    title: "Người que kể chuyện",
-    tag: "Gần gũi",
-    category: "stickman",
-    thumb: "/style-thumbs/stickman_2d_on_3d.jpg",
-    gradient: "from-[#2C2119] via-[#1D2230] to-[#171A24]",
-    accentDot: "#F59E0B",
+    id: CAFE,
+    title: "Quán cà phê",
+    tag: "Mua 2 tặng 1 · 0đ",
+    category: "3d",
+    thumb: "/style-thumbs/que-cafe.jpg?v=2",
+    gradient: "from-[#573326] to-[#1a3630]",
+    accentDot: "#F97316",
   },
   {
-    id: "skill_whiteboard_explainer",
-    title: "Bảng trắng giải thích",
-    tag: "Trực quan",
-    category: "whiteboard",
-    gradient: "from-[#E5E7EB] via-[#CBD5E1] to-[#94A3B8]",
-    accentDot: "#0EA5E9",
-  },
-  {
-    id: "mystery_case",
-    title: "Bí ẩn đêm khuya",
-    tag: "Kịch tính",
-    category: "mystery",
-    gradient: "from-[#0F172A] via-[#1E293B] to-[#312E81]",
-    accentDot: "#6366F1",
-  },
-  {
-    id: "fast_mythbuster",
-    title: "Hài chia màn hình",
-    tag: "Nhịp nhanh",
-    category: "comedy",
-    gradient: "from-[#431407] via-[#7C2D12] to-[#1E1B4B]",
-    accentDot: "#FB923C",
-  },
-  {
-    id: "__threads__",
-    title: "Threads + Gameplay",
-    tag: "Dạng thẻ viral",
-    category: "threads",
-    isThreads: true,
-    gradient: "from-[#0F2942] via-[#1E1B4B] to-[#3B0764]",
-    accentDot: "#38BDF8",
+    id: MULTI, title: "3D đa chủ đề", tag: "Theo kịch bản · 0đ", category: "3d",
+    thumb: "/style-thumbs/multi-topic.jpg", gradient: "from-[#17304a] to-[#285b6b]", accentDot: "#23998b",
   },
 ];
 
@@ -132,8 +103,13 @@ export default function ContentStudioPage() {
   const [slug, setSlug] = useState("");
   const [style, setStyle] = useState("");
   const [duration, setDuration] = useState(45);
+  const [local2d, setLocal2d] = useState(false);
   const [autoProduce, setAutoProduce] = useState(false);
   const [directorSkill, setDirectorSkill] = useState("");
+  const cafe = directorSkill === CAFE;
+  const multi = directorSkill === MULTI;
+  const is3d = cafe || multi;
+  const [character,setCharacter] = useState<number|undefined>();
   const [skillFilter, setSkillFilter] = useState<SkillCategory>("all");
   const [activeJob, setActiveJob] = useState<JobRecord | null>(null);
   const [createdSlug, setCreatedSlug] = useState<string | null>(null);
@@ -201,7 +177,7 @@ export default function ContentStudioPage() {
           if (job.status === "COMPLETED" || job.status === "SUCCEEDED") {
             const targetSlug = job.project_slug || createdSlugRef.current;
             if (targetSlug) {
-              navigate(`/projects/${encodeURIComponent(targetSlug)}?step=analysis`);
+              navigate(`/projects/${encodeURIComponent(targetSlug)}?step=${job.stage === "render" ? "review" : "analysis"}`);
               return;
             }
             showToast("Đã tạo kịch bản xong!");
@@ -224,22 +200,34 @@ export default function ContentStudioPage() {
   const selectedStyle = style || styles[0]?.name || "";
 
   const genMut = useMutation({
-    mutationFn: () =>
-      api.generateProject({
+    mutationFn: async () => {
+      if (is3d && !(await api.getHealth())[multi ? "stage3d" : "cafe_3d"]) {
+        throw new Error("Mở lại Studio để nạp bộ dựng 3D mới.");
+      }
+      return api.generateProject({
         idea: idea.trim(),
-        style: selectedStyle,
+        style: is3d ? directorSkill : local2d ? "local" : selectedStyle,
+        ...(multi ? {stage3d:true,character} : {}),
+        ...(cafe ? { cafe_3d: true } : {}),
         slug: slug.trim() || undefined,
         lang: "vi",
         duration,
         director_mix: false,
-        director_skill: selectedStyle === "stickman_2d_on_3d" ? directorSkill || undefined : undefined,
-        auto_produce: autoProduce,
+        director_skill: !is3d && selectedStyle === "stickman_2d_on_3d" ? directorSkill || undefined : undefined,
+        local_2d: local2d,
+        auto_produce: !local2d && autoProduce,
         image_provider: null,
         max_project_cost: 0,
-      }),
+      });
+    },
     onSuccess: (res) => {
       qc.invalidateQueries({ queryKey: ["jobs"] });
       qc.invalidateQueries({ queryKey: ["projects"] });
+      if (!res.job && res.slug) {
+        navigate(`/projects/${encodeURIComponent(res.slug)}?step=scenes`);
+        return;
+      }
+      if (!res.job) return;
       const targetSlug = res.slug || res.job.project_slug || null;
       setActiveJob(res.job);
       setCreatedSlug(targetSlug);
@@ -270,12 +258,12 @@ export default function ContentStudioPage() {
   const visibleSkills =
     skillFilter === "all"
       ? SKILL_CARDS
-      : SKILL_CARDS.filter((card) => card.id === "" || card.category === skillFilter);
+      : SKILL_CARDS.filter((card) => card.category === skillFilter);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 pb-8">
       {/* Subtle alerts if needed */}
-      {imgStatusQ.data && !imgStatusQ.data.cloudflare_configured && (
+      {!is3d && imgStatusQ.data && !imgStatusQ.data.cloudflare_configured && (
         <div className="rounded-2xl border border-[var(--studio-warning)]/30 bg-[var(--studio-warning-soft)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[var(--studio-warning)]">
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.85} />
@@ -321,7 +309,7 @@ export default function ContentStudioPage() {
           <div className="flex items-center justify-between gap-2 font-semibold">
             <div className="flex items-center gap-2.5">
               <Loader2 className="w-4 h-4 text-[var(--studio-accent)] motion-safe:animate-spin shrink-0" strokeWidth={2.2} />
-              <span>Đang viết kịch bản &amp; chia cảnh...</span>
+              <span>{is3d ? "Đang dựng video 3D trên máy…" : "Đang viết kịch bản & chia cảnh…"}</span>
             </div>
             <span className="text-[13px] font-bold text-[var(--studio-accent)] tabular-nums">
               {Math.max(8, activeJob.progress_pct)}%
@@ -409,13 +397,27 @@ export default function ContentStudioPage() {
           </span>
         </div>
 
+        {is3d ? (
+          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--studio-accent)]">
+            <span>{multi ? "3D đa chủ đề" : "Quán cà phê · Mua 2 tặng 1"} · Dựng trên máy 0đ</span>
+            {multi && <select aria-label="Nhân vật chính" className="studio-input p-2" value={character??""} onChange={e=>setCharacter(e.target.value===""?undefined:Number(e.target.value))}>
+              <option value="">Tự chọn nhân vật</option>
+              {catalog.cast.map((name,id)=><option key={id} value={id}>{name}</option>)}
+            </select>}
+          </div>
+        ) : (
+          <label className="flex items-center gap-2 text-sm font-semibold">
+            <input type="checkbox" checked={local2d} onChange={e => setLocal2d(e.target.checked)} />
+            Hoạt hình 2D trên máy · 0đ
+          </label>
+        )}
         <textarea
           id="idea"
           required
           rows={4}
           value={idea}
           onChange={(e) => setIdea(e.target.value)}
-          placeholder="Nhập 1–2 câu ý tưởng hoặc dán hẳn bài viết / kịch bản thô của bạn..."
+          placeholder={multi ? "Nhập kịch bản. Ví dụ: Nam quét mã QR tại quầy thanh toán. Anh bất ngờ vì bị trừ tiền." : local2d ? "Nhập lời thoại, mỗi dòng là một cảnh." : "Nhập ý tưởng hoặc dán kịch bản của bạn..."}
           className="studio-input w-full px-4 py-3.5 text-[15px] leading-relaxed resize-y"
         />
 
@@ -457,7 +459,7 @@ export default function ContentStudioPage() {
 
         {/* Quick Idea Chips (left) + Duration Selector (right) */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className={is3d ? "hidden" : "flex flex-wrap items-center gap-2"}>
             {QUICK_IDEAS.map((item, idx) => (
               <button
                 key={idx}
@@ -471,7 +473,7 @@ export default function ContentStudioPage() {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className={local2d ? "hidden" : "flex flex-wrap items-center gap-2"}>
             <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--studio-input)] border border-[var(--studio-border)]">
               <button
                 type="button"
@@ -497,7 +499,7 @@ export default function ContentStudioPage() {
               </button>
             </div>
 
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--studio-input)] border border-[var(--studio-border)]">
+            <div className={is3d ? "hidden" : "inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--studio-input)] border border-[var(--studio-border)]"}>
               {[30, 45, 60].map((sec) => (
                 <button
                   key={sec}
@@ -542,19 +544,16 @@ export default function ContentStudioPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 max-w-[680px] gap-4">
           {visibleSkills.map((card) => {
-            const active = !card.isThreads && directorSkill === card.id;
+            const active = directorSkill === card.id;
             return (
               <button
                 key={card.id || "auto"}
                 type="button"
                 aria-pressed={active}
                 onClick={() => {
-                  if (card.isThreads) {
-                    navigate("/threads");
-                    return;
-                  }
+                  if (card.id === CAFE || card.id === MULTI) setLocal2d(false);
                   setDirectorSkill(card.id);
                 }}
                 className={`group relative text-left rounded-2xl overflow-hidden border-2 transition-all cursor-pointer bg-[var(--studio-surface)] ${
@@ -579,11 +578,7 @@ export default function ContentStudioPage() {
                       >
                         <Sparkles className="w-5 h-5" style={{ color: card.accentDot }} />
                       </span>
-                      <span
-                        className={`text-[12px] font-semibold leading-snug ${
-                          card.category === "whiteboard" ? "text-[#1E293B]" : "text-white/85"
-                        }`}
-                      >
+                      <span className="text-[12px] font-semibold leading-snug text-white/85">
                         {card.title}
                       </span>
                     </div>
@@ -630,12 +625,12 @@ export default function ContentStudioPage() {
         <LoadingButton
           type="submit"
           loading={genMut.isPending || isJobRunning}
-          loadingText="Đang viết kịch bản..."
-          disabled={!selectedStyle}
+          loadingText={autoProduce ? "Đang dựng video…" : "Đang viết kịch bản…"}
+          disabled={!selectedStyle && !local2d && !is3d}
           className="px-6 py-3 text-[15px] rounded-2xl"
         >
           <span className="inline-flex items-center gap-2">
-            {autoProduce ? "Chạy tự động A → Z" : "Tạo kịch bản ngay"}
+            {is3d ? (autoProduce ? "Dựng video 3D" : "Tạo storyboard 3D") : local2d ? "Tạo cảnh 2D" : autoProduce ? "Chạy tự động A → Z" : "Tạo kịch bản ngay"}
             <ArrowRight className="w-4 h-4" strokeWidth={2.2} />
           </span>
         </LoadingButton>
