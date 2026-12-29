@@ -1498,7 +1498,7 @@ export default function StoryboardPage() {
           </div>
             </>
           ) : data.project.pipeline?.stage3d ? (
-            <Suspense fallback={<p>Đang tải cảnh…</p>}><StageEditor slug={slug} scenes={data.project.scenes} disabled={busy} /></Suspense>
+            <Suspense fallback={<p>Đang tải cảnh…</p>}><StageEditor slug={slug} scenes={data.project.scenes} disabled={busy} onRender={()=>{selectStep("render");actionMut.mutate({stage:"render"});}} /></Suspense>
           ) : isCafe ? (
             <div className="studio-card p-5 space-y-2">
               <h2 className="font-bold text-sm text-[var(--studio-title)]">Hình ảnh &amp; bối cảnh 3D</h2>
@@ -1600,7 +1600,7 @@ export default function StoryboardPage() {
           </p>
           {dirtyScenes.length > 0 && <p className="text-xs text-amber-800">Lưu các cảnh đã sửa trước khi tiếp tục.</p>}
           {workflowStep === "scenes" ? (
-            <LoadingButton className="w-full" disabled={!allReady || busy || dirtyScenes.length > 0} onClick={() => approveImages.mutate()}>
+            <LoadingButton className="w-full" disabled={!allReady || busy || dirtyScenes.length > 0} onClick={() => isCafe ? selectStep("motion") : approveImages.mutate()}>
               Duyệt ảnh → Chuyển động
             </LoadingButton>
           ) : workflowStep === "motion" ? (

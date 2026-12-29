@@ -14,6 +14,12 @@ def validate_scene(spec):
         raise ValueError("Một nhân vật bị lặp trong cảnh.")
     if spec.get("location") not in PLACES or spec.get("light") not in {"day","night","rain","sunset"}:
         raise ValueError("Thiếu bối cảnh hoặc ánh sáng.")
+    card = spec.get("comparison")
+    if card is not None and (not isinstance(card,dict) or any(
+            not isinstance(card.get(k),str) or not 1<=len(card[k])<=64 for k in ("title","left","right","note"))
+            or card.get("prefer") not in (None,"left","right")
+            or card.get("mode") not in (None,"wallet","cart","offer","zero","saving","difference","choice")):
+        raise ValueError("Bảng so sánh không hợp lệ.")
     camera = spec.get("camera")
     if type(camera) is not int or camera not in range(15):
         raise ValueError("Góc máy không hợp lệ.")

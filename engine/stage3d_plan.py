@@ -23,7 +23,7 @@ def plan_stage(scenes, durations):
             spec["move"] = "tracking"
         spec["acting"][0]["voice"] = int(bool(scene.get("spoken_by_actor")))
         cuts = [(0,spec["camera"])]
-        if frames >= 48 and not spec.get("camera_locked"):
+        if frames >= 48 and not spec.get("camera_locked") and not spec.get("comparison"):
             if kind in ("scan","scroll","take_phone"):
                 cuts = [(0,3),(round(frames*.4),6),(round(frames*.76),3)]
             elif kind in PAIR:

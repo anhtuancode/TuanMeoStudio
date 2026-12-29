@@ -1,3 +1,4 @@
+import {comparison,Comparison} from './comparison';
 import {Location,Light,placeWall} from './locations';
 import {cameraPlan,Move} from './cameras';
 import type {Acting} from './expressions';
@@ -9,7 +10,7 @@ import * as THREE from 'three';
 export {WebGLRenderer} from 'three';
 import {cast,portrait,painter,cream,ink} from './cast';
 
-export type Scene = {camera:number; camera_locked?:boolean; move?:Move; time?:number; actors:number[]; actions?:Action[]; props?:Prop[]; vehicle?:number; acting?:Acting[]; close?:boolean; directions?:number[]; location?:Location; light?:Light; layout?:number; outfits?:number[]; styles?:Partial<(typeof cast)[number]>[]};
+export type Scene = {comparison?:Comparison; camera:number; camera_locked?:boolean; move?:Move; time?:number; actors:number[]; actions?:Action[]; props?:Prop[]; vehicle?:number; acting?:Acting[]; close?:boolean; directions?:number[]; location?:Location; light?:Light; layout?:number; outfits?:number[]; styles?:Partial<(typeof cast)[number]>[]};
 export const sample:Scene={camera:0,actors:[0,1],directions:[1,-1]};
 
 function texture(w:number,h:number,paint:(c:CanvasRenderingContext2D)=>void){
@@ -66,11 +67,11 @@ export function buildStage(scene:Scene,background?:THREE.Group){
   const plan=cameraPlan(scene.close?5:scene.camera,scene.time??0,scene.move,pose(scene.actions?.[0]??{}).shift);
   const {yaw,zoom}=plan;
   const targetX=plan.x;
-  const targetY=plan.y;
+  const targetY=scene.comparison?2.31:plan.y;
   const focusZ=offset-.64;
   camera.position.set(targetX+Math.sin(yaw)*12,plan.height,Math.cos(yaw)*12+focusZ);
   camera.lookAt(targetX,targetY,focusZ);
-  camera.zoom=crowd?.79:zoom;
+  camera.zoom=scene.comparison?1.13*Math.min(1.06,zoom/1.4):crowd?.79:zoom;
   camera.updateProjectionMatrix();
   function panel(map:THREE.Texture,w:number,h:number,x:number,y:number,z:number){
     const plane=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
@@ -216,6 +217,15 @@ export function buildStage(scene:Scene,background?:THREE.Group){
     }),size,size,(i-(scene.props!.length-1)/2)*1.2,scene.actors.length?1.35:2.7,2);
     item.quaternion.copy(camera.quaternion);
   });
+  if(scene.comparison){
+    const card=panel(texture(540,260,c=>comparison(c,scene.comparison!,scene.time??0)),4.46,2.15,0,0,0);
+    card.position.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(1));
+    card.position.add(new THREE.Vector3(0,3.04,0).applyQuaternion(camera.quaternion));
+    card.quaternion.copy(camera.quaternion);
+    card.material.depthTest=false;
+    card.material.depthWrite=false;
+    card.renderOrder=10;
+  }
   if(scene.move==='focus'){
     const strength=(scene.time??0)*.7;
     background.traverse(node=>{

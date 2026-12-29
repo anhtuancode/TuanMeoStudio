@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 from phase2_common import atomic_json, digest, safe_replace_file
-from render_short import get_duration, media_signature
+from render_short import get_duration, media_signature, subtitle_filter, find_binary
 
 
 def segments(data, timeline, revision):
@@ -36,6 +36,42 @@ def valid(path, key, duration, probe):
 
 def store(path, key):
     atomic_json(path.with_suffix(".json"), {"key":key,"sha256":media_signature(path)})
+
+
+def build_segments(work, data, timeline, revision, ffmpeg, probe, remotion, props, captions, force):
+    """Encode only changed scenes, then join complete H.264 segments without recompression."""
+    from cafe_studio import subtitle_file
+    tasks, files = [], []
+    for start, end, key in segments(data, timeline, revision):
+        pad = 5 if start == 0 else 0
+        local = [(a-start-5+pad, b-start-5+pad, text)
+                 for a,b,text in captions if start+5 <= a < end+5]
+        key = digest([key, local, pad, "stage-v2"])
+        path = work / ("cut-"+key+".mp4")
+        files.append(path)
+        length = (end-start+pad)/30
+        if not force and valid(path,key,length,probe):
+            continue
+        ass = path.with_suffix(".ass")
+        subtitle_file(ass, local, -1)
+        vf = ("tpad=start=5:start_mode=clone," if pad else "") + subtitle_filter(ass)
+        tasks.append({"start":start,"end":end,"path":str(path.with_suffix(".pending.mp4")),
+                      "filter":vf,"key":key,"duration":length})
+    if tasks:
+        jobs = work / "stage_tasks.json"
+        atomic_json(jobs, tasks)
+        subprocess.run([find_binary("node"),str(remotion/"scripts/stage_render.mjs"),
+                        str(props),ffmpeg,str(jobs)],cwd=remotion,check=True)
+        for task in tasks:
+            temp = Path(task["path"])
+            if abs(get_duration(probe,temp)-task["duration"]) >= 1/60:
+                raise ValueError("Sai số khung hình khi dựng cảnh.")
+            path = temp.with_suffix("").with_suffix(".mp4")
+            safe_replace_file(temp,path)
+            store(path,task["key"])
+    manifest = work / "stage.ffconcat"
+    manifest.write_text("".join("file "+p.name+"\n" for p in files),encoding="ascii")
+    return manifest, len(files)-len(tasks)
 
 
 def build_picture(work, data, timeline, revision, ffmpeg, probe, render, force=False):

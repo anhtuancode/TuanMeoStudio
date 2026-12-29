@@ -72,6 +72,62 @@ def matches(text, choices):
             end = start - length
 
 
+def shopping_context(content):
+    from quality_check import parse_vietnamese_number_spans
+    text = normalize(content)
+    if not re.search(r"\b(tien ship|phi ship|phi van chuyen|freeship)\b", text):
+        return None
+    # A bare "trăm nghìn" is a common spoken abbreviation for "một trăm nghìn".
+    spans = parse_vietnamese_number_spans(content)
+    amounts = {int(s["value"]) for s in spans if s["value"] >= 1000}
+    for match in re.finditer(r"\btrăm\s+nghìn\b", content, flags=re.I):
+        if not any(s["start_char"] <= match.start() < s["end_char"] for s in spans):
+            amounts.add(100000)
+    if len(amounts)<2:
+        return None
+    extra = max(amounts)
+    shipping = r"\b(?:tien ship|phi ship|phi van chuyen)\b"
+    fees = set()
+    for span in spans:
+        before = normalize(content[:span["start_char"]]).strip()
+        after = normalize(content[span["end_char"]:]).strip()
+        if re.match(shipping, after) or re.search(shipping + r"(?: la)?$", before):
+            fees.add(int(span["value"]))
+    if len(fees) != 1 or not re.search(r"mua (them|do)|chi them|moi them",text):
+        return None
+    fee = fees.pop()
+    if fee <= 0 or fee >= extra or amounts - {fee, extra, extra-fee}:
+        return None
+    return fee,extra
+
+
+def shopping_beat(text, prices):
+    fee,extra = prices
+    money = lambda n: f"{n:,}".replace(",",".")+"đ"
+    diff = money(extra-fee)
+    title, note, prefer, motion, mood = "Giỏ hàng", "Bạn chọn cách nào?", None, "shrug", 18
+    if "mien phi van chuyen" in text or "freeship" in text:
+        title,note,motion,mood = "Miễn phí vận chuyển", "Thêm món vào giỏ", "scroll", 5
+    elif "gia khong dong" in text or "hieu ung" in text:
+        title,note,motion,mood = "Hiệu ứng giá 0 đồng", "Miễn phí vẫn có thể tốn tiền", "head_hold", 10
+    elif "dau vi" in text or "mat trang" in text:
+        title,note,motion,mood = "Phí giao hàng", "Chỉ trả phí, không thêm món", "wallet", 7
+    elif "keo hoi" in text or "ao giac" in text:
+        title,note,motion,mood = "Ưu đãi", "Mua thêm để được freeship", "thumb", 26
+    elif "lo " in text or "moi them" in text:
+        title,note,prefer,motion,mood = "Chi thêm", "Tốn thêm "+diff, "right", "startle", 10
+    elif "tra thang" in text or "tiet kiem" in text:
+        title,note,prefer,motion,mood = "Chọn trả phí ship", "Tiết kiệm "+diff, "right", "point", 27
+    elif "vi" in text and "mua" in text:
+        title,note,motion,mood = "Trước khi thanh toán", "Bạn có cần món đó không?", "wallet", 18
+    elif "mua" not in text and "ship" not in text:
+        return None
+    mode = {"scroll":"cart","head_hold":"zero","thumb":"offer","wallet":"wallet",
+            "startle":"difference","point":"saving"}.get(motion,"choice")
+    return ({"title":title,"left":money(extra),"right":money(fee),"note":note,"prefer":prefer,
+             "mode":mode}, motion,mood)
+
+
 def analyze(content, character=None):
     lines = [s.strip() for s in re.split(r"[\n]+|(?<=[.!?])\s+", content) if s.strip()]
     expanded = []
@@ -89,6 +145,7 @@ def analyze(content, character=None):
     if not lines or len(lines) > 40 or any(len(s)>350 for s in lines):
         raise ValueError("Nhập 1–40 câu, tối đa 350 ký tự mỗi câu.")
     full = normalize(content)
+    prices = shopping_context(content)
     main = character if character is not None else next(matches(full, PEOPLE), 0)
     if type(main) is not int or not 0 <= main < 16:
         raise ValueError("Nhân vật không hợp lệ.")
@@ -150,6 +207,17 @@ def analyze(content, character=None):
         if action == "ride":
             scene["vehicle"] = 0
             scene["directions"] = [2]
+        beat = shopping_beat(text,prices) if prices else None
+        if beat:
+            card,gesture,emotion = beat
+            scene["comparison"] = card
+            scene["camera"] = 3
+            scene["move"] = "dolly_in" if gesture in {"head_hold","startle"} else "still"
+            scene["actions"] = [{"interaction":gesture} if gesture in {"wallet","scroll"} else {"motion":gesture}]
+            scene["actors"] = [main]
+            scene["acting"] = [{"mood":emotion,"gaze":1 if gesture in {"scroll","wallet"} else 0}]
+            if gesture=="scroll":
+                scene["actions"][0]["label"] = "Thêm món"
         result.append({"narration":line,"stage":scene})
     return result
 

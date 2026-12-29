@@ -164,11 +164,14 @@ def render_cafe(project_path, force=False):
     work.mkdir(parents=True, exist_ok=True)
     ffmpeg, probe = find_binary("ffmpeg"), find_binary("ffprobe")
     files, durations, rendered, reused = [], [], [], []
+    fast = False
+    from render_short import media_signature
+    if multi:
+        inputs = [*sorted((REMOTION / "src/stage3d").glob("*.ts*")), REMOTION/"scripts/stage_render.mjs",
+                  Path(__file__), Path(__file__).with_name("stage3d_plan.py"),Path(__file__).with_name("stage_cache.py")]
+        revision = [media_signature(path) for path in inputs]
+        signature = digest([render_inputs(project, project_path.parent), revision])
     if multi and not force:
-        from render_short import media_signature
-        signature = digest([render_inputs(project, project_path.parent),
-                            [media_signature(path) for path in sorted((REMOTION / "src/stage3d").glob("*.ts*"))],
-                            media_signature(Path(__file__)), media_signature(Path(__file__).with_name("stage3d_plan.py"))])
         cached = paths["qa_report"]
         if cached.is_file() and paths["timeline"].is_file():
             try:
@@ -209,7 +212,14 @@ def render_cafe(project_path, force=False):
                 seconds = minimum
         files.append(file)
         durations.append(seconds)
-    concatenate_voice(ffmpeg, files, work, paths["voice_full"], True)
+    voice_key = digest([media_signature(f) for f in files]) if multi else None
+    if multi:
+        from stage_cache import valid
+    if not multi or force or not valid(paths["voice_full"],voice_key,sum(durations),probe):
+        concatenate_voice(ffmpeg, files, work, paths["voice_full"], True)
+        if multi:
+            from stage_cache import store
+            store(paths["voice_full"],voice_key)
     if multi:
         from stage3d_plan import plan_stage
         shots, events, captions, timeline = plan_stage(scenes, durations)
@@ -218,8 +228,11 @@ def render_cafe(project_path, force=False):
         shots, events, captions, timeline = plan(scenes, durations)
     frames = timeline["total_frames"]
     props = work / "cafe.json"
-    voice_curve(work, props, frames-5)
-    data = json.loads(props.read_text(encoding="utf8"))
+    if multi and not any(a.get("voice") for shot in shots for a in shot["acting"]):
+        data = {"voice":[]}
+    else:
+        voice_curve(work, props, frames-5)
+        data = json.loads(props.read_text(encoding="utf8"))
     if multi:
         data.update(clips=shots)
     else:
@@ -231,9 +244,8 @@ def render_cafe(project_path, force=False):
     print("[PROGRESS] 45% Dựng hình 2D-on-3D", flush=True)
     picture = work / "cafe.mp4"
     sources = ["CommercialCafe.tsx","InkCafe.tsx","cafeCamera.ts","cafeWalk.ts","cafeStory.ts","Root.tsx"]
-    if multi:
-        sources = ["Root.tsx", *sorted(p.relative_to(REMOTION / "src") for p in (REMOTION / "src/stage3d").glob("*.ts*"))]
-    revision = [hashlib.sha256((REMOTION / "src" / name).read_bytes()).hexdigest() for name in sources]
+    if not multi:
+        revision = [hashlib.sha256((REMOTION / "src" / name).read_bytes()).hexdigest() for name in sources]
     picture_key = digest([data, revision])
     cache = work / "cafe_picture.json"
     reuse = (not force and picture.is_file() and cache.is_file()
@@ -241,7 +253,7 @@ def render_cafe(project_path, force=False):
              and abs(get_duration(probe, picture) - (frames-5)/FPS) < 1/FPS)
     cached_scenes = 0
     if multi:
-        from stage_cache import build_picture
+        from stage_cache import build_picture, build_segments
 
         def render_part(target, start, end):
             subprocess.run([find_binary("node"), str(REMOTION / "node_modules/@remotion/cli/remotion-cli.js"),
@@ -249,7 +261,13 @@ def render_cafe(project_path, force=False):
                             f"--frames={start}-{end-1}", "--gl=angle", "--muted", "--log=error"],
                            cwd=REMOTION, check=True)
 
-        picture,cached_scenes = build_picture(work,data,timeline,revision,ffmpeg,probe,render_part,force)
+        try:
+            picture,cached_scenes = build_segments(work,data,timeline,revision,ffmpeg,probe,
+                                                    REMOTION,props,captions,force)
+            fast = True
+        except (OSError,ValueError,subprocess.CalledProcessError) as exc:
+            print(f"[WARN] Dựng lại bằng Remotion: {exc}", flush=True)
+            picture,cached_scenes = build_picture(work,data,timeline,revision,ffmpeg,probe,render_part,force)
         reuse = cached_scenes == len(scenes)
         print(f"[CACHE] Hình 3D {cached_scenes}/{len(scenes)} cảnh", flush=True)
     elif reuse:
@@ -265,10 +283,13 @@ def render_cafe(project_path, force=False):
     print("[PROGRESS] 85% Ghép tiếng và phụ đề", flush=True)
     video = work / "output.pending.mp4"
     audio = "[1:a]adelay=167:all=1,aresample=48000[v];[v][2:a]amix=inputs=2:normalize=0,alimiter=limit=.85:level=0,apad[a]"
-    subprocess.run([ffmpeg, "-v", "error", "-y", "-i", str(picture), "-i", str(paths["voice_full"]),
-                    "-i", str(work / "events.wav"), "-vf", "tpad=start=5:start_mode=clone,"+subtitle_filter(paths["ass"]),
+    picture_input = ["-f","concat","-safe","1"] if fast else []
+    encode = ["-c:v","copy"] if fast else ["-vf","tpad=start=5:start_mode=clone,"+subtitle_filter(paths["ass"]),
+                                          "-c:v","libx264","-preset","veryfast","-crf","17"]
+    subprocess.run([ffmpeg, "-v", "error", "-y", *picture_input, "-i", str(picture), "-i", str(paths["voice_full"]),
+                    "-i", str(work / "events.wav"), *encode,
                     "-filter_complex", audio, "-map", "0:v", "-map", "[a]", "-t", str(frames/FPS),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-c:a", "aac", "-b:a", "192k",
+                    "-c:a", "aac", "-b:a", "192k",
                     str(video)], check=True)
     encoded = time.perf_counter()
     print("[PROGRESS] 95% Kiểm tra video", flush=True)
@@ -281,12 +302,10 @@ def render_cafe(project_path, force=False):
                             "total_seconds": done-started, "rendered": rendered, "reused": reused,
                             "picture_reused":reuse, "retry": 0}
     if multi:
-        from render_short import media_signature
         report["production"]["cached_scenes"] = cached_scenes
+        report["production"]["renderer"] = "three" if fast else "remotion"
         report["stage3d"] = {"scenes":len(scenes),"shots":len(shots),"plan_valid":True}
-        report["signature"] = digest([render_inputs(project, project_path.parent),
-                                      [media_signature(path) for path in sorted((REMOTION / "src/stage3d").glob("*.ts*"))],
-                                      media_signature(Path(__file__)), media_signature(Path(__file__).with_name("stage3d_plan.py"))])
+        report["signature"] = signature
         report["output_sha256"] = media_signature(video)
     safe_replace_file(video, paths["video"])
     atomic_json(paths["timeline"], timeline)

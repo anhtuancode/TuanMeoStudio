@@ -9,7 +9,7 @@ export const motions=[
 ] as const;
 export type Motion=typeof motions[number];
 import type {Interaction} from './interactions';
-export type Action={opening?:boolean;empty?:boolean;motion?:Motion;progress?:number;distance?:number;seated?:boolean;interaction?:Interaction;actorIndex?:number};
+export type Action={label?:string;opening?:boolean;empty?:boolean;motion?:Motion;progress?:number;distance?:number;seated?:boolean;interaction?:Interaction;actorIndex?:number};
 type Point=[number,number];
 export const ease=(t:number)=>t*t*(3-2*t);
 const blend=(a:number,b:number,t:number)=>a+(b-a)*t;

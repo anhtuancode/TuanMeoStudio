@@ -29,7 +29,7 @@ function Preview({scene}: {scene:Scene}){
   </div>;
 }
 
-export default function StageEditor({slug,scenes,disabled}: {slug:string;scenes:SceneItem[];disabled:boolean}){
+export default function StageEditor({slug,scenes,disabled,onRender}: {slug:string;scenes:SceneItem[];disabled:boolean;onRender:()=>void}){
   const qc=useQueryClient();
   const [index,setIndex]=useState(0);
   const [draft,setDraft]=useState<Scene|null>(null);
@@ -43,13 +43,14 @@ export default function StageEditor({slug,scenes,disabled}: {slug:string;scenes:
   const selected=action?.interaction??action?.motion??'idle';
   const pair=['cash','delivery','handover','handshake'];
   const change=(next:Partial<Scene>)=>{setDraft({...scene,...next});setMessage('');};
-  async function save(){
+  async function save(render=false){
     setSaving(true);
     try{
       await api.patchScene(slug,item.id,{stage3d:scene,narration,subtitle_text:narration,lang:"vi"});
       await qc.invalidateQueries({queryKey:['project',slug]});
       setDraft(null);
       setMessage('Đã lưu cảnh.');
+      if(render)onRender();
     }catch(error){setMessage(String(error));}
     finally{setSaving(false);}
   }
@@ -83,7 +84,8 @@ export default function StageEditor({slug,scenes,disabled}: {slug:string;scenes:
         <label className="block">Góc quay<select className="studio-input w-full p-2" value={scene.camera} onChange={e=>change({camera:+e.target.value,camera_locked:true})}>
           {catalog.cameras.map((name,i)=><option key={i} value={i} disabled={([4,12].includes(i)&&scene.actors.length!==2)||([6,7].includes(i)&&!['scan','scroll','take_phone'].includes(selected))}>{name}</option>)}
         </select></label>
-        <button className="studio-btn-primary rounded-lg px-3 py-2" disabled={(!draft&&narration===item.narration)||!narration.trim()||disabled||saving} onClick={save}>Lưu cảnh 3D</button>
+        <button className="studio-btn-primary rounded-lg px-3 py-2" disabled={(!draft&&narration===item.narration)||!narration.trim()||disabled||saving} onClick={()=>save()}>Lưu cảnh 3D</button>
+        <button className="studio-btn-primary rounded-lg px-3 py-2 ml-2" disabled={!narration.trim()||disabled||saving} onClick={()=>save(true)}>Lưu và dựng lại</button>
         {(draft||narration!==item.narration)&&<button className="ml-3" onClick={()=>{setDraft(null);setNarration(item.narration??"");}}>Hủy thay đổi</button>}
         <p role="status">{message}</p>
       </div>

@@ -102,3 +102,55 @@ Mỗi điểm ở trên chỉ áp dụng cho bộ ảnh và video đã xem. Các
 - Đã thử hai video có giọng nói local và kiểm tra ảnh ở từng phase. Bản demo thư viện là bản thử từ web được dựng lại bằng CLI sau khi chỉnh thời lượng. Không đăng YouTube.
 
 - Kiểm tra bổ sung phát hiện lịch sử sử dụng tài nguyên chưa được commit trong SQLite. Đã sửa và chạy lại 8/8 test của skill, bao gồm đọc lại dữ liệu sau khi đóng kết nối.
+
+## Tối ưu tốc độ dựng 3D trên web với Bẫy Freeship
+
+Dùng nguyên 8 câu thoại của **Bẫy Freeship – Tưởng lời hóa ra lỗ nặng!** trong Studio local, chọn 3D đa chủ đề và Tự động A. Mỗi lượt tạo dùng dự án mới trong cơ sở dữ liệu thử nghiệm riêng. Chi phí API 0đ. Dựng qua Chrome, Three.js và FFmpeg trên máy. Phép đo tách riêng thời gian tạo mới và thời gian sửa một cảnh đã có cache.
+
+### Thời gian thực tế
+
+Đồng hồ trình duyệt bắt đầu lúc bấm **Dựng video 3D** hoặc **Lưu và dựng lại**. Dừng khi trang Duyệt video hiện QA kỹ thuật đạt và trình phát đọc được thời lượng MP4. Thời gian nhập kịch bản và chọn ánh sáng nằm ngoài phép đo.
+
+| Lượt | Web (giây) | Xử lý giọng và chuẩn bị (giây) | Dựng hình (giây) | Ghép (giây) | QA (giây) | Khung |
+|---|---:|---:|---:|---:|---:|---:|
+| Tạo mới trước tối ưu | 651,05 | 213,85 | 410,85 | 12,79 | 3,90 | 838 |
+| Tạo mới sau tối ưu lần 1 | 123,37 | 50,66 | 68,86 | 0,72 | 1,17 | 810 |
+| Tạo mới bản kiểm chứng | 112,57 | 43,96 | 64,68 | 0,76 | 1,28 | 818 |
+| Đổi ánh sáng cảnh 5 từ ban ngày sang hoàng hôn | 14,66 | 1,11 | 10,31 | 0,71 | 1,05 | 818 |
+
+Tạo mới giảm **538,48 giây (82,7%)** trong hai lượt đo đầu và cuối. Thời gian dựng hình tính theo khung giảm từ 490 xuống 79 ms, tương đương 6,2 lần. Thời lượng thay đổi từ 27,93 xuống 27,27 giây do tạo lại giọng. Tải máy và thời gian tổng hợp giọng cũng khác nhau giữa các lượt, nên mức giảm tổng thời gian chỉ phản ánh phép đo này. Lượt tạo thử trung gian mất 117,70 giây và sửa mất 14,39 giây. Sau khi phát hiện máy chủ còn giữ bộ phân tích cũ, đã khởi động lại và đo lại cả hai thao tác. Chưa có phép đo sửa cảnh 5 bằng bộ dựng cũ trên cùng video.
+
+### Thay đổi và kiểm chứng
+
+- Dùng chung bộ điều khiển khung hình giữa Remotion và Three.js. Chrome gửi từng khung JPEG cho FFmpeg. Mỗi cảnh được mã hóa H.264 riêng với phụ đề, sau đó ghép bằng sao chép luồng hình. Khi bộ dựng nhanh gặp lỗi, hệ thống dùng đường dựng Remotion.
+- Tái sử dụng bối cảnh khi các thuộc tính dựng nền giống nhau. Cache cảnh kiểm tra nội dung, vị trí trên timeline, phụ đề, phiên bản mã dựng và tính toàn vẹn tệp. Âm thanh dùng lại khi nguồn trùng khớp. Bỏ bước tính đường biên độ giọng khi nhân vật không cần khớp miệng.
+- Nút **Lưu và dựng lại** gửi yêu cầu dựng sau khi lưu thành công. Với sửa ánh sáng cảnh 5, hệ thống dùng lại 7/8 cảnh và cả 8 đoạn giọng. So sánh ảnh giải mã từng khung xác nhận **90/90 khung cảnh 5 thay đổi, 728/728 khung ở 7 cảnh khác giống hệt**. Đổi lời thoại có thể làm lệch mốc thời gian và cần dựng thêm các cảnh phía sau.
+- Lần đầu có 6 cảnh lặp động tác giải thích, điện thoại hiện “Tin mới” và thiếu phép tính. Bản thử đầu tiên lặp hai giá trên mọi bảng, phụ đề chạm giày và có nét tay thừa lúc cầm điện thoại. Đã chỉnh khung hình, điểm tiếp xúc tay, đạo cụ và nội dung bảng theo từng câu. Bộ đọc số xử lý cả “trăm nghìn” và “hai trăm nghìn”, xác định phí theo cụm từ chỉ vận chuyển và bỏ qua trường hợp số liệu mâu thuẫn. Kiểm tra lại kịch bản gốc cho đúng 8 loại bảng sau khi sửa bộ đọc số.
+- Cả hai bản cuối đều qua kiểm tra kỹ thuật của Studio. FFprobe xác nhận H.264 1080 × 1920, 30 fps, 818 khung, AAC. Hai luồng cùng dài 27,266667 giây. Âm lượng tích hợp −14 LUFS, đỉnh thực −1,3 dBTP.
+
+### Chấm từng cảnh
+
+Đánh giá trực quan 24 khung mỗi bản, lấy ở 15%, 50% và 85% thời lượng từng cảnh. Mỗi mục tối đa 2 điểm. Tổng từ 9/10 đạt yêu cầu cho bản mẫu. Đây là điểm quan sát của người kiểm tra, tách biệt với QA kỹ thuật. Các cột điểm áp dụng cho bản sau sửa. Cảnh 5 giữ nguyên điểm khi chuyển sang hoàng hôn.
+
+| Cảnh | Nội dung | Động tác | Biểu cảm | Bố cục | Phụ đề | Tổng | Quan sát |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 1 | 2 | 1,5 | 2 | 1,5 | 2 | **9,0** | Hai mức giá rõ, vẻ phân vân hợp lý. Động tác nhún vai còn ngắn, góc máy cố định. |
+| 2 | 2 | 1,5 | 2 | 1,5 | 2 | **9,0** | Tay đưa điện thoại lên, bảng phí 0đ dễ đọc. Màn hình điện thoại nhỏ, khó đọc chữ trên máy. |
+| 3 | 2 | 1,5 | 2 | 1,5 | 2 | **9,0** | Hai tay ôm đầu, mắt mở lớn. Hình 0đ nổi bật, tư thế vẫn gần cảnh 6. |
+| 4 | 2 | 2 | 2 | 1,5 | 2 | **9,5** | Nhìn xuống ví, nâng ví đúng nhịp, nét mặt tiếc tiền. Ví còn nhỏ trong khung. |
+| 5 | 2 | 1,5 | 2 | 1,5 | 2 | **9,0** | Giơ ngón cái khi thấy ưu đãi. Ánh hoàng hôn dễ phân biệt, nhịp tay ngắn và nền giữ nguyên bố cục. |
+| 6 | 2 | 1,5 | 2 | 2 | 2 | **9,5** | Phép trừ 100.000đ − 15.000đ hiện rõ, kết quả đỏ 85.000đ. Phản ứng giật mình còn giống cảnh 3. |
+| 7 | 2 | 1,5 | 2 | 1,5 | 2 | **9,0** | Bảng xanh nêu số tiền tiết kiệm. Tay chỉ ngang, chưa hướng thẳng vào kết quả phía trên. |
+| 8 | 2 | 1,5 | 2 | 1,5 | 2 | **9,0** | Câu hỏi cuối và động tác nhìn ví khớp lời thoại. Cử chỉ và góc quay lặp cảnh 4. |
+
+**Trung bình 9,13/10.** Nhân vật và phụ đề tách rõ trong các khung đã xem. Điểm yếu chính là góc quay chính diện lặp lại. Kết quả trên áp dụng cho video này và thao tác sửa ánh sáng. Tiêu đề tự sinh trên web còn dài 91 ký tự, cần duyệt riêng khi phát hành. Chưa đo hiệu quả giữ chân người xem.
+
+[Trước tối ưu](./skill3d/freeship-before.jpg) · [Bản thử đầu](./skill3d/freeship-v1.jpg) · [Tạo mới](./skill3d/freeship-final.jpg) · [Sau sửa cảnh 5](./skill3d/freeship-edited.jpg) · [Web sau tạo](./skill3d/freeship-web-create.jpg) · [Web sau sửa](./skill3d/freeship-web-edit.jpg)
+
+Các ảnh ghép đọc từ trái sang phải, mỗi nhóm ba ảnh là một cảnh, mỗi hàng gồm hai cảnh.
+
+### Kiểm thử mã nguồn
+
+- 10/10 bài kiểm thử của skill 3D đạt. TypeScript web và Remotion, Vite build và kiểm tra danh mục tài nguyên đều đạt.
+- Thư mục làm việc hiện tại chạy 338 bài, 328 đạt, 3 bỏ qua, 7 lỗi do bước đọc chữ ký tệp âm thanh mở đường dẫn MP3 giả trong các bài kiểm thử. 22 bài thuộc ba nhóm âm thanh, dựng cảnh và phụ đề chạy thành công trên bản Git gốc.
+- Bản tách riêng gồm commit 40e3aeb và các thay đổi 3D chạy 307 bài, 299 đạt, 3 bỏ qua, 5 lỗi. Chạy lại 5 bài trên 40e3aeb trong cùng môi trường cho kết quả giống hệt. Các lỗi gồm kiểm tra ngưỡng phát hành của video giả lập (82/100 so với 85/100), độ dài khoảng lặng cuối, thiếu Remotion CLI trong thư mục tách riêng và hai kiểm tra nhân vật stickman. Bản web thực tế dùng bộ công cụ cài trên máy. Hai bộ kiểm thử có số lượng khác nhau do thư mục làm việc còn các thay đổi ngoài phần 3D.

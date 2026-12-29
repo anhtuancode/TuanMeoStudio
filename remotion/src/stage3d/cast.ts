@@ -237,12 +237,13 @@ export function portrait(c:CanvasRenderingContext2D, person:Character, direction
     c.translate(...contact.at);
     c.rotate(contact.angle);
     c.scale(contact.scale,contact.scale);
+    if(action.label)contact.object.label=action.label;
     drawProp(c,action.empty?{...contact.object,state:'empty'}:
       action.opening?{...contact.object,opening:action.progress}:contact.object);
     c.restore();
     const [x,y]=contact.hand;
     if(Math.hypot(x-contact.at[0],y-contact.at[1])<36)oval(x-2,y+3,11,10,skin,3);
-    if(action.interaction==='scan'||action.interaction==='scroll'){
+    if((action.interaction==='scan'||action.interaction==='scroll') && Math.abs(contact.other[0]-contact.at[0])<25){
       const [a,b]=contact.other;
       oval(a,b,11,11,skin,3);
     }
