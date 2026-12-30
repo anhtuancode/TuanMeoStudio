@@ -614,6 +614,7 @@ def process_project(
                                 mascot_ref_path=use_ref,
                                 llm_fn=vision_qa_fn,
                                 render_mode=qa_mode,
+                                cache_dir=None if force else folder / ".build_tmp" / "vision",
                             )
                             attempts_log.append(verdict)
                             if verdict["passed"] or verdict.get("qa_skipped"):

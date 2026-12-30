@@ -242,8 +242,8 @@ export function portrait(c:CanvasRenderingContext2D, person:Character, direction
       action.opening?{...contact.object,opening:action.progress}:contact.object);
     c.restore();
     const [x,y]=contact.hand;
-    if(Math.hypot(x-contact.at[0],y-contact.at[1])<36)oval(x-2,y+3,11,10,skin,3);
-    if((action.interaction==='scan'||action.interaction==='scroll') && Math.abs(contact.other[0]-contact.at[0])<25){
+    if(Math.hypot(x-contact.at[0],y-contact.at[1])<36)oval(x,y,15,18,skin);
+    if((action.interaction==='scan'||action.interaction==='scroll') && Math.abs(contact.other[0]-contact.at[0])<25 && Math.hypot(contact.other[0]-x,contact.other[1]-y)>32){
       const [a,b]=contact.other;
       oval(a,b,11,11,skin,3);
     }

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import base64
+import json
+from phase2_common import digest
 from io import BytesIO
 from pathlib import Path
 from typing import Any, Callable
@@ -54,6 +56,7 @@ def inspect_scene_image(
     mascot_ref_path: str | Path | None = None,
     llm_fn: Callable[..., dict[str, Any]] | None = None,
     render_mode: str = "sprite_overlay",
+    cache_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Inspect a generated 9:16 scene image (empty background in sprite_overlay, full-frame in integrated_ai)."""
     img_p = Path(image_path)
@@ -75,6 +78,7 @@ def inspect_scene_image(
         "shot_type": scene.get("shot_type", ""),
     }
 
+    requirements = json.dumps({k:v for k,v in summary.items() if v}, ensure_ascii=False, separators=(',',':'))
     if str(render_mode or "sprite_overlay").strip().lower() == "sprite_overlay":
         prompt = (
             "You are a strict Empty-Background QA Inspector for 'Người Que Giải Mã' (2D stickmen will be composited LATER in code!).\n"
@@ -86,7 +90,7 @@ def inspect_scene_image(
             "(e.g., empty frying pan without a fried egg when egg is required; glossy intact mirror when melted plastic + smoke is required; convex facade when concave is required; missing louver slats).\n"
             "4. CLEAR OPEN FLOOR SPACE: FAIL if a table/desk/pan blocks the character placement zone (when props are on the right, left foreground floor must be open and unobstructed).\n\n"
             "Return JSON {passed, score (1-10), defects (short list), fix_instruction_en (concise concrete English fix if failed, else empty)}.\n"
-            f"Background scene requirements: {summary}"
+            f"Background scene requirements: {requirements}"
         )
     else:
         ref_note = ""
@@ -109,25 +113,36 @@ def inspect_scene_image(
             + "4. SIDE CHARACTER ROLE: Civilian side characters must match their role outfit (e.g. architect = dark turtleneck/suit + square glasses + blueprints, NEVER a police/security cap or badge).\n"
             "5. PHYSICS & 9:16 FRAMING: Characters must stand/sit firmly on the floor/ground (not tilted sideways floating mid-air, not clipping through tables/pans, head not cropped, no cropped horizontal diagram).\n\n"
             "Return JSON {passed, score (1-10), defects (short list), fix_instruction_en (concise concrete English fix if failed, else empty)}.\n"
-            f"Scene requirements: {summary}"
+            f"Scene requirements: {requirements}"
         )
     parts.append({"text": prompt})
 
     caller = llm_fn or gemini_json
     used_meta: dict[str, Any] = {}
+    models = get_vision_qa_models()
+    cached = None
+    if cache_dir is not None and llm_fn is None:
+        key = digest([parts, VISION_QA_SCHEMA, models, 0.1])
+        cached = cache_dir / ("vision-" + key + ".json")
+        try:
+            hit = json.loads(cached.read_text(encoding="utf8"))
+        except (OSError, ValueError):
+            hit = {}
+        if isinstance(hit, dict) and hit.get("key") == key and isinstance(hit.get("result"), dict) and hit.get("hash") == digest(hit["result"]):
+            return hit["result"]
     if llm_fn is None:
         try:
             raw = caller(
                 parts,
                 VISION_QA_SCHEMA,
                 temperature=0.1,
-                model_candidates=get_vision_qa_models(),
+                model_candidates=models,
                 used_model_out=used_meta,
             )
         except Exception as exc:
             print(f"[WARN] [VISION_QA] skipped for {summary.get('id')} ({type(exc).__name__}: {exc})", flush=True)
             return {
-                "passed": True,
+                "passed": False,
                 "score": 0,
                 "defects": [f"vision_qa_unavailable:{type(exc).__name__}"],
                 "fix_instruction_en": "",
@@ -154,6 +169,12 @@ def inspect_scene_image(
     }
     if used_meta.get("model"):
         out["model"] = used_meta["model"]
+    if cached is not None and out["passed"]:
+        try:
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            atomic_json(cached, {"key":key,"result":out,"hash":digest(out)})
+        except OSError:
+            print("[WARN] Không lưu được cache Vision QA.", flush=True)
     return out
 
 

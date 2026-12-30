@@ -21,6 +21,17 @@ def validate_scene(spec):
             or card.get("mode") not in (None,"wallet","cart","offer","zero","saving","difference","choice")):
         raise ValueError("Bảng so sánh không hợp lệ.")
     camera = spec.get("camera")
+    if "director" in spec:
+        rules = spec["director"]
+        if not isinstance(rules,dict) or type(rules.get("shot_sec")) not in (int,float) or not .8<=rules["shot_sec"]<=3:
+            raise ValueError("Nhịp dựng không hợp lệ.")
+        if any(type(rules.get(key)) is not bool for key in ("wide","reaction")):
+            raise ValueError("Phong cách không hợp lệ.")
+    overrides = spec.get("shot_cameras",{})
+    if not isinstance(overrides,dict) or any(k not in {"0","1"} or type(v) is not int or v not in range(15) for k,v in overrides.items()):
+        raise ValueError("Góc shot không hợp lệ.")
+    for override in overrides.values():
+        validate_scene({**spec,"camera":override,"shot_cameras":{}})
     if type(camera) is not int or camera not in range(15):
         raise ValueError("Góc máy không hợp lệ.")
     if camera in {4,12} and len(actors)!=2:

@@ -226,6 +226,7 @@ export interface QAIssue {
 }
 
 export interface QAReport {
+  director?: {cameras:number[];measured_shots:number;matched:number;planned_shots:number;flags:string[];target_sec:number;median_sec:number;shot_map:{scene:string;cameras:number[]}[]};
   content_check?: "compared" | "samples_only" | "unverified";
   production?: {
     seconds: Record<string, number>;

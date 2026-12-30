@@ -23,7 +23,10 @@ def plan_stage(scenes, durations):
             spec["move"] = "tracking"
         spec["acting"][0]["voice"] = int(bool(scene.get("spoken_by_actor")))
         cuts = [(0,spec["camera"])]
-        if frames >= 48 and not spec.get("camera_locked") and not spec.get("comparison"):
+        if spec.get("director") and not spec.get("camera_locked"):
+            from director_lab import camera_cuts
+            cuts = camera_cuts(spec,frames)
+        elif frames >= 48 and not spec.get("camera_locked") and not spec.get("comparison"):
             if kind in ("scan","scroll","take_phone"):
                 cuts = [(0,3),(round(frames*.4),6),(round(frames*.76),3)]
             elif kind in PAIR:
@@ -34,7 +37,13 @@ def plan_stage(scenes, durations):
                 cuts = [(0,0),(round(frames*.48),13)]
         for j,(a,camera) in enumerate(cuts):
             b = cuts[j+1][0] if j+1<len(cuts) else frames
-            clips.append({**spec,"camera":camera,"frames":b-a,"from":a/(frames-1),"to":(b-1)/(frames-1)})
+            override = spec.get("shot_cameras",{}).get(str(j)) if spec.get("director") and not spec.get("camera_locked") else None
+            clip = {**spec,"camera":camera if override is None else override,"frames":b-a,
+                    "from":a/(frames-1),"to":(b-1)/(frames-1)}
+            clip.pop("shot_cameras",None)
+            if override is not None:
+                clip["manual_camera"] = True
+            clips.append(clip)
         if kind in ("scan","cash","card","delivery","drink","unbox"):
             events.append((start+round(frames*.52), 840 if kind in ("scan","card") else 260,.08))
         words = (scene.get("subtitle_text") or scene["narration"]).split()
@@ -51,4 +60,7 @@ def plan_stage(scenes, durations):
                          "narration":scene["narration"],"subtitle_text":" ".join(words),"stage3d":spec,
                          "pause_after_ms":scene.get("pause_after_ms",0)})
         start+=frames
+    if any(c.get("director") for c in clips):
+        from director_lab import repair_cameras
+        repair_cameras(clips)
     return clips,events,captions,{"fps":FPS,"total_frames":start+5,"scenes":timeline}

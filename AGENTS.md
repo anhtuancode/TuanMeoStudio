@@ -16,6 +16,7 @@
 - **Mandatory verification:** Run `python -m unittest discover -s tests -v` (and `ffprobe` / `quality_check` for media changes) before finishing.
 
 ## 3. Token Guard — Forbidden / Heavy Paths
+For coding, filter tool output to the relevant paths and line ranges. Save long test output locally and read the summary, failed test names and first relevant traceback. For video QA, inspect a contact sheet first and zoom only on ambiguous frames. Keep the original evidence available.
 Never read, grep, or dump contents of these paths unless explicitly requested:
 - `remotion/node_modules/`, `remotion/package-lock.json`, `web/node_modules/`, `**/__pycache__/`
 - `archive/`, `backups/`, `scratch_qa/`, `projects/`

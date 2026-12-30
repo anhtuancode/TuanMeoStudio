@@ -10,7 +10,7 @@ import * as THREE from 'three';
 export {WebGLRenderer} from 'three';
 import {cast,portrait,painter,cream,ink} from './cast';
 
-export type Scene = {comparison?:Comparison; camera:number; camera_locked?:boolean; move?:Move; time?:number; actors:number[]; actions?:Action[]; props?:Prop[]; vehicle?:number; acting?:Acting[]; close?:boolean; directions?:number[]; location?:Location; light?:Light; layout?:number; outfits?:number[]; styles?:Partial<(typeof cast)[number]>[]};
+export type Scene = {director?:{shot_sec:number;wide:boolean;reaction:boolean};shot_cameras?:Record<string,number>;comparison?:Comparison; camera:number; camera_locked?:boolean; move?:Move; time?:number; actors:number[]; actions?:Action[]; props?:Prop[]; vehicle?:number; acting?:Acting[]; close?:boolean; directions?:number[]; location?:Location; light?:Light; layout?:number; outfits?:number[]; styles?:Partial<(typeof cast)[number]>[]};
 export const sample:Scene={camera:0,actors:[0,1],directions:[1,-1]};
 
 function texture(w:number,h:number,paint:(c:CanvasRenderingContext2D)=>void){
@@ -67,11 +67,11 @@ export function buildStage(scene:Scene,background?:THREE.Group){
   const plan=cameraPlan(scene.close?5:scene.camera,scene.time??0,scene.move,pose(scene.actions?.[0]??{}).shift);
   const {yaw,zoom}=plan;
   const targetX=plan.x;
-  const targetY=scene.comparison?2.31:plan.y;
+  const targetY=scene.comparison?2.31:scene.director?plan.y-(scene.camera===6?.48:.35):plan.y;
   const focusZ=offset-.64;
   camera.position.set(targetX+Math.sin(yaw)*12,plan.height,Math.cos(yaw)*12+focusZ);
   camera.lookAt(targetX,targetY,focusZ);
-  camera.zoom=scene.comparison?1.13*Math.min(1.06,zoom/1.4):crowd?.79:zoom;
+  camera.zoom=scene.comparison?1.13*Math.min(1.06,zoom/1.4):crowd?.79:scene.director?zoom*.89:zoom;
   camera.updateProjectionMatrix();
   function panel(map:THREE.Texture,w:number,h:number,x:number,y:number,z:number){
     const plane=new THREE.Mesh(new THREE.PlaneGeometry(w,h),

@@ -923,6 +923,7 @@ class JobDB:
             report = json.loads(item.pop("report_json"))
             item.update({key: report[key] for key in ("style", "topic", "hook_retention_3s", "end_pct")})
             item.update({key: report.get(key) for key in ("duration_sec", "estimated", "mean_retention_pct", "features", "metrics")})
+            item["hook_drop_3s"] = report.get("hook_drop_3s")
             results.append(item)
         return results
 

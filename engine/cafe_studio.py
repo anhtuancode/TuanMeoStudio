@@ -262,7 +262,7 @@ def render_cafe(project_path, force=False):
                            cwd=REMOTION, check=True)
 
         try:
-            picture,cached_scenes = build_segments(work,data,timeline,revision,ffmpeg,probe,
+            picture,cached_scenes,cached_shots = build_segments(work,data,timeline,revision,ffmpeg,probe,
                                                     REMOTION,props,captions,force)
             fast = True
         except (OSError,ValueError,subprocess.CalledProcessError) as exc:
@@ -296,6 +296,9 @@ def render_cafe(project_path, force=False):
     report = assess(video, timeline, work / "cafe_qa.json")
     if report["status"] == "failed":
         raise ValueError(f"QA 3D thất bại: {report['issues']}")
+    if multi and any(c.get("director") for c in shots):
+        from director_lab import audit
+        report["director"] = audit(shots,timeline,video,work/"director")
     done = time.perf_counter()
     report["production"] = {"seconds": {"voice": voice_time-started, "shots": render_time-voice_time,
                                           "assembly": 0, "encode": encoded-render_time, "qa": done-encoded, "repair": 0},
@@ -303,6 +306,8 @@ def render_cafe(project_path, force=False):
                             "picture_reused":reuse, "retry": 0}
     if multi:
         report["production"]["cached_scenes"] = cached_scenes
+        if fast and any(c.get("director") for c in shots):
+            report["production"]["cached_shots"] = cached_shots
         report["production"]["renderer"] = "three" if fast else "remotion"
         report["stage3d"] = {"scenes":len(scenes),"shots":len(shots),"plan_valid":True}
         report["signature"] = signature

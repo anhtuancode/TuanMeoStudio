@@ -1498,7 +1498,7 @@ export default function StoryboardPage() {
           </div>
             </>
           ) : data.project.pipeline?.stage3d ? (
-            <Suspense fallback={<p>Đang tải cảnh…</p>}><StageEditor slug={slug} scenes={data.project.scenes} disabled={busy} onRender={()=>{selectStep("render");actionMut.mutate({stage:"render"});}} /></Suspense>
+            <Suspense fallback={<p>Đang tải cảnh…</p>}><StageEditor slug={slug} scenes={data.project.scenes} disabled={busy} shots={previewQa?.director?.shot_map} onRender={()=>{selectStep("render");actionMut.mutate({stage:"render"});}} /></Suspense>
           ) : isCafe ? (
             <div className="studio-card p-5 space-y-2">
               <h2 className="font-bold text-sm text-[var(--studio-title)]">Hình ảnh &amp; bối cảnh 3D</h2>
@@ -1666,6 +1666,10 @@ export default function StoryboardPage() {
                 {previewQa.loudness.true_peak_dbtp != null && ` · Đỉnh ${previewQa.loudness.true_peak_dbtp} dBTP`}
               </p>
             )}
+            {previewQa?.director && <div className="text-sm">
+              {previewQa.director.planned_shots} shot · {new Set(previewQa.director.cameras).size} góc máy · Trung vị {previewQa.director.median_sec}s · Mục tiêu {previewQa.director.target_sec}s
+              {previewQa.director.flags.map(f=><p key={f}>{f}</p>)}
+            </div>}
             {previewQa && previewQa.issues.length > 0 && (
               <Accordion title={`Xem ${previewQa.issues.length} lưu ý kiểm tra`}>
                 <div className="space-y-2 pt-1 text-xs">

@@ -60,6 +60,8 @@ def create_app(
 
     app.include_router(styles.router)
     app.include_router(projects.router)
+    from api.routes import director
+    app.include_router(director.router)
     app.include_router(library.router)
     app.include_router(jobs.router)
     app.include_router(settings.router)

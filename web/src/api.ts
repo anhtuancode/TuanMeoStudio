@@ -125,6 +125,7 @@ export const api = {
     local_2d?: boolean;
     cafe_3d?: boolean;
     stage3d?: boolean;
+    director_ref?: string;
     character?: number;
     unit_price?: number;
     idea: string;

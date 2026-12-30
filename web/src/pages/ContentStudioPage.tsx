@@ -110,6 +110,9 @@ export default function ContentStudioPage() {
   const multi = directorSkill === MULTI;
   const is3d = cafe || multi;
   const [character,setCharacter] = useState<number|undefined>();
+  const [reference,setReference]=useState("");
+  const [references,setReferences]=useState<{id:string;name:string}[]>([]);
+  useEffect(()=>{fetch('/api/director/references').then(r=>r.json()).then(setReferences).catch(()=>setReferences([]));},[]);
   const [skillFilter, setSkillFilter] = useState<SkillCategory>("all");
   const [activeJob, setActiveJob] = useState<JobRecord | null>(null);
   const [createdSlug, setCreatedSlug] = useState<string | null>(null);
@@ -207,7 +210,7 @@ export default function ContentStudioPage() {
       return api.generateProject({
         idea: idea.trim(),
         style: is3d ? directorSkill : local2d ? "local" : selectedStyle,
-        ...(multi ? {stage3d:true,character} : {}),
+        ...(multi ? {stage3d:true,character,director_ref:reference||undefined} : {}),
         ...(cafe ? { cafe_3d: true } : {}),
         slug: slug.trim() || undefined,
         lang: "vi",
@@ -400,6 +403,11 @@ export default function ContentStudioPage() {
         {is3d ? (
           <div className="flex items-center gap-2 text-sm font-semibold text-[var(--studio-accent)]">
             <span>{multi ? "3D đa chủ đề" : "Quán cà phê · Mua 2 tặng 1"} · Dựng trên máy 0đ</span>
+            {multi && <select className="studio-input p-2 max-w-52" aria-label="Phong cách đạo diễn" value={reference} onChange={e=>setReference(e.target.value)}>
+              <option value="">Góc máy mặc định</option>
+              <option value="action">Hành động và phản ứng</option>
+              {references.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}
+            </select>}
             {multi && <select aria-label="Nhân vật chính" className="studio-input p-2" value={character??""} onChange={e=>setCharacter(e.target.value===""?undefined:Number(e.target.value))}>
               <option value="">Tự chọn nhân vật</option>
               {catalog.cast.map((name,id)=><option key={id} value={id}>{name}</option>)}

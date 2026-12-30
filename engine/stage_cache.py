@@ -38,19 +38,32 @@ def store(path, key):
     atomic_json(path.with_suffix(".json"), {"key":key,"sha256":media_signature(path)})
 
 
+def shot_segments(data, revision):
+    start = 0
+    for clip in data["clips"]:
+        end = start + clip["frames"]
+        voice = data["voice"][start:end] if any(a.get("voice") for a in clip["acting"]) else []
+        yield start, end, digest([revision, start, clip, voice])
+        start = end
+
+
 def build_segments(work, data, timeline, revision, ffmpeg, probe, remotion, props, captions, force):
     """Encode only changed scenes, then join complete H.264 segments without recompression."""
     from cafe_studio import subtitle_file
     tasks, files = [], []
-    for start, end, key in segments(data, timeline, revision):
+    by_shot = any(c.get("director") for c in data["clips"])
+    ranges = shot_segments(data, revision) if by_shot else segments(data, timeline, revision)
+    hits = []
+    for start, end, key in ranges:
         pad = 5 if start == 0 else 0
-        local = [(a-start-5+pad, b-start-5+pad, text)
-                 for a,b,text in captions if start+5 <= a < end+5]
+        local = [(max(a-start-5,0)+pad, min(b-start-5,end-start)+pad, text)
+                 for a,b,text in captions if a < end+5 and b > start+5]
         key = digest([key, local, pad, "stage-v2"])
         path = work / ("cut-"+key+".mp4")
         files.append(path)
         length = (end-start+pad)/30
         if not force and valid(path,key,length,probe):
+            hits.append((start,end))
             continue
         ass = path.with_suffix(".ass")
         subtitle_file(ass, local, -1)
@@ -71,7 +84,9 @@ def build_segments(work, data, timeline, revision, ffmpeg, probe, remotion, prop
             store(path,task["key"])
     manifest = work / "stage.ffconcat"
     manifest.write_text("".join("file "+p.name+"\n" for p in files),encoding="ascii")
-    return manifest, len(files)-len(tasks)
+    cached_scenes = sum(not any(t["start"] < s["end_frame"]-5 and t["end"] > s["start_frame"]-5
+                                for t in tasks) for s in timeline["scenes"])
+    return manifest, cached_scenes, len(hits)
 
 
 def build_picture(work, data, timeline, revision, ffmpeg, probe, render, force=False):

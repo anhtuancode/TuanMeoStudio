@@ -296,6 +296,31 @@ def _is_thinking_config_error(exc: Exception) -> bool:
     )
 
 
+def record_usage(model, result, step):
+    """Count each returned response, including invalid JSON that triggers a retry."""
+    import sqlite3
+    from contextlib import closing
+    usage = result.get("usageMetadata") if isinstance(result, dict) else None
+    if not isinstance(usage, dict):
+        return
+    fields = ("promptTokenCount", "candidatesTokenCount", "cachedContentTokenCount",
+              "thoughtsTokenCount", "totalTokenCount")
+    counts = [usage.get(key) for key in fields]
+    if any(n is not None and (type(n) is not int or not 0 <= n < 2**63) for n in counts):
+        return
+    path = Path(os.environ.get("STUDIO_DB_PATH") or ROOT / "data/studio.db")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(path, timeout=2)) as db, db:
+            db.execute("""CREATE TABLE IF NOT EXISTS token_usage(
+                project TEXT, step TEXT, model TEXT, input INTEGER, output INTEGER,
+                cached INTEGER, thoughts INTEGER, total INTEGER, created DEFAULT CURRENT_TIMESTAMP)""")
+            db.execute("INSERT INTO token_usage VALUES(?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)",
+                       (os.getenv("STUDIO_PROJECT_SLUG", ""), step, model, *counts))
+    except (OSError, sqlite3.Error):
+        print("[WARN] Không ghi được thống kê token.", flush=True)
+
+
 def gemini_json(
     parts,
     schema,
@@ -306,6 +331,8 @@ def gemini_json(
     exclude_models: list[str] | None = None,
     used_model_out: dict | None = None,
 ):
+    import sys
+    step = sys._getframe(1).f_code.co_name
     key = env("GEMINI_API_KEY")
     if not key:
         raise ValueError("GEMINI_API_KEY is required")
@@ -352,6 +379,7 @@ def gemini_json(
         return body
 
     def _parse_response(result, chosen_model: str):
+        record_usage(chosen_model, result, step)
         try:
             return json.loads(
                 "".join(

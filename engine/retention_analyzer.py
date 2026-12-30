@@ -178,6 +178,9 @@ def retention_snapshot(project_dir: Path, lang: str | None, video_sha: str = "")
         "sfx_count": sum(len(sc.get("sfx_cues") or []) or int(bool(sc.get("sfx") and sc["sfx"] != "none")) for sc in scenes),
         "creative_score": (qa.get("creative") or {}).get("score"),
     }
+    director = project.get("pipeline",{}).get("stage3d",{}).get("reference")
+    if director:
+        features["director_ref"] = director
     if timeline.is_file() and not estimated:
         resolved = json.loads(timeline.read_text(encoding="utf-8-sig"))
         if any("sfx_events" in scene for scene in resolved.get("scenes", [])):

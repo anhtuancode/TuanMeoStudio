@@ -77,7 +77,11 @@ export function drawProp(c:CanvasRenderingContext2D,{id,state='initial',label,op
   }else if(category===1){
     if(i===0){
       box(-72,-45,144,93,'#995337',11);
-      if(state==='open')box(-63,-75,126,51,'#abdfbd');
+      if(state==='open'&&label==='Hóa đơn'){
+        box(-44,-112,88,84,cream,4);
+        text('Hóa đơn',-88,16);
+        for(const y of [-74,-60,-46])path('M-31 '+y+'H31','',3,'#777');
+      }else if(state==='open')box(-63,-75,126,51,'#abdfbd');
       if(state==='empty'){
         box(-72,-79,144,43,'#ac6241');
         box(-58,-67,116,31,'#472e2c');

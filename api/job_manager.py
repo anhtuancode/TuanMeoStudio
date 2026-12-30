@@ -416,7 +416,8 @@ class JobManager:
             cmd = self._command_builder(sub_job)
             kwargs: dict[str, Any] = {
                 "cwd": str(self.paths.root),
-                "env": self._utf8_env(),
+                "env": {**self._utf8_env(), "STUDIO_DB_PATH": str(self.paths.db_path),
+                        "STUDIO_PROJECT_SLUG": sub_job.get("project_slug") or ""},
                 "stdout": subprocess.PIPE,
                 "stderr": subprocess.STDOUT,
                 "text": True,
@@ -536,7 +537,8 @@ class JobManager:
             params = job["params"] if job["kind"] in {"full_auto", "project_generate"} else None
             kwargs: dict[str, Any] = {
                 "cwd": str(self.paths.root),
-                "env": self._utf8_env(params),
+                "env": {**self._utf8_env(params), "STUDIO_DB_PATH": str(self.paths.db_path),
+                        "STUDIO_PROJECT_SLUG": job.get("project_slug") or ""},
                 "stdout": subprocess.PIPE,
                 "stderr": subprocess.STDOUT,
                 "text": True,

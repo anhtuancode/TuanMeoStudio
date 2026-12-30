@@ -44,6 +44,17 @@ from style_presets import slugify_vi
 router = APIRouter(prefix="/api/projects", tags=["projects"])
 
 
+@router.get("/director/tokens")
+def token_usage(request: Request):
+    with request.app.state.db._connect() as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='token_usage'").fetchone():
+            return []
+        rows = db.execute("""SELECT project,step,model,count(*) AS calls,sum(input) AS input,
+            sum(output) AS output,sum(cached) AS cached,sum(thoughts) AS thoughts,sum(total) AS total
+            FROM token_usage GROUP BY project,step,model ORDER BY max(rowid) DESC LIMIT 100""")
+        return [dict(row) for row in rows]
+
+
 @router.get("/stage-usage/{asset}")
 def stage_usage(asset: str, request: Request):
     with request.app.state.db._connect() as db:
@@ -62,6 +73,7 @@ class GenerateProjectRequest(BaseModel):
     local_2d: bool = False
     cafe_3d: bool = False
     stage3d: bool = False
+    director_ref: str | None = Field(default=None, max_length=80)
     character: int | None = Field(default=None, ge=0, le=15)
     unit_price: int = Field(default=30000,ge=1000,le=999000,multiple_of=1000)
     idea: str = Field(..., min_length=3)
@@ -389,6 +401,19 @@ def generate_project(body: GenerateProjectRequest, request: Request) -> dict[str
         try:
             if body.stage3d:
                 project = stage_project(body.idea, body.character)
+                if body.director_ref:
+                    from director_lab import direct, tune
+                    from api.routes.director import library
+                    if body.director_ref == "action":
+                        rules = {"wide":True,"reaction":True,"shot_sec":1.65}
+                    else:
+                        ref = next((r for r in library(request) if r["id"] == body.director_ref),None)
+                        if not ref:
+                            raise ValueError("Không tìm thấy phong cách.")
+                        rules = ref["profile"]
+                    reports = request.app.state.db.retention_summaries()
+                    direct(project, tune(rules, reports, body.director_ref))
+                    project["pipeline"]["stage3d"]["reference"] = body.director_ref
             else:
                 lines = ([line.strip() for line in body.idea.splitlines()] if body.style == "local"
                          else idea_to_cafe_lines(body.idea, body.unit_price))

@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
+import DirectorLab from './DirectorLab';
 
 import {catalog,Group,previewScene} from '../../../remotion/src/stage3d/catalog';
 import {buildStage,disposeStage,WebGLRenderer} from '../../../remotion/src/stage3d/stage';
@@ -10,6 +11,8 @@ const labels:Record<Group,string>={
 const normalize=(s:string)=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d');
 const storage='studio.stage3d.favorites.v1';
 export default function StageLibrary(){
+  const [usage,setUsage]=useState<Record<string,string|number|null>[]>([]);
+  useEffect(()=>{fetch('/api/projects/director/tokens').then(r=>r.json()).then(setUsage).catch(()=>setUsage([]));},[]);
   const [group,setGroup]=useState<Group>('cast');
   const [query,setQuery]=useState('');
   const [index,setIndex]=useState(0);
@@ -83,6 +86,16 @@ export default function StageLibrary(){
   }
   return <section className="space-y-4">
     <h1 className="text-xl font-bold">Kho tài nguyên 3D</h1>
+    <DirectorLab/>
+    <details className="studio-card p-3 text-sm">
+      <summary className="cursor-pointer">Token Gemini theo dự án</summary>
+      <div className="overflow-auto">
+        {usage.length===0 ? <p>Chưa có số liệu Gemini.</p> : <table className="w-full text-left">
+          <thead><tr>{['Dự án','Bước','Model','Lượt','Vào','Ra','Cache','Suy luận','Tổng'].map(label=><th key={label} className="p-2">{label}</th>)}</tr></thead>
+          <tbody>{usage.map((row,i)=><tr key={i}>{['project','step','model','calls','input','output','cached','thoughts','total'].map(key=><td className="p-2" key={key}>{row[key]||row[key]===0?row[key]:'—'}</td>)}</tr>)}</tbody>
+        </table>}
+      </div>
+    </details>
     <div className="flex flex-wrap gap-2">
       {(Object.keys(labels) as Group[]).map(g=><button key={g} type="button"
         className={group===g?'studio-btn-primary rounded-xl px-3 py-2':'studio-card px-3 py-2'}
