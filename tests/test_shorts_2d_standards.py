@@ -260,6 +260,20 @@ class Shorts2DStandardsTests(unittest.TestCase):
             self.assertEqual(r2.json()["seeded"], 0)
             self.assertEqual(r2.json()["total_approved"], 3)
 
+            for kind, item_id in (
+                ("location", "bank"),
+                ("expression", "angry_purple"),
+                ("view", "side_right"),
+                ("action", "check_watch"),
+                ("cast", "boss_suit"),
+                ("prop", "wallet"),
+            ):
+                pv = client.get(f"/api/library/assets/preview/{kind}/{item_id}")
+                self.assertEqual(pv.status_code, 200, f"preview failed for {kind}/{item_id}")
+                self.assertEqual(pv.headers["content-type"], "image/png")
+            self.assertEqual(client.get("/api/library/assets/preview/unknown/x").status_code, 404)
+            self.assertEqual(client.get("/api/library/assets/preview/expression/not_real").status_code, 404)
+
         # Smoke render all 32 expressions
         for expr in EXPRESSIONS_32:
             sp = render_stickman_rgba(

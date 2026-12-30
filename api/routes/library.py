@@ -95,36 +95,43 @@ class SeedBuiltinRequest(BaseModel):
     height: int = Field(1920, ge=320, le=1920)
 
 
-@router.post("/seed-builtin")
-def seed_builtin_locations(request: Request, body: SeedBuiltinRequest | None = None):
+def sync_builtin_locations(
+    db,
+    library_dir: Path,
+    *,
+    theme: str = "",
+    view: str = "wide",
+    lighting: str = "cool_studio",
+    width: int = 1080,
+    height: int = 1920,
+) -> dict:
     """Idempotently render and register built-in procedural 2D locations ($0 local)."""
     from locations_2d import LIGHTINGS_3, LOCATIONS_30, VIEWS_6, render_location_bg
 
-    cfg = body or SeedBuiltinRequest()
-    view = cfg.view if cfg.view in VIEWS_6 else "wide"
-    lighting = cfg.lighting if cfg.lighting in LIGHTINGS_3 else "cool_studio"
-    targets = [loc for loc in LOCATIONS_30 if not cfg.theme or loc.theme == cfg.theme]
+    eff_view = view if view in VIEWS_6 else "wide"
+    eff_lighting = lighting if lighting in LIGHTINGS_3 else "cool_studio"
+    targets = [loc for loc in LOCATIONS_30 if not theme or loc.theme == theme]
     if not targets:
-        raise HTTPException(422, f"Chủ đề không hợp lệ: {cfg.theme}")
+        raise ValueError(f"Chủ đề không hợp lệ: {theme}")
 
-    folder = request.app.state.paths.library_dir
-    folder.mkdir(parents=True, exist_ok=True)
+    library_dir.mkdir(parents=True, exist_ok=True)
     seeded = 0
-    with request.app.state.db._connect() as db:
+    with db._connect() as conn:
         for loc in targets:
-            existing = db.execute(
+            src_tag = f"builtin:{loc.id}:{eff_view}:{eff_lighting}"
+            existing = conn.execute(
                 "SELECT id FROM library_assets WHERE location=? AND view=? AND source=?",
-                (loc.id, view, f"builtin:{loc.id}:{view}:{lighting}"),
+                (loc.id, eff_view, src_tag),
             ).fetchone()
             if existing:
                 continue
-            img = render_location_bg(loc.id, view, lighting, width=cfg.width, height=cfg.height, blur_radius=4.0)
-            with tempfile.NamedTemporaryFile(dir=folder, suffix=".png", delete=False) as tmp:
+            img = render_location_bg(loc.id, eff_view, eff_lighting, width=width, height=height, blur_radius=4.0)
+            with tempfile.NamedTemporaryFile(dir=library_dir, suffix=".png", delete=False) as tmp:
                 tmp_path = Path(tmp.name)
             try:
                 img.save(tmp_path, "PNG")
                 digest = media_signature(tmp_path)
-                target = folder / (digest + ".png")
+                target = library_dir / (digest + ".png")
                 if not target.is_file():
                     safe_replace_file(tmp_path, target)
                 else:
@@ -132,22 +139,115 @@ def seed_builtin_locations(request: Request, body: SeedBuiltinRequest | None = N
             except Exception:
                 tmp_path.unlink(missing_ok=True)
                 raise
-            cur = db.execute(
+            cur = conn.execute(
                 """INSERT OR IGNORE INTO library_assets
                    VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                 (
                     uuid.uuid4().hex, digest,
-                    f"{loc.label_vi} · {view}",
-                    loc.id, view, f"{loc.tags_vi} {lighting} builtin",
-                    cfg.width, cfg.height, "approved",
-                    f"builtin:{loc.id}:{view}:{lighting}", utc_now(),
+                    f"{loc.label_vi} · {eff_view}",
+                    loc.id, eff_view, f"{loc.tags_vi} {eff_lighting} builtin",
+                    width, height, "approved", src_tag, utc_now(),
                 ),
             )
             if cur.rowcount:
                 seeded += 1
-        db.commit()
-        total = db.execute("SELECT COUNT(*) FROM library_assets WHERE state='approved'").fetchone()[0]
+        conn.commit()
+        total = conn.execute("SELECT COUNT(*) FROM library_assets WHERE state='approved'").fetchone()[0]
     return {"seeded": seeded, "total_locations": len(LOCATIONS_30), "total_approved": total}
+
+
+@router.post("/seed-builtin")
+def seed_builtin_locations(request: Request, body: SeedBuiltinRequest | None = None):
+    """Idempotently render and register built-in procedural 2D locations ($0 local)."""
+    cfg = body or SeedBuiltinRequest()
+    try:
+        return sync_builtin_locations(
+            request.app.state.db,
+            request.app.state.paths.library_dir,
+            theme=cfg.theme,
+            view=cfg.view,
+            lighting=cfg.lighting,
+            width=cfg.width,
+            height=cfg.height,
+        )
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@router.get("/preview/{kind}/{item_id}")
+def catalog_preview(kind: str, item_id: str, request: Request):
+    """Serve cached $0 PNG previews for all 2D catalog items (locations, expressions, views, actions, cast, props)."""
+    from PIL import ImageDraw
+    from actions_2d import ACTIONS_60, draw_readable_prop
+    from expressions_2d import EXPRESSIONS_32
+    from locations_2d import LOCATIONS_BY_ID, render_location_bg
+    from stage_2d import TRACK_PROPS, rig_frame
+    from stickman_archetypes import ARCHETYPES
+    from stickman_compositor import CHARACTER_VIEWS_8, render_stickman_rgba
+
+    if kind not in {"location", "expression", "view", "action", "cast", "prop"}:
+        raise HTTPException(404, "Loại tài nguyên không hợp lệ.")
+    try:
+        clean_id = safe_name(item_id)
+    except ValueError as exc:
+        raise HTTPException(422, "Mã tài nguyên không hợp lệ.") from exc
+
+    valid_map = {
+        "location": LOCATIONS_BY_ID,
+        "expression": set(EXPRESSIONS_32) | {"cold_bot"},
+        "view": set(CHARACTER_VIEWS_8),
+        "action": set(ACTIONS_60),
+        "cast": ARCHETYPES,
+        "prop": set(TRACK_PROPS),
+    }
+    if clean_id not in valid_map[kind]:
+        raise HTTPException(404, "Không tìm thấy tài nguyên 2D.")
+
+    preview_dir = request.app.state.paths.library_dir / "previews"
+    preview_dir.mkdir(parents=True, exist_ok=True)
+    out_path = preview_dir / f"{kind}_{clean_id}.png"
+    if not out_path.is_file():
+        if kind == "location":
+            im = render_location_bg(clean_id, "wide", "cool_studio", width=270, height=480, blur_radius=2.0)
+        elif kind in {"expression", "view", "cast"}:
+            spec: dict = {"character_archetype": clean_id if kind == "cast" else "host_cam", "pose": "standing"}
+            if kind == "expression":
+                spec.update(expression=clean_id, view_id="front")
+            elif kind == "view":
+                spec.update(expression="neutral", view_id=clean_id)
+            else:
+                spec.update(expression="neutral", view_id="front")
+            sp = render_stickman_rgba(spec, target_height=280, supersample=2)
+            tile = Image.new("RGBA", (240, 300), (18, 34, 52, 255))
+            tile.alpha_composite(sp, ((240 - sp.width) // 2, 10))
+            im = tile.convert("RGB")
+        elif kind == "action":
+            im = Image.new("RGB", (240, 280), (203, 213, 225))
+            base_sp = render_stickman_rgba(
+                {"character_archetype": "host_cam", "_rig_body": True, "pose": "standing", "expression": "neutral"},
+                target_height=200, supersample=2,
+            )
+            actor = {"id": "host", "pose": "standing", "facing": "right", "world_x": 0.0, "world_y": 118.0, "prop": "none"}
+            scene = {"action_tracks": [{"actor": "host", "action": clean_id, "start": 0.0, "end": 1.0}]}
+            rig_frame(im, base_sp, actor, scene, 0.5)
+        else:  # prop
+            im = Image.new("RGB", (220, 220), (203, 213, 225))
+            draw = ImageDraw.Draw(im)
+            if clean_id == "coffee":
+                draw.rounded_rectangle((74, 80, 146, 152), 12, "#fffdf2", "#101b2c", 5)
+                draw.ellipse((74, 80, 146, 104), "#814425", "#101b2c", 3)
+                draw.arc((134, 96, 170, 136), 270, 90, "#101b2c", 5)
+            else:
+                draw_readable_prop(draw, clean_id, 110.0, 128.0, 760.0, 1, "#101b2c", 5)
+        with tempfile.NamedTemporaryFile(dir=preview_dir, suffix=".png", delete=False) as tmp:
+            tmp_path = Path(tmp.name)
+        try:
+            im.save(tmp_path, "PNG")
+            safe_replace_file(tmp_path, out_path)
+        except Exception:
+            tmp_path.unlink(missing_ok=True)
+            raise
+    return FileResponse(out_path, media_type="image/png")
 
 
 @router.get("/suggest/{slug}/{scene_id}")
