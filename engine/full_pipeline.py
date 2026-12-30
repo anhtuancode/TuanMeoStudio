@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +37,61 @@ def run_full_auto(
     import script_generator
     import seo_generator
 
+    from shots import is_local
+    started = last = time.perf_counter()
+    stages = {}
+
+    def finish(stage):
+        nonlocal last
+        now = time.perf_counter()
+        stages[stage] = round(now - last, 3)
+        last = now
+        print(f"[TIMING] {stage} {stages[stage]}s", flush=True)
+
+    def save_timing(report, qa):
+        if "production" in qa:
+            qa["production"]["pipeline"] = {
+                "seconds": stages, "total_seconds": round(last - started, 3),
+            }
+            render_short.write_json(report, qa)
+
+    clean_slug = safe_name(slug)
+    proj_dir = (projects_root or (ROOT / "projects")) / clean_slug
+    proj_json = proj_dir / "project.json"
+    if proj_json.is_file() and is_local(json.loads(proj_json.read_text(encoding="utf-8-sig"))):
+        project = json.loads(proj_json.read_text(encoding="utf-8-sig"))
+        if project["pipeline"].get("locked_2d") and not any(s.get("shots") for s in project["scenes"]):
+            from az_director import prepare
+            from phase2_common import atomic_json
+            print("[PROGRESS] 15% Đang chọn cảnh và đạo cụ theo kịch bản đã khóa.", flush=True)
+            prepare(project, proj_dir / "scenes")
+            atomic_json(proj_json, project)
+        if project["pipeline"].get("locked_2d"):
+            from az_review import repair_plan
+            repaired = repair_plan(project)
+            if repaired:
+                project["az_repairs"] = repaired
+                atomic_json(proj_json, project)
+                print(f"[PROGRESS] 25% Đã sửa dữ liệu {len(repaired)} cảnh.", flush=True)
+        image_engine.process_project(proj_json, provider="manual")
+        finish("images")
+        if pause_before_render:
+            return {"slug": clean_slug, "paused": True}
+        with render_short.render_lock(proj_dir):
+            output = render_short.render_project(proj_json, subtitle=subtitle_renderer, lang="vi")
+            finish("render")
+            from localization import output_paths
+            report = output_paths(proj_dir, "vi")["qa_report"]
+            qa = json.loads(report.read_text(encoding="utf8")) if report.is_file() else {}
+            if "production" in qa:
+                qa["production"]["image_seconds"] = stages["images"]
+                save_timing(report, qa)
+            if project["pipeline"].get("locked_2d"):
+                verdict = (qa.get("az_review") or {}).get("ai", {}).get("status","unverified")
+                print(f"[PROGRESS] 100% MP4 đã dựng · AI {verdict}.", flush=True)
+        return {"slug": clean_slug, "output_video": str(output), "seo_generated": False,
+                "qa_status": qa.get("status"), "creative_score": (qa.get("creative") or {}).get("score")}
+
     pf = preflight.preflight_check(
         channel_id=channel_id,
         require_youtube=require_youtube,
@@ -43,10 +99,7 @@ def run_full_auto(
     )
     if not pf["ok"]:
         raise RuntimeError("Pre-flight check failed: " + "; ".join(pf["errors_vi"]))
-
-    clean_slug = safe_name(slug)
-    proj_dir = (projects_root or (ROOT / "projects")) / clean_slug
-    proj_json = proj_dir / "project.json"
+    finish("preflight")
 
     # STEP 1/4: Script & prompts (skip if project.json already exists for smart resume)
     if not proj_json.is_file():
@@ -71,6 +124,7 @@ def run_full_auto(
     else:
         print("[PROGRESS] 20% [STEP 1/4] Đã có sẵn kịch bản.", flush=True)
 
+    finish("script")
     from audio_pipeline import resolve_timeline
     from localization import output_paths, resolve_localized_project
 
@@ -98,6 +152,7 @@ def run_full_auto(
     if effective_provider == "manual":
         effective_provider = "auto"
 
+    finish("voice")
     def _on_img_progress(done_idx: int, total: int, scene_id: str, status: str) -> None:
         pct = 20 + int(round((done_idx / max(1, total)) * 45))
         verb = "Đã có sẵn" if status == "cached" else "Đã vẽ xong"
@@ -112,9 +167,19 @@ def run_full_auto(
         provider=effective_provider,
         progress_cb=_on_img_progress,
         vision_qa=bool(vision_qa),
+        max_qa_retries=1,
     )
 
+    finish("images")
     contact_sheet = proj_dir / "contact_sheet.jpg"
+    if vision_qa and (proj_dir / "qa_report.json").is_file():
+        checks = json.loads((proj_dir / "qa_report.json").read_text(encoding="utf-8-sig"))
+        for name, result in checks.get("scenes", {}).items():
+            if not result.get("passed") and not result.get("qa_skipped") and not result.get("fallback"):
+                detail = ", ".join(result.get("defects") or ["Ảnh chưa đạt"])
+                raise ValueError(f"VISION_QA_BLOCKED {name} {detail}")
+            if result.get("fallback"):
+                print(f"[VISION_QA] {name}: dùng nền procedural fallback sạch để tiếp tục dựng.", flush=True)
     if pause_before_render:
         print(f"[PAUSED] Review contact sheet before rendering: {contact_sheet}", flush=True)
         return {
@@ -125,25 +190,24 @@ def run_full_auto(
         }
 
     # STEP 3/4: Audio-First TTS + Full-bleed 1080x1920 MP4 + Auto-QA (65% -> 90%)
-    import time as _time
-
     print("[PROGRESS] 66% [STEP 3/4] Đang ghép giọng đọc, phụ đề và dựng video MP4...", flush=True)
-    render_started_at = _time.time()
     with render_short.render_lock(proj_dir):
-        out_mp4 = render_short.render_project(proj_json, subtitle=subtitle_renderer, lang="vi")
         scenes_dir = proj_dir / "scenes"
-        late_clips = [
-            p.name
-            for ext in (".mp4", ".mov", ".webm")
-            for p in scenes_dir.glob(f"*{ext}")
-            if p.is_file() and not p.name.startswith(".") and p.stat().st_mtime >= render_started_at - 0.5
-        ]
+        def clip_versions():
+            return {p.name: render_short.media_signature(p)
+                    for ext in (".mp4", ".mov", ".webm") for p in scenes_dir.glob(f"*{ext}")
+                    if p.is_file() and not p.name.startswith(".")}
+
+        before = clip_versions()
+        out_mp4 = render_short.render_project(proj_json, subtitle=subtitle_renderer, lang="vi")
+        late_clips = [name for name, version in clip_versions().items() if before.get(name) != version]
         if late_clips:
             print(
                 f"[PROGRESS] 82% [STEP 3/4] Phát hiện {len(late_clips)} clip chuyển động mới tải lên trong lúc dựng — đang ghép lại ngay...",
                 flush=True,
             )
             out_mp4 = render_short.render_project(proj_json, subtitle=subtitle_renderer, lang="vi")
+    finish("render")
     qa_path = output_paths(proj_dir, "vi")["qa_report"]
     qa = json.loads(qa_path.read_text(encoding="utf-8-sig")) if qa_path.is_file() else {}
     qa_status = qa.get("status")
@@ -158,6 +222,11 @@ def run_full_auto(
     except Exception as exc:
         print(f"[WARN] [STEP 4/4] Chưa tạo được SEO AI ({type(exc).__name__}: {exc}). Đã giữ video MP4.", flush=True)
 
+    finish("seo")
+    with render_short.render_lock(proj_dir):
+        latest = json.loads(qa_path.read_text(encoding="utf-8-sig")) if qa_path.is_file() else {}
+        if latest.get("video_sha256") == qa.get("video_sha256"):
+            save_timing(qa_path, latest)
     message = "Xem lại video trước khi đăng." if qa_status == "passed" else "Kiểm tra kết quả QA trước khi đăng."
     print(f"[PROGRESS] 100% [STEP 4/4] {message}", flush=True)
     return {

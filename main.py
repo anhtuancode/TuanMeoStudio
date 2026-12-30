@@ -77,6 +77,7 @@ def main():
         args, options = production_options(parser)
         run_full_auto(
             args.slug,
+            projects_root=Path(os.environ["STUDIO_PROJECTS_ROOT"]) if os.getenv("STUDIO_PROJECTS_ROOT") else None,
             idea=args.idea,
             style_name=args.style,
             duration=args.duration,
@@ -120,7 +121,7 @@ def main():
         if local and args.stage in {"seo", "localize"}:
             raise ValueError("Chế độ 2D local dùng nội dung nhập trên máy.")
         if args.stage == "image":
-            process_project(proj_path, args.provider, args.scene, args.force)
+            process_project(proj_path, args.provider, args.scene, args.force, vision_qa=not local, max_qa_retries=1)
         elif args.stage == "i2v":
             from i2v_engine import process_project as i2v
             i2v(proj_path, scene_id=args.scene, force=args.force)

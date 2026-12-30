@@ -1378,6 +1378,7 @@ Style: Default,{font_name},{base_fs},&H00FFFFFF,&H000000FF,&H00000000,&H99000000
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     chunks = _build_subtitle_chunks(scenes_meta, chunk_size=10 if is_landscape else 3)
+    original_ranges = [(chunk["start_sec"], chunk["end_sec"]) for chunk in chunks]
     # Subtitle Timing Clamp: keep non-loop chunks strictly <= scene_end - 0.03s;
     # keep loop_ending / is_last_scene displaying cleanly to the end of narration.
     if not is_landscape and chunks:
@@ -1389,18 +1390,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             if ci + 1 < len(chunks):
                 nxt_start = float(chunks[ci + 1]["start_sec"])
                 same_scene = sc_end is not None and float(chunks[ci + 1].get("scene_end_sec") or -1) == float(sc_end)
-                if same_scene and float(ch["end_sec"]) < nxt_start - 0.05:
+                if same_scene and float(ch["end_sec"]) < nxt_start - 0.03:
                     ch["end_sec"] = min(nxt_start, clamp_end) if clamp_end is not None else nxt_start
                 elif not same_scene and clamp_end is not None:
-                    ch["end_sec"] = min(float(ch["end_sec"]), clamp_end)
-            elif sc_end is not None and is_tail_hold:
-                ch["end_sec"] = max(float(ch["end_sec"]), float(sc_end), max_scene_end)
+                    ch["end_sec"] = round(min(nxt_start, clamp_end), 3)
+            elif sc_end is not None:
+                target_end = max(float(ch["end_sec"]), clamp_end, max_scene_end) if is_tail_hold else clamp_end
+                ch["end_sec"] = round(target_end, 3)
     hook_gaps = [] if is_landscape else check_hook_subtitle_gaps(chunks, hook_end_sec=3.5, max_gap_sec=0.30)
     if hook_gaps:
         print(f"[WARN] [HOOK_SUB_GUARD] Detected Hook subtitle gap > 0.3s: {hook_gaps}", flush=True)
     events: list[str] = []
     overflow = []
-    for item in chunks:
+    for item, original_range in zip(chunks, original_ranges):
         start_t = format_ass_time(item["start_sec"])
         end_t = format_ass_time(item["end_sec"])
         if end_t == start_t:
@@ -1449,7 +1451,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for line in line_text.split(r"\N"):
                 plain = re.sub(r"\{[^}]*\}", "", line)
                 if _measure_ass_text_px(plain, eff_fs) + 16 > max_text_w:
-                    overflow.append((item["start_sec"], item["end_sec"]))
+                    overflow.append(original_range)
                     break
         try:
             pop_ms = max(60, min(320, int(item.get("subtitle_pop_ms") or 140)))
@@ -2323,13 +2325,18 @@ def _repair_creative(project_path, media, subtitle, lang, work_dir, timeline, vo
             output = render_project(project_path, media, subtitle=subtitle, lang=lang,
                                     _repair=(staged, changes, timeline, voice_files))
             candidate = cached_json(staged / "qa_report.json")
+            if "az_review" in report:
+                from az_review import better_review
+                if not better_review(report["az_review"], candidate.get("az_review") or {"passed": False}):
+                    attempt["reason"] = "Bản sửa chưa đạt kiểm duyệt AI."
+                    return
             if not candidate.get("creative") or not better_candidate(report, candidate, changes):
                 attempt["reason"] = "Giữ bản đầu vì điểm hoặc kết quả kỹ thuật chưa cải thiện."
                 return
         except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as exc:
             attempt["reason"] = f"Giữ bản đầu vì lần sửa gặp lỗi {type(exc).__name__}."
             return
-        for name in ("resolved_timeline.json", "subtitles.srt", "subtitles.ass", "video_concat.mp4", "audio_mix.wav"):
+        for name in ("resolved_timeline.json", "subtitles.srt", "subtitles.ass", "video_concat.mp4", "audio_mix.wav", "az_review.jpg"):
             if (staged / name).is_file():
                 safe_replace_file(staged / name, work_dir / name)
         for clip in staged.glob("clip_*"):
@@ -2531,7 +2538,13 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             output = paths_map["video"]
             inputs = raw_project.get("localizations", {}).get(lang, {}).get("outputs", {})
             saved = previous.get("production", {})
+            ai = (previous.get("az_review") or {}).get("ai", {})
+            model = os.getenv("STUDIO_VISION_MODEL", "").strip()
+            needs_review = project.get("pipeline", {}).get("locked_2d") and (
+                not previous.get("az_review") or (model and ai.get("model") != model)
+            )
             if (previous.get("status") == "passed" and previous.get("content_check") == "compared"
+                    and not needs_review
                     and output.is_file()
                     and saved.get("subtitle") == subtitle
                     and saved.get("voices") == [media_signature(path) for path in voice_files]
@@ -2560,6 +2573,10 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         timing = timeline["scenes"][idx]
         scene_id = timing["id"]
         current_sec = timing["start_frame"] / FPS
+        if project.get("pipeline", {}).get("locked_2d"):
+            count = len(timeline["scenes"])
+            pct = 35 + round(50*idx/count)
+            print(f"[PROGRESS] {pct}% Đang dựng {scene_id} · {idx+1}/{count}", flush=True)
         phase = sc.get("phase", "tension")
         motion = sc.get("visual", {}).get("motion", sc.get("motion", "zoom_in"))
 
@@ -3166,6 +3183,8 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         return output_mp4
 
     finish_stage("encode")
+    if project.get("pipeline", {}).get("locked_2d"):
+        print("[PROGRESS] 90% Kiểm tra MP4 và đối chiếu từng cảnh.", flush=True)
     report = assess(pending_output, timeline, paths_map["qa_report"], width=width, height=height, fps=FPS,
                     project=project, reference=(video_no_subs, voice_full, ass_filter if subtitle == "ass" else ""))
     finish_stage("qa")
@@ -3208,7 +3227,9 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     from phase2_common import safe_replace_file
     import time as _time
 
-    if report.get("creative") and not _qa_retry and not any(sc.get("shots") for sc in project["scenes"]):
+    az = report.get("az_review") or {}
+    can_repair = not any(sc.get("shots") for sc in project["scenes"]) or az.get("ai", {}).get("status") == "review"
+    if report.get("creative") and not _qa_retry and can_repair:
         from localization import render_inputs
 
         if previous_repair:

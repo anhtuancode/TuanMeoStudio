@@ -382,6 +382,21 @@ def process_project(
         if not isinstance(state, dict) or not isinstance(state.get("scenes"), dict):
             state = {"scenes": {}}
         entries = state["scenes"]
+        if vision_qa:
+            from vision_qa import inspect_scene_image
+            try:
+                saved_qa = json.loads((folder / "qa_report.json").read_text(encoding="utf-8"))
+                qa_results.update({k:v for k,v in saved_qa.get("scenes", {}).items() if k in ids})
+            except (OSError, ValueError, AttributeError):
+                pass
+
+        def check_existing(name, scene, path):
+            if not vision_qa:
+                return
+            verdict = inspect_scene_image(
+                path, scene, render_mode="integrated_ai" if is_integrated else "sprite_overlay",
+                llm_fn=vision_qa_fn, cache_dir=folder / ".build_tmp" / "vision")
+            qa_results[name] = {**verdict, "attempts": 1}
         for idx, (name, scene) in enumerate(zip(ids, scenes), 1):
             if scene_id and name != scene_id:
                 continue
@@ -476,6 +491,11 @@ def process_project(
                     and valid_image(output)
                     and bg_path.is_file() and not _blank_background(bg_path)
                 ):
+                    if vision_qa:
+                        if src_id in qa_results:
+                            qa_results[name] = {**qa_results[src_id], "reused_from": src_id, "attempts": 1}
+                        else:
+                            check_existing(name, scene, bg_path)
                     print(f"[CACHE] {name}: reuse_bg_from={src_id}", flush=True)
                     if progress_cb:
                         progress_cb(idx, total_scenes, name, "cached")
@@ -484,6 +504,11 @@ def process_project(
                     tmp_bg = bg_path.with_suffix(".reuse.tmp.png")
                     shutil.copy2(src_bg, tmp_bg)
                     safe_replace_file(tmp_bg, bg_path)
+                if vision_qa:
+                    if src_id in qa_results:
+                        qa_results[name] = {**qa_results[src_id], "reused_from": src_id, "attempts": 1}
+                    else:
+                        check_existing(name, scene, bg_path)
                 chars = resolve_scene_characters(project, scene)
                 if chars:
                     composite_scene(
@@ -539,7 +564,9 @@ def process_project(
                     raise ValueError(f"{name}: nền trắng trống, hãy chọn lại ảnh nền.")
                 existing = None
                 is_exact_cache = is_auto_cache = False
-            if not force and (is_exact_cache or is_auto_cache):
+            if not force and (is_exact_cache or is_auto_cache) and not (vision_qa and previous.get("qa_rejected")):
+                if scene_is_stickman or is_integrated:
+                    check_existing(name, scene, bg_path if scene_is_stickman and bg_path.is_file() else existing)
                 if scene_is_stickman and bg_path.is_file() and previous.get("overlay_hash") != overlay_hash:
                     chars = resolve_scene_characters(project, scene)
                     if chars:
@@ -569,6 +596,8 @@ def process_project(
                 continue
             try:
                 if existing and (adapter.name == "manual" or (not force and not previous)):
+                    if scene_is_stickman or is_integrated:
+                        check_existing(name, scene, bg_path if scene_is_stickman and bg_path.is_file() else existing)
                     if existing != output:
                         install_image(existing.read_bytes(), output)
                     print(f"[IMPORT] {name}: image", flush=True)
@@ -642,7 +671,7 @@ def process_project(
                         if attempts_log and not attempts_log[-1].get("passed") and not attempts_log[-1].get("qa_skipped"):
                             from vision_qa import render_procedural_cool_fallback_bg
                             print(f"[VISION_QA] {name}: exhausted {max_qa_retries} retries — generating clean cool procedural fallback.", flush=True)
-                            render_procedural_cool_fallback_bg(target_for_qa, width=1080, height=1920, seed_idx=index)
+                            render_procedural_cool_fallback_bg(target_for_qa, width=1080, height=1920, seed_idx=idx-1)
                             attempts_log[-1]["fallback"] = True
                             attempts_log[-1]["passed"] = False
                         if not is_integrated:
@@ -692,6 +721,8 @@ def process_project(
                 entries[name] = {
                     "status": "completed",
                     "provider": used_provider,
+                    **({"qa_rejected": True} if name in qa_results and not qa_results[name].get("passed")
+                       and not qa_results[name].get("qa_skipped") and not qa_results[name].get("fallback") else {}),
                     "model": used_model,
                     "fingerprint": fingerprint,
                     "prompt_hash": prompt_hash,

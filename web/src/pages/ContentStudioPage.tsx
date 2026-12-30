@@ -104,6 +104,7 @@ export default function ContentStudioPage() {
   const [style, setStyle] = useState("");
   const [duration, setDuration] = useState(45);
   const [local2d, setLocal2d] = useState(false);
+  const [locked2d, setLocked2d] = useState(false);
   const [office2d, setOffice2d] = useState(false);
   const [topic2d, setTopic2d] = useState("auto");
   const [autoProduce, setAutoProduce] = useState(false);
@@ -221,6 +222,7 @@ export default function ContentStudioPage() {
         director_mix: false,
         director_skill: !is3d && selectedStyle === "stickman_2d_on_3d" ? directorSkill || undefined : undefined,
         local_2d: local2d,
+        preserve_script: !local2d && !is3d && selectedStyle === "stickman_2d_on_3d" && locked2d,
         office_2d: local2d && office2d,
         topic_2d: local2d && office2d ? topic2d : undefined,
         auto_produce: !local2d && autoProduce,
@@ -467,6 +469,18 @@ export default function ContentStudioPage() {
               </select>
             )}
           </div>
+        )}
+        {!is3d && !local2d && (
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={locked2d && selectedStyle === "stickman_2d_on_3d"} onChange={e => {
+              setLocked2d(e.target.checked);
+              if (e.target.checked) {
+                setStyle("stickman_2d_on_3d");
+                setAutoProduce(true);
+              }
+            }} />
+            Giữ nguyên kịch bản 2D · mỗi dòng một cảnh hoặc dán bảng phân cảnh
+          </label>
         )}
         <textarea
           id="idea"

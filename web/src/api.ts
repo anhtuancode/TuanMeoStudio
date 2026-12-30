@@ -123,6 +123,7 @@ export const api = {
     }),
   generateProject: (payload: {
     local_2d?: boolean;
+    preserve_script?: boolean;
     office_2d?: boolean;
     topic_2d?: string;
     cafe_3d?: boolean;

@@ -538,6 +538,7 @@ class JobManager:
             kwargs: dict[str, Any] = {
                 "cwd": str(self.paths.root),
                 "env": {**self._utf8_env(params), "STUDIO_DB_PATH": str(self.paths.db_path),
+                        "STUDIO_PROJECTS_ROOT": str(self.paths.projects_dir),
                         "STUDIO_PROJECT_SLUG": job.get("project_slug") or ""},
                 "stdout": subprocess.PIPE,
                 "stderr": subprocess.STDOUT,

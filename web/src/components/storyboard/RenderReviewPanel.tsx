@@ -152,7 +152,8 @@ export function RenderReviewPanel({
   const preview = !isRendering && detail.commercial_preview_url;
   const playerUrl = showPreview && preview ? preview : srcWithBust;
   const issueCount = qa?.issues?.length ?? 0;
-  const qaPassed = qa?.status === "passed";
+  const az = qa?.az_review;
+  const qaPassed = qa?.status === "passed" && (!az || az.passed);
   const qaFailed = qa?.status === "failed";
   const isThreads = detail.project.engine === "threads_gameplay";
 
@@ -188,7 +189,7 @@ export function RenderReviewPanel({
               <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={2.2} />
             )}
             <span>
-              {detail.needs_rerender ? "Cần dựng lại" : qaPassed ? "QA kỹ thuật đạt" : `${issueCount} lưu ý cần xem`}
+              {detail.needs_rerender ? "Cần dựng lại" : az?.ai.status === "review" ? "AI yêu cầu xem lại" : az && !az.passed ? "Chờ kiểm duyệt AI" : qaPassed ? "QA kỹ thuật đạt" : `${issueCount} lưu ý cần xem`}
               {qa?.creative && !detail.needs_rerender && ` · Điểm tự động ${qa.creative.score}/100`}
             </span>
           </span>
@@ -221,6 +222,20 @@ export function RenderReviewPanel({
                 qa.content_check === "samples_only" ? "Chỉ kiểm tra mẫu từ MP4." : "Chưa xác minh nội dung."}
               {" "}Cần xem diễn xuất và nội dung trước khi duyệt.
             </p>}
+            {az && !detail.needs_rerender && <section className="space-y-2">
+              <p>{az.ai.reason || `AI · ${az.ai.score}/10`}</p>
+              {az.sheet && <a className="underline" target="_blank" rel="noreferrer"
+                href={`/api/projects/${encodeURIComponent(slug)}/media/.build_tmp/vi/${az.sheet}?v=${renderBust}`}>Xem ảnh kiểm tra MP4</a>}
+              {az.scenes.map(row => {
+                const result = az.ai.scenes?.find(s => s.id === row.id);
+                const issues = [...row.errors, ...(result?.defects ?? [])];
+                return <p key={row.id}>
+                  {row.id} · {row.times.join(" / ")}s
+                  {result && ` · ${result.score}/10${result.critical ? " · Lỗi nghiêm trọng" : ""}`}
+                  {issues.length > 0 && ` · ${issues.join(" · ")}`}
+                </p>;
+              })}
+            </section>}
             {qa?.creative && !detail.needs_rerender && (
               <div className="space-y-2">
                 <p>Điểm thấp nhất {qa.release_gate?.weakest_scene_score ?? "—"}/100 · Mức phát hành 85 tổng, 75 mỗi {isThreads ? "thẻ" : "cảnh"}.</p>
@@ -393,7 +408,7 @@ export function RenderReviewPanel({
                 !canApprove ||
                 Boolean(isRendering) ||
                 detail.needs_rerender ||
-                ((qa?.status === "warning" || qa?.release_gate?.passed === false) && !acceptWarning)
+                (!!az && !az.passed) || ((qa?.status === "warning" || qa?.release_gate?.passed === false) && !acceptWarning)
               }
               loading={approveMut.isPending}
               loadingText="Đang duyệt..."

@@ -311,7 +311,7 @@ def record_usage(model, result, step):
     counts = [usage.get(key) for key in fields]
     if any(n is not None and (type(n) is not int or not 0 <= n < 2**63) for n in counts):
         return
-    path = Path(os.environ.get("STUDIO_DB_PATH") or ROOT / "data/studio.db")
+    path = studio_db_path(ROOT)
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         with closing(sqlite3.connect(path, timeout=2)) as db, db:
@@ -322,6 +322,16 @@ def record_usage(model, result, step):
                        (os.getenv("STUDIO_PROJECT_SLUG", ""), step, model, *counts))
     except (OSError, sqlite3.Error):
         print("[WARN] Không ghi được thống kê token.", flush=True)
+
+
+def studio_db_path(root, *, allow_override=True):
+    base = Path(root).resolve()
+    override = os.environ.get("STUDIO_DB_PATH", "").strip() if allow_override else ""
+    if override:
+        return base / override
+    current = base / "data" / "studio.db"
+    legacy = base / "studio.db"
+    return legacy if not current.is_file() and legacy.is_file() else current
 
 
 def gemini_json(

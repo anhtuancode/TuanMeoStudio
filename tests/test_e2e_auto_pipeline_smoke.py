@@ -30,7 +30,10 @@ def _write_tone_wav(path: Path, duration_sec: float = 1.2, freq: float = 260.0, 
         wf.setframerate(sr)
         frames = bytearray()
         for i in range(n):
-            v = int(0.30 * math.sin(2 * math.pi * freq * i / sr) * 32767)
+            # Synthetic voice fixture with changing pitch and amplitude. A steady tone is a QA failure.
+            t = i / sr
+            pitch = freq * t + 2 * math.sin(2 * math.pi * 3 * t)
+            v = int((.25 + .10 * math.sin(2 * math.pi * 5 * t)) * math.sin(2 * math.pi * pitch) * 32767)
             frames += struct.pack("<hh", v, v)
         wf.writeframes(bytes(frames))
 

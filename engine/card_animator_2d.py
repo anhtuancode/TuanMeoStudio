@@ -148,6 +148,9 @@ def render_card_frame(
     dur = max(0.2, total_frames / float(max(1, fps)))
     u = _clamp01(t / dur)
     kind = str(card_cfg.get("kind") or "math_steps")
+    if kind.startswith("az_"):
+        from az_graphics import frame
+        return frame(backdrop, card_cfg, frame_idx, total_frames, fps)
     box = card_content_box(kind, w, h)
     gx0, gy0, gx1, gy1 = graphic_safe_box(w, h)
     cx = (box[0] + box[2]) * 0.5
@@ -297,7 +300,7 @@ def render_card_frame(
         top_lbl = str(card_cfg.get("label_top") or "FREESHIP 15K")
         bot_lbl = str(card_cfg.get("label_bottom") or "BAY 100K!")
         d.text((cx, box[1] + bh * 0.14), top_lbl, fill=EMERALD, font=_fit_text(d, top_lbl, bw * 0.84, int(68 * scale_u)), anchor="mm")
-        # Wallet base + animated 100K bill pulled upward continuously
+        # Wallet base + animated bill pulled upward continuously
         wy = box[1] + bh * 0.54
         ww, wh = bw * 0.44, bh * 0.24
         d.rounded_rectangle((cx - ww / 2, wy, cx + ww / 2, wy + wh), radius=int(24 * scale_u), fill=(120, 53, 15, 255), outline=INK, width=max(4, int(6 * scale_u)))
@@ -305,7 +308,8 @@ def render_card_frame(
         by_off = -bh * (0.04 + 0.17 * pull)
         bw_b, bh_b = bw * 0.34, bh * 0.14
         d.rounded_rectangle((cx - bw_b / 2, wy + by_off, cx + bw_b / 2, wy + by_off + bh_b), radius=int(14 * scale_u), fill=EMERALD, outline=INK, width=max(3, int(5 * scale_u)))
-        d.text((cx, wy + by_off + bh_b * 0.5), "-100K", fill=(255, 255, 255, 255), font=_fit_text(d, "-100K", bw_b * 0.8, int(56 * scale_u)), anchor="mm")
+        bill = str(card_cfg.get("bill") or "-100K")
+        d.text((cx, wy + by_off + bh_b * 0.5), bill, fill=(255, 255, 255, 255), font=_fit_text(d, bill, bw_b * 0.8, int(56 * scale_u)), anchor="mm")
         d.rounded_rectangle((cx - bw * 0.38, box[1] + bh * 0.81, cx + bw * 0.38, box[1] + bh * 0.94), radius=int(22 * scale_u), fill=RED, outline=INK, width=max(3, int(5 * scale_u)))
         d.text((cx, box[1] + bh * 0.875), bot_lbl, fill=GOLD, font=_fit_text(d, bot_lbl, bw * 0.72, int(64 * scale_u)), anchor="mm")
 
@@ -475,7 +479,8 @@ def render_card_frame(
             cw, ch_c = bw * 0.14 * cp, bh * 0.22 * cp
             col = EMERALD if ci == 2 else PAPER
             d.rounded_rectangle((cup_x - cw / 2, cup_y - ch_c / 2, cup_x + cw / 2, cup_y + ch_c / 2), radius=int(16 * scale_u), fill=col, outline=INK, width=max(3, int(5 * scale_u)))
-            d.text((cup_x, cup_y), "0Đ" if ci == 2 else "45K", fill=INK, font=_fit_text(d, "45K", cw * 0.85, int(36 * scale_u)), anchor="mm")
+            amount = "0Đ" if ci == 2 else str(card_cfg.get("cup_price") or "45K")
+            d.text((cup_x, cup_y), amount, fill=INK, font=_fit_text(d, amount, cw * 0.85, int(36 * scale_u)), anchor="mm")
         badge = str(card_cfg.get("label_bottom") or "THỰC TRẢ 90K")
         d.rounded_rectangle((cx - bw * 0.40, box[1] + bh * 0.78, cx + bw * 0.40, box[1] + bh * 0.92), radius=int(22 * scale_u), fill=TEAL, outline=INK, width=max(3, int(5 * scale_u)))
         d.text((cx, box[1] + bh * 0.85), badge, fill=(255, 255, 255, 255), font=_fit_text(d, badge, bw * 0.72, int(54 * scale_u)), anchor="mm")
@@ -483,9 +488,9 @@ def render_card_frame(
     elif kind == "price_trap":
         _shadow_card(fr, box, radius=int(46 * scale_u))
         d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 31, 52, 240), outline=RED, width=max(4, int(7 * scale_u)))
-        old_p = str(card_cfg.get("old_price") or "499K")
-        new_p = str(card_cfg.get("new_price") or "299K")
-        top_lbl = str(card_cfg.get("label_top") or "GIẢM 40%?")
+        old_p = str(card_cfg.get("old_price") or "—")
+        new_p = str(card_cfg.get("new_price") or "—")
+        top_lbl = str(card_cfg.get("label_top") or "ƯU ĐÃI?")
         d.text((cx, box[1] + bh * 0.14), top_lbl, fill=CYAN, font=_fit_text(d, top_lbl, bw * 0.80, int(58 * scale_u)), anchor="mm")
         d.text((cx, box[1] + bh * 0.36), old_p, fill=(148, 163, 184, 255), font=_fit_text(d, old_p, bw * 0.60, int(76 * scale_u)), anchor="mm")
         if t > 0.12:
@@ -570,9 +575,13 @@ def render_animated_card_clip(
     location = str(card_cfg.get("location") or "office_open")
     lighting = str(card_cfg.get("lighting") or "night")
     backdrop = _render_backdrop(location, width, height, lighting)
+    if str(card_cfg.get("kind","")).startswith("az_"):
+        # Compose at the logical canvas size and scale once in FFmpeg.
+        backdrop = backdrop.resize((540,960), Image.Resampling.LANCZOS)
     cmd = [
         ffmpeg_bin, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-        "-s", f"{width}x{height}", "-r", str(fps), "-i", "pipe:0",
+        "-s", f"{backdrop.width}x{backdrop.height}", "-r", str(fps), "-i", "pipe:0",
+        "-vf", f"scale={width}:{height}:flags=bicubic",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-pix_fmt", "yuv420p", "-an", str(out_mp4),
     ]

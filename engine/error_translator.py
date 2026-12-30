@@ -7,6 +7,16 @@ from typing import Any
 def translate_error(raw_error: str | None, logs: str = "") -> dict[str, Any]:
     """Map raw error/log strings to a structured user-friendly Vietnamese payload."""
     combined = f"{raw_error or ''}\n{logs or ''}".lower()
+    if "vision_qa_blocked" in combined:
+        import re
+        match = re.search(r"vision_qa_blocked ([a-z0-9_-]+) (.{1,150})", combined)
+        detail = match.group(1) + " · " + match.group(2) if match else "Ảnh chưa đạt"
+        return {"error_code": "VISION_QA_BLOCKED", "user_message_vi": detail,
+                "suggested_action": "Tạo lại ảnh ở cảnh bị lỗi rồi tiếp tục dựng.",
+                "recoverable": True}
+    if "unboundlocalerror" in combined:
+        return {"error_code": "PIPELINE_RUNTIME", "user_message_vi": "Lỗi xử lý nội bộ khi dựng cảnh.",
+                "suggested_action": "Xem nhật ký tác vụ để xác định bước lỗi.", "recoverable": False}
 
     if (
         "unique constraint failed: publish_schedules.idempotency_key" in combined

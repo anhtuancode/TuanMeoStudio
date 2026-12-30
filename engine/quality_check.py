@@ -163,13 +163,15 @@ def parse_vietnamese_number_spans(text: str) -> list[dict[str, Any]]:
     i = 0
     while i < n:
         tok = tokens[i]
-        m_num = re.fullmatch(r"(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)(%|[sSmMhH]?)", tok)
+        m_num = re.fullmatch(r"(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)(%|[sSmMhHkK]?)", tok)
         if m_num:
             num_s = m_num.group(1)
             if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", num_s):
                 num_val = float(num_s.replace(".", ""))
             else:
                 num_val = float(num_s.replace(",", "."))
+            if m_num.group(2).lower() == "k":
+                num_val *= 1000
             spans.append({
                 "value": num_val,
                 "start_char": word_matches[i].start(),
@@ -197,6 +199,8 @@ def parse_vietnamese_number_spans(text: str) -> list[dict[str, Any]]:
         i += 1
 
     # Attach nearby polarity comparator (look back up to 24 chars)
+    for match in re.finditer(r"\bnửa giá\b",raw,re.I):
+        spans.append({"value":50.0,"start_char":match.start(),"end_char":match.end(),"raw":match.group()})
     for sp in spans:
         prefix = raw[max(0, sp["start_char"] - 24):sp["start_char"]]
         pol = None
@@ -681,5 +685,12 @@ def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, projec
             if timeline.get("renderer") == "threads_gameplay":
                 result["status"] = "failed"
                 issue("creative_measurement_failed")
+    if project and project.get("pipeline",{}).get("locked_2d") and result.get("release_gate") and status!="failed":
+        from az_review import review, apply_gate
+        try:
+            evidence = review(path,project,timeline,Path(report_path).parent)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            evidence = {"passed":False,"scenes":[],"ai":{"status":"unverified","reason":str(exc)}}
+        apply_gate(result,evidence)
     write_json(report_path,result)
     return result

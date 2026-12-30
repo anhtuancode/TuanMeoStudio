@@ -162,7 +162,7 @@ def beats(line: str, first: bool = False, *, topic: str = "office") -> list[tupl
         return [("living_host", "")]
 
     if topic == "finance":
-        if first or any(k in text for k in ("quét mã", "qr", "chuyển khoản")):
+        if any(k in text for k in ("quét mã", "qr", "chuyển khoản")):
             return [("qr_scan", "")]
         if any(k in text for k in ("lãi", "phí", "tiền", "%", "nghìn", "triệu")):
             return [("stat_callout", "")]
@@ -173,7 +173,7 @@ def beats(line: str, first: bool = False, *, topic: str = "office") -> list[tupl
         return [("host", "")]
 
     if topic == "cafe":
-        if first or any(k in text for k in ("mua hai", "tặng một", "combo", "khuyến mãi")):
+        if ("mua hai" in text or "mua 2" in text) and ("tặng một" in text or "tặng 1" in text):
             return [("cafe_promo", "")]
         if any(k in text for k in ("giá", "tiền", "hóa đơn", "đắt", "rẻ")):
             return [("price_trap", "")]
@@ -295,11 +295,16 @@ def _card_cfg_for_view(view: str, line: str, topic: str) -> dict[str, Any] | Non
     if view == "empty_wallet":
         return {"kind": "empty_wallet", "location": loc, "lighting": "night"}
     if view == "qr_scan":
-        return {"kind": "qr_scan", "location": loc2, "lighting": "night", "header": "QUÉT MÃ QR", "badge": "KIỂM TRA!"}
+        return {"kind": "qr_scan", "location": loc2, "lighting": "night", "header": "QR", "badge": "ĐỐI CHIẾU TÊN"}
     if view == "cafe_promo":
         return {"kind": "cafe_promo", "location": loc, "lighting": "cool_studio", "label_top": "MUA 2 TẶNG 1", "label_bottom": "TÍNH GIÁ THẬT"}
     if view == "price_trap":
-        return {"kind": "price_trap", "location": loc, "lighting": "night", "label_top": "ƯU ĐÃI?", "old_price": "499K", "new_price": "299K", "label_bottom": "SO SÁNH GIÁ"}
+        from quality_check import parse_vietnamese_number_spans
+        prices = [s["value"] for s in parse_vietnamese_number_spans(line) if s["value"]>=1000]
+        if len(prices)!=2:
+            return None
+        return {"kind": "price_trap", "location": loc, "lighting": "night", "label_top": "ƯU ĐÃI?",
+                "old_price": f"{prices[0]/1000:g}K", "new_price": f"{prices[1]/1000:g}K", "label_bottom": "SO SÁNH GIÁ"}
     if view == "stat_callout":
         num = re.search(r"\b\d+[kKđ₫%]?", line)
         val = num.group(0).upper() if num else "SỰ THẬT"
@@ -406,12 +411,27 @@ def direct(
         shots: list[dict[str, Any]] = []
         for view, phrase in views:
             card = _card_cfg_for_view(view, line, eff_topic)
+            if project.get("pipeline", {}).get("locked_2d") and card:
+                # Legacy templates contain example prices and quantities.
+                if view == "freeship_hook":
+                    card.update(label_top="FREESHIP", label_bottom="MIỄN PHÍ?", bill="₫")
+                elif view == "cafe_promo":
+                    card["cup_price"] = "₫"
+                elif view in {"cart", "bill_compare", "phone", "people", "calendar", "math", "stat_callout"}:
+                    card = None
+                elif view == "hook" and not (
+                    "năm phút" in line.casefold() and "tiếng" in line.casefold()
+                ):
+                    card = None
             if view in ("phone", "calendar", "clock", "cart", "bill_compare"):
                 scene.setdefault("sfx_cues", []).append(cue(folder.parent, view, phrase))
             if card is not None:
                 # Anti double text verification (compact labels only)
                 gfx_labels = [str(card.get(k) or "") for k in ("label", "label_top", "label_bottom", "header", "message", "badge") if card.get(k)]
-                assert not is_duplicate_graphic_text(gfx_labels, line), f"Double text detected on {view}: {gfx_labels}"
+                if is_duplicate_graphic_text(gfx_labels, line):
+                    for key in ("label", "label_top", "label_bottom", "header", "message", "badge"):
+                        if card.get(key):
+                            card[key] = "•"
                 shot: dict[str, Any] = {
                     "id": view,
                     "image": bg_night,

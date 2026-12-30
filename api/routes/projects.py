@@ -443,6 +443,22 @@ def generate_project(body: GenerateProjectRequest, request: Request) -> dict[str
         )
         return {"job": job, "job_id": job["id"], "slug": clean_slug, "auto_produce": True}
 
+    if body.preserve_script and body.style == "stickman_2d_on_3d" and body.render_mode == "sprite_overlay":
+        from az_director import locked_project
+        if body.max_project_cost:
+            raise HTTPException(422, "Kịch bản 2D cục bộ dùng ngân sách 0đ.")
+        try:
+            project = locked_project(body.idea, body.locked_scenes)
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        folder = _project_dir(paths, clean_slug)
+        folder.mkdir(parents=True, exist_ok=False)
+        atomic_json(folder / "project.json", project)
+        job = request.app.state.job_manager.enqueue(
+            kind="full_auto", project_slug=clean_slug, stage="full_auto",
+            params={"slug":clean_slug,"preserve_script":True,"pause_before_render":not body.auto_produce})
+        return {"slug":clean_slug,"job":job,"job_id":job["id"],"auto_produce":body.auto_produce}
+
     if body.local_2d:
         from shots import local_project
         lines = [line.strip() for line in body.idea.splitlines() if line.strip()]
@@ -1074,6 +1090,8 @@ def patch_review_state(slug: str, body: ReviewStatePatchRequest, request: Reques
                     raise HTTPException(status_code=409, detail="Bổ sung ảnh hoặc clip cho các cảnh còn thiếu.")
             else:
                 qa = detail["qa_report"] or {}
+                if data.get("pipeline",{}).get("locked_2d") and not (qa.get("az_review") or {}).get("passed"):
+                    raise HTTPException(409, "Cần hoàn tất kiểm duyệt AI cho bản MP4 này.")
                 if (not detail["has_output"] or detail["needs_rerender"]
                         or qa.get("video_sha256", "") != body.video_sha256
                         or (qa.get("status") != "passed" and not (qa.get("status") == "warning" and body.accept_warning))

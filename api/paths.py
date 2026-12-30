@@ -15,20 +15,9 @@ if str(ENGINE_DIR) not in sys.path:
 
 def get_db_path(root: Path | None = None) -> Path:
     """Resolve studio.db path: STUDIO_DB_PATH env -> data/studio.db -> root studio.db fallback."""
+    from phase2_common import studio_db_path
     base_root = (root or ROOT).resolve()
-    is_default_root = root is None or base_root == ROOT.resolve()
-    if is_default_root:
-        env_override = os.environ.get("STUDIO_DB_PATH", "").strip()
-        if env_override:
-            candidate = Path(env_override)
-            return candidate if candidate.is_absolute() else (base_root / candidate)
-    data_db = base_root / "data" / "studio.db"
-    if data_db.is_file():
-        return data_db
-    root_db = base_root / "studio.db"
-    if root_db.is_file():
-        return root_db
-    return data_db
+    return studio_db_path(base_root, allow_override=base_root == ROOT.resolve())
 
 
 class StudioPaths:

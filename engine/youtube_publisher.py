@@ -120,6 +120,12 @@ def check_qa_gate(project_dir: Path, allow_qa_override: bool = False, lang: str 
         label = f" ({clean_lang})" if clean_lang else ""
         raise PublishError(f"Auto-QA report{label} missing. Run --stage qa first.")
     report = json.loads(qa_path.read_text(encoding="utf-8-sig"))
+    project_path = project_dir / "project.json"
+    locked = project_path.is_file() and json.loads(
+        project_path.read_text(encoding="utf-8-sig")
+    ).get("pipeline", {}).get("locked_2d")
+    if (locked or "az_review" in report) and not (report.get("az_review") or {}).get("passed"):
+        raise PublishError("Cần đánh giá AI đạt yêu cầu cho bản xuất 2D trước khi đăng.")
     if video_sha256 and report.get("video_sha256") and report["video_sha256"] != video_sha256:
         raise PublishError("Video đã thay đổi sau khi kiểm tra. Chạy lại QA.")
     if report.get("renderer") == "threads_gameplay" and not report.get("thread_inputs"):
