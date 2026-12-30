@@ -240,8 +240,9 @@ class TestReviewWorkflow(unittest.TestCase):
         body = resp.json()
         desc = body["seo"]["description"]
         self.assertIn("Não nén ký ức lặp lại", desc)
-        self.assertIn("Que Xưởng Phím", desc)
-        self.assertIn("#Shorts #QueXuongPhim #NguoiQueGiaiMa", desc)
+        self.assertIn("Que Xưởng Phim", desc)
+        self.assertIn("#Shorts #QueXuongPhim #TamLyDoiThuong #ThoiGian", desc)
+        self.assertEqual(len([tok for tok in desc.splitlines()[-1].split() if tok.startswith("#")]), 5)
         self.assertEqual(body["first_comment_text"], "Với bạn, năm nay trôi nhanh hay chậm?")
         saved = json.loads((pdir / "project.json").read_text(encoding="utf-8"))
         self.assertEqual(saved["first_comment_text"], "Với bạn, năm nay trôi nhanh hay chậm?")

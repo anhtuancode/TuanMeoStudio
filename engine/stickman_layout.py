@@ -10,7 +10,8 @@ CANVAS_HEIGHT = 1920
 TOP_SAFE_MARGIN_RATIO = (0.0, 0.10)
 GRAPHIC_SAFE_BOX_RATIO = (0.08, 0.12, 0.92, 0.66)  # x: 8%..92%, y: 12%..66% (max 54% height)
 SUBTITLE_SAFE_ZONE_RATIO = (0.09, 0.71, 0.91, 0.77)  # fixed y: 71%..77%, x margin >= 9%
-SUBTITLE_FIXED_Y_RATIO = 0.74
+SUBTITLE_Y_RATIO = 0.735
+SUBTITLE_FIXED_Y_RATIO = SUBTITLE_Y_RATIO
 REACTION_ICON_SUBTITLE_GAP_PX = 60
 
 
@@ -85,9 +86,9 @@ class Placement:
     height: int
     close_up: bool
 
-    def top(self, sprite_height: int, frame_height: int) -> int:
+    def top(self, sprite_height: int, frame_height: int, *, waist_cropped: bool = False) -> int:
         if self.close_up:
-            return round(frame_height - sprite_height * .87)
+            return (frame_height - sprite_height) if waist_cropped else round(frame_height - sprite_height * .87)
         return self.foot_y - round(sprite_height * .94)
 
 

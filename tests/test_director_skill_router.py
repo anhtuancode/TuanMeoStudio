@@ -282,7 +282,7 @@ class DirectorSkillRouterTests(unittest.TestCase):
 
         # Confirm -60dB 0.4s duck at 00:02.45-00:02.85 and loop_ending disables BGM fade-out
         flt = render_short.build_comedy_silence_filter([(2.45, 2.85)])
-        self.assertIn("between(t,2.450,2.850),0.001", flt)
+        self.assertIn("volume=enable='between(t,2.450,2.850)':volume=0.001", flt)
         self.assertTrue(render_short.is_loop_ending_scene({"loop_ending": True, "narration": "mỗi khi..."}))
 
 

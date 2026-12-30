@@ -69,13 +69,13 @@ def position_actor(scene, spec, placement, width, height):
     return x, y
 
 
-from actions_2d import ACTIONS_60, ACTION_SPECS, action_pose_offsets, draw_readable_prop
+from actions_2d import ACTIONS_60, ACTION_SPECS, PROPS_18, action_pose_offsets, draw_readable_prop
 
 ACTIONS = set(ACTIONS_60) | {"idle", "walk", "run", "jump", "sit_down", "stand_up", "drink", "use_phone", "grab",
                              "release", "point", "shock", "stop", "check_watch", "shrug"}
 
 
-TRACK_PROPS = ("coffee", "phone", "wallet", "money", "receipt", "box", "bag", "card", "laptop", "watch")
+TRACK_PROPS = PROPS_18
 
 def validate_tracks(tracks):
     if not isinstance(tracks, list):
@@ -158,8 +158,41 @@ def elbow(shoulder, hand, length):
     return (shoulder[0]+dx/2-dy*rise/distance, shoulder[1]+dy/2+dx*rise/distance)
 
 
+def _detect_sleeve_color(sprite: Image.Image, actor: dict) -> str:
+    """Resolve long-sleeve hex/rgb color matching the rigged torso sprite."""
+    explicit = actor.get("sleeve_color") or actor.get("outfit_color")
+    if explicit:
+        return str(explicit)
+    arch = actor.get("character_archetype")
+    if arch:
+        try:
+            from stickman_archetypes import resolve_archetype
+            spec = resolve_archetype(str(arch))
+            if spec.outfit_type == "vest":
+                return "#f8fafc"
+            return spec.outfit_color
+        except Exception:
+            pass
+    # Sample center chest pixel of sprite as safe visual match
+    px = sprite.getpixel((sprite.width // 2, min(sprite.height - 1, int(sprite.height * 0.64))))
+    if isinstance(px, tuple) and len(px) >= 4 and px[3] > 180:
+        return f"#{px[0]:02x}{px[1]:02x}{px[2]:02x}"
+    return "#f97316"
+
+
+def _darken_hex(color: str, factor: float = 0.82) -> str:
+    s = color.lstrip("#")
+    if len(s) == 6:
+        try:
+            r, g, b = int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)
+            return f"#{int(r * factor):02x}{int(g * factor):02x}{int(b * factor):02x}"
+        except ValueError:
+            pass
+    return color
+
+
 def rig_frame(frame, sprite, actor, scene, seconds):
-    """Draw the limbs around a reusable head/torso sprite on the scene clock."""
+    """Draw sleeved limbs, line-of-action lean, motion cues & 18 cel-shaded props around a rig sprite."""
     width, height = frame.size
     h = sprite.height
     state = action_state(scene["action_tracks"], actor["id"], seconds, actor["pose"] == "sitting")
@@ -200,36 +233,95 @@ def rig_frame(frame, sprite, actor, scene, seconds):
         pace = state["elapsed"] * speed / (.54*h)
     lift = min(h*.28, max(0, floor-h*.82)) * 4*u*(1-u) if action == "jump" else 0
     pose_off = action_pose_offsets(action, u, seconds)
+    lean_deg = float(pose_off.get("lean_deg") or 0.0)
+    motion_cue = str(pose_off.get("motion_cue") or "none")
     hip = floor - h*(.245 - .06*sit) - lift + h * float(pose_off["bob"])
     if seat and action == "sit_down":
         hip = floor - h*.245 + h*.06*u
-    if action == "jump":
-        shadow = ImageDraw.Draw(frame)
-        shadow.ellipse((x-h*.16,floor-h*.012,x+h*.16,floor+h*.012),"#65666a")
-    top = hip - h*.697
-    if action in {"walk","run"}:
-        top -= h*.012*abs(math.sin(pace*math.tau))
     draw = ImageDraw.Draw(frame)
     ink = "#101b2c"
+    if action == "jump":
+        # Ground shadow shrinks realistically as character climbs higher into the air
+        sh_scale = max(0.42, 1.0 - lift / max(1.0, h * 0.30))
+        draw.ellipse((x - h * 0.16 * sh_scale, floor - h * 0.014 * sh_scale,
+                      x + h * 0.16 * sh_scale, floor + h * 0.014 * sh_scale), "#475569")
+    top = hip - h*.697
+    if action in {"walk","run","sprint","flee"}:
+        top -= h*.014*abs(math.sin(pace*math.tau))
     stroke = max(2,round(h*.018))
+    sleeve_col = _detect_sleeve_color(sprite, actor)
+    sleeve_shade = _darken_hex(sleeve_col, 0.80)
+    sleeve_outer = max(stroke + 4, int(round(stroke * 2.05)))
+    sleeve_inner = max(stroke, int(round(sleeve_outer - stroke * 0.95)))
+
+    # Motion cues behind character (Module 4)
+    if motion_cue == "speed_lines":
+        for dy_f, len_f in ((0.30, 0.24), (0.46, 0.30), (0.62, 0.22)):
+            ly = top + h * dy_f
+            x0 = x - sign * h * (0.24 + (0.04 if int(seconds * 12) % 2 else 0.0))
+            x1 = x0 - sign * h * len_f
+            draw.line((x0, ly, x1, ly), fill="#cbd5e1", width=max(2, stroke // 2))
+    elif motion_cue == "gloom_lines":
+        for ox in (-0.12, 0.0, 0.12):
+            gx = x + ox * h
+            draw.line((gx, top + h * 0.04, gx, top + h * 0.22), fill="#64748b", width=max(2, stroke // 2 + 1))
+
     def limb(points):
         draw.line(points,fill=ink,width=stroke,joint="curve")
         for px,py in points:
             draw.ellipse((px-stroke/2,py-stroke/2,px+stroke/2,py+stroke/2),ink)
+
+    def sleeved_arm(points):
+        draw.line(points, fill=ink, width=sleeve_outer, joint="curve")
+        for px, py in points:
+            draw.ellipse((px - sleeve_outer / 2, py - sleeve_outer / 2, px + sleeve_outer / 2, py + sleeve_outer / 2), ink)
+        draw.line(points, fill=sleeve_col, width=sleeve_inner, joint="curve")
+        for px, py in points:
+            draw.ellipse((px - sleeve_inner / 2, py - sleeve_inner / 2, px + sleeve_inner / 2, py + sleeve_inner / 2), sleeve_col)
+        # Subtle underside cel-shadow & wrist cuff
+        sh_pts = [(p[0], p[1] + sleeve_inner * 0.16) for p in points]
+        draw.line(sh_pts, fill=sleeve_shade, width=max(2, int(sleeve_inner * 0.34)), joint="curve")
+        ex, ey = points[-2]
+        hx_p, hy_p = points[-1]
+        seg = math.hypot(hx_p - ex, hy_p - ey)
+        if seg > 1e-3:
+            ux, uy = (hx_p - ex) / seg, (hy_p - ey) / seg
+            nx, ny = -uy, ux
+            cb = min(seg * 0.26, sleeve_inner * 0.44)
+            cx0, cy0 = hx_p - ux * cb, hy_p - uy * cb
+            cx1, cy1 = hx_p - ux * cb * 0.32, hy_p - uy * cb * 0.32
+            hw = sleeve_inner * 0.52
+            draw.polygon([
+                (cx0 + nx * hw, cy0 + ny * hw), (cx1 + nx * hw, cy1 + ny * hw),
+                (cx1 - nx * hw, cy1 - ny * hw), (cx0 - nx * hw, cy0 - ny * hw),
+            ], fill=sleeve_shade, outline=ink, width=max(1, stroke // 2))
+
+    # Legs (with tucked knees while airborne during jump & wider stride on sprint/run)
+    stride_boost = 1.28 if action in {"run", "sprint", "flee"} else 1.0
+    knee_tuck = (lift / max(1.0, h * 0.28)) * 0.12 if action == "jump" else 0.0
     for side in (-1,1):
         phase = (pace+(side+1)/4) % 1
         stride = .0
         step = .0
         if pace:
-            stride = (.5-2*phase) if phase < .5 else (-.5+2*(phase-.5))
+            stride = ((.5-2*phase) if phase < .5 else (-.5+2*(phase-.5))) * stride_boost
             step = max(0,-math.sin(phase*math.tau))
         foot_x = x + sign*h*(.10*side + .18*sit + .27*stride)
-        foot_y = floor-lift-h*.09*step
-        knee_x = x + sign*h*(.08*side + .16*sit + .12*stride)
-        knee_y = hip+(foot_y-hip)*(.5-.4*sit)
+        foot_y = floor-lift-h*(.09*step + knee_tuck * 0.45)
+        knee_x = x + sign*h*(.08*side + .16*sit + .12*stride + knee_tuck * side * 0.45)
+        knee_y = hip+(foot_y-hip)*(.5-.4*sit - knee_tuck)
         limb([(x+side*h*.04,hip),(knee_x,knee_y),(foot_x,foot_y)])
         draw.ellipse((foot_x-h*.028,foot_y-h*.012,foot_x+h*.04,foot_y+h*.015),ink)
-    frame.paste(sprite,(round(x-sprite.width/2),round(top)),sprite)
+
+    # Paste torso/head sprite with Line of Action lean angle
+    if abs(lean_deg) > 0.5:
+        rot_sp = sprite.rotate(-sign * lean_deg, resample=Image.Resampling.BICUBIC, expand=True)
+        dx_lean = sign * math.sin(math.radians(lean_deg)) * h * 0.09
+        frame.paste(rot_sp, (round(x + dx_lean - rot_sp.width / 2), round(top - (rot_sp.height - h) * 0.45)), rot_sp)
+    else:
+        frame.paste(sprite,(round(x-sprite.width/2),round(top)),sprite)
+
+    # Draw sleeved arms + wrist cuffs + readable props
     for side in (-1,1):
         shoulder = (x+sign*side*.09*h,top+.53*h)
         off_pt = pose_off["right"] if side == 1 else pose_off["left"]
@@ -251,31 +343,30 @@ def rig_frame(frame, sprite, actor, scene, seconds):
         joint = elbow(shoulder, hand, h*.125)
         if action == "hands_on_head":
             joint = (x + sign * side * h * 0.28, top + h * 0.36)
-        elif action in {"check_watch", "shrug", "facepalm", "cross_arms", "chin_rest"} and side == 1 and hand[1] > shoulder[1]:
+        elif action == "cross_arms":
+            joint = (x + sign * side * h * 0.20, top + h * 0.60)
+        elif action in {"check_watch", "shrug", "facepalm", "chin_rest"} and side == 1 and hand[1] > shoulder[1]:
             joint = elbow(hand, shoulder, h*.125)
-        limb([shoulder,joint,hand])
+        sleeved_arm([shoulder,joint,hand])
         hx, hy = hand
         has_cup = cup_in_hand(scene["action_tracks"], actor["id"], seconds)
         if scene.get("transfer"):
             has_cup = owner_at(scene, seconds) == actor["id"]
         held = state.get("prop") if has_cup else None
         action_prop = pose_off.get("prop")
-        if side == 1 and held in {"phone", "wallet", "money", "receipt", "box", "bag", "card", "laptop", "watch"}:
+        if side == 1 and held in TRACK_PROPS:
             draw_readable_prop(draw, str(held), hx, hy, h, sign, ink, stroke)
         elif side == 1 and (has_cup or (actor["prop"] == "coffee" and not scene.get("transfer") and not scene.get("anchors",{}).get("cup"))):
-            r = h*.055
-            cx = hx - sign*r
-            draw.rounded_rectangle((cx-r,hy-r,cx+r,hy+r),r*.35,"#fffdf2",ink,stroke)
-            draw.ellipse((cx-r,hy-r,cx+r,hy-r*.5),"#814425",ink,1)
+            draw_readable_prop(draw, "coffee", hx, hy, h, sign, ink, stroke)
             if scene.get("effect") == "steam" and action != "drink" and hy > top+h*.56:
-                effects(frame,scene,seconds,(cx,hy-r))
-        elif side == 1 and action_prop in {"phone", "wallet", "money", "receipt", "box", "bag", "card", "laptop", "coffee"}:
+                effects(frame,scene,seconds,(hx - sign * h * 0.04, hy - h * 0.08))
+        elif side == 1 and action_prop in TRACK_PROPS:
             draw_readable_prop(draw, str(action_prop), hx, hy, h, sign, ink, stroke)
         elif side == -1 and action == "carry_bags":
             draw_readable_prop(draw, "bag", hx, hy, h, sign, ink, stroke)
         elif side == 1 and actor["prop"] == "phone" and not anchor(scene, "cup", width, height):
             draw_readable_prop(draw, "phone", hx, hy, h, sign, ink, stroke)
-        draw.ellipse((hx-stroke,hy-stroke,hx+stroke,hy+stroke),"white",ink,1)
+        draw.ellipse((hx-stroke,hy-stroke,hx+stroke,hy+stroke),"white",ink,max(1, stroke // 2))
         if side == 1 and (action == "check_watch" or any(t["actor"] == actor["id"] and t["action"] == "check_watch"
                              for t in scene["action_tracks"])):
             draw_readable_prop(draw, "watch", hx, hy, h, sign, ink, stroke)

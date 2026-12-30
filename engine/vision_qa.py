@@ -226,12 +226,113 @@ def build_contact_sheet(
             draw.rectangle((x0, y0, x0 + cw, y0 + ch), fill=(30, 41, 59))
 
         qa_entry = qa_map.get(sid) or {}
-        is_ok = bool(qa_entry.get("passed", True))
-        label = f"{idx + 1:02d} {'[PASS]' if is_ok else '[WARN]'}"
-        bg_col = (22, 163, 74) if is_ok else (220, 38, 38)
-        draw.rounded_rectangle((x0 + 8, y0 + 8, x0 + 162, y0 + 44), radius=8, fill=bg_col)
-        draw.text((x0 + 18, y0 + 13), label, fill=(255, 255, 255), font=font)
+        if qa_entry.get("fallback"):
+            label = f"{idx + 1:02d} [FALLBACK]"
+            bg_col = (217, 119, 6)
+        elif qa_entry.get("passed", True):
+            label = f"{idx + 1:02d} [PASS]"
+            bg_col = (22, 163, 74)
+        else:
+            label = f"{idx + 1:02d} [FAIL]"
+            bg_col = (220, 38, 38)
+        tw_lbl = draw.textlength(label, font=font)
+        pill_x1 = min(x0 + cw - 8, int(round(x0 + 32 + tw_lbl)))
+        draw.rounded_rectangle((x0 + 8, y0 + 8, pill_x1, y0 + 44), radius=8, fill=bg_col)
+        draw.text((x0 + 16, y0 + 13), label, fill=(255, 255, 255), font=font)
 
     target = out_path or (pdir / "contact_sheet.jpg")
     sheet.save(target, format="JPEG", quality=88)
     return target
+
+
+def render_procedural_cool_fallback_bg(
+    out_path: str | Path,
+    width: int = 1080,
+    height: int = 1920,
+    seed_idx: int = 0,
+) -> Path:
+    """Clean 100% full-bleed cool deep navy/slate/teal fallback when Vision QA exhausts retries."""
+    import numpy as np
+    from PIL import ImageFilter
+
+    palettes = (
+        ((10, 22, 42), (18, 44, 68), (34, 211, 238)),
+        ((12, 28, 46), (14, 52, 62), (45, 212, 191)),
+        ((14, 24, 48), (24, 42, 74), (56, 189, 248)),
+    )
+    top_rgb, bot_rgb, acc_rgb = palettes[int(seed_idx) % len(palettes)]
+    y = np.linspace(0.0, 1.0, height, dtype=np.float32)[:, None, None]
+    t = np.array(top_rgb, dtype=np.float32)[None, None, :]
+    b = np.array(bot_rgb, dtype=np.float32)[None, None, :]
+    arr = np.broadcast_to(t * (1.0 - y) + b * y, (height, width, 3)).copy()
+    xs = np.linspace(-1.0, 1.0, width, dtype=np.float32)[None, :, None]
+    ys = np.linspace(-1.0, 1.0, height, dtype=np.float32)[:, None, None]
+    vig = 1.0 - 0.22 * np.clip(xs * xs * 0.8 + ys * ys * 0.6, 0.0, 1.2)
+    img = Image.fromarray(np.clip(arr * vig, 0, 255).astype(np.uint8), mode="RGB").convert("RGBA")
+
+    glow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    for k in range(4):
+        cx = int(width * (0.18 + ((seed_idx * 3 + k * 23) % 64) / 100.0))
+        cy = int(height * (0.14 + ((seed_idx * 7 + k * 19) % 48) / 100.0))
+        r = int(min(width, height) * (0.10 + (k % 3) * 0.06))
+        gd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(acc_rgb[0], acc_rgb[1], acc_rgb[2], 24))
+    glow = glow.filter(ImageFilter.GaussianBlur(radius=48))
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    Image.alpha_composite(img, glow).convert("RGB").save(out, "PNG")
+    return out
+
+
+def validate_anti_repeat_backgrounds(
+    scenes: list[dict[str, Any]],
+    bg_paths: list[str | Path],
+    *,
+    max_consecutive_run: int = 2,
+    max_usage_ratio: float = 0.30,
+) -> dict[str, Any]:
+    """Project-level anti-repeat validator for background files and location_keys."""
+    from collections import Counter
+
+    violations: list[str] = []
+    norm_bgs = [str(Path(p).name if p else "") for p in bg_paths]
+    if len(scenes) >= 2 and len(norm_bgs) >= 2:
+        for i in range(1, len(norm_bgs)):
+            if norm_bgs[i] and norm_bgs[i] == norm_bgs[i - 1]:
+                violations.append(f"consecutive_duplicate_bg:scene_{i:02d}==scene_{i + 1:02d}({norm_bgs[i]})")
+
+    best_run = 1 if norm_bgs else 0
+    cur_run = 1
+    for i in range(1, len(norm_bgs)):
+        if norm_bgs[i] and norm_bgs[i] == norm_bgs[i - 1]:
+            cur_run += 1
+        else:
+            cur_run = 1
+        best_run = max(best_run, cur_run)
+    if best_run > max_consecutive_run:
+        violations.append(f"max_consecutive_bg_run:{best_run}>{max_consecutive_run}")
+
+    loc_run = 1
+    for i in range(1, len(scenes)):
+        la = str(scenes[i - 1].get("location_key") or scenes[i - 1].get("location_id") or "").strip().lower()
+        lb = str(scenes[i].get("location_key") or scenes[i].get("location_id") or "").strip().lower()
+        if la and lb and la == lb:
+            loc_run += 1
+            if loc_run > max_consecutive_run:
+                violations.append(f"max_consecutive_location_run:{lb}({loc_run}>{max_consecutive_run})")
+        else:
+            loc_run = 1
+
+    counts = Counter(b for b in norm_bgs if b)
+    total = max(1, len(norm_bgs))
+    worst_ratio = max((c / float(total) for c in counts.values()), default=0.0)
+    if len(norm_bgs) >= 4 and worst_ratio > max_usage_ratio:
+        top_bg, top_c = counts.most_common(1)[0]
+        violations.append(f"bg_usage_ratio:{top_bg}({top_c}/{total}={worst_ratio:.2f}>{max_usage_ratio:.2f})")
+
+    return {
+        "passed": not violations,
+        "violations": violations,
+        "max_consecutive_run": best_run,
+        "max_usage_ratio": round(worst_ratio, 3),
+    }

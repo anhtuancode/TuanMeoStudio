@@ -106,12 +106,13 @@ class TestSeoGenerator(unittest.TestCase):
         seo = generate_seo(self.proj_json, llm_fn=fake_gemini, lang="vi")
         desc = seo["description"]
         self.assertTrue(desc.startswith("Não bạn nén các ngày lặp lại như file ZIP"))
-        self.assertIn("Chào mừng đến với Que Xưởng Phím:", desc)
+        self.assertIn("Chào mừng đến với Que Xưởng Phim:", desc)
         self.assertIn("nguyenanhtuan.forwork@gmail.com", desc)
-        self.assertIn("#Shorts #QueXuongPhim #NguoiQueGiaiMa", desc)
+        self.assertIn("#Shorts #QueXuongPhim", desc)
         self.assertIn("#TamLyHoc", desc)
         self.assertIn("#ThoiGian", desc)
         self.assertEqual(desc.count("#Shorts"), 1)
+        self.assertTrue((self.proj_dir / "seo.txt").is_file())
 
         saved_proj = json.loads(self.proj_json.read_text(encoding="utf-8"))
         self.assertEqual(saved_proj["first_comment_text"], "Năm nay của bạn trôi nhanh ở tháng nào nhất?")

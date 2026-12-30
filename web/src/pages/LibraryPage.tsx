@@ -64,6 +64,14 @@ const PROP_LABELS: Record<string, string> = {
   card: "Thẻ ngân hàng",
   laptop: "Laptop",
   watch: "Đồng hồ",
+  cup_sml: "Bộ ly S / M / L",
+  price_tag: "Thẻ giá / Sale",
+  stamp_red: "Mộc dấu đỏ",
+  magnifying_glass: "Kính lúp",
+  megaphone: "Loa phóng thanh",
+  stopwatch: "Đồng hồ bấm giờ",
+  brain_bulb: "Bóng đèn ý tưởng",
+  calendar_alert: "Thẻ lịch báo đỏ",
 };
 
 export default function LibraryPage({ choose, saveSource }: {
@@ -262,7 +270,7 @@ export default function LibraryPage({ choose, saveSource }: {
               .filter(([g]) => !catFilter || g === catFilter)
               .flatMap(([g, names]) => names.filter(n => matchQ(`${n} ${GROUP_LABELS[g] ?? g}`)).map(n => (
                 <div key={n} className="studio-card p-2 text-center text-xs space-y-1">
-                  <img className="w-full rounded-lg bg-[#122234]" loading="lazy" src={`/api/library/assets/preview/expression/${n}`} alt={n} />
+                  <img className="w-full rounded-lg bg-[#122234]" loading="lazy" src={`/api/library/assets/preview/expression/${n}?v=m6`} alt={n} />
                   <p className="font-semibold break-words">{n}</p>
                   <p className="text-[11px] text-[var(--studio-muted)]">{GROUP_LABELS[g] ?? g}</p>
                 </div>
@@ -275,7 +283,7 @@ export default function LibraryPage({ choose, saveSource }: {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {cat.character_views.map(v => (
             <div key={v} className="studio-card p-2 text-center text-xs space-y-1">
-              <img className="w-full rounded-lg bg-[#122234]" loading="lazy" src={`/api/library/assets/preview/view/${v}`} alt={v} />
+              <img className="w-full rounded-lg bg-[#122234]" loading="lazy" src={`/api/library/assets/preview/view/${v}?v=m6`} alt={v} />
               <p className="font-semibold">{VIEW_LABELS[v] ?? v}</p>
               <p className="text-[11px] text-[var(--studio-muted)]">{v}</p>
             </div>
@@ -297,7 +305,7 @@ export default function LibraryPage({ choose, saveSource }: {
               .filter(([g]) => !catFilter || g === catFilter)
               .flatMap(([g, names]) => names.filter(n => matchQ(`${n} ${GROUP_LABELS[g] ?? g}`)).map(n => (
                 <div key={n} className="studio-card p-2 text-center text-xs space-y-1">
-                  <img className="w-full rounded-lg bg-[#cbd5e1]" loading="lazy" src={`/api/library/assets/preview/action/${n}`} alt={n} />
+                  <img className="w-full rounded-lg bg-[#122234]" loading="lazy" src={`/api/library/assets/preview/action/${n}?v=m6`} alt={n} />
                   <p className="font-semibold break-words">{n}</p>
                   <p className="text-[11px] text-[var(--studio-muted)]">{GROUP_LABELS[g] ?? g}</p>
                 </div>
@@ -310,7 +318,7 @@ export default function LibraryPage({ choose, saveSource }: {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
           {cat.cast.map(role => (
             <div key={role} className="studio-card p-2 text-center text-xs space-y-1">
-              <img className="w-full rounded-lg bg-[#122234]" loading="lazy" src={`/api/library/assets/preview/cast/${role}`} alt={role} />
+              <img className="w-full rounded-lg bg-[#122234]" loading="lazy" src={`/api/library/assets/preview/cast/${role}?v=m6`} alt={role} />
               <p className="font-semibold">{CAST_LABELS[role] ?? role}</p>
               <p className="text-[11px] text-[var(--studio-muted)]">{role}</p>
             </div>
@@ -322,7 +330,7 @@ export default function LibraryPage({ choose, saveSource }: {
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {cat.props.map(prop => (
             <div key={prop} className="studio-card p-3 text-center text-xs space-y-1.5">
-              <img className="w-full rounded-lg bg-[#cbd5e1]" loading="lazy" src={`/api/library/assets/preview/prop/${prop}`} alt={prop} />
+              <img className="w-full rounded-lg bg-[#122234]" loading="lazy" src={`/api/library/assets/preview/prop/${prop}?v=m6`} alt={prop} />
               <p className="font-semibold">{PROP_LABELS[prop] ?? prop}</p>
               <p className="text-[11px] text-[var(--studio-muted)]">{prop}</p>
             </div>

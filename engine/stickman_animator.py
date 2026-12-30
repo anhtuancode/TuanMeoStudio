@@ -520,6 +520,33 @@ def _open_ffmpeg_pipe(
     return proc, use_nvenc
 
 
+def compute_rms_mouth_states(
+    samples,
+    *,
+    sample_rate: int = 16000,
+    fps: int = 30,
+    window_ms: int = 90,
+    threshold: float = 0.04,
+) -> list[bool]:
+    """Compute per-frame open/closed mouth booleans from audio RMS (80–100ms windows), independent of pose."""
+    import numpy as np
+
+    arr = np.asarray(samples, dtype=np.float32).reshape(-1)
+    if arr.size == 0 or sample_rate <= 0 or fps <= 0:
+        return []
+    win = max(1, int(round(sample_rate * max(80, min(100, window_ms)) / 1000.0)))
+    total_frames = max(1, int(round(arr.size / float(sample_rate) * fps)))
+    states: list[bool] = []
+    for fi in range(total_frames):
+        center = int(round((fi + 0.5) * sample_rate / float(fps)))
+        lo = max(0, center - win // 2)
+        hi = min(arr.size, lo + win)
+        seg = arr[lo:hi]
+        rms = float(np.sqrt(np.mean(seg * seg))) if seg.size else 0.0
+        states.append(rms >= threshold)
+    return states
+
+
 def _resolve_auto_reaction_icon(scene: dict[str, Any], chars: list[dict[str, Any]]) -> str:
     explicit = str(scene.get("reaction_icon") or "").strip().lower()
     has_bulb_prop = any(str(c.get("prop") or "").strip().lower() == "bulb" for c in (chars or []))
@@ -1032,6 +1059,10 @@ def render_animated_stickman_clip(
 
     dialogue = any(a["listener"] for a in actors)
     auto_icon = "none" if quiet or lead["crowd"] or (dialogue and not scene.get("reaction_icon")) else _resolve_auto_reaction_icon(scene, [lead])
+    beat_name = str(scene.get("beat") or scene.get("phase") or "").strip().lower()
+    if beat_name in {"tip", "payoff", "outro", "loop_ending", "setup", "question", "rising_tension"}:
+        from expressions_2d import enforce_beat_expression_and_icon
+        _, auto_icon = enforce_beat_expression_and_icon(beat_name, chars[lead_index].get("expression"), auto_icon, chars[lead_index].get("pose"))
     badge_img = render_reaction_badge(auto_icon, size=max(52, int(round(actors[lead_index]["char_h"] * 0.19))))
     from edit_styles import normalize_counter_badge_spec
 

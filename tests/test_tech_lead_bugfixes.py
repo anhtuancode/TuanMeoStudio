@@ -80,18 +80,18 @@ class TechLeadBugfixTests(unittest.TestCase):
         self.assertTrue(any(f["type"] == "empty_whiteboard" and f["scene_id"] == "scene_03" for f in findings))
 
     def test_smart_subtitle_safe_zone_and_digit_normalization(self):
-        # Close-up / hook / bottom-heavy shots move subtitles to upper safe zone (0.24..0.30)
+        # Single locked SUBTITLE_Y_RATIO (0.735) across all shot types/layouts
+        from stickman_layout import SUBTITLE_Y_RATIO as fixed_y
         y_close = render_short.resolve_subtitle_y_ratio({"shot_type": "close_reaction", "phase": "hook_horror"})
-        self.assertIsNotNone(y_close)
-        self.assertTrue(0.24 <= y_close <= 0.30, f"got {y_close}")
+        self.assertEqual(y_close, fixed_y)
 
         y_badge = render_short.resolve_subtitle_y_ratio({"shot_type": "close_reaction", "has_counter_badge": True})
-        self.assertEqual(y_badge, 0.29)
+        self.assertEqual(y_badge, fixed_y)
         dialogue = {"active_speaker_id": "a", "stickman_overlay": [{"character_id": "a"}, {"character_id": "b"}]}
-        self.assertEqual(render_short.resolve_subtitle_y_ratio(dialogue), .23)
+        self.assertEqual(render_short.resolve_subtitle_y_ratio(dialogue), fixed_y)
 
-        # Whiteboard side stays cleanly below the board at 0.82
-        self.assertEqual(render_short.resolve_subtitle_y_ratio({"layout_type": "whiteboard_side"}), 0.82)
+        # Whiteboard side also stays locked to the single SUBTITLE_Y_RATIO constant
+        self.assertEqual(render_short.resolve_subtitle_y_ratio({"layout_type": "whiteboard_side"}), fixed_y)
 
         # Explicit override is always respected
         self.assertEqual(render_short.resolve_subtitle_y_ratio({"shot_type": "close_reaction", "subtitle_y_ratio": 0.42}), 0.42)
@@ -133,9 +133,9 @@ class TechLeadBugfixTests(unittest.TestCase):
             )
             dlgs = [ln for ln in ass_path.read_text(encoding="utf-8-sig").splitlines() if ln.startswith("Dialogue:")]
             self.assertEqual(len(dlgs), 2)
-            self.assertIn(r"\pos(540,499)", dlgs[0])
+            self.assertIn(r"\pos(540,1411)", dlgs[0])
             self.assertIn("70%", dlgs[0])
-            self.assertIn(r"\pos(540,1574)", dlgs[1])
+            self.assertIn(r"\pos(540,1411)", dlgs[1])
 
     def test_number_sync_redundancy_and_background_diversity(self):
         # Polarity contradiction ("gần" vs "HƠN") must fail

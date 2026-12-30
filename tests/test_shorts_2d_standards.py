@@ -126,7 +126,8 @@ class Shorts2DStandardsTests(unittest.TestCase):
                 target_height=280, supersample=2,
             )
             arr = np.asarray(sp)
-            orange = (arr[:, :, 3] > 200) & (arr[:, :, 0] > 220) & (arr[:, :, 1] > 90) & (arr[:, :, 1] < 150)
+            # Allow 18% cel-shaded orange tones on narrow 90-degree profile torso
+            orange = (arr[:, :, 3] > 200) & (arr[:, :, 0] > 185) & (arr[:, :, 1] > 80) & (arr[:, :, 1] < 150)
             self.assertGreater(int(orange.sum()), 300, f"Orange hoodie missing on view {view}")
 
     def test_part2_expression_beat_lock(self):
@@ -198,7 +199,11 @@ class Shorts2DStandardsTests(unittest.TestCase):
         from director_2d import TOPICS_12
         from stage_2d import TRACK_PROPS, validate_tracks
 
-        self.assertEqual(len(TRACK_PROPS), 10)
+        self.assertGreaterEqual(len(TRACK_PROPS), 18)
+        for core_p in ("coffee", "phone", "wallet", "money", "receipt", "box", "bag", "card", "laptop", "watch"):
+            self.assertIn(core_p, TRACK_PROPS)
+        for new_p in ("cup_sml", "price_tag", "stamp_red", "magnifying_glass", "megaphone", "stopwatch", "brain_bulb", "calendar_alert"):
+            self.assertIn(new_p, TRACK_PROPS)
         for p_name in TRACK_PROPS:
             validate_tracks([{"actor": "host", "action": "grab", "prop": p_name, "start": 0.0, "end": 1.0}])
 
@@ -248,7 +253,7 @@ class Shorts2DStandardsTests(unittest.TestCase):
             self.assertEqual(len(data["expressions"]), 32)
             self.assertEqual(len(data["character_views"]), 8)
             self.assertEqual(len(data["actions"]), 60)
-            self.assertEqual(len(data["props"]), 10)
+            self.assertEqual(len(data["props"]), 18)
             self.assertGreaterEqual(len(data["topics"]), 12)
 
             r1 = client.post("/api/library/assets/seed-builtin", json={"theme": "finance", "width": 180, "height": 320})

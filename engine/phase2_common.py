@@ -137,9 +137,12 @@ def get_script_writer_models() -> list[str]:
 
 
 def get_script_critic_models() -> list[str]:
-    """Ordered model pool for Step A.5 (Critic cross-check)."""
-    raw = env("SCRIPT_CRITIC_MODELS")
-    return _parse_model_list(raw, DEFAULT_SCRIPT_CRITIC_MODELS)
+    """Ordered model pool for Step A.5 (Critic cross-check — reversed writer pool when unset)."""
+    raw = env("CRITIC_MODELS") or env("SCRIPT_CRITIC_MODELS")
+    if raw:
+        return _parse_model_list(raw, DEFAULT_SCRIPT_CRITIC_MODELS)
+    writer_pool = get_script_writer_models()
+    return list(reversed(writer_pool)) if len(writer_pool) >= 2 else list(DEFAULT_SCRIPT_CRITIC_MODELS)
 
 
 def get_storyboard_models() -> list[str]:

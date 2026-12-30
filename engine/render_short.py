@@ -369,21 +369,75 @@ def build_comedy_silence_filter(
     input_label: str = "[bgm_ducked_pre]",
     output_label: str = "[bgm_ducked]",
 ) -> str:
-    """Build FFmpeg filter dipping BGM to -60 dB (0.001) during exact 0.4s silence vacuum windows."""
+    """Build FFmpeg filter dipping BGM to -60 dB (volume=0.001) during exact 0.35–0.40s silence vacuum windows."""
     if not comedy_silence_windows:
         return f"{input_label}anull{output_label}"
-    cond = "+".join(f"between(t,{s:.3f},{e:.3f})" for s, e in comedy_silence_windows)
-    expr = f"if({cond},0.001,1)"
-    for start, end in reversed(comedy_silence_windows):
-        expr = f"if(between(t,{end:.3f},{end + .12:.3f}),max(0.001,(t-{end:.3f})/.12),{expr})"
-    return f"{input_label}volume='{expr}':eval=frame{output_label}"
+    chain = ",".join(
+        f"volume=enable='between(t,{s:.3f},{e:.3f})':volume=0.001"
+        for s, e in comedy_silence_windows
+    )
+    return f"{input_label}{chain}{output_label}"
+
+
+def build_audio_filter_graph_summary(
+    comedy_silence_windows: list[tuple[float, float]],
+    *,
+    is_loop_ending: bool = True,
+    total_dur: float = 15.0,
+    bgm_volume_db: float = -23.5,
+) -> str:
+    """Return the exact deterministic FFmpeg BGM/ducking/comedy_silence filter graph segment for inspection."""
+    bgm_rel_db = max(-18.0, min(6.0, float(bgm_volume_db) + 16.0))
+    parts = [
+        f"[1:a]atrim=0:{total_dur:.3f},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,volume={bgm_rel_db:.1f}dB[bgm_raw_pre]",
+        "[bgm_raw_pre]anull[bgm_raw]" if is_loop_ending else f"[bgm_raw_pre]afade=t=out:st={max(0.0, total_dur - 0.45):.3f}:d=0.45[bgm_raw]",
+        "[bgm_raw][vo_sc]sidechaincompress=threshold=0.06:ratio=2.5:attack=12:release=320[bgm_ducked_pre]",
+        build_comedy_silence_filter(comedy_silence_windows),
+    ]
+    return ";".join(parts)
 
 
 def verify_subtitle_invariant(subtitle_text: str, chunks: list[dict[str, Any]]) -> bool:
     """Assert that joining rendered chunk words loses zero characters vs subtitle_text (ignoring '|' and whitespace)."""
-    expected = re.sub(r"[\s|]+", "", str(subtitle_text or ""))
-    actual = re.sub(r"[\s|]+", "", "".join(str(w.get("text") or "") for c in chunks for w in c.get("words") or []))
+    expected = re.sub(r"[\s|\\n]+", "", str(subtitle_text or "")).casefold()
+    actual = re.sub(r"[\s|\\n]+", "", "".join(str(w.get("text") or "") for c in chunks for w in c.get("words") or [])).casefold()
     return actual == expected
+
+
+def assert_subtitle_invariant(
+    subtitle_text: str,
+    chunks: list[dict[str, Any]],
+    *,
+    narration: str | None = None,
+    audio_duration_sec: float | None = None,
+    scene_start: float = 0.0,
+    scene_end: float | None = None,
+    is_loop_ending: bool = False,
+) -> None:
+    """Fail-fast invariant checking 100% character preservation, zero '|', numeric parity, and ffprobe timing."""
+    joined_raw = " ".join(str(w.get("text") or "") for c in chunks for w in c.get("words") or [])
+    if "|" in joined_raw:
+        raise ValueError(f"Subtitle invariant violated: leftover '|' delimiter in chunks: {joined_raw!r}")
+    if not verify_subtitle_invariant(subtitle_text, chunks):
+        raise ValueError(f"Subtitle invariant violated: chunk text dropped characters vs subtitle_text={subtitle_text!r}")
+    if narration:
+        from quality_check import normalize_vietnamese_numbers_for_subtitle
+        nar_nums = set(re.findall(r"\d+", normalize_vietnamese_numbers_for_subtitle(narration)))
+        sub_nums = set(re.findall(r"\d+", normalize_vietnamese_numbers_for_subtitle(subtitle_text)))
+        missing_nums = sorted(nar_nums - sub_nums)
+        if missing_nums:
+            raise ValueError(f"Subtitle invariant violated: dropped key numbers {missing_nums} from narration")
+    if chunks:
+        if chunks[0]["start_sec"] < scene_start - 1e-3:
+            raise ValueError(f"Subtitle chunk starts before scene_start ({chunks[0]['start_sec']} < {scene_start})")
+        if audio_duration_sec is not None and audio_duration_sec > 0.15:
+            expected_end = scene_start + audio_duration_sec
+            if scene_end is not None and not is_loop_ending:
+                max_allowed = scene_end - 0.03
+                if chunks[-1]["end_sec"] > max_allowed + 1e-3:
+                    raise ValueError(f"Subtitle chunk exceeds scene_end - 0.03 ({chunks[-1]['end_sec']} > {max_allowed})")
+            elif is_loop_ending and chunks[-1]["end_sec"] < expected_end - 0.55:
+                raise ValueError(f"Loop ending subtitle turns off too early ({chunks[-1]['end_sec']} vs {expected_end})")
 
 
 def build_scene_clip(
@@ -493,6 +547,19 @@ def build_scene_clip(
         if isinstance(card_anim, dict) and card_anim.get("kind"):
             from card_animator_2d import render_animated_card_clip
             render_animated_card_clip(ffmpeg_bin, card_anim, out_mp4, frames, width=width, height=height, fps=FPS)
+            return
+        card_tpl = str((scene or {}).get("card_template") or "").strip().lower()
+        if card_tpl and card_tpl != "none":
+            from card_animator_2d import render_animated_card_clip
+            labels = (scene or {}).get("overlay_labels") or []
+            tpl_cfg = {
+                "kind": card_tpl,
+                "location": str((scene or {}).get("location_key") or "office_open"),
+                "label": str(labels[0]) if labels else str((scene or {}).get("counter_badge") or "CHÚ Ý"),
+                "header": str(labels[0]) if labels else "THÔNG TIN",
+                "message": str(labels[1]) if len(labels) > 1 else "",
+            }
+            render_animated_card_clip(ffmpeg_bin, tpl_cfg, out_mp4, frames, width=width, height=height, fps=FPS)
             return
         info_anim = str((scene or {}).get("infographic_anim") or "").strip().lower()
         if info_anim:
@@ -919,8 +986,16 @@ def _build_subtitle_chunks(
         annotated = _annotate_highlight_words(raw_words, sc.get("highlight_words", []), sc.get("phase"))
         scene_start = float(sc.get("startSec", 0.0) or 0.0)
         scene_end = float(sc.get("endSec", float("inf")))
+        audio_dur = sc.get("audio_duration_sec")
         is_loop_or_last = bool(sc.get("is_last_scene")) or bool(sc.get("loop_ending")) or str(sc.get("phase") or "").strip().lower() == "loop_ending"
-        hard_scene_end = scene_end if is_loop_or_last else (max(scene_start + 0.04, scene_end - 0.03) if scene_end < float("inf") else scene_end)
+        if is_loop_or_last:
+            hard_scene_end = scene_end
+        elif scene_end < float("inf"):
+            hard_scene_end = max(scene_start + 0.04, scene_end - 0.03)
+            if audio_dur is not None:
+                hard_scene_end = round(min(hard_scene_end, max(scene_start + 0.04, scene_start + float(audio_dur) - 0.02)), 3)
+        else:
+            hard_scene_end = scene_end
 
         # Smart chunking: when explicit `|` phrase breaks exist, preserve each COMPLETE phrase
         # (never drop trailing words like "ĐÀM" in "THỦ PHẠM: TÒA NHÀ BỘ ĐÀM"),
@@ -1184,9 +1259,11 @@ def _splits_compound_phrase(plain_words: list[str], split_idx: int) -> bool:
 
 
 def resolve_subtitle_y_ratio(scene_meta: dict[str, Any] | None) -> float | None:
-    """Compute smart ASS subtitle vertical anchor ratio based on framing/layout/pose."""
+    """Return single fixed subtitle Y axis (SUBTITLE_Y_RATIO = 0.735) unless explicit legacy override is set."""
+    from stickman_layout import SUBTITLE_Y_RATIO
+
     if not isinstance(scene_meta, dict):
-        return None
+        return SUBTITLE_Y_RATIO
     for key in ("subtitle_y_ratio", "y_ratio"):
         explicit = scene_meta.get(key)
         if explicit is not None and explicit != "":
@@ -1194,43 +1271,7 @@ def resolve_subtitle_y_ratio(scene_meta: dict[str, Any] | None) -> float | None:
                 return max(0.12, min(0.88, float(explicit)))
             except (TypeError, ValueError):
                 pass
-    layout = str(scene_meta.get("layout_type") or "").strip().lower()
-    if layout == "whiteboard_side":
-        return 0.82
-    if scene_meta.get("is_infographic"):
-        return 0.75
-    overlay = scene_meta.get("stickman_overlay")
-    if scene_meta.get("dialogue") or (scene_meta.get("active_speaker_id") and isinstance(overlay, list) and len(overlay) > 1):
-        return .23
-    shot = str(scene_meta.get("shot_type") or "").strip().lower()
-    angle = str(scene_meta.get("camera_angle") or "").strip().lower()
-    pose = str(scene_meta.get("pose") or "").strip().lower()
-    if not pose and isinstance(scene_meta.get("stickman_overlay"), list) and scene_meta["stickman_overlay"]:
-        first_ov = scene_meta["stickman_overlay"][0]
-        if isinstance(first_ov, dict):
-            pose = str(first_ov.get("pose") or "").strip().lower()
-    phase = str(scene_meta.get("phase") or scene_meta.get("beat") or "").strip().lower()
-    has_chars = scene_meta.get("has_characters")
-    if has_chars is None:
-        if "stickman_overlay" in scene_meta:
-            has_chars = bool(scene_meta.get("stickman_overlay"))
-        elif "character_ids" in scene_meta:
-            has_chars = bool(scene_meta.get("character_ids"))
-    try:
-        char_y_ratio = float(scene_meta.get("char_y_ratio") or 0.0)
-    except (TypeError, ValueError):
-        char_y_ratio = 0.0
-    is_bottom_face = (
-        shot == "close_reaction"
-        or angle == "close_up"
-        or pose == "lying_down"
-        or (phase in {"hook", "hook_horror"} and shot not in {"wide_world", "macro_object_only"} and has_chars is not False)
-        or (bool(scene_meta.get("character_bottom_heavy")) and char_y_ratio > 0.55)
-        or (shot == "close_reaction" and char_y_ratio > 0.55)
-    )
-    if is_bottom_face:
-        return 0.29 if scene_meta.get("has_counter_badge") else 0.26
-    return None
+    return SUBTITLE_Y_RATIO
 
 
 def _measure_ass_text_px(text: str, font_size: int, font_path: Path | None = None) -> int:

@@ -54,7 +54,7 @@ class FiveHardRulesTests(unittest.TestCase):
         self.assertEqual(issues[0]["found"], "PHÁT LẬP")
         self.assertEqual(issues[0]["suggestion"], "PHÁT LẶP")
         flt = render_short.build_comedy_silence_filter([(9.0, 9.4)])
-        self.assertIn("between(t,9.000,9.400),0.001", flt)
+        self.assertIn("volume=enable='between(t,9.000,9.400)':volume=0.001", flt)
 
 
 if __name__ == "__main__":

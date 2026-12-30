@@ -125,6 +125,11 @@ def card_content_box(kind: str, width: int = CANVAS_WIDTH, height: int = CANVAS_
         "cafe_promo": (820, 860),
         "price_trap": (840, 840),
         "stat_callout": (820, 820),
+        "price_compare_3": (880, 860),
+        "badge_callout": (780, 740),
+        "strike_reveal": (820, 820),
+        "number_counter": (820, 820),
+        "calendar_card": (680, 920),
     }
     sw, sh = sizes.get(kind, (780, 860))
     return fit_box_in_graphic_safe_zone(sw * (width / 1080.0), sh * (height / 1920.0), width, height, center_y_ratio=0.39)
@@ -361,6 +366,79 @@ def render_card_frame(
             d.rounded_rectangle((cx - bw_c / 2, y0, cx + bw_c / 2, y1), radius=int(14 * scale_u), fill=(217, 119, 6, 255), outline=INK, width=max(3, int(5 * scale_u)))
             d.rectangle((cx - bw_c * 0.08, y0, cx + bw_c * 0.08, y1), fill=(253, 230, 138, 255))
 
+    elif kind == "price_compare_3":
+        cols = card_cfg.get("items") or [("S", "35K", False), ("M", "45K", True), ("L", "49K", False)]
+        _shadow_card(fr, box, radius=int(44 * scale_u))
+        d.rounded_rectangle(box, radius=int(42 * scale_u), fill=(15, 31, 52, 240), outline=CYAN, width=max(4, int(7 * scale_u)))
+        hdr = str(card_cfg.get("header") or "SO SÁNH 3 LỰA CHỌN")
+        d.text((cx, box[1] + bh * 0.13), hdr, fill=CYAN, font=_fit_text(d, hdr, bw * 0.86, int(48 * scale_u)), anchor="mm")
+        col_w = bw * 0.27
+        gap = bw * 0.04
+        start_x = cx - (col_w * 3 + gap * 2) * 0.5
+        for ci, item in enumerate(cols[:3]):
+            ct = t - ci * 0.16
+            if ct < 0:
+                continue
+            cp = _ease_out_back(min(1.0, ct / 0.22))
+            lbl, price, featured = item[0], item[1], bool(item[2]) if len(item) > 2 else (ci == 1)
+            x0 = start_x + ci * (col_w + gap)
+            x1 = x0 + col_w
+            top_f = 0.24 if featured else 0.30
+            y0 = box[1] + bh * top_f
+            y1 = box[1] + bh * 0.84
+            cur_h = (y1 - y0) * cp
+            fill_c = (250, 204, 21, 255) if featured else PAPER
+            out_c = RED if featured else INK
+            d.rounded_rectangle((x0, y1 - cur_h, x1, y1), radius=int(22 * scale_u), fill=fill_c, outline=out_c, width=max(3, int((7 if featured else 5) * scale_u)))
+            if cp > 0.5:
+                d.text(((x0 + x1) * 0.5, y1 - cur_h * 0.68), str(lbl), fill=INK, font=_fit_text(d, str(lbl), col_w * 0.84, int(56 * scale_u)), anchor="mm")
+                d.text(((x0 + x1) * 0.5, y1 - cur_h * 0.32), str(price), fill=RED if featured else TEAL, font=_fit_text(d, str(price), col_w * 0.84, int(52 * scale_u)), anchor="mm")
+
+    elif kind == "badge_callout":
+        _shadow_card(fr, box, radius=int(48 * scale_u))
+        d.rounded_rectangle(box, radius=int(46 * scale_u), fill=(15, 31, 52, 238), outline=GOLD, width=max(4, int(7 * scale_u)))
+        badge = str(card_cfg.get("label") or "ĐIỂM MẤU CHỐT")
+        val = str(card_cfg.get("value") or "CHÚ Ý!")
+        pill_w = bw * 0.80 * (0.85 + 0.15 * pop)
+        d.rounded_rectangle((cx - pill_w / 2, box[1] + bh * 0.18, cx + pill_w / 2, box[1] + bh * 0.48), radius=int(26 * scale_u), fill=RED, outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, box[1] + bh * 0.33), val, fill=GOLD, font=_fit_text(d, val, pill_w * 0.86, int(72 * scale_u)), anchor="mm")
+        # Clean directional arrow pointing down to callout label
+        ay0, ay1 = box[1] + bh * 0.54, box[1] + bh * 0.69
+        d.line((cx, ay0, cx, ay1), fill=CYAN, width=max(6, int(10 * scale_u)))
+        d.polygon([(cx, ay1 + 18 * scale_u), (cx - 22 * scale_u, ay1 - 4 * scale_u), (cx + 22 * scale_u, ay1 - 4 * scale_u)], fill=CYAN)
+        d.text((cx, box[1] + bh * 0.83), badge, fill=(255, 255, 255, 255), font=_fit_text(d, badge, bw * 0.86, int(54 * scale_u)), anchor="mm")
+
+    elif kind == "strike_reveal":
+        _shadow_card(fr, box, radius=int(44 * scale_u))
+        d.rounded_rectangle(box, radius=int(42 * scale_u), fill=(15, 31, 52, 240), outline=CYAN, width=max(4, int(7 * scale_u)))
+        top_txt = str(card_cfg.get("strike_text") or "LỰA CHỌN CŨ")
+        rev_txt = str(card_cfg.get("reveal_text") or "LỰA CHỌN THẬT")
+        d.rounded_rectangle((box[0] + bw * 0.10, box[1] + bh * 0.18, box[2] - bw * 0.10, box[1] + bh * 0.42), radius=int(20 * scale_u), fill=(226, 232, 240, 255), outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, box[1] + bh * 0.30), top_txt, fill=(71, 85, 105, 255), font=_fit_text(d, top_txt, bw * 0.72, int(58 * scale_u)), anchor="mm")
+        lp = _ease_out_cubic(min(1.0, t / 0.25))
+        d.line((box[0] + bw * 0.12, box[1] + bh * 0.38, box[0] + bw * 0.12 + bw * 0.76 * lp, box[1] + bh * 0.22), fill=RED, width=max(8, int(12 * scale_u)))
+        if t > 0.22:
+            rp = _ease_out_back(min(1.0, (t - 0.22) / 0.24))
+            rh = bh * 0.28 * rp
+            ry0 = box[1] + bh * 0.56
+            d.rounded_rectangle((box[0] + bw * 0.08, ry0, box[2] - bw * 0.08, ry0 + rh), radius=int(22 * scale_u), fill=EMERALD, outline=INK, width=max(3, int(5 * scale_u)))
+            if rp > 0.55:
+                d.text((cx, ry0 + rh * 0.5), rev_txt, fill=INK, font=_fit_text(d, rev_txt, bw * 0.76, int(62 * scale_u)), anchor="mm")
+
+    elif kind == "number_counter":
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 31, 52, 240), outline=GOLD, width=max(4, int(7 * scale_u)))
+        lbl = str(card_cfg.get("label") or "TỔNG CỘNG")
+        target_val = float(card_cfg.get("end_value") if card_cfg.get("end_value") is not None else 60)
+        suffix = str(card_cfg.get("suffix") or "")
+        cur_val = int(round(target_val * _ease_out_cubic(min(1.0, t / max(0.45, dur * 0.72)))))
+        d.text((cx, box[1] + bh * 0.22), lbl, fill=CYAN, font=_fit_text(d, lbl, bw * 0.84, int(54 * scale_u)), anchor="mm")
+        d.text((cx, box[1] + bh * 0.56), f"{cur_val:,}{suffix}", fill=GOLD, font=_fit_text(d, f"{int(target_val):,}{suffix}", bw * 0.86, int(124 * scale_u)), anchor="mm")
+
+    elif kind == "calendar_card":
+        # Reuse calendar_alert layout cleanly
+        return render_card_frame(backdrop, {**card_cfg, "kind": "calendar_alert"}, frame_idx, total_frames, fps=fps)
+
     elif kind == "qr_scan":
         _shadow_card(fr, box, radius=int(46 * scale_u))
         d.rounded_rectangle(box, radius=int(44 * scale_u), fill=PAPER, outline=CYAN, width=max(4, int(7 * scale_u)))
@@ -452,6 +530,30 @@ def render_card_frame(
     clipped = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     clipped.paste(layer.crop((gx0, gy0, gx1, gy1)), (gx0, gy0))
     return Image.alpha_composite(fr, clipped).convert("RGB")
+
+
+def render_card_template(
+    template: str,
+    cfg: dict[str, Any],
+    backdrop: Image.Image,
+    frame_idx: int,
+    total_frames: int,
+    fps: int = 30,
+) -> Image.Image:
+    """Canonical dispatcher for all 6 reusable UI card templates inside GRAPHIC_SAFE_BOX."""
+    tpl = str(template or "").strip().lower()
+    mapping = {
+        "price_compare_3": "price_compare_3",
+        "badge_callout": "badge_callout",
+        "strike_reveal": "strike_reveal",
+        "number_counter": "number_counter",
+        "chat_mockup": "chat_mockup",
+        "calendar_card": "calendar_card",
+    }
+    kind = mapping.get(tpl)
+    if not kind:
+        raise ValueError(f"Unsupported card_template: {template!r}")
+    return render_card_frame(backdrop, {**cfg, "kind": kind}, frame_idx, total_frames, fps=fps)
 
 
 def render_animated_card_clip(

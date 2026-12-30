@@ -11,14 +11,16 @@ from phase2_common import ROOT, STRING, STRINGS, atomic_json, gemini_json, get_s
 from render_short import find_binary
 from title_linter import MOBILE_TITLE_MAX, lint_packaging
 
-MAX_TITLE_LEN = MOBILE_TITLE_MAX
+MAX_TITLE_LEN = 55
 MAX_TAGS_CHARS = 450
 MAX_THUMBNAIL_BYTES = 2 * 1024 * 1024
 IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp")
-BASE_SHORTS_HASHTAGS = ("#Shorts", "#QueXuongPhim", "#NguoiQueGiaiMa")
+BASE_SHORTS_HASHTAGS = ("#Shorts", "#QueXuongPhim")
+DEFAULT_TOPIC_HASHTAGS = ("#TamLyDoiThuong", "#KienThucThuVi", "#NguoiQueGiaiMa")
+BLOCKED_JUNK_HASHTAGS = frozenset({"#playtogethervng", "#memes", "#funny", "#xh", "#fyp", "#viral"})
 DEFAULT_CHANNEL_DESCRIPTION_TEMPLATE = (
     "Não bạn đang lừa bạn mỗi ngày — và Người Que sẽ bóc trần tất cả chỉ trong 45 giây! 🧠💡\n\n"
-    "Chào mừng đến với Que Xưởng Phím: nơi biến những câu chuyện có thật khó tin, tâm lý đời thường "
+    "Chào mừng đến với Que Xưởng Phim: nơi biến những câu chuyện có thật khó tin, tâm lý đời thường "
     "và bí mật công nghệ thành video hoạt hình ngắn sắc bén, hài hước và dễ hiểu ngay lần xem đầu.\n\n"
     "📌 Mỗi ngày 1 sự thật khiến bạn phải \"À! Hóa ra là vậy\":\n"
     "• Chuyện thật & Cú lách luật: Những vụ án, kẽ hở lịch sử và mẹo thông minh nghe như phim nhưng có thật 100%.\n"
@@ -56,26 +58,25 @@ def load_channel_description_template() -> str:
 
 
 def _format_hashtag_line(raw_hashtags: list[Any] | None = None, extracted_from_desc: list[str] | None = None) -> str:
+    """Emit EXACTLY 5 clean hashtags (#Shorts #QueXuongPhim + 3 topic tags), stripping junk tags."""
     ordered: list[str] = []
     seen: set[str] = set()
     for base in BASE_SHORTS_HASHTAGS:
         ordered.append(base)
         seen.add(base.lower())
-    extra_count = 0
-    for item in list(raw_hashtags or []) + list(extracted_from_desc or []):
+    for item in list(raw_hashtags or []) + list(extracted_from_desc or []) + list(DEFAULT_TOPIC_HASHTAGS):
+        if len(ordered) >= 5:
+            break
         cleaned = _TAG_CLEAN_RE.sub("", str(item or "").lstrip("#")).strip()
         if not cleaned or len(cleaned) < 2:
             continue
         tag = f"#{cleaned}"
         key = tag.lower()
-        if key in seen:
+        if key in seen or key in BLOCKED_JUNK_HASHTAGS:
             continue
         seen.add(key)
         ordered.append(tag)
-        extra_count += 1
-        if extra_count >= 5:
-            break
-    return " ".join(ordered)
+    return " ".join(ordered[:5])
 
 
 def compose_video_description(
@@ -222,7 +223,7 @@ def build_offline_seo_fallback(scenes: list[dict[str, Any]], title_fallback: str
         "title_options": titles,
         "description": compose_video_description(summary_text, hashtags=default_hashtags),
         "hashtags": default_hashtags,
-        "tags": ["shorts", "que xưởng phím", "người que giải mã", "kiến thức", "tâm lý đời thường"],
+        "tags": ["shorts", "que xưởng phim", "người que giải mã", "kiến thức", "tâm lý đời thường"],
         "thumbnail_scene_id": _pick_fallback_scene(scenes),
         "pinned_comment": f"Bạn từng gặp chuyện \"{topic_label}\" chưa? Kể bên dưới xem có giống nhau không nhé!",
     }
@@ -304,6 +305,9 @@ def generate_seo(
     path = Path(project_json_path).resolve()
     project_dir = path.parent
     raw_project = json.loads(path.read_text(encoding="utf-8-sig"))
+    from shots import is_local
+    if is_local(raw_project):
+        raise ValueError("Dự án 2D local dùng nội dung đã nhập.")
     project = resolve_localized_project(raw_project, clean_lang)
     scenes = project.get("scenes", []) if isinstance(project.get("scenes"), list) else []
     meta = project.get("meta", {}) if isinstance(project.get("meta"), dict) else {}
@@ -377,6 +381,13 @@ def generate_seo(
         seo["thumbnail_path"] = None
 
     atomic_json(paths_map["seo"], seo)
+    seo_txt = (
+        f"TITLE:\n{seo['selected_title']}\n\n"
+        f"DESCRIPTION:\n{seo['description']}\n\n"
+        f"TAGS:\n{', '.join(seo['tags'])}\n\n"
+        f"PINNED_COMMENT:\n{seo['pinned_comment']}\n"
+    )
+    (project_dir / "seo.txt").write_text(seo_txt, encoding="utf-8")
     if clean_lang == "vi":
         ensure_localizations(raw_project)
         loc_meta = raw_project["localizations"]["vi"].setdefault("metadata", {})

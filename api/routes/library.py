@@ -9,7 +9,7 @@ import unicodedata
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse
-from PIL import Image
+from PIL import Image, ImageOps
 from pydantic import BaseModel, Field
 
 from api.db import utc_now
@@ -219,26 +219,25 @@ def catalog_preview(kind: str, item_id: str, request: Request):
                 spec.update(expression="neutral", view_id="front")
             sp = render_stickman_rgba(spec, target_height=280, supersample=2)
             tile = Image.new("RGBA", (240, 300), (18, 34, 52, 255))
-            tile.alpha_composite(sp, ((240 - sp.width) // 2, 10))
+            if sp.width > 224 or sp.height > 280:
+                sp = ImageOps.contain(sp, (224, 280), Image.Resampling.LANCZOS)
+            tile.alpha_composite(sp, ((240 - sp.width) // 2, (300 - sp.height) // 2))
             im = tile.convert("RGB")
         elif kind == "action":
-            im = Image.new("RGB", (240, 280), (203, 213, 225))
+            im = Image.new("RGB", (240, 280), (18, 34, 52))
+            ImageDraw.Draw(im).line((16, 240, 224, 240), fill=(51, 82, 118), width=2)
             base_sp = render_stickman_rgba(
                 {"character_archetype": "host_cam", "_rig_body": True, "pose": "standing", "expression": "neutral"},
                 target_height=200, supersample=2,
             )
-            actor = {"id": "host", "pose": "standing", "facing": "right", "world_x": 0.0, "world_y": 118.0, "prop": "none"}
+            actor = {"id": "host", "character_archetype": "host_cam", "pose": "standing", "facing": "right", "world_x": 0.0, "world_y": 100.0, "prop": "none"}
             scene = {"action_tracks": [{"actor": "host", "action": clean_id, "start": 0.0, "end": 1.0}]}
             rig_frame(im, base_sp, actor, scene, 0.5)
         else:  # prop
-            im = Image.new("RGB", (220, 220), (203, 213, 225))
+            im = Image.new("RGB", (220, 220), (18, 34, 52))
             draw = ImageDraw.Draw(im)
-            if clean_id == "coffee":
-                draw.rounded_rectangle((74, 80, 146, 152), 12, "#fffdf2", "#101b2c", 5)
-                draw.ellipse((74, 80, 146, 104), "#814425", "#101b2c", 3)
-                draw.arc((134, 96, 170, 136), 270, 90, "#101b2c", 5)
-            else:
-                draw_readable_prop(draw, clean_id, 110.0, 128.0, 760.0, 1, "#101b2c", 5)
+            draw.ellipse((46, 154, 174, 184), fill=(10, 18, 30))
+            draw_readable_prop(draw, clean_id, 110.0, 118.0, 680.0, 1, "#0f172a", 4)
         with tempfile.NamedTemporaryFile(dir=preview_dir, suffix=".png", delete=False) as tmp:
             tmp_path = Path(tmp.name)
         try:

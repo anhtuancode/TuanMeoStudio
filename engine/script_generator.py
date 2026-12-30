@@ -364,9 +364,67 @@ HEX_COLOR_MAP: dict[str, str] = {
 _HEX_TOKEN_RE = re.compile(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b")
 _FORBIDDEN_NARRATION_RE = re.compile(r"[0-9$%¢]")
 _FORBIDDEN_HOOK_RE = re.compile(
-    r"^\s*(?:năm\s+(?:\d{4}|một\s+nghìn|hai\s+nghìn)|xin\s+chào|bạn\s+có\s+biết|hôm\s+nay|sự\s+thật\s+là|trong\s+video\s+này)\b",
+    r"^\s*(?:năm\s+(?:\d{4}|một\s+nghìn|hai\s+nghìn)|xin\s+chào|bạn\s+có\s+biết|có\s+bao\s+giờ\s+bạn|hôm\s+nay|sự\s+thật\s+là|trong\s+video\s+này)\b",
     re.IGNORECASE,
 )
+
+BG_HARD_EMPTY_TAIL = (
+    "EMPTY SCENE WITHOUT CHARACTERS. Strictly NO people, NO stickmen, NO characters, NO faces, NO hands, "
+    "NO silhouettes. Strictly no text, no letters, no numbers, no signage writing, no rubber stamp lettering, "
+    "no hex codes, no logos, no watermarks."
+)
+_PROMPT_LEAK_RE = re.compile(
+    r"\b(?:orange|cam|hoodie|stickman|stickmen|stick\s+figure|glasses|kính|character|characters|person|people|face|faces|hand|hands|silhouette|silhouettes|neon\s+pink)\b",
+    re.IGNORECASE,
+)
+
+
+def sanitize_bg_image_prompt(prompt: str, *, max_len: int | None = None) -> str:
+    """Prompt-Leakage Sanitizer for BG_IMAGE_PROMPT (sprite_overlay).
+
+    Removes #HEX codes and leaked character/outfit tokens (orange/cam/hoodie/stickman/glasses/etc.)
+    and ALWAYS appends the hard empty-scene + no-text tail.
+    """
+    cleaned = _sanitize_visual_prompt(prompt, require_no_text_tail=False)
+    cleaned = _PROMPT_LEAK_RE.sub("", cleaned)
+    cleaned = re.sub(r"\s*,\s*(?=[,.;])", "", cleaned)
+    cleaned = re.sub(r"\(\s*\)", "", cleaned)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip(" ,.;")
+    if max_len and len(cleaned) + len(BG_HARD_EMPTY_TAIL) + 2 > max_len:
+        budget = max(0, max_len - len(BG_HARD_EMPTY_TAIL) - 2)
+        cleaned = cleaned[:budget].rstrip(" ,.;")
+    return f"{cleaned}. {BG_HARD_EMPTY_TAIL}" if cleaned else BG_HARD_EMPTY_TAIL
+
+
+def is_grammatical_loop(last_narration: str, first_narration: str) -> bool:
+    """Verify scenes[-1].narration + ' ' + scenes[0].narration forms a clean, non-stuttering Vietnamese loop."""
+    tail = str(last_narration or "").strip()
+    head = str(first_narration or "").strip()
+    if not tail or not head:
+        return False
+    tail_low = re.sub(r"[\s.…]+$", "", tail.casefold())
+    head_low = re.sub(r"^[\s.…]+", "", head.casefold())
+    if not tail_low or not head_low:
+        return False
+    # Reject repeated question words across seam ("vì sao ... vì sao", "tại sao ... tại sao")
+    for qword in ("vì sao", "tại sao"):
+        if tail_low.endswith(qword) or (qword in tail_low.split()[-3:] and head_low.startswith(qword)):
+            return False
+    tail_words = re.findall(r"\w+", tail_low)
+    head_words = re.findall(r"\w+", head_low)
+    if not tail_words or not head_words or tail_words[-1] == head_words[0]:
+        return False
+    # Reject dangling conjunctions ending in punctuation-free stubs of <= 1 word
+    if len(tail_words) < 3:
+        return False
+    return True
+
+
+def fallback_close_sentence(last_narration: str) -> str:
+    """Convert a broken loop fragment into a complete standalone Vietnamese closing sentence."""
+    cleaned = re.sub(r"(?:,\s*|\s+—\s*|\s+)(?:đúng\s+kiểu|và|nên|vì\s+sao|tại\s+sao|mà|rồi|để)[\s.…]*$", "", str(last_narration or "").strip(), flags=re.IGNORECASE)
+    cleaned = re.sub(r"[\s.,;…—-]+$", "", cleaned).strip()
+    return f"{cleaned}." if cleaned else "Đó chính là sự thật bạn cần nhớ."
 
 
 def _sanitize_visual_prompt(prompt: str, *, require_no_text_tail: bool = True, max_len: int | None = None) -> str:
@@ -434,7 +492,7 @@ def ensure_vertical_flow_prompt(vp: str) -> str:
 def word_budget_for_duration(duration: int) -> tuple[int, int, int]:
     """Return (min_target, max_target, hard_max) Vietnamese words/scene tuned for vieneu:Thiện Minh (+12%)."""
     if duration <= 35:
-        return (13, 15, 18)
+        return (13, 17, 19)
     if duration <= 50:
         return (15, 18, 22)
     return (17, 20, 24)
@@ -446,7 +504,7 @@ def scene_plan_for_duration(duration: int) -> tuple[int, int, int, list[str]]:
         return (
             8,
             115,
-            130,
+            150,
             ["hook", "setup", "setup", "rising_tension", "rising_tension", "twist", "twist", "loop_ending"],
         )
     if duration <= 50:
@@ -550,7 +608,7 @@ def locked_prompt(style, profiles, scene, location_bible=None, render_mode: str 
         from stickman_compositor import enforce_stickman_bg_prompt
 
         prefix = str(visual.get("style_prefix") or style.get("style_prefix") or "").strip()
-        scene_desc = _sanitize_visual_prompt(str(scene.get("image_prompt") or ""), require_no_text_tail=False).rstrip(".")
+        scene_desc = sanitize_bg_image_prompt(str(scene.get("image_prompt") or "")).replace(BG_HARD_EMPTY_TAIL, "").strip(" .")
         if len(scene_desc) > 420:
             scene_desc = scene_desc[:420].rsplit(" ", 1)[0].rstrip(" ,.;")
         parts = []
@@ -1006,7 +1064,7 @@ def normalize(data, style, style_name, lang="vi", duration=45, motion_mode: str 
                 sc.pop("scene_style", None)
         # Guard: disallow tilted/airborne faceplant poses from normal grounded scenes
         if is_stickman:
-            from stickman_compositor import resolve_prop_name, AIRBORNE_POSES
+            from stickman_compositor import resolve_prop_name, resolve_pose_name
 
             if sc.get("shot_type") == "macro_object_only":
                 sc["stickman_overlay"] = []
@@ -1015,17 +1073,17 @@ def normalize(data, style, style_name, lang="vi", duration=45, motion_mode: str 
                 if isinstance(raw_ov, list):
                     crowd = [o for o in raw_ov if isinstance(o, dict) and o.get("character_id") in crowd_ids]
                     leads = [o for o in raw_ov if isinstance(o, dict) and o not in crowd]
+                    for actor in leads + crowd:
+                        for key, resolve, default in (("pose", resolve_pose_name, "standing"), ("prop", resolve_prop_name, "none")):
+                            value = actor.get(key)
+                            if value and resolve(value) == default and value != default:
+                                sc.setdefault("visual_warnings", []).append(f"Chưa hỗ trợ {value}. Chọn góc cận hoặc đổi tư thế, đạo cụ.")
                     sc["stickman_overlay"] = [
                         {
                             "character_id": str(o.get("character_id") or o.get("id") or ""),
                             "expression": str(o.get("expression") or "neutral"),
                             **({"opening_pose": o["opening_pose"]} if o.get("opening_pose") else {}),
-                            "pose": (
-                                "standing"
-                                if str(o.get("pose") or "standing") in {"sitting", "faceplant"}
-                                and str(o.get("pose") or "standing") not in AIRBORNE_POSES
-                                else str(o.get("pose") or "standing")
-                            ),
+                            "pose": resolve_pose_name(o.get("pose")),
                             "position": str(o.get("position") or "center"),
                             "facing": str(o.get("facing") or "right"),
                             "prop": resolve_prop_name(o.get("prop")),

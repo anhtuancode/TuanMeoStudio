@@ -121,7 +121,7 @@ class TestStickmanPhaseE(unittest.TestCase):
             self.assertTrue(result["image"].startswith("data:image/jpeg;base64,"))
             self.assertEqual(result["warnings"], [])
             self.scene["shot_type"] = "close_reaction"
-            self.scene["subtitle_y_ratio"] = .56
+            self.scene["subtitle_y_ratio"] = .88
             self.scene["stickman_overlay"][1]["position"] = "center"
             warnings = preview_shorts({}, self.scene, bg)["warnings"]
             self.assertTrue(any("Phụ đề che thân" in w for w in warnings))

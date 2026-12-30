@@ -221,7 +221,7 @@ class ScriptTests(unittest.TestCase):
         self.assertLess(keys.index("story_blueprint"), keys.index("scenes"))
 
         # Word budget tuned for vieneu:Thiện Minh (+12%), never overridden to 10-15
-        self.assertEqual(generator.word_budget_for_duration(30), (13, 15, 18))
+        self.assertEqual(generator.word_budget_for_duration(30), (13, 17, 19))
         self.assertEqual(generator.word_budget_for_duration(45), (15, 18, 22))
         self.assertEqual(generator.word_budget_for_duration(60), (17, 20, 24))
         count45, tmin45, tmax45, beats45 = generator.scene_plan_for_duration(45)
@@ -485,11 +485,12 @@ class ScriptTests(unittest.TestCase):
             self.assertEqual(saved["localizations"]["vi"]["scenes_text"]["scene_01"]["subtitle_text"], hook)
             gm = saved["generation_meta"]
             self.assertEqual(gm["retention_feedback"]["sample_size"], 3)
+            expected_critic_models = p2.get_script_critic_models()
             self.assertEqual(
                 {k: gm[k] for k in ("writer_model", "critic_model", "storyboard_model", "render_mode")},
                 {
                     "writer_model": p2.DEFAULT_SCRIPT_WRITER_MODELS[0],
-                    "critic_model": p2.DEFAULT_SCRIPT_CRITIC_MODELS[0],
+                    "critic_model": expected_critic_models[0],
                     "storyboard_model": p2.DEFAULT_STORYBOARD_MODELS[0],
                     "render_mode": "sprite_overlay",
                 },
@@ -503,7 +504,7 @@ class ScriptTests(unittest.TestCase):
         self.assertEqual(calls[0]["model_candidates"], list(p2.DEFAULT_SCRIPT_WRITER_MODELS))
         self.assertEqual(calls[0]["temperature"], 0.78)
         self.assertIn("Người Que Giải Mã", calls[0]["system_instruction"])
-        self.assertEqual(calls[1]["model_candidates"], list(p2.DEFAULT_SCRIPT_CRITIC_MODELS))
+        self.assertEqual(calls[1]["model_candidates"], expected_critic_models)
         self.assertEqual(calls[1]["exclude_models"], [p2.DEFAULT_SCRIPT_WRITER_MODELS[0]])
         self.assertEqual(calls[1]["temperature"], 0.1)
         self.assertEqual(calls[2]["model_candidates"], list(p2.DEFAULT_SCRIPT_WRITER_MODELS))
@@ -604,10 +605,10 @@ class ScriptTests(unittest.TestCase):
             self.assertEqual(len(saved["scenes"]), 10)
 
     def test_word_limit_grace_and_fast_critic_and_no_redundant_step_b_retry(self):
-        # 1) 30s script with a 19-word scene (1 over hard_max=18, within +4 grace) normalizes cleanly
+        # 1) 30s script with a 20-word scene (1 over hard_max=19, within +4 grace) normalizes cleanly
         style = DEFAULT_STYLE_PRESETS["stickman_2d_on_3d"]
         step_a_30 = _step_a_fixture(30)
-        step_a_30["scenes"][3]["narration"] = " ".join(["từ"] * 19)
+        step_a_30["scenes"][3]["narration"] = " ".join(["từ"] * 20)
         step_b_30 = _step_b_stickman_fixture(8)
         merged_30 = generator._merge_step_a_and_b(step_a_30, step_b_30, style, "stickman_2d_on_3d")
         proj_30 = generator.normalize(merged_30, style, "stickman_2d_on_3d", "vi", duration=30)

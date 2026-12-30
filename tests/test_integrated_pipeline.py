@@ -58,9 +58,7 @@ class TestIntegratedPipeline(unittest.TestCase):
 
     def test_comedy_silence_ffmpeg_filter_builder(self) -> None:
         flt = render_short.build_comedy_silence_filter([(22.5, 22.9)])
-        self.assertIn("between(t,22.500,22.900)", flt)
-        self.assertIn(",0.001,", flt)  # Existing -60 dB dip
-        self.assertIn("eval=frame", flt)
+        self.assertIn("volume=enable='between(t,22.500,22.900)':volume=0.001", flt)
         self.assertEqual(render_short.build_comedy_silence_filter([]), "[bgm_ducked_pre]anull[bgm_ducked]")
 
     def test_vision_qa_self_healing_retry_and_contact_sheet(self) -> None:

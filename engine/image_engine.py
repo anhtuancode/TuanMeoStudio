@@ -260,6 +260,8 @@ def signature(path):
 
 
 def validate_image(path):
+    from PIL import Image
+
     if not path.is_file() or not path.stat().st_size:
         raise ValueError(f"Empty or missing image: {path}")
     with path.open("rb") as file:
@@ -267,18 +269,13 @@ def validate_image(path):
     if not (header.startswith(b"\x89PNG\r\n\x1a\n") or header.startswith(b"\xff\xd8\xff")
             or (header.startswith(b"RIFF") and header[8:12] == b"WEBP")):
         raise ValueError(f"Invalid image header: {path}")
-    result = subprocess.run([find_binary("ffprobe"), "-v", "error", "-select_streams", "v:0",
-                             "-show_entries", "stream=width,height", "-of", "json", str(path)], capture_output=True)
     try:
-        stream = json.loads(result.stdout)["streams"][0]
-        if result.returncode or min(stream["width"], stream["height"]) <= 0:
-            raise ValueError()
-    except (ValueError, KeyError, IndexError, TypeError) as exc:
-        raise ValueError(f"Invalid image stream: {path}") from exc
-    decoded = subprocess.run([find_binary("ffmpeg"), "-v", "error", "-xerror", "-i", str(path),
-                              "-frames:v", "1", "-f", "null", "-"], capture_output=True)
-    if decoded.returncode:
-        raise ValueError(f"Image decode failed: {path}")
+        with Image.open(path) as im:
+            if im.format not in {"PNG", "JPEG", "WEBP"} or min(im.size) <= 0:
+                raise ValueError(f"Invalid image stream: {path}")
+            im.load()
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise ValueError(f"Invalid image: {path}") from exc
 
 
 def valid_image(path):
@@ -290,20 +287,30 @@ def valid_image(path):
 
 
 def install_image(data, output):
-    raw = output.with_suffix(".download.part")
+    import io
+    from PIL import Image
+    from phase2_common import safe_replace_file
+
+    if not data or not (
+        data.startswith(b"\x89PNG\r\n\x1a\n")
+        or data.startswith(b"\xff\xd8\xff")
+        or (data.startswith(b"RIFF") and data[8:12] == b"WEBP")
+    ):
+        raise ValueError(f"Invalid image header: {output}")
     pending = output.with_suffix(".png.part")
     try:
-        raw.write_bytes(data)
-        validate_image(raw)
-        subprocess.run([find_binary("ffmpeg"), "-v", "error", "-y", "-i", str(raw),
-                        "-frames:v", "1", "-threads", "1", "-c:v", "png", "-f", "image2", str(pending)],
-                       capture_output=True, check=True)
-        validate_image(pending)
-        from phase2_common import safe_replace_file
-
+        with Image.open(io.BytesIO(data)) as im:
+            if im.format not in {"PNG", "JPEG", "WEBP"} or min(im.size) <= 0:
+                raise ValueError(f"Invalid image stream: {output}")
+            im.load()
+            normalized = im.convert("RGBA" if im.mode in ("RGBA", "LA", "PA") else "RGB")
+            normalized.save(pending, format="PNG")
+        if not pending.is_file() or not pending.stat().st_size:
+            raise ValueError(f"Empty encoded image: {output}")
         safe_replace_file(pending, output)
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise ValueError(f"Invalid image data: {output}") from exc
     finally:
-        raw.unlink(missing_ok=True)
         pending.unlink(missing_ok=True)
 
 
@@ -632,6 +639,12 @@ def process_project(
                                     if len(base_p) > max_body:
                                         base_p = base_p[:max_body].rsplit(" ", 1)[0].rstrip(" ,.;")
                                     eff_prompt = f"{base_p}{suffix}"
+                        if attempts_log and not attempts_log[-1].get("passed") and not attempts_log[-1].get("qa_skipped"):
+                            from vision_qa import render_procedural_cool_fallback_bg
+                            print(f"[VISION_QA] {name}: exhausted {max_qa_retries} retries — generating clean cool procedural fallback.", flush=True)
+                            render_procedural_cool_fallback_bg(target_for_qa, width=1080, height=1920, seed_idx=index)
+                            attempts_log[-1]["fallback"] = True
+                            attempts_log[-1]["passed"] = False
                         if not is_integrated:
                             chars = resolve_scene_characters(project, scene)
                             if chars:

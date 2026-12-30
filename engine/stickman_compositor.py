@@ -8,7 +8,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-from expressions_2d import EXPRESSIONS_32, draw_extended_expression, resolve_expression
+from expressions_2d import EXPRESSIONS_32, EXPRESSION_FACE_TINTS, draw_extended_expression, resolve_expression
 from stickman_archetypes import crowd_layer, draw_coat, draw_eyewear, resolve_archetype
 from stickman_layout import placements as actor_placements
 from stickman_lighting import BgLighting, apply_character_lighting, scene_lighting
@@ -34,7 +34,87 @@ HEADGEARS = (
     "brain",
 )
 FACIAL_HAIRS = ("none", "mustache", "handlebar", "beard", "stubble")
-PROPS = ("none", "magnifier", "bulb", "phone", "pointer_stick", "book", "coffee", "stamp", "invoice", "blueprint", "car_key", "frying_pan", "remote", "map")
+PROPS = (
+    "none", "magnifier", "bulb", "phone", "pointer_stick", "book", "coffee",
+    "stamp", "invoice", "blueprint", "car_key", "frying_pan", "remote", "map",
+    "wallet", "money", "receipt", "box", "bag", "card", "laptop", "watch",
+    "cup_sml", "price_tag", "stamp_red", "magnifying_glass", "megaphone", "stopwatch", "brain_bulb", "calendar_alert",
+)
+PROP_REGISTRY = frozenset(p for p in PROPS if p != "none")
+SCALE_BY_SHOT: dict[str, float] = {
+    "wide": 0.36,
+    "wide_world": 0.36,
+    "medium": 0.44,
+    "medium_scene": 0.44,
+    "close_reaction": 0.68,
+}
+SLEEVED_OUTFITS = frozenset({
+    "hoodie", "suit", "lab_coat", "open_jacket", "uniform",
+    "tshirt", "vest", "apron", "fancy_vest",
+})
+DARK_RIM_STROKE = (203, 213, 225, 62)
+
+
+def _is_dark_rgba(rgba: tuple[int, int, int, int]) -> bool:
+    return (0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]) < 95.0
+
+
+def _resolve_sleeve_color(outfit_type: str, outfit_color: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
+    if outfit_type == "vest":
+        return SHIRT_WHITE
+    return outfit_color
+
+
+def _draw_sleeved_arm(
+    draw: ImageDraw.ImageDraw,
+    pts: list[tuple[float, float]],
+    sleeve_color: tuple[int, int, int, int],
+    outfit_type: str,
+    limb_w: int,
+    stroke: int,
+    is_dark_rim: bool,
+) -> None:
+    """Draw a long sleeved arm with dark-bg rim light, 18% cel-shadow underside, and crisp wrist cuff."""
+    sleeve_outer = max(limb_w + stroke, int(round(limb_w * 2.05)))
+    sleeve_inner = max(limb_w - 2, int(round(sleeve_outer - stroke * 1.15)))
+    if is_dark_rim:
+        _draw_round_stroke(draw, pts, sleeve_outer + max(4, stroke // 2), fill=DARK_RIM_STROKE)
+    _draw_round_stroke(draw, pts, sleeve_outer, fill=INK)
+    _draw_round_stroke(draw, pts, sleeve_inner, fill=sleeve_color)
+
+    # Subtle cel-shading band (18% darker) along underside/bottom of each arm segment
+    shade_col = _darken(sleeve_color, 0.82)
+    off_y = sleeve_inner * 0.19
+    shade_w = max(2, int(round(sleeve_inner * 0.36)))
+    shade_pts = [(p[0], p[1] + off_y) for p in pts]
+    _draw_round_stroke(draw, shade_pts, shade_w, fill=shade_col)
+
+    # Crisp wrist cuff band near wrist (pulled back slightly from hand center)
+    if len(pts) >= 2:
+        ex, ey = pts[-2]
+        hx, hy = pts[-1]
+        dx, dy = hx - ex, hy - ey
+        seg_len = math.hypot(dx, dy)
+        if seg_len > 1e-3:
+            ux, uy = dx / seg_len, dy / seg_len
+            nx, ny = -uy, ux
+            cuff_back = min(seg_len * 0.28, sleeve_inner * 0.42)
+            cx0, cy0 = hx - ux * cuff_back, hy - uy * cuff_back
+            cx1, cy1 = hx - ux * (cuff_back * 0.35), hy - uy * (cuff_back * 0.35)
+            half_w = sleeve_inner * 0.52
+            if outfit_type in ("suit", "fancy_vest"):
+                cuff_fill = SHIRT_WHITE
+            elif outfit_type in ("hoodie", "tshirt"):
+                cuff_fill = _darken(sleeve_color, 0.80)
+            else:
+                cuff_fill = _darken(sleeve_color, 0.84)
+            poly = [
+                (cx0 + nx * half_w, cy0 + ny * half_w),
+                (cx1 + nx * half_w, cy1 + ny * half_w),
+                (cx1 - nx * half_w, cy1 - ny * half_w),
+                (cx0 - nx * half_w, cy0 - ny * half_w),
+            ]
+            draw.polygon(poly, fill=cuff_fill, outline=INK, width=max(2, stroke // 2))
 AIRBORNE_POSES = ("falling", "jumping", "floating_space")
 
 PROP_ALIASES: dict[str, str] = {
@@ -91,6 +171,72 @@ def resolve_prop_name(raw: Any) -> str:
     if val in PROPS:
         return val
     return PROP_ALIASES.get(val, "none")
+
+
+def resolve_prop_strict(raw: Any) -> str | None:
+    """Strict prop lookup with ZERO silent fallback: logs [MISSING_ASSET] and returns None if unknown."""
+    val = str(raw or "").strip().lower().replace("-", "_").replace(" ", "_")
+    if not val or val == "none":
+        return None
+    if val in PROP_REGISTRY:
+        return val
+    mapped = PROP_ALIASES.get(val)
+    if mapped and mapped in PROP_REGISTRY:
+        return mapped
+    print(f"[MISSING_ASSET] prop_id={raw!r} not found in PROP_REGISTRY — rendering empty hand.", flush=True)
+    return None
+
+
+def crop_close_reaction_sprite(sprite: Image.Image, waist_ratio: float = 0.68) -> Image.Image:
+    """True waist crop for close_reaction shots so the character anchors flush at frame bottom (y=1920)."""
+    ratio = max(0.45, min(0.85, float(waist_ratio)))
+    waist_y = max(1, int(round(sprite.height * ratio)))
+    cropped = sprite.crop((0, 0, sprite.width, waist_y))
+    cropped.info = {**sprite.info, "waist_cropped": True, "waist_ratio": ratio}
+    return cropped
+
+
+def compose_layered_frame(
+    background: Image.Image,
+    *,
+    ambient_tint: tuple[int, int, int, int] | None = None,
+    vignette_alpha: int = 0,
+    blur_bg_radius: float = 0.0,
+    card_layer: Image.Image | None = None,
+    mascot_layers: list[tuple[Image.Image, int, int]] | None = None,
+    foreground_desk: Image.Image | None = None,
+    reaction_icon: tuple[Image.Image, int, int] | None = None,
+    subtitle_layer: Image.Image | None = None,
+) -> Image.Image:
+    """Strict 7-stage Z-order compositor (ambient tint/blur NEVER dulls the orange hoodie or white face).
+
+    Order: 1. background -> 2. ambient_tint/DOF/vignette -> 3. background props & UI cards ->
+           4. mascot_sprite (untinted) -> 5. foreground_desk -> 6. reaction_icon -> 7. subtitle.
+    """
+    canvas = background.convert("RGBA")
+    if blur_bg_radius > 0:
+        canvas = canvas.filter(ImageFilter.GaussianBlur(radius=blur_bg_radius))
+    if ambient_tint is not None and ambient_tint[3] > 0:
+        canvas = Image.alpha_composite(canvas, Image.new("RGBA", canvas.size, ambient_tint))
+    if vignette_alpha > 0:
+        w, h = canvas.size
+        vig = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        vd = ImageDraw.Draw(vig)
+        vd.rectangle((0, 0, w, h), outline=(5, 10, 22, min(180, int(vignette_alpha))), width=max(16, w // 18))
+        vig = vig.filter(ImageFilter.GaussianBlur(radius=max(18, w // 22)))
+        canvas = Image.alpha_composite(canvas, vig)
+    if card_layer is not None:
+        canvas = Image.alpha_composite(canvas, card_layer.convert("RGBA"))
+    for sp, px, py in (mascot_layers or []):
+        canvas.alpha_composite(sp.convert("RGBA"), (int(px), int(py)))
+    if foreground_desk is not None:
+        canvas = Image.alpha_composite(canvas, foreground_desk.convert("RGBA"))
+    if reaction_icon is not None:
+        ic, ix, iy = reaction_icon
+        canvas.alpha_composite(ic.convert("RGBA"), (int(ix), int(iy)))
+    if subtitle_layer is not None:
+        canvas = Image.alpha_composite(canvas, subtitle_layer.convert("RGBA"))
+    return canvas
 
 
 POSE_ALIASES: dict[str, str] = {
@@ -485,130 +631,201 @@ def _draw_bean_torso(
     stroke: int,
     img: Image.Image | None = None,
     mood_light: str | None = None,
+    is_back: bool = False,
+    is_profile: bool = False,
+    detail_shift_x: float = 0.0,
 ) -> None:
     x0, x1 = cx - tw / 2, cx + tw / 2
     y0, y1 = top_y, top_y + th
     rad = tw * 0.42
+    # Outer light rim stroke for dark outfits so silhouettes never sink into dark navy backgrounds
+    if _is_dark_rgba(outfit_color):
+        pad = max(2, stroke // 2)
+        draw.rounded_rectangle((x0 - pad, y0 - pad, x1 + pad, y1 + pad), radius=rad + pad, outline=DARK_RIM_STROKE, width=stroke + pad)
     draw.rounded_rectangle((x0, y0, x1, y1), radius=rad, fill=outfit_color, outline=INK, width=stroke)
 
-    # Flat outfit accents (strictly 2D, no 3D gradients)
     accent = _darken(outfit_color, 0.72)
-    if outfit_type == "lab_coat":
-        draw_coat(draw, cx, top_y, tw, th, stroke, INK)
-    elif outfit_type == "hoodie":
-        # Hood rim + drawstrings + kangaroo pocket
-        draw.arc((x0 + tw * 0.16, y0 - th * 0.08, x1 - tw * 0.16, y0 + th * 0.26), 10, 170, fill=INK, width=max(2, stroke - 2))
-        s_len = th * 0.27
-        sx_l = cx - tw * 0.13
-        sx_r = cx + tw * 0.13
-        draw.line((sx_l, y0 + th * 0.12, sx_l, y0 + th * 0.12 + s_len), fill=WHITE, width=max(2, int(stroke * 0.65)))
-        draw.line((sx_r, y0 + th * 0.12, sx_r, y0 + th * 0.12 + s_len * 0.9), fill=WHITE, width=max(2, int(stroke * 0.65)))
-        draw.rounded_rectangle(
-            (cx - tw * 0.30, y0 + th * 0.62, cx + tw * 0.30, y0 + th * 0.88),
-            radius=tw * 0.08,
-            fill=accent,
-            outline=INK,
-            width=max(2, stroke - 3),
-        )
-    elif outfit_type == "vest":
-        # White shirt V + 3 flat buttons
-        draw.polygon(
-            [(cx - tw * 0.22, y0 + stroke * 0.4), (cx + tw * 0.22, y0 + stroke * 0.4), (cx, y0 + th * 0.36)],
-            fill=SHIRT_WHITE,
-            outline=INK,
-            width=max(2, stroke - 3),
-        )
-        for bi in range(3):
-            by = y0 + th * (0.48 + bi * 0.15)
-            br = max(3, int(tw * 0.045))
-            draw.ellipse((cx - br, by - br, cx + br, by + br), fill=INK)
-    elif outfit_type == "uniform":
-        # Collar + shoulder epaulettes + flat gold shield badge
-        draw.polygon(
-            [(cx - tw * 0.28, y0 + stroke * 0.4), (cx, y0 + th * 0.22), (cx - tw * 0.08, y0 + th * 0.30)],
-            fill=accent,
-            outline=INK,
-            width=max(2, stroke - 4),
-        )
-        draw.polygon(
-            [(cx + tw * 0.28, y0 + stroke * 0.4), (cx, y0 + th * 0.22), (cx + tw * 0.08, y0 + th * 0.30)],
-            fill=accent,
-            outline=INK,
-            width=max(2, stroke - 4),
-        )
-        # Small flat tie
-        draw.polygon(
-            [(cx - tw * 0.05, y0 + th * 0.20), (cx + tw * 0.05, y0 + th * 0.20), (cx + tw * 0.08, y0 + th * 0.56), (cx, y0 + th * 0.65), (cx - tw * 0.08, y0 + th * 0.56)],
-            fill=INK,
-        )
-        # Flat badge
-        bx, by = cx + tw * 0.24, y0 + th * 0.42
-        br = tw * 0.10
-        draw.polygon(
-            [(bx - br, by - br * 0.7), (bx + br, by - br * 0.7), (bx + br * 0.8, by + br * 0.4), (bx, by + br), (bx - br * 0.8, by + br * 0.4)],
-            fill=GOLD_BADGE,
-            outline=INK,
-            width=max(2, stroke - 4),
-        )
-    elif outfit_type == "suit":
-        # White shirt V + red tie + flat lapels
-        draw.polygon(
-            [(cx - tw * 0.25, y0 + stroke * 0.4), (cx + tw * 0.25, y0 + stroke * 0.4), (cx, y0 + th * 0.58)],
-            fill=SHIRT_WHITE,
-            outline=INK,
-            width=max(2, stroke - 3),
-        )
-        draw.polygon(
-            [(cx - tw * 0.07, y0 + th * 0.10), (cx + tw * 0.07, y0 + th * 0.10), (cx + tw * 0.10, y0 + th * 0.52), (cx, y0 + th * 0.66), (cx - tw * 0.10, y0 + th * 0.52)],
-            fill=TIE_RED,
-            outline=INK,
-            width=max(2, stroke - 4),
-        )
-    elif outfit_type == "open_jacket":
-        # Open coat revealing contrasting teal/white inner shirt + brass belt buckle (cowboy/detective vibe)
-        draw.rectangle((cx - tw * 0.22, y0 + stroke * 0.3, cx + tw * 0.22, y1 - stroke * 0.3), fill=(20, 184, 166, 255), outline=INK, width=max(2, stroke - 3))
-        by_belt = y1 - th * 0.18
-        draw.rectangle((x0 + stroke * 0.3, by_belt, x1 - stroke * 0.3, by_belt + th * 0.11), fill=(68, 44, 24, 255), outline=INK, width=max(2, stroke - 4))
-        br_x = tw * 0.11
-        draw.ellipse((cx - br_x, by_belt - th * 0.02, cx + br_x, by_belt + th * 0.13), fill=GOLD_BADGE, outline=INK, width=max(2, stroke - 4))
-    elif outfit_type == "apron":
-        # Clean white chef/barista apron over shirt
-        draw.rounded_rectangle((cx - tw * 0.34, y0 + th * 0.28, cx + tw * 0.34, y1 - stroke * 0.2), radius=tw * 0.08, fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 3))
-        draw.line((cx - tw * 0.20, y0 + stroke * 0.3, cx - tw * 0.20, y0 + th * 0.28), fill=SHIRT_WHITE, width=max(3, stroke - 2))
-        draw.line((cx + tw * 0.20, y0 + stroke * 0.3, cx + tw * 0.20, y0 + th * 0.28), fill=SHIRT_WHITE, width=max(3, stroke - 2))
-        draw.line((x0 + stroke * 0.3, y0 + th * 0.44, x1 - stroke * 0.3, y0 + th * 0.44), fill=INK, width=max(2, stroke - 4))
-    elif outfit_type == "fancy_vest":
-        # White aristocrat vest with black buttons & red lapel flower (Mine Salting rich guy)
-        draw.rounded_rectangle((x0 + stroke * 0.2, y0 + stroke * 0.2, x1 - stroke * 0.2, y1 - stroke * 0.2), radius=rad * 0.9, fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 3))
-        for bi in range(4):
-            by = y0 + th * (0.28 + bi * 0.16)
-            br = max(3, int(tw * 0.045))
-            draw.ellipse((cx - br, by - br, cx + br, by + br), fill=INK)
-        rx_f, ry_f = cx + tw * 0.24, y0 + th * 0.26
-        fr = max(4, tw * 0.09)
-        draw.ellipse((rx_f - fr, ry_f - fr, rx_f + fr, ry_f + fr), fill=TIE_RED, outline=INK, width=max(2, stroke - 4))
-    else:  # tshirt
-        draw.arc(
-            (cx - tw * 0.22, y0 - th * 0.06, cx + tw * 0.22, y0 + th * 0.18),
-            10,
-            170,
-            fill=INK,
-            width=max(2, stroke - 2),
-        )
+    hood_fold = _darken(outfit_color, 0.78)
+    dcx = cx + detail_shift_x
 
-    # Draw clipped directional cel-shadow + rim light on bean torso (cardshade style)
-    if mood_light:
-        sh_col = MOOD_SHADOW_TINTS.get(mood_light, (15, 23, 42, 36))
-        rim_col = MOOD_RIM_COLORS.get(mood_light, (255, 255, 255, 175))
+    if is_back:
+        # Clean back view: ZERO front pockets/drawstrings/ties/buttons/logos
+        if outfit_type == "hoodie":
+            # Draped folded hood behind nape / upper back
+            hy_top = y0 - th * 0.04
+            hy_bot = y0 + th * 0.44
+            hood_poly = [
+                (cx - tw * 0.34, hy_top),
+                (cx + tw * 0.34, hy_top),
+                (cx + tw * 0.44, hy_bot * 0.65 + hy_top * 0.35),
+                (cx + tw * 0.24, hy_bot),
+                (cx, hy_bot + th * 0.06),
+                (cx - tw * 0.24, hy_bot),
+                (cx - tw * 0.44, hy_bot * 0.65 + hy_top * 0.35),
+            ]
+            draw.polygon(hood_poly, fill=outfit_color, outline=INK, width=max(2, stroke - 1))
+            # Soft inner fold crease shadow
+            draw.arc((cx - tw * 0.32, hy_top + th * 0.06, cx + tw * 0.32, hy_bot), 15, 165, fill=hood_fold, width=max(3, stroke))
+            draw.line((cx, hy_top + th * 0.04, cx, hy_bot + th * 0.02), fill=hood_fold, width=max(2, stroke // 2))
+        elif outfit_type in ("suit", "lab_coat", "open_jacket"):
+            # Tailored back collar band + vertical center seam & lower vent
+            draw.rounded_rectangle((cx - tw * 0.28, y0 - th * 0.03, cx + tw * 0.28, y0 + th * 0.14), radius=tw * 0.06, fill=accent, outline=INK, width=max(2, stroke - 3))
+            draw.line((cx, y0 + th * 0.14, cx, y1 - stroke * 0.4), fill=accent, width=max(2, stroke // 2))
+            draw.line((cx, y1 - th * 0.24, cx, y1 - stroke * 0.3), fill=INK, width=max(2, stroke // 2))
+        elif outfit_type == "apron":
+            # Crossed white straps + neat back waist bow tie
+            strap_w = max(3, int(tw * 0.09))
+            draw.line((cx - tw * 0.24, y0 + stroke * 0.3, cx + tw * 0.24, y0 + th * 0.56), fill=SHIRT_WHITE, width=strap_w)
+            draw.line((cx + tw * 0.24, y0 + stroke * 0.3, cx - tw * 0.24, y0 + th * 0.56), fill=SHIRT_WHITE, width=strap_w)
+            draw.line((x0 + stroke * 0.3, y0 + th * 0.56, x1 - stroke * 0.3, y0 + th * 0.56), fill=SHIRT_WHITE, width=strap_w)
+            draw.polygon([(cx, y0 + th * 0.56), (cx - tw * 0.20, y0 + th * 0.48), (cx - tw * 0.20, y0 + th * 0.65)], fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 4))
+            draw.polygon([(cx, y0 + th * 0.56), (cx + tw * 0.20, y0 + th * 0.48), (cx + tw * 0.20, y0 + th * 0.65)], fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 4))
+            draw.ellipse((cx - tw * 0.07, y0 + th * 0.51, cx + tw * 0.07, y0 + th * 0.61), fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 4))
+        else:
+            # Clean back collar seam + subtle shoulder yoke line
+            draw.arc((cx - tw * 0.24, y0 - th * 0.05, cx + tw * 0.24, y0 + th * 0.14), 10, 170, fill=INK, width=max(2, stroke - 2))
+            draw.line((x0 + stroke * 0.4, y0 + th * 0.22, x1 - stroke * 0.4, y0 + th * 0.22), fill=accent, width=max(2, stroke // 2))
+    elif is_profile:
+        # True 90-degree profile torso accents shifted cleanly toward the front edge (+x)
+        if outfit_type == "hoodie":
+            # Draped hood bump on back neck edge (x0 side) + side pocket sliver at front edge (x1 side)
+            hood_pts = [(x0 + tw * 0.18, y0 - th * 0.02), (x0 - tw * 0.16, y0 + th * 0.12), (x0 - tw * 0.12, y0 + th * 0.34), (x0 + tw * 0.22, y0 + th * 0.30)]
+            draw.polygon(hood_pts, fill=hood_fold, outline=INK, width=max(2, stroke - 2))
+            draw.line((x1 - tw * 0.14, y0 + th * 0.10, x1 - tw * 0.12, y0 + th * 0.36), fill=WHITE, width=max(2, int(stroke * 0.60)))
+            draw.rounded_rectangle((x1 - tw * 0.40, y0 + th * 0.62, x1 - stroke * 0.2, y0 + th * 0.86), radius=tw * 0.08, fill=accent, outline=INK, width=max(2, stroke - 3))
+        elif outfit_type == "lab_coat":
+            draw.polygon([(x1 - tw * 0.32, y0 + stroke * 0.3), (x1 - stroke * 0.2, y0 + stroke * 0.3), (x1 - stroke * 0.2, y0 + th * 0.46)], fill=(186, 230, 253, 255), outline=INK, width=max(2, stroke - 3))
+            draw.rectangle((x1 - tw * 0.46, y0 + th * 0.56, x1 - tw * 0.16, y0 + th * 0.74), outline=(100, 116, 139, 255), width=max(2, stroke // 2))
+        elif outfit_type == "suit":
+            draw.polygon([(x1 - tw * 0.34, y0 + stroke * 0.4), (x1 - stroke * 0.2, y0 + stroke * 0.4), (x1 - stroke * 0.2, y0 + th * 0.52)], fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 3))
+            draw.polygon([(x1 - tw * 0.16, y0 + th * 0.12), (x1 - tw * 0.04, y0 + th * 0.12), (x1 - tw * 0.02, y0 + th * 0.52), (x1 - tw * 0.12, y0 + th * 0.64)], fill=TIE_RED, outline=INK, width=max(2, stroke - 4))
+        elif outfit_type == "uniform":
+            draw.polygon([(x1 - tw * 0.36, y0 + stroke * 0.4), (x1 - stroke * 0.2, y0 + th * 0.24), (x1 - tw * 0.22, y0 + th * 0.30)], fill=accent, outline=INK, width=max(2, stroke - 4))
+            br = tw * 0.13
+            bx, by = x1 - tw * 0.24, y0 + th * 0.42
+            draw.polygon([(bx - br, by - br * 0.7), (bx + br, by - br * 0.7), (bx + br * 0.8, by + br * 0.4), (bx, by + br), (bx - br * 0.8, by + br * 0.4)], fill=GOLD_BADGE, outline=INK, width=max(2, stroke - 4))
+        elif outfit_type == "apron":
+            draw.rounded_rectangle((x1 - tw * 0.46, y0 + th * 0.28, x1 - stroke * 0.2, y1 - stroke * 0.2), radius=tw * 0.08, fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 3))
+            draw.line((x0 + stroke * 0.3, y0 + th * 0.44, x1 - stroke * 0.3, y0 + th * 0.44), fill=INK, width=max(2, stroke - 4))
+        elif outfit_type == "open_jacket":
+            draw.rectangle((x1 - tw * 0.36, y0 + stroke * 0.3, x1 - stroke * 0.2, y1 - stroke * 0.3), fill=(20, 184, 166, 255), outline=INK, width=max(2, stroke - 3))
+            by_belt = y1 - th * 0.18
+            draw.rectangle((x0 + stroke * 0.3, by_belt, x1 - stroke * 0.3, by_belt + th * 0.11), fill=(68, 44, 24, 255), outline=INK, width=max(2, stroke - 4))
+        elif outfit_type == "fancy_vest":
+            draw.rounded_rectangle((x1 - tw * 0.48, y0 + stroke * 0.2, x1 - stroke * 0.2, y1 - stroke * 0.2), radius=rad * 0.5, fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 3))
+            fr = max(4, tw * 0.12)
+            draw.ellipse((x1 - tw * 0.22 - fr, y0 + th * 0.26 - fr, x1 - tw * 0.22 + fr, y0 + th * 0.26 + fr), fill=TIE_RED, outline=INK, width=max(2, stroke - 4))
+        elif outfit_type == "vest":
+            draw.polygon([(x1 - tw * 0.34, y0 + stroke * 0.4), (x1 - stroke * 0.2, y0 + stroke * 0.4), (x1 - stroke * 0.2, y0 + th * 0.36)], fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 3))
+        else:
+            draw.arc((x1 - tw * 0.36, y0 - th * 0.06, x1 + tw * 0.12, y0 + th * 0.18), 80, 175, fill=INK, width=max(2, stroke - 2))
+    else:
+        # Front & three-quarter outfits (details shifted by detail_shift_x)
+        if outfit_type == "lab_coat":
+            draw_coat(draw, dcx, top_y, tw, th, stroke, INK)
+        elif outfit_type == "hoodie":
+            draw.arc((x0 + tw * 0.16 + detail_shift_x * 0.5, y0 - th * 0.08, x1 - tw * 0.16 + detail_shift_x * 0.5, y0 + th * 0.26), 10, 170, fill=INK, width=max(2, stroke - 2))
+            s_len = th * 0.27
+            sx_l = dcx - tw * 0.13
+            sx_r = dcx + tw * 0.13
+            draw.line((sx_l, y0 + th * 0.12, sx_l, y0 + th * 0.12 + s_len), fill=WHITE, width=max(2, int(stroke * 0.65)))
+            draw.line((sx_r, y0 + th * 0.12, sx_r, y0 + th * 0.12 + s_len * 0.9), fill=WHITE, width=max(2, int(stroke * 0.65)))
+            draw.rounded_rectangle(
+                (dcx - tw * 0.30, y0 + th * 0.62, dcx + tw * 0.30, y0 + th * 0.88),
+                radius=tw * 0.08,
+                fill=accent,
+                outline=INK,
+                width=max(2, stroke - 3),
+            )
+        elif outfit_type == "vest":
+            draw.polygon(
+                [(dcx - tw * 0.22, y0 + stroke * 0.4), (dcx + tw * 0.22, y0 + stroke * 0.4), (dcx, y0 + th * 0.36)],
+                fill=SHIRT_WHITE,
+                outline=INK,
+                width=max(2, stroke - 3),
+            )
+            for bi in range(3):
+                by = y0 + th * (0.48 + bi * 0.15)
+                br = max(3, int(tw * 0.045))
+                draw.ellipse((dcx - br, by - br, dcx + br, by + br), fill=INK)
+        elif outfit_type == "uniform":
+            draw.polygon(
+                [(dcx - tw * 0.28, y0 + stroke * 0.4), (dcx, y0 + th * 0.22), (dcx - tw * 0.08, y0 + th * 0.30)],
+                fill=accent,
+                outline=INK,
+                width=max(2, stroke - 4),
+            )
+            draw.polygon(
+                [(dcx + tw * 0.28, y0 + stroke * 0.4), (dcx, y0 + th * 0.22), (dcx + tw * 0.08, y0 + th * 0.30)],
+                fill=accent,
+                outline=INK,
+                width=max(2, stroke - 4),
+            )
+            draw.polygon(
+                [(dcx - tw * 0.05, y0 + th * 0.20), (dcx + tw * 0.05, y0 + th * 0.20), (dcx + tw * 0.08, y0 + th * 0.56), (dcx, y0 + th * 0.65), (dcx - tw * 0.08, y0 + th * 0.56)],
+                fill=INK,
+            )
+            bx, by = dcx + tw * 0.24, y0 + th * 0.42
+            br = tw * 0.10
+            draw.polygon(
+                [(bx - br, by - br * 0.7), (bx + br, by - br * 0.7), (bx + br * 0.8, by + br * 0.4), (bx, by + br), (bx - br * 0.8, by + br * 0.4)],
+                fill=GOLD_BADGE,
+                outline=INK,
+                width=max(2, stroke - 4),
+            )
+        elif outfit_type == "suit":
+            draw.polygon(
+                [(dcx - tw * 0.25, y0 + stroke * 0.4), (dcx + tw * 0.25, y0 + stroke * 0.4), (dcx, y0 + th * 0.58)],
+                fill=SHIRT_WHITE,
+                outline=INK,
+                width=max(2, stroke - 3),
+            )
+            draw.polygon(
+                [(dcx - tw * 0.07, y0 + th * 0.10), (dcx + tw * 0.07, y0 + th * 0.10), (dcx + tw * 0.10, y0 + th * 0.52), (dcx, y0 + th * 0.66), (dcx - tw * 0.10, y0 + th * 0.52)],
+                fill=TIE_RED,
+                outline=INK,
+                width=max(2, stroke - 4),
+            )
+        elif outfit_type == "open_jacket":
+            draw.rectangle((dcx - tw * 0.22, y0 + stroke * 0.3, dcx + tw * 0.22, y1 - stroke * 0.3), fill=(20, 184, 166, 255), outline=INK, width=max(2, stroke - 3))
+            by_belt = y1 - th * 0.18
+            draw.rectangle((x0 + stroke * 0.3, by_belt, x1 - stroke * 0.3, by_belt + th * 0.11), fill=(68, 44, 24, 255), outline=INK, width=max(2, stroke - 4))
+            br_x = tw * 0.11
+            draw.ellipse((dcx - br_x, by_belt - th * 0.02, dcx + br_x, by_belt + th * 0.13), fill=GOLD_BADGE, outline=INK, width=max(2, stroke - 4))
+        elif outfit_type == "apron":
+            draw.rounded_rectangle((dcx - tw * 0.34, y0 + th * 0.28, dcx + tw * 0.34, y1 - stroke * 0.2), radius=tw * 0.08, fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 3))
+            draw.line((dcx - tw * 0.20, y0 + stroke * 0.3, dcx - tw * 0.20, y0 + th * 0.28), fill=SHIRT_WHITE, width=max(3, stroke - 2))
+            draw.line((dcx + tw * 0.20, y0 + stroke * 0.3, dcx + tw * 0.20, y0 + th * 0.28), fill=SHIRT_WHITE, width=max(3, stroke - 2))
+            draw.line((x0 + stroke * 0.3, y0 + th * 0.44, x1 - stroke * 0.3, y0 + th * 0.44), fill=INK, width=max(2, stroke - 4))
+        elif outfit_type == "fancy_vest":
+            draw.rounded_rectangle((x0 + stroke * 0.2, y0 + stroke * 0.2, x1 - stroke * 0.2, y1 - stroke * 0.2), radius=rad * 0.9, fill=SHIRT_WHITE, outline=INK, width=max(2, stroke - 3))
+            for bi in range(4):
+                by = y0 + th * (0.28 + bi * 0.16)
+                br = max(3, int(tw * 0.045))
+                draw.ellipse((dcx - br, by - br, dcx + br, by + br), fill=INK)
+            rx_f, ry_f = dcx + tw * 0.24, y0 + th * 0.26
+            fr = max(4, tw * 0.09)
+            draw.ellipse((rx_f - fr, ry_f - fr, rx_f + fr, ry_f + fr), fill=TIE_RED, outline=INK, width=max(2, stroke - 4))
+        else:  # tshirt
+            draw.arc(
+                (dcx - tw * 0.22, y0 - th * 0.06, dcx + tw * 0.22, y0 + th * 0.18),
+                10,
+                170,
+                fill=INK,
+                width=max(2, stroke - 2),
+            )
+
+    # Clipped directional cel-shadow (15-20% darker on back/bottom) + rim light on bean torso
+    if img is not None:
+        base_sh = MOOD_SHADOW_TINTS.get(mood_light or "daylight", (15, 23, 42, 42))
+        sh_col = (base_sh[0], base_sh[1], base_sh[2], max(50, base_sh[3]))
+        rim_col = MOOD_RIM_COLORS.get(mood_light or "daylight", (255, 255, 255, 175))
         t_layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
         td = ImageDraw.Draw(t_layer)
-        # Shadow band along back/bottom side (opposite top-right key light)
-        td.rounded_rectangle((x0, y0, x1 - tw * 0.48, y1 + th * 0.04), radius=rad * 0.9, fill=sh_col)
-        td.ellipse((x0 - tw * 0.08, y1 - th * 0.36, x1 + tw * 0.08, y1 + th * 0.25), fill=sh_col)
-        # Rim light highlight along lit top-right edge
+        td.rounded_rectangle((x0, y0, x1 - tw * 0.44, y1 + th * 0.04), radius=rad * 0.9, fill=sh_col)
+        td.ellipse((x0 - tw * 0.08, y1 - th * 0.34, x1 + tw * 0.08, y1 + th * 0.26), fill=sh_col)
         rim_w = max(3, int(stroke * 0.72))
         td.arc((x0 + rim_w, y0 + rim_w, x1 - rim_w, y1 - rim_w), 270, 358, fill=rim_col, width=rim_w)
-        # Clip cleanly inside torso shape
         mask = Image.new("L", img.size, 0)
         ImageDraw.Draw(mask).rounded_rectangle((x0 + stroke * 0.35, y0 + stroke * 0.35, x1 - stroke * 0.35, y1 - stroke * 0.35), radius=max(1, rad - stroke * 0.3), fill=255)
         img.paste(Image.alpha_composite(img, t_layer), (0, 0), mask)
@@ -772,6 +989,10 @@ def _draw_prop(
         draw.ellipse((pcx - prx * 0.62, pcy - pry * 0.56, pcx + prx * 0.58, pcy + pry * 0.56), fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=max(2, sw - 2))
         yr = pry * 0.32
         draw.ellipse((pcx - yr, pcy - yr, pcx + yr, pcy + yr), fill=(250, 204, 21, 255), outline=(217, 119, 6, 255), width=max(2, sw - 2))
+    elif key in {"wallet", "money", "receipt", "box", "bag", "card", "laptop", "watch",
+                 "cup_sml", "price_tag", "stamp_red", "magnifying_glass", "megaphone", "stopwatch", "brain_bulb", "calendar_alert"}:
+        from actions_2d import draw_readable_prop
+        draw_readable_prop(draw, key, hx, hy, hr * 5.2, 1, "#0f172a", max(2, sw - 1))
 
 
 def _draw_headgear(
@@ -801,8 +1022,9 @@ def _draw_headgear(
         br = hr * 0.16
         draw.ellipse((tip_x - br, tip_y - br, tip_x + br, tip_y + br), fill=ANTENNA_TIP, outline=INK, width=max(2, stroke - 2))
     elif headgear == "security_cap":
-        # Flat blue cap crown + forward brim
+        # Flat blue cap crown + forward brim (with light outer rim for dark navy backgrounds)
         crown = (hcx - hr * 0.92, hcy - hr * 1.24, hcx + hr * 0.90, hcy - hr * 0.34)
+        draw.pieslice((crown[0] - 2, crown[1] - 2, crown[2] + 2, crown[3] + 2), 180, 360, outline=DARK_RIM_STROKE, width=stroke + 2)
         draw.pieslice(crown, 180, 360, fill=HAT_BLUE, outline=INK, width=stroke)
         draw.rectangle((hcx - hr * 0.90, hcy - hr * 0.82, hcx + hr * 0.88, hcy - hr * 0.58), fill=HAT_BLUE, outline=INK, width=stroke)
         # Forward visor pointing right
@@ -852,6 +1074,15 @@ def _draw_headgear(
             width=stroke,
         )
     elif headgear == "top_hat":
+        # Outer light rim for dark top hat on navy studio backgrounds
+        draw.rounded_rectangle(
+            (hcx - hr * 1.02 - 2, hcy - hr * 0.76 - 2, hcx + hr * 1.02 + 2, hcy - hr * 0.58 + 2),
+            radius=hr * 0.08 + 2, outline=DARK_RIM_STROKE, width=stroke + 2,
+        )
+        draw.rounded_rectangle(
+            (hcx - hr * 0.62 - 2, hcy - hr * 1.62 - 2, hcx + hr * 0.62 + 2, hcy - hr * 0.68 + 2),
+            radius=hr * 0.06 + 2, outline=DARK_RIM_STROKE, width=stroke + 2,
+        )
         draw.rounded_rectangle(
             (hcx - hr * 1.02, hcy - hr * 0.76, hcx + hr * 1.02, hcy - hr * 0.58),
             radius=hr * 0.08,
@@ -979,20 +1210,22 @@ def compute_glasses_geometry(
         "low_angle": 0.0,
         "closeup_face": 0.0,
         "right": hr * 0.11,
-        "three_quarter_right": hr * 0.11,
+        "three_quarter_right": hr * 0.195,
         "profile": hr * 0.14,
         "side": hr * 0.14,
         "side_right": hr * 0.14,
         "left": -hr * 0.11,
-        "three_quarter_left": -hr * 0.11,
+        "three_quarter_left": -hr * 0.195,
         "side_left": -hr * 0.14,
     }
     raw_shift = raw_shift_map.get(f, hr * 0.10)
-    max_shift = max(0.0, hr * 0.92 - eye_spacing * 0.5 - lens_radius)
+    max_shift = max(0.0, hr * 0.96 - eye_spacing * 0.5 - lens_radius)
     fx_shift = max(-max_shift, min(max_shift, raw_shift))
-    eye_y = hcy + (hr * 0.10 if f == "top_down" else (-hr * 0.10 if f == "low_angle" else -hr * 0.04))
+    eye_y = hcy + (hr * 0.14 if f == "top_down" else (-hr * 0.15 if f == "low_angle" else -hr * 0.04))
     lx = hcx + fx_shift - eye_spacing * 0.5
     rx = hcx + fx_shift + eye_spacing * 0.5
+    is_profile = 1.0 if f in {"profile", "side", "side_left", "side_right"} else 0.0
+    profile_eye_x = hcx + (-hr * 0.52 if f == "side_left" else hr * 0.52)
     return {
         "fx_shift": fx_shift,
         "eye_y": eye_y,
@@ -1002,6 +1235,9 @@ def compute_glasses_geometry(
         "bridge_width": bridge_width,
         "eye_spacing": eye_spacing,
         "gw": float(max(3, int(stroke * 0.85))),
+        "is_profile": is_profile,
+        "profile_eye_x": profile_eye_x,
+        "profile_lens_rx": lens_radius * 0.86,
     }
 
 
@@ -1012,19 +1248,37 @@ def _draw_round_glasses(
     facing: str,
     geom: dict[str, float],
 ) -> None:
-    lx, rx = geom["lx"], geom["rx"]
     eye_y = geom["eye_y"]
     gr = geom["lens_radius"]
     gw = max(3, int(round(geom["gw"])))
-    arm_y = eye_y - hr * 0.06
+    arm_y = eye_y - hr * 0.05
     f = str(facing or "front").strip().lower()
+    if f in {"profile", "side", "side_left", "side_right"}:
+        # True 90-degree profile glasses: 1 main foreshortened lens + temple arm + subtle far rim peek
+        px = geom["profile_eye_x"]
+        prx = geom["profile_lens_rx"]
+        if f == "side_left":
+            draw.line((px + prx, eye_y, min(hcx + hr * 0.96, hcx + hr * 0.12), arm_y), fill=INK, width=gw)
+            draw.ellipse((px - prx, eye_y - gr, px + prx, eye_y + gr), outline=INK, width=gw)
+            peek_x = max(hcx - hr * 0.98, px - prx - hr * 0.12)
+            draw.line((px - prx, eye_y, peek_x, eye_y), fill=INK, width=gw)
+            draw.arc((peek_x - hr * 0.06, eye_y - gr * 0.85, peek_x + hr * 0.08, eye_y + gr * 0.85), 110, 250, fill=INK, width=max(2, gw - 1))
+        else:
+            draw.line((max(hcx - hr * 0.96, hcx - hr * 0.12), arm_y, px - prx, eye_y), fill=INK, width=gw)
+            draw.ellipse((px - prx, eye_y - gr, px + prx, eye_y + gr), outline=INK, width=gw)
+            peek_x = min(hcx + hr * 0.98, px + prx + hr * 0.12)
+            draw.line((px + prx, eye_y, peek_x, eye_y), fill=INK, width=gw)
+            draw.arc((peek_x - hr * 0.08, eye_y - gr * 0.85, peek_x + hr * 0.06, eye_y + gr * 0.85), 290, 70, fill=INK, width=max(2, gw - 1))
+        return
+
+    lx, rx = geom["lx"], geom["rx"]
     if f in {"front", "top_down", "low_angle", "closeup_face"}:
         draw.line((max(hcx - hr * 0.96, lx - gr - hr * 0.16), arm_y, lx - gr, eye_y), fill=INK, width=gw)
         draw.line((rx + gr, eye_y, min(hcx + hr * 0.96, rx + gr + hr * 0.16), arm_y), fill=INK, width=gw)
-    elif f in {"left", "three_quarter_left", "side_left"}:
-        draw.line((rx + gr, eye_y, min(hcx + hr * 0.96, rx + gr + hr * 0.22), arm_y), fill=INK, width=gw)
+    elif f in {"left", "three_quarter_left"}:
+        draw.line((rx + gr, eye_y, min(hcx + hr * 0.96, rx + gr + hr * 0.24), arm_y), fill=INK, width=gw)
     else:
-        draw.line((max(hcx - hr * 0.96, lx - gr - hr * 0.22), arm_y, lx - gr, eye_y), fill=INK, width=gw)
+        draw.line((max(hcx - hr * 0.96, lx - gr - hr * 0.24), arm_y, lx - gr, eye_y), fill=INK, width=gw)
     draw.ellipse((lx - gr, eye_y - gr, lx + gr, eye_y + gr), outline=INK, width=gw)
     draw.ellipse((rx - gr, eye_y - gr, rx + gr, eye_y + gr), outline=INK, width=gw)
     # Crisp horizontal bridge connecting the two circular rims with guaranteed non-zero gap
@@ -1045,7 +1299,8 @@ def _draw_face(
     facial_hair: str = "none",
     intensity: float = 1.0,
 ) -> None:
-    if str(facing or "").strip().lower() == "back":
+    f_key = str(facing or "front").strip().lower()
+    if f_key == "back":
         return
     geom = compute_glasses_geometry(hcx, hcy, hr, facing, stroke, supersample=max(1, round(hr / 100)))
     fx_shift = geom["fx_shift"]
@@ -1054,7 +1309,52 @@ def _draw_face(
     brow_y = eye_y - hr * 0.25
     brow_w = max(3, int(stroke * 0.92))
     mouth_x = hcx + fx_shift
-    mouth_y = eye_y + hr * 0.36
+    mouth_y = eye_y + hr * (0.30 if f_key == "top_down" else 0.36)
+
+    # True 90-degree profile face: ONLY 1 eye + 1 brow + mouth near front profile edge
+    if f_key in {"profile", "side", "side_left", "side_right"}:
+        ex = geom["profile_eye_x"]
+        mx = hcx + hr * 0.72
+        my = eye_y + hr * 0.34
+        if blink and expression not in ("happy", "wink", "bliss_smile", "slumped", "sighing"):
+            _draw_round_stroke(draw, [(ex - hr * 0.12, eye_y + hr * 0.02), (ex + hr * 0.12, eye_y + hr * 0.02)], max(3, int(stroke * 0.85)))
+            _draw_round_stroke(draw, [(ex - hr * 0.13, brow_y), (ex + hr * 0.14, brow_y - hr * 0.03)], brow_w)
+            draw.arc((mx - hr * 0.16, my - hr * 0.08, mx + hr * 0.10, my + hr * 0.12), 20, 150, fill=INK, width=max(3, int(stroke * 0.82)))
+        elif expression in ("shocked", "grit_teeth", "startled", "jaw_drop"):
+            er = hr * 0.15
+            draw.ellipse((ex - er, eye_y - er, ex + er, eye_y + er), fill=WHITE, outline=INK, width=stroke)
+            pr = er * 0.36
+            draw.ellipse((ex + pr * 0.35 - pr, eye_y - pr, ex + pr * 0.35 + pr, eye_y + pr), fill=INK)
+            _draw_round_stroke(draw, [(ex - hr * 0.14, brow_y - hr * 0.14), (ex + hr * 0.14, brow_y - hr * 0.22)], brow_w)
+            draw.ellipse((mx - hr * 0.10, my - hr * 0.12, mx + hr * 0.12, my + hr * 0.16), fill=(30, 41, 59, 255), outline=INK, width=stroke)
+        elif expression in ("angry_purple", "furious", "gritting_mad"):
+            draw.ellipse((ex - hr * 0.09, eye_y - hr * 0.09, ex + hr * 0.09, eye_y + hr * 0.09), fill=INK)
+            _draw_round_stroke(draw, [(ex - hr * 0.18, brow_y - hr * 0.08), (ex + hr * 0.16, brow_y + hr * 0.10)], brow_w + 2)
+            _draw_round_stroke(draw, [(mx - hr * 0.16, my + hr * 0.05), (mx - hr * 0.04, my - hr * 0.04), (mx + hr * 0.10, my + hr * 0.05)], max(3, int(stroke * 0.85)))
+            if expression == "angry_purple":
+                px, py = hcx - hr * 1.15, hcy - hr * 0.72
+                for ox, oy, rr in ((0, 0, hr * 0.15), (-hr * 0.16, -hr * 0.12, hr * 0.12)):
+                    draw.ellipse((px + ox - rr, py + oy - rr, px + ox + rr, py + oy + rr), fill=STEAM_WHITE, outline=INK, width=max(2, stroke - 4))
+        elif expression in ("happy", "bliss_smile", "ecstatic"):
+            draw.arc((ex - hr * 0.13, eye_y - hr * 0.12, ex + hr * 0.13, eye_y + hr * 0.10), 190, 350, fill=INK, width=brow_w + 1)
+            draw.pieslice((mx - hr * 0.22, my - hr * 0.12, mx + hr * 0.14, my + hr * 0.22), 0, 145, fill=(30, 41, 59, 255), outline=INK, width=stroke)
+        elif expression in ("suspicious", "focused", "side_eye"):
+            draw.line((ex - hr * 0.13, eye_y, ex + hr * 0.13, eye_y), fill=INK, width=brow_w + 2)
+            draw.ellipse((ex - hr * 0.02, eye_y, ex + hr * 0.10, eye_y + hr * 0.10), fill=INK)
+            _draw_round_stroke(draw, [(ex - hr * 0.16, brow_y + hr * 0.04), (ex + hr * 0.16, brow_y - hr * 0.02)], brow_w)
+            draw.line((mx - hr * 0.14, my + hr * 0.02, mx + hr * 0.10, my - hr * 0.01), fill=INK, width=max(3, int(stroke * 0.82)))
+        else:
+            draw.ellipse((ex - hr * 0.08, eye_y - hr * 0.11, ex + hr * 0.08, eye_y + hr * 0.11), fill=INK)
+            _draw_round_stroke(draw, [(ex - hr * 0.13, brow_y), (ex + hr * 0.14, brow_y - hr * 0.03)], brow_w)
+            draw.arc((mx - hr * 0.16, my - hr * 0.09, mx + hr * 0.10, my + hr * 0.12), 20, 155, fill=INK, width=max(3, int(stroke * 0.82)))
+        if talk_open and not blink:
+            cover_fill = PURPLE_HEAD if expression == "angry_purple" else WHITE
+            draw.ellipse((mx - hr * 0.18, my - hr * 0.14, mx + hr * 0.16, my + hr * 0.18), fill=cover_fill)
+            draw.ellipse((mx - hr * 0.12, my - hr * 0.08, mx + hr * 0.12, my + hr * 0.15), fill=(30, 41, 59, 255), outline=INK, width=max(3, int(stroke * 0.85)))
+        _draw_facial_hair(draw, hcx, hcy, hr, facing, facial_hair, stroke)
+        if headgear == "glasses":
+            _draw_round_glasses(draw, hcx, hr, facing, geom)
+        return
 
     if blink and expression not in ("happy", "wink", "bliss_smile", "slumped", "sighing"):
         # Natural closed-eye blink line (drawn over clean head)
@@ -1090,17 +1390,18 @@ def _draw_face(
     if drew_ext:
         pass
     elif expression == "shocked":
-        er = hr * 0.16
+        # Extra-wide panicked eyes + tiny pinprick pupils + tall O mouth (distinct from startled)
+        er = hr * 0.175
         for ex in (lx, rx):
             draw.ellipse((ex - er, eye_y - er, ex + er, eye_y + er), fill=WHITE, outline=INK, width=stroke)
-            pr = er * 0.36
+            pr = er * 0.24
             draw.ellipse((ex - pr, eye_y - pr, ex + pr, eye_y + pr), fill=INK)
         # Raised startled brows
-        _draw_round_stroke(draw, [(lx - hr * 0.18, brow_y - hr * 0.12), (lx + hr * 0.12, brow_y - hr * 0.22)], brow_w)
-        _draw_round_stroke(draw, [(rx - hr * 0.12, brow_y - hr * 0.22), (rx + hr * 0.18, brow_y - hr * 0.12)], brow_w)
-        # Open O mouth
-        mr_x, mr_y = hr * 0.18, hr * 0.22
-        draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.7, mouth_x + mr_x, mouth_y + mr_y), fill=(30, 41, 59, 255), outline=INK, width=stroke)
+        _draw_round_stroke(draw, [(lx - hr * 0.18, brow_y - hr * 0.14), (lx + hr * 0.12, brow_y - hr * 0.24)], brow_w)
+        _draw_round_stroke(draw, [(rx - hr * 0.12, brow_y - hr * 0.24), (rx + hr * 0.18, brow_y - hr * 0.14)], brow_w)
+        # Large open O mouth
+        mr_x, mr_y = hr * 0.19, hr * 0.23
+        draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.72, mouth_x + mr_x, mouth_y + mr_y), fill=(30, 41, 59, 255), outline=INK, width=stroke)
     elif expression == "angry_purple":
         # Intense dot eyes + heavy V brows
         for ex in (lx, rx):
@@ -1196,19 +1497,28 @@ def _draw_face(
         draw.arc((mouth_x - hr * 0.18, mouth_y - hr * 0.12, mouth_x + hr * 0.18, mouth_y + hr * 0.12), 20, 160, fill=INK, width=max(3, int(stroke * 0.8)))
 
     if talk_open and not blink:
-        if expression in ("shocked", "grit_teeth", "angry_purple", "sweating"):
-            # Panicked / angry talk mouth: tall alarmed oval or yelling D-shape (NEVER a happy smile!)
-            cover_fill = PURPLE_HEAD if expression == "angry_purple" else WHITE
-            draw.ellipse((mouth_x - hr * 0.34, mouth_y - hr * 0.24, mouth_x + hr * 0.34, mouth_y + hr * 0.34), fill=cover_fill)
+        if expression == "angry_purple":
+            cover_fill = PURPLE_HEAD
+        elif expression == "blushing_mad":
+            cover_fill = (254, 215, 215, 255)
+        else:
+            cover_fill = WHITE
+        if expression in ("shocked", "grit_teeth", "angry_purple", "blushing_mad", "sweating", "jaw_drop", "startled", "frowning"):
+            # Panicked / angry talk mouth: tall alarmed oval (NEVER a happy smile!)
+            draw.ellipse((mouth_x - hr * 0.34, mouth_y - hr * 0.24, mouth_x + hr * 0.34, mouth_y + hr * 0.38), fill=cover_fill)
             mr_x, mr_y = hr * 0.20, hr * 0.24
             draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.75, mouth_x + mr_x, mouth_y + mr_y * 1.05), fill=(30, 41, 59, 255), outline=INK, width=max(3, int(stroke * 0.90)))
-            # Small lower teeth/tongue hint for alarmed shout (no upbeat grin arc)
             draw.rounded_rectangle((mouth_x - mr_x * 0.62, mouth_y - mr_y * 0.62, mouth_x + mr_x * 0.62, mouth_y - mr_y * 0.22), radius=max(2, int(hr * 0.04)), fill=WHITE)
+        elif expression in ("bored", "slumped", "sighing", "frozen", "eyes_down"):
+            # Subdued compact talking oval preserving gloomy/deadpan mood
+            draw.ellipse((mouth_x - hr * 0.28, mouth_y - hr * 0.16, mouth_x + hr * 0.28, mouth_y + hr * 0.22), fill=cover_fill)
+            mr_x, mr_y = hr * 0.14, hr * 0.11
+            draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.65, mouth_x + mr_x, mouth_y + mr_y * 1.0), fill=(51, 65, 85, 255), outline=INK, width=max(2, int(stroke * 0.80)))
         else:
             if expression == "happy":
-                draw.ellipse((mouth_x - hr * .34, mouth_y - hr * .23, mouth_x + hr * .34, mouth_y + hr * .33), fill=WHITE)
+                draw.ellipse((mouth_x - hr * .34, mouth_y - hr * .23, mouth_x + hr * .34, mouth_y + hr * .33), fill=cover_fill)
             t_box = (mouth_x - hr * 0.21, mouth_y - hr * 0.10, mouth_x + hr * 0.21, mouth_y + hr * 0.22)
-            draw.ellipse((mouth_x - hr * 0.24, mouth_y - hr * 0.14, mouth_x + hr * 0.24, mouth_y + hr * 0.25), fill=WHITE)
+            draw.ellipse((mouth_x - hr * 0.24, mouth_y - hr * 0.14, mouth_x + hr * 0.24, mouth_y + hr * 0.25), fill=cover_fill)
             draw.pieslice(t_box, 0, 180, fill=(30, 41, 59, 255), outline=INK, width=max(3, int(stroke * 0.88)))
             draw.ellipse((mouth_x - hr * 0.11, mouth_y + hr * 0.07, mouth_x + hr * 0.11, mouth_y + hr * 0.20), fill=(244, 114, 114, 255))
             draw.arc(t_box, 0, 180, fill=INK, width=max(3, int(stroke * 0.88)))
@@ -1299,13 +1609,14 @@ def render_stickman_rgba(
         expression = "shocked"
     raw_view = str(spec.get("view_id") or "").strip().lower()
     facing = _norm_enum(spec.get("facing"), FACINGS, "right")
-    if raw_view in ("back", "top_down", "low_angle", "three_quarter_left", "three_quarter_right", "side_left", "side_right"):
-        if raw_view in ("three_quarter_left", "side_left"):
-            facing = "left"
-        elif raw_view in ("three_quarter_right", "side_right"):
-            facing = "right"
-        elif raw_view in ("front", "back", "top_down", "low_angle"):
-            facing = "front"
+    is_back = raw_view == "back"
+    is_three_quarter = raw_view in ("three_quarter_left", "three_quarter_right")
+    is_side_profile = raw_view in ("side_left", "side_right") or bool(spec.get("_profile"))
+    is_top_down = raw_view == "top_down"
+    is_low_angle = raw_view == "low_angle"
+    mirror_left = (raw_view in ("three_quarter_left", "side_left")) or (not raw_view and facing == "left")
+    # Draw ALL asymmetric views in canonical right-facing coordinates; mirror once at the end if mirror_left.
+    draw_facing = "front" if raw_view in ("front", "back", "top_down", "low_angle") else "right"
 
     ss = max(1, int(supersample))
     base_h = max(180, int(target_height))
@@ -1326,22 +1637,47 @@ def render_stickman_rgba(
     draw = ImageDraw.Draw(img)
 
     cx = cw * (0.44 if pose == "sitting" else 0.50)
-    hr = ch * 0.175
+    base_hr = ch * 0.172
+    if is_top_down:
+        hr = base_hr * 1.13
+        hcy = ch * 0.350
+    elif is_low_angle:
+        hr = base_hr * 0.93
+        hcy = ch * 0.305
+    else:
+        hr = base_hr
+        hcy = ch * (0.41 if pose == "sitting" else 0.345)
     head_shift = -cw * 0.04 if pose == "leaning" else 0.0
     hcx = cx + head_shift
-    hcy = ch * (0.42 if pose == "sitting" else 0.345)
 
     stroke = max(4, int(round(ch * 0.0145)))
     limb_w = max(5, int(round(ch * 0.019)))
     hand_r = ch * 0.024
 
-    torso_top = hcy + hr * (0.86 if pose == "sitting" else 0.88)
-    torso_w = hr * 1.18
-    torso_h = ch * (0.21 if pose == "sitting" else 0.22)
+    if is_top_down:
+        torso_top = hcy + hr * 0.96
+        torso_w = hr * 1.02
+        torso_h = ch * 0.22 * 0.78
+    elif is_low_angle:
+        torso_top = hcy + hr * 1.12
+        torso_w = base_hr * 1.18 * 1.12
+        torso_h = ch * 0.22 * 1.05
+    elif is_side_profile:
+        torso_top = hcy + hr * (1.02 if pose == "sitting" else 1.07)
+        torso_w = hr * 1.18 * 0.65
+        torso_h = ch * (0.21 if pose == "sitting" else 0.22)
+    elif is_three_quarter:
+        torso_top = hcy + hr * (1.02 if pose == "sitting" else 1.07)
+        torso_w = hr * 1.18 * 0.92
+        torso_h = ch * (0.21 if pose == "sitting" else 0.22)
+    else:
+        torso_top = hcy + hr * (1.02 if pose == "sitting" else 1.07)
+        torso_w = hr * 1.18
+        torso_h = ch * (0.21 if pose == "sitting" else 0.22)
     hip_y = torso_top + torso_h * (0.88 if pose == "sitting" else 0.90)
-    foot_y = ch * 0.94
+    foot_y = hip_y + (ch * 0.94 - hip_y) * 0.66 if is_top_down else ch * 0.94
 
-    # 1. Stick legs & flat shoes
+    # 1. Stick legs & flat shoes (with front-back stride for profile & grounded stance for low_angle)
     if pose == "sitting":
         knee_y = hip_y - ch * 0.015
         l_pts = [
@@ -1360,19 +1696,44 @@ def render_stickman_rgba(
     elif pose == "panicking":
         l_pts = [(cx - torso_w * 0.22, hip_y), (cx - torso_w * 0.50, hip_y + (foot_y - hip_y) * 0.48), (cx - torso_w * 0.34, foot_y - ch * 0.03)]
         r_pts = [(cx + torso_w * 0.22, hip_y), (cx + torso_w * 0.52, hip_y + (foot_y - hip_y) * 0.50), (cx + torso_w * 0.44, foot_y)]
+    elif is_side_profile:
+        l_pts = [(cx - torso_w * 0.10, hip_y), (cx - hr * 0.20, hip_y + (foot_y - hip_y) * 0.50), (cx - hr * 0.24, foot_y)]
+        r_pts = [(cx + torso_w * 0.10, hip_y), (cx + hr * 0.22, hip_y + (foot_y - hip_y) * 0.50), (cx + hr * 0.26, foot_y)]
+    elif is_low_angle:
+        l_pts = [(cx - torso_w * 0.28, hip_y), (cx - torso_w * 0.34, hip_y + (foot_y - hip_y) * 0.52), (cx - torso_w * 0.38, foot_y)]
+        r_pts = [(cx + torso_w * 0.28, hip_y), (cx + torso_w * 0.34, hip_y + (foot_y - hip_y) * 0.52), (cx + torso_w * 0.40, foot_y)]
     else:
         l_pts = [(cx - torso_w * 0.22, hip_y), (cx - torso_w * 0.28, hip_y + (foot_y - hip_y) * 0.52), (cx - torso_w * 0.32, foot_y)]
         r_pts = [(cx + torso_w * 0.22, hip_y), (cx + torso_w * 0.30, hip_y + (foot_y - hip_y) * 0.52), (cx + torso_w * 0.36, foot_y)]
 
     if not spec.get("_rig_body"):
+        halo_col = (226, 232, 240, 82)
+        halo_w = limb_w + max(4, stroke // 2)
+        _draw_round_stroke(draw, l_pts, halo_w, fill=halo_col)
+        _draw_round_stroke(draw, r_pts, halo_w, fill=halo_col)
         _draw_round_stroke(draw, l_pts, limb_w)
         _draw_round_stroke(draw, r_pts, limb_w)
     for fx, fy in (() if spec.get("_rig_body") else (l_pts[-1], r_pts[-1])):
-        draw.ellipse((fx - hr * 0.14, fy - hr * 0.11, fx + hr * 0.24, fy + hr * 0.09), fill=INK)
+        if is_back:
+            sb = (fx - hr * 0.18, fy - hr * 0.11, fx + hr * 0.18, fy + hr * 0.09)
+        elif is_low_angle:
+            sb = (fx - hr * 0.17, fy - hr * 0.13, fx + hr * 0.28, fy + hr * 0.10)
+        else:
+            sb = (fx - hr * 0.14, fy - hr * 0.11, fx + hr * 0.24, fy + hr * 0.09)
+        draw.ellipse((sb[0] - 2, sb[1] - 2, sb[2] + 2, sb[3] + 2), fill=(226, 232, 240, 82))
+        draw.ellipse(sb, fill=INK)
 
-    # 2. Arms behind/around torso depending on pose
-    ls = (cx - torso_w * 0.46, torso_top + torso_h * 0.20)
-    rs = (cx + torso_w * 0.46, torso_top + torso_h * 0.20)
+    # 2. Arms behind/around torso depending on pose & view angle
+    if is_side_profile:
+        ls = (cx - torso_w * 0.10, torso_top + torso_h * 0.20)
+        rs = (cx + torso_w * 0.06, torso_top + torso_h * 0.20)
+    elif is_three_quarter:
+        ls = (cx - torso_w * 0.34, torso_top + torso_h * 0.20)
+        rs = (cx + torso_w * 0.36, torso_top + torso_h * 0.20)
+    else:
+        ls = (cx - torso_w * 0.46, torso_top + torso_h * 0.20)
+        rs = (cx + torso_w * 0.46, torso_top + torso_h * 0.20)
+
     if pose == "sitting":
         la = [ls, (ls[0] - hr * 0.36, ls[1] + hr * 0.52), (ls[0] - hr * 0.46, foot_y - ch * 0.025)]
         ra = [rs, (rs[0] + hr * 0.30, rs[1] + hr * 0.40), (cx + hr * 0.80, hip_y - ch * 0.03)]
@@ -1383,8 +1744,7 @@ def render_stickman_rgba(
         la = [ls, (ls[0] - hr * 0.40, ls[1] + hr * 0.42), (ls[0] - hr * 0.18, ls[1] + hr * 0.80)]
         ra = [rs, (rs[0] + hr * 0.62, rs[1] - hr * 0.08), (rs[0] + hr * 1.18, rs[1] - hr * 0.18)]
     elif pose == "pushing":
-        # Avoid crossing left arm straight across the torso when facing front
-        if facing == "front":
+        if draw_facing == "front":
             la = [ls, (ls[0] - hr * 0.42, ls[1] + hr * 0.16), (ls[0] - hr * 0.66, ls[1] + hr * 0.04)]
             ra = [rs, (rs[0] + hr * 0.42, rs[1] + hr * 0.16), (rs[0] + hr * 0.66, rs[1] + hr * 0.04)]
         else:
@@ -1399,7 +1759,6 @@ def render_stickman_rgba(
     elif pose == "panicking":
         la = [ls, (ls[0] - hr * 0.56, hcy + hr * 0.18), (hcx - hr * 0.96, hcy - hr * 0.36)]
         ra = [rs, (rs[0] + hr * 0.56, hcy + hr * 0.18), (hcx + hr * 0.96, hcy - hr * 0.36)]
-        # Comic panic lines near hands
         for sx in (-1, 1):
             px = hcx + sx * hr * 1.24
             draw.line((px, hcy - hr * 0.54, px + sx * hr * 0.22, hcy - hr * 0.74), fill=INK, width=max(2, stroke - 3))
@@ -1407,30 +1766,57 @@ def render_stickman_rgba(
     elif pose == "leaning":
         la = [ls, (ls[0] - hr * 0.46, ls[1] + hr * 0.46), (ls[0] - hr * 0.06, ls[1] + hr * 0.86)]
         ra = [rs, (rs[0] + hr * 0.50, rs[1] + hr * 0.38), (rs[0] + hr * 0.10, rs[1] + hr * 0.76)]
+    elif is_side_profile:
+        # Natural hanging/walking arm depth in 90-degree side profile
+        la = [ls, (ls[0] - hr * 0.22, ls[1] + hr * 0.42), (ls[0] - hr * 0.34, ls[1] + hr * 0.84)]
+        ra = [rs, (rs[0] + hr * 0.16, rs[1] + hr * 0.44), (rs[0] + hr * 0.32, rs[1] + hr * 0.86)]
     else:  # standing
-        la = [ls, (ls[0] - hr * 0.34, ls[1] + hr * 0.46), (ls[0] - hr * 0.26, ls[1] + hr * 0.92)]
-        ra = [rs, (rs[0] + hr * 0.34, rs[1] + hr * 0.46), (rs[0] + hr * 0.26, rs[1] + hr * 0.92)]
+        arm_hr = base_hr * 0.85 if is_top_down else hr
+        la = [ls, (ls[0] - arm_hr * 0.34, ls[1] + arm_hr * 0.46), (ls[0] - arm_hr * 0.26, ls[1] + arm_hr * 0.92)]
+        ra = [rs, (rs[0] + arm_hr * 0.34, rs[1] + arm_hr * 0.46), (rs[0] + arm_hr * 0.26, rs[1] + arm_hr * 0.92)]
 
-    # 3. Bean-shaped flat torso (with clipped cel-shading + rim light)
-    _draw_bean_torso(draw, cx, torso_top, torso_w, torso_h, outfit_type, outfit_color, stroke, img=img, mood_light=mood_key)
-    chest_icon = str(spec.get("chest_icon") or "").strip().lower()
-    if chest_icon in {"eye", "brain"}:
-        _draw_chest_icon(draw, chest_icon, cx, torso_top + torso_h * 0.44, torso_w, stroke)
+    sleeve_color = _resolve_sleeve_color(outfit_type, outfit_color)
+    sleeve_dark_rim = _is_dark_rgba(sleeve_color) or _is_dark_rgba(outfit_color)
 
-    # 4. Draw arms, optional hand-held prop & round white cartoon hands cleanly over torso edges
-    if not spec.get("_rig_body"):
-        _draw_round_stroke(draw, la, limb_w)
-        _draw_round_stroke(draw, ra, limb_w)
+    # Z-Order: draw back arm BEFORE torso in three-quarter & profile views
+    if not spec.get("_rig_body") and (is_three_quarter or is_side_profile):
+        _draw_sleeved_arm(draw, la, sleeve_color, outfit_type, limb_w, stroke, sleeve_dark_rim)
         _draw_hand(draw, la[-1][0], la[-1][1], hand_r, max(2, stroke - 3))
+
+    # 3. Bean-shaped flat torso (with cel-shading, rim light, and true back/profile/3Q details)
+    detail_shift_x = torso_w * 0.10 if is_three_quarter else 0.0
+    _draw_bean_torso(
+        draw, cx, torso_top, torso_w, torso_h, outfit_type, outfit_color, stroke,
+        img=img, mood_light=mood_key, is_back=is_back, is_profile=is_side_profile, detail_shift_x=detail_shift_x,
+    )
+    chest_icon = str(spec.get("chest_icon") or "").strip().lower()
+    if not is_back and chest_icon in {"eye", "brain"}:
+        _draw_chest_icon(draw, chest_icon, cx + detail_shift_x, torso_top + torso_h * 0.44, torso_w, stroke)
+
+    # 4. Draw foreground arm(s) (long colored sleeves with cuffs & cel-shading), prop & white hands
+    if not spec.get("_rig_body"):
+        if not (is_three_quarter or is_side_profile):
+            _draw_sleeved_arm(draw, la, sleeve_color, outfit_type, limb_w, stroke, sleeve_dark_rim)
+            _draw_hand(draw, la[-1][0], la[-1][1], hand_r, max(2, stroke - 3))
+        _draw_sleeved_arm(draw, ra, sleeve_color, outfit_type, limb_w, stroke, sleeve_dark_rim)
         _draw_prop(draw, prop, ra[-1][0], ra[-1][1], hr, stroke)
         _draw_hand(draw, ra[-1][0], ra[-1][1], hand_r, max(2, stroke - 3))
+
+    # 4.5. Explicit visible white neck connecting chin to collar for ALL 14 archetypes (incl. brain_staff)
+    neck_fill = PURPLE_HEAD if expression == "angry_purple" else WHITE
+    neck_w = hr * 0.32
+    nx0, ny0 = hcx - neck_w * 0.5, hcy + hr * 0.72
+    nx1, ny1 = hcx + neck_w * 0.5, torso_top + torso_h * 0.14
+    draw.rounded_rectangle((nx0, ny0, nx1, ny1), radius=max(3, int(neck_w * 0.22)), fill=neck_fill, outline=INK, width=max(2, stroke - 1))
+    # Subtle left cel-shadow stripe on neck for 2D volume
+    if nx1 - nx0 > 6:
+        draw.rectangle((nx0 + max(1, stroke // 2), ny0 + 2, nx0 + (nx1 - nx0) * 0.36, ny1 - max(1, stroke // 2)), fill=(15, 23, 42, 34))
 
     # 5. Oversized flat round head (pure white, angry_purple, or pink brain mascot)
     is_brain_mascot = headgear == "brain" or str(spec.get("character_archetype") or "").strip().lower() == "brain_staff"
     if is_brain_mascot:
         brain_pink = (249, 168, 212, 255)
         brain_deep = (236, 72, 153, 255)
-        # Cute lobed brain silhouette with thick black outline
         lobes = [
             (-0.56, -0.34, 0.62), (0.56, -0.34, 0.62),
             (-0.26, -0.58, 0.56), (0.26, -0.58, 0.56),
@@ -1445,7 +1831,6 @@ def render_stickman_rgba(
             lx0, ly0 = hcx + hr * (ox - rr) + stroke * 0.6, hcy + hr * (oy - rr) + stroke * 0.6
             lx1, ly1 = hcx + hr * (ox + rr) - stroke * 0.6, hcy + hr * (oy + rr) - stroke * 0.6
             draw.ellipse((lx0, ly0, lx1, ly1), fill=brain_pink)
-        # Delicate brain sulci folds (top/side only so face stays clean)
         fold_w = max(3, int(round(stroke * 0.62)))
         draw.line((hcx, hcy - hr * 0.98, hcx, hcy - hr * 0.50), fill=brain_deep, width=fold_w)
         draw.arc((hcx - hr * 0.86, hcy - hr * 0.72, hcx - hr * 0.16, hcy - hr * 0.20), 170, 350, fill=brain_deep, width=fold_w)
@@ -1455,7 +1840,25 @@ def render_stickman_rgba(
     else:
         head_fill = PURPLE_HEAD if expression == "angry_purple" else WHITE
         draw.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), fill=head_fill)
-        # Clipped soft crescent shadow on bottom-back + rim highlight on top-front
+        h_mask = Image.new("L", img.size, 0)
+        ImageDraw.Draw(h_mask).ellipse((hcx - hr + stroke * 0.3, hcy - hr + stroke * 0.3, hcx + hr - stroke * 0.3, hcy + hr - stroke * 0.3), fill=255)
+        # Optional emotion surface tint clipped cleanly inside head mask (separate layer so crescent cutout won't erase it)
+        tint_cfg = EXPRESSION_FACE_TINTS.get(expression) if not is_back else None
+        if tint_cfg:
+            tint_layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            td_h = ImageDraw.Draw(tint_layer)
+            mode = tint_cfg["mode"]
+            band_col = tint_cfg["band_rgb"]
+            ratio = float(tint_cfg.get("band_ratio") or 0.0)
+            if mode == "top_wash" and ratio > 0:
+                cut_y = hcy - hr + (2.0 * hr) * ratio
+                td_h.rectangle((hcx - hr, hcy - hr, hcx + hr, cut_y), fill=band_col)
+                td_h.rectangle((hcx - hr, cut_y, hcx + hr, cut_y + hr * 0.14), fill=(band_col[0], band_col[1], band_col[2], max(0, band_col[3] // 2)))
+            elif mode == "flush":
+                td_h.ellipse((hcx - hr, hcy - hr * 0.90, hcx + hr, hcy + hr * 0.72), fill=band_col)
+            elif mode == "full_purple" and ratio > 0:
+                td_h.rectangle((hcx - hr, hcy - hr, hcx + hr, hcy - hr + (2.0 * hr) * ratio), fill=band_col)
+            img.paste(Image.alpha_composite(img, tint_layer), (0, 0), h_mask)
         h_layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
         hd = ImageDraw.Draw(h_layer)
         sh_col = MOOD_SHADOW_TINTS[mood_key]
@@ -1464,32 +1867,29 @@ def render_stickman_rgba(
         hd.ellipse((hcx - hr * 0.84, hcy - hr * 1.12, hcx + hr * 1.24, hcy + hr * 0.90), fill=(0, 0, 0, 0))
         rim_w = max(4, int(round(stroke * 0.85)))
         hd.arc((hcx - hr + rim_w, hcy - hr + rim_w, hcx + hr - rim_w, hcy + hr - rim_w), 275, 355, fill=rim_col, width=rim_w)
-        h_mask = Image.new("L", img.size, 0)
-        ImageDraw.Draw(h_mask).ellipse((hcx - hr + stroke * 0.3, hcy - hr + stroke * 0.3, hcx + hr - stroke * 0.3, hcy + hr - stroke * 0.3), fill=255)
         img.paste(Image.alpha_composite(img, h_layer), (0, 0), h_mask)
-        # Variable-weight ink outline (slightly thicker bottom arc like hand-inked pen)
         draw.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), outline=INK, width=stroke)
         draw.arc((hcx - hr, hcy - hr, hcx + hr, hcy + hr), 18, 162, fill=INK, width=int(round(stroke * 1.28)))
 
-    # 6. Headgear + Face (with facial_hair + lip-sync talk_open + 8 canonical views)
+    # 6. Headgear + Face (clean bald back head with ZERO head line!)
     if not is_brain_mascot:
         _draw_headgear(draw, hcx, hcy, hr, headgear, stroke)
-    if raw_view == "back":
+    if is_back:
         face_direction = "back"
-        # Clean hood/collar back seam on bald white head
-        draw.arc((hcx - hr * 0.78, hcy + hr * 0.42, hcx + hr * 0.78, hcy + hr * 1.15), 205, 335, fill=INK, width=max(2, stroke // 2))
-    elif raw_view in ("top_down", "low_angle"):
+    elif is_top_down or is_low_angle:
         face_direction = raw_view
-    elif raw_view in ("side_left", "side_right") or spec.get("_profile"):
+    elif is_side_profile:
         face_direction = "profile"
+    elif is_three_quarter:
+        face_direction = "three_quarter_right"
     else:
-        face_direction = facing
+        face_direction = draw_facing
     _draw_face(
         draw, hcx, hcy, hr, expression, face_direction,
         "none" if is_brain_mascot else headgear, stroke,
         blink=blink, talk_open=talk_open, facial_hair=facial_hair, intensity=expr_intensity,
     )
-    if spec.get("sunglasses"):
+    if not is_back and spec.get("sunglasses"):
         sy_g = hcy - hr * 0.08
         for ox in (-0.34, 0.34):
             draw.rounded_rectangle(
@@ -1500,7 +1900,7 @@ def render_stickman_rgba(
                       fill=(148, 163, 184, 255), width=max(2, stroke // 3))
         draw.line((hcx - hr * 0.08, sy_g - hr * 0.05, hcx + hr * 0.08, sy_g - hr * 0.05), fill=INK, width=max(3, stroke - 2))
 
-    draw_eyewear(draw, archetype, hcx, hcy, hr, facing, stroke, INK)
+    draw_eyewear(draw, archetype, hcx, hcy, hr, face_direction, stroke, INK)
 
     # Rotation is strictly forbidden (rotation=0) unless pose is explicitly in AIRBORNE_POSES
     if pose in AIRBORNE_POSES:
@@ -1523,8 +1923,8 @@ def render_stickman_rgba(
         img = Image.new("RGBA", (cw, ch))
         img.paste(turned, (left, top))
 
-    # Mirror cleanly when facing left
-    if facing == "left":
+    # Mirror cleanly ONCE when facing left (fixes old double-mirror bug)
+    if mirror_left:
         img = ImageOps.mirror(img)
 
     sprite = img.resize((base_w, base_h), Image.Resampling.LANCZOS)
@@ -1536,17 +1936,17 @@ def render_stickman_rgba(
         sprite = rgb
     if archetype == "crowd_npc":
         return crowd_layer(sprite)
-    head_x = hcx / ss if facing != "left" else base_w - hcx / ss
+    head_x = hcx / ss if not mirror_left else base_w - hcx / ss
     head_y = hcy / ss
     if pose == "faceplant":
         head_x, head_y = (left + ch - hcy) / ss, (top + hcx) / ss
-        if facing == "left":
+        if mirror_left:
             head_x = base_w - head_x
     elif pose == "lying_down":
         head_x = (left + (hcy - bounds[0]) * scale) / ss
         head_y = (top + (cw - hcx - bounds[1]) * scale) / ss
         hr *= scale
-        if facing == "left":
+        if mirror_left:
             head_x = base_w - head_x
     sprite.info["face"] = (head_x, head_y, hr / ss)
     return sprite
