@@ -21,22 +21,22 @@ from stickman_compositor import (
 
 class MediaPolishRulesTests(unittest.TestCase):
     def test_ending_pause_loop_vs_non_loop_and_explicit_override(self):
-        # Loop endings default to 220ms
+        # Loop endings default to 380ms (Part 4 seamless loop standard: 350–400ms)
         self.assertEqual(
             render_short.resolve_ending_pause_ms({"narration": "Nên lần tới đừng hoảng khi tự hỏi..."}, is_last=True),
-            220,
+            380,
         )
         self.assertEqual(
             render_short.resolve_ending_pause_ms({"narration": "Kết bằng dấu ba chấm…"}, is_last=True),
-            220,
+            380,
         )
         self.assertEqual(
             render_short.resolve_ending_pause_ms({"narration": "Quay về đầu video", "loop_ending": True}, is_last=True),
-            220,
+            380,
         )
         self.assertEqual(
             render_short.resolve_ending_pause_ms({"narration": "Quay về đầu video", "role": "loop"}, is_last=True),
-            220,
+            380,
         )
         # Non-loop endings default to 450ms
         self.assertEqual(
@@ -72,7 +72,7 @@ class MediaPolishRulesTests(unittest.TestCase):
                 render_short, "get_duration", return_value=1.2
             ), patch("phase2_common.safe_replace_file"):
                 render_short._trim_silence_and_adjust_words("ffmpeg", "ffprobe", raw, out, [], "scene_last", is_last=True)
-            self.assertTrue(any("apad=pad_dur=0.070" in " ".join(c) for c in captured))
+            self.assertTrue(any("apad=pad_dur=0.140" in " ".join(c) and "adelay=130|130" in " ".join(c) for c in captured))
 
     def test_hard_cut_at_infographic_character_boundaries(self):
         char_sc = {"scene_style": "stickman_2d_on_3d", "cast_ids": ["nguoi_que_giai_ma"], "stickman_overlay": [{"character_id": "nguoi_que_giai_ma"}], "transition": "fade"}

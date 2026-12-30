@@ -8,6 +8,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
+from expressions_2d import EXPRESSIONS_32, draw_extended_expression, resolve_expression
 from stickman_archetypes import crowd_layer, draw_coat, draw_eyewear, resolve_archetype
 from stickman_layout import placements as actor_placements
 from stickman_lighting import BgLighting, apply_character_lighting, scene_lighting
@@ -103,18 +104,16 @@ def resolve_pose_name(raw: Any) -> str:
     if val in POSES:
         return val
     return POSE_ALIASES.get(val, "standing")
-EXPRESSIONS = (
-    "neutral",
-    "smug",
-    "suspicious",
-    "angry_purple",
-    "shocked",
-    "sweating",
-    "happy",
-    "wink",
-    "cold_bot",
-    "grit_teeth",
-    "bliss_smile",
+EXPRESSIONS = tuple(dict.fromkeys((*EXPRESSIONS_32, "cold_bot")))
+CHARACTER_VIEWS_8 = (
+    "front",
+    "three_quarter_left",
+    "three_quarter_right",
+    "side_left",
+    "side_right",
+    "back",
+    "top_down",
+    "low_angle",
 )
 POSES = (
     "standing",
@@ -956,6 +955,82 @@ def _draw_facial_hair(
             draw.ellipse((mx + hr * ox - rr, hcy + hr * oy - rr, mx + hr * ox + rr, hcy + hr * oy + rr), fill=hair)
 
 
+def compute_glasses_geometry(
+    hcx: float,
+    hcy: float,
+    hr: float,
+    facing: str,
+    stroke: int = 5,
+    *,
+    supersample: int = 1,
+) -> dict[str, float]:
+    """Guarantee non-overlapping circular lenses with a visible bridge across ALL head turns.
+
+    Invariant: eye_spacing >= 2 * lens_radius + bridge_width and bridge_width >= 4px * supersample.
+    """
+    ss = max(1, int(supersample))
+    f = str(facing or "front").strip().lower()
+    lens_radius = hr * 0.215
+    bridge_width = max(4.0 * ss, hr * 0.095)
+    eye_spacing = max(hr * 0.56, 2.0 * lens_radius + bridge_width)
+    raw_shift_map = {
+        "front": 0.0,
+        "top_down": 0.0,
+        "low_angle": 0.0,
+        "closeup_face": 0.0,
+        "right": hr * 0.11,
+        "three_quarter_right": hr * 0.11,
+        "profile": hr * 0.14,
+        "side": hr * 0.14,
+        "side_right": hr * 0.14,
+        "left": -hr * 0.11,
+        "three_quarter_left": -hr * 0.11,
+        "side_left": -hr * 0.14,
+    }
+    raw_shift = raw_shift_map.get(f, hr * 0.10)
+    max_shift = max(0.0, hr * 0.92 - eye_spacing * 0.5 - lens_radius)
+    fx_shift = max(-max_shift, min(max_shift, raw_shift))
+    eye_y = hcy + (hr * 0.10 if f == "top_down" else (-hr * 0.10 if f == "low_angle" else -hr * 0.04))
+    lx = hcx + fx_shift - eye_spacing * 0.5
+    rx = hcx + fx_shift + eye_spacing * 0.5
+    return {
+        "fx_shift": fx_shift,
+        "eye_y": eye_y,
+        "lx": lx,
+        "rx": rx,
+        "lens_radius": lens_radius,
+        "bridge_width": bridge_width,
+        "eye_spacing": eye_spacing,
+        "gw": float(max(3, int(stroke * 0.85))),
+    }
+
+
+def _draw_round_glasses(
+    draw: ImageDraw.ImageDraw,
+    hcx: float,
+    hr: float,
+    facing: str,
+    geom: dict[str, float],
+) -> None:
+    lx, rx = geom["lx"], geom["rx"]
+    eye_y = geom["eye_y"]
+    gr = geom["lens_radius"]
+    gw = max(3, int(round(geom["gw"])))
+    arm_y = eye_y - hr * 0.06
+    f = str(facing or "front").strip().lower()
+    if f in {"front", "top_down", "low_angle", "closeup_face"}:
+        draw.line((max(hcx - hr * 0.96, lx - gr - hr * 0.16), arm_y, lx - gr, eye_y), fill=INK, width=gw)
+        draw.line((rx + gr, eye_y, min(hcx + hr * 0.96, rx + gr + hr * 0.16), arm_y), fill=INK, width=gw)
+    elif f in {"left", "three_quarter_left", "side_left"}:
+        draw.line((rx + gr, eye_y, min(hcx + hr * 0.96, rx + gr + hr * 0.22), arm_y), fill=INK, width=gw)
+    else:
+        draw.line((max(hcx - hr * 0.96, lx - gr - hr * 0.22), arm_y, lx - gr, eye_y), fill=INK, width=gw)
+    draw.ellipse((lx - gr, eye_y - gr, lx + gr, eye_y + gr), outline=INK, width=gw)
+    draw.ellipse((rx - gr, eye_y - gr, rx + gr, eye_y + gr), outline=INK, width=gw)
+    # Crisp horizontal bridge connecting the two circular rims with guaranteed non-zero gap
+    draw.line((lx + gr, eye_y, rx - gr, eye_y), fill=INK, width=gw)
+
+
 def _draw_face(
     draw: ImageDraw.ImageDraw,
     hcx: float,
@@ -968,18 +1043,20 @@ def _draw_face(
     blink: bool = False,
     talk_open: bool = False,
     facial_hair: str = "none",
+    intensity: float = 1.0,
 ) -> None:
-    fx_shift = 0.0 if facing == "front" else hr * 0.14
-    eye_y = hcy - hr * 0.04
-    eye_dx = hr * (.12 if facing == "profile" else .30)
-    lx = hcx + fx_shift - eye_dx
-    rx = hcx + fx_shift + eye_dx
+    if str(facing or "").strip().lower() == "back":
+        return
+    geom = compute_glasses_geometry(hcx, hcy, hr, facing, stroke, supersample=max(1, round(hr / 100)))
+    fx_shift = geom["fx_shift"]
+    eye_y = geom["eye_y"]
+    lx, rx = geom["lx"], geom["rx"]
     brow_y = eye_y - hr * 0.25
     brow_w = max(3, int(stroke * 0.92))
     mouth_x = hcx + fx_shift
-    mouth_y = hcy + hr * 0.34
+    mouth_y = eye_y + hr * 0.36
 
-    if blink and expression not in ("happy", "wink"):
+    if blink and expression not in ("happy", "wink", "bliss_smile", "slumped", "sighing"):
         # Natural closed-eye blink line (drawn over clean head)
         for ex in (lx, rx):
             _draw_round_stroke(draw, [(ex - hr * 0.13, eye_y + hr * 0.02), (ex + hr * 0.13, eye_y + hr * 0.02)], max(3, int(stroke * 0.85)))
@@ -1003,14 +1080,16 @@ def _draw_face(
             draw.arc((mouth_x - hr * 0.18, mouth_y - hr * 0.12, mouth_x + hr * 0.18, mouth_y + hr * 0.12), 20, 160, fill=INK, width=max(3, int(stroke * 0.8)))
         _draw_facial_hair(draw, hcx, hcy, hr, facing, facial_hair, stroke)
         if headgear == "glasses":
-            gr = hr * 0.24
-            gw = max(3, int(stroke * 0.85))
-            draw.ellipse((lx - gr, eye_y - gr, lx + gr, eye_y + gr), outline=INK, width=gw)
-            draw.ellipse((rx - gr, eye_y - gr, rx + gr, eye_y + gr), outline=INK, width=gw)
-            draw.line((lx + gr, eye_y, rx - gr, eye_y), fill=INK, width=gw)
+            _draw_round_glasses(draw, hcx, hr, facing, geom)
         return
 
-    if expression == "shocked":
+    drew_ext = draw_extended_expression(
+        draw, hcx, hcy, hr, expression, lx, rx, eye_y, brow_y, mouth_x, mouth_y,
+        stroke, INK, WHITE, SWEAT_CYAN, SWEAT_GLINT, STEAM_WHITE, intensity=intensity,
+    )
+    if drew_ext:
+        pass
+    elif expression == "shocked":
         er = hr * 0.16
         for ex in (lx, rx):
             draw.ellipse((ex - er, eye_y - er, ex + er, eye_y + er), fill=WHITE, outline=INK, width=stroke)
@@ -1137,18 +1216,7 @@ def _draw_face(
 
     _draw_facial_hair(draw, hcx, hcy, hr, facing, facial_hair, stroke)
     if headgear == "glasses":
-        gr = hr * 0.24
-        gw = max(3, int(stroke * 0.85))
-        # Side temple arms extending cleanly to the head rim (matches Người Que Giải Mã mascot)
-        arm_y_l = eye_y - hr * 0.08
-        if facing == "front":
-            draw.line((max(hcx - hr * 0.96, lx - gr - hr * 0.16), arm_y_l, lx - gr, eye_y), fill=INK, width=gw)
-            draw.line((rx + gr, eye_y, min(hcx + hr * 0.96, rx + gr + hr * 0.16), arm_y_l), fill=INK, width=gw)
-        else:
-            draw.line((hcx - hr * 0.95, arm_y_l, lx - gr, eye_y), fill=INK, width=gw)
-        draw.ellipse((lx - gr, eye_y - gr, lx + gr, eye_y + gr), outline=INK, width=gw)
-        draw.ellipse((rx - gr, eye_y - gr, rx + gr, eye_y + gr), outline=INK, width=gw)
-        draw.line((lx + gr, eye_y, rx - gr, eye_y), fill=INK, width=gw)
+        _draw_round_glasses(draw, hcx, hr, facing, geom)
 
 
 def _draw_chest_icon(
@@ -1220,12 +1288,24 @@ def render_stickman_rgba(
     headgear = _norm_enum(spec.get("headgear"), HEADGEARS, "none")
     facial_hair = _norm_enum(spec.get("facial_hair"), FACIAL_HAIRS, "none")
     prop = _norm_enum(spec.get("prop"), PROPS, "none")
-    expression = _norm_enum(spec.get("expression"), EXPRESSIONS, "neutral")
+    raw_expr = spec.get("expression")
+    expression = resolve_expression(raw_expr)
+    if expression not in EXPRESSIONS:
+        expression = "neutral"
+    expr_intensity = float(spec.get("expression_intensity") or 1.0)
     pose = _norm_enum(spec.get("pose"), POSES, "standing")
     # Expression Lock: never render a happy/smiling face on a panicking pose.
     if pose == "panicking" and expression in ("happy", "bliss_smile", "wink", "smug"):
         expression = "shocked"
+    raw_view = str(spec.get("view_id") or "").strip().lower()
     facing = _norm_enum(spec.get("facing"), FACINGS, "right")
+    if raw_view in ("back", "top_down", "low_angle", "three_quarter_left", "three_quarter_right", "side_left", "side_right"):
+        if raw_view in ("three_quarter_left", "side_left"):
+            facing = "left"
+        elif raw_view in ("three_quarter_right", "side_right"):
+            facing = "right"
+        elif raw_view in ("front", "back", "top_down", "low_angle"):
+            facing = "front"
 
     ss = max(1, int(supersample))
     base_h = max(180, int(target_height))
@@ -1391,11 +1471,24 @@ def render_stickman_rgba(
         draw.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), outline=INK, width=stroke)
         draw.arc((hcx - hr, hcy - hr, hcx + hr, hcy + hr), 18, 162, fill=INK, width=int(round(stroke * 1.28)))
 
-    # 6. Headgear + Face (with facial_hair + lip-sync talk_open)
+    # 6. Headgear + Face (with facial_hair + lip-sync talk_open + 8 canonical views)
     if not is_brain_mascot:
         _draw_headgear(draw, hcx, hcy, hr, headgear, stroke)
-    face_direction = "profile" if spec.get("_profile") else facing
-    _draw_face(draw, hcx, hcy, hr, expression, face_direction, "none" if is_brain_mascot else headgear, stroke, blink=blink, talk_open=talk_open, facial_hair=facial_hair)
+    if raw_view == "back":
+        face_direction = "back"
+        # Clean hood/collar back seam on bald white head
+        draw.arc((hcx - hr * 0.78, hcy + hr * 0.42, hcx + hr * 0.78, hcy + hr * 1.15), 205, 335, fill=INK, width=max(2, stroke // 2))
+    elif raw_view in ("top_down", "low_angle"):
+        face_direction = raw_view
+    elif raw_view in ("side_left", "side_right") or spec.get("_profile"):
+        face_direction = "profile"
+    else:
+        face_direction = facing
+    _draw_face(
+        draw, hcx, hcy, hr, expression, face_direction,
+        "none" if is_brain_mascot else headgear, stroke,
+        blink=blink, talk_open=talk_open, facial_hair=facial_hair, intensity=expr_intensity,
+    )
     if spec.get("sunglasses"):
         sy_g = hcy - hr * 0.08
         for ox in (-0.34, 0.34):
@@ -1744,7 +1837,9 @@ def resolve_scene_characters(project: dict[str, Any], scene: dict[str, Any]) -> 
                 "prop": resolve_prop_name(item.get("prop") or base.get("prop")),
                 "chest_icon": eff_chest,
                 **({"sunglasses": True} if item.get("sunglasses") or base.get("sunglasses") else {}),
-                "expression": _norm_enum(item.get("expression"), EXPRESSIONS, "neutral"),
+                "expression": _norm_enum(resolve_expression(item.get("expression")), EXPRESSIONS, "neutral"),
+                **({"expression_intensity": float(item["expression_intensity"])} if item.get("expression_intensity") is not None else {}),
+                **({"view_id": str(item["view_id"]).strip().lower()} if item.get("view_id") else {}),
                 "pose": resolve_pose_name(item.get("pose")),
                 **({"opening_pose": resolve_pose_name(item.get("opening_pose") or item.get("setup_pose"))}
                    if item.get("opening_pose") or item.get("setup_pose") else {}),

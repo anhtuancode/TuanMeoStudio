@@ -202,8 +202,8 @@ class TestLocalizationAndPresets(unittest.TestCase):
                     text=True,
                 ).strip()
             )
-            # 0.7s + 0.7s + auto non-loop ending (+70ms safety tail + 450ms pause) ~= 1.92s (allow minor trim)
-            self.assertAlmostEqual(dur_vi, 1.92, delta=0.30)
+            # 2 * (0.7s + 130ms lead + 140ms tail) + 450ms auto non-loop ending ~= 2.39s (allow minor trim)
+            self.assertAlmostEqual(dur_vi, 2.39, delta=0.35)
 
     def test_ass_phrase_highlights_margin_and_orphan_merge(self):
         from render_short import generate_ass_subtitles, generate_srt_subtitles

@@ -489,6 +489,11 @@ def build_scene_clip(
                 ov_png.unlink(missing_ok=True)
     else:
         out_mp4.with_suffix(".duration.json").unlink(missing_ok=True)
+        card_anim = (scene or {}).get("card_anim")
+        if isinstance(card_anim, dict) and card_anim.get("kind"):
+            from card_animator_2d import render_animated_card_clip
+            render_animated_card_clip(ffmpeg_bin, card_anim, out_mp4, frames, width=width, height=height, fps=FPS)
+            return
         info_anim = str((scene or {}).get("infographic_anim") or "").strip().lower()
         if info_anim:
             from infographic_animator import render_animated_infographic_clip
@@ -590,18 +595,21 @@ def build_scene_clip(
                         "arc_dolly_in", "pan_right", "pan_left", "shake", "static",
                     }
                     if motion in _native_motions:
-                        # Native 2.5D parallax & motion runs directly inside StageCamera25D; skip redundant 4K CPU zoompan.
+                        from camera_motion import static_vfx_filter
+
+                        # Apply native 2.5D parallax & static color/vignette grading inline in 1 encode pass.
+                        inline_vfx = static_vfx_filter(
+                            phase=phase,
+                            scene_mood_light=mood_light,
+                            color_filter=color_filter,
+                            vignette_override=vignette_override,
+                            retro_scanlines=retro_scanlines,
+                        )
                         render_animated_stickman_clip(
                             ffmpeg_bin, bg_path, scene, project, out_mp4, frames,
                             motion=motion, phase=phase, word_timestamps=word_timestamps,
                             speech_words=speech_words, voice_path=voice_path, voice_offset=voice_offset,
-                            width=width, height=height, fps=FPS,
-                        )
-                        post_process_clip_vfx(
-                            ffmpeg_bin, out_mp4, frames, "static", phase,
-                            scene_mood_light=mood_light, width=width, height=height, fps=FPS,
-                            color_filter=color_filter, vignette_override=vignette_override,
-                            retro_scanlines=retro_scanlines, punch_frame=punch_frame,
+                            width=width, height=height, fps=FPS, vf_filter=inline_vfx,
                         )
                     else:
                         render_animated_stickman_clip(
@@ -897,13 +905,22 @@ def _build_subtitle_chunks(
     for sc in scenes_meta:
         if "subtitle_text" in sc and (sc["subtitle_text"] is None or not str(sc["subtitle_text"]).strip()):
             continue
+        if sc.get("suppress_subtitle") is True:
+            continue
+        suppressed_windows = sc.get("suppress_subtitle_windows") or []
         raw_words = sc["words"]
+        if suppressed_windows:
+            raw_words = [
+                w for w in raw_words
+                if not any(float(ws) <= float(w.get("startSec", 0.0)) < float(we) for ws, we in suppressed_windows)
+            ]
         if not raw_words:
             continue
         annotated = _annotate_highlight_words(raw_words, sc.get("highlight_words", []), sc.get("phase"))
         scene_start = float(sc.get("startSec", 0.0) or 0.0)
         scene_end = float(sc.get("endSec", float("inf")))
-        hard_scene_end = max(scene_start + 0.04, scene_end - 0.03) if scene_end < float("inf") else scene_end
+        is_loop_or_last = bool(sc.get("is_last_scene")) or bool(sc.get("loop_ending")) or str(sc.get("phase") or "").strip().lower() == "loop_ending"
+        hard_scene_end = scene_end if is_loop_or_last else (max(scene_start + 0.04, scene_end - 0.03) if scene_end < float("inf") else scene_end)
 
         # Smart chunking: when explicit `|` phrase breaks exist, preserve each COMPLETE phrase
         # (never drop trailing words like "ĐÀM" in "THỦ PHẠM: TÒA NHÀ BỘ ĐÀM"),
@@ -1149,6 +1166,9 @@ VI_COMPOUND_PHRASES: tuple[str, ...] = (
     "LỖ 85.000Đ", "TÍNH SAI", "SAO MÌNH", "THỰC RA", "NHÌN LẠI",
     "SỮA TRỨNG", "MÊ CUNG", "BÁNH KẸO", "XE ĐẨY", "GIỎ XÁCH", "MÉP TƯỜNG",
     "TRỐNG HOÁC", "KHÔNG HỀ", "TẦM MẮT", "ĐỊNH MUA", "ÁP DỤNG",
+    "ĐỒNG HỒ", "NĂM PHÚT", "MỘT DÒNG", "ĐẶT LỊCH", "LỊCH HỌP", "CẢ TIẾNG",
+    "MƯỜI HAI", "SÁU MƯƠI", "VẬN CHUYỂN", "GIỎ HÀNG", "HÓA ĐƠN", "ĐƠN HÀNG",
+    "MUA THÊM", "TIẾT KIỆM", "VÔ DỤNG", "CỬA HÀNG", "NHÂN VIÊN", "KHÁCH HÀNG",
 )
 
 
@@ -1317,18 +1337,22 @@ Style: Default,{font_name},{base_fs},&H00FFFFFF,&H000000FF,&H00000000,&H99000000
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     chunks = _build_subtitle_chunks(scenes_meta, chunk_size=10 if is_landscape else 3)
-    # Subtitle Gap Guard: on portrait Shorts, never leave blank gaps before scene_end (especially final loop frame).
+    # Subtitle Timing Clamp: keep non-loop chunks strictly <= scene_end - 0.03s;
+    # keep loop_ending / is_last_scene displaying cleanly to the end of narration.
     if not is_landscape and chunks:
         max_scene_end = max((float(s.get("endSec") or 0.0) for s in scenes_meta), default=0.0)
         for ci, ch in enumerate(chunks):
             sc_end = ch.get("scene_end_sec")
+            is_tail_hold = bool(ch.get("is_last_scene")) or str(ch.get("phase") or "").strip().lower() == "loop_ending"
+            clamp_end = float(sc_end) if (sc_end is not None and is_tail_hold) else (float(sc_end) - 0.03 if sc_end is not None else None)
             if ci + 1 < len(chunks):
                 nxt_start = float(chunks[ci + 1]["start_sec"])
-                if sc_end is not None and abs(nxt_start - float(sc_end)) < 0.08:
-                    ch["end_sec"] = max(float(ch["end_sec"]), nxt_start)
-                elif sc_end is not None and float(ch["end_sec"]) < nxt_start - 0.05 and float(chunks[ci + 1].get("scene_end_sec") or -1) == float(sc_end):
-                    ch["end_sec"] = nxt_start
-            elif sc_end is not None and ch.get("is_last_scene"):
+                same_scene = sc_end is not None and float(chunks[ci + 1].get("scene_end_sec") or -1) == float(sc_end)
+                if same_scene and float(ch["end_sec"]) < nxt_start - 0.05:
+                    ch["end_sec"] = min(nxt_start, clamp_end) if clamp_end is not None else nxt_start
+                elif not same_scene and clamp_end is not None:
+                    ch["end_sec"] = min(float(ch["end_sec"]), clamp_end)
+            elif sc_end is not None and is_tail_hold:
                 ch["end_sec"] = max(float(ch["end_sec"]), float(sc_end), max_scene_end)
     hook_gaps = [] if is_landscape else check_hook_subtitle_gaps(chunks, hook_end_sec=3.5, max_gap_sec=0.30)
     if hook_gaps:
@@ -1681,20 +1705,22 @@ def _trim_silence_and_adjust_words(
     scene_id: str,
     is_last: bool = False,
 ) -> list[dict[str, Any]]:
-    """Trim excess leading/trailing silence while keeping 120ms lead + 130ms tail safety padding."""
+    """Trim excess trailing silence while strictly keeping >=130ms lead + >=140ms tail safety padding.
+
+    Uses start_duration=0.0 at -65dB so soft Vietnamese opening consonants (e.g. 'Tôi') are never clipped.
+    """
     if is_last:
-        # Never run trailing silenceremove on the final scene — keeps soft final syllables intact + 130ms tail.
         af_trim = (
-            "silenceremove=start_periods=1:start_duration=0.06:start_threshold=-56dB,"
-            "adelay=120|120,"
-            "apad=pad_dur=0.130"
+            "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
+            "adelay=130|130,"
+            "apad=pad_dur=0.140"
         )
     else:
         af_trim = (
-            "silenceremove=start_periods=1:start_duration=0.06:start_threshold=-56dB,"
-            "areverse,silenceremove=start_periods=1:start_duration=0.08:start_threshold=-56dB,areverse,"
-            "adelay=120|120,"
-            "apad=pad_dur=0.130"
+            "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
+            "areverse,silenceremove=start_periods=1:start_duration=0.08:start_threshold=-58dB,areverse,"
+            "adelay=130|130,"
+            "apad=pad_dur=0.140"
         )
     try:
         raw_dur = get_duration(ffprobe_bin, raw_mp3)
@@ -1758,7 +1784,7 @@ def _trim_silence_and_adjust_words(
         return words
 
     if words and trimmed_dur > 0:
-        lead_pad = 0.120
+        lead_pad = 0.130
         shift = 0.0
         if raw_dur > (trimmed_dur - lead_pad) and words[0]["startSec"] > 0.05:
             shift = max(0.0, min(words[0]["startSec"] - 0.02, raw_dur - max(0.0, trimmed_dur - lead_pad)))
@@ -1798,7 +1824,7 @@ def is_loop_ending_scene(sc: dict[str, Any]) -> bool:
 
 
 def resolve_ending_pause_ms(sc: dict[str, Any], is_last: bool = False) -> int:
-    """Preserve explicit pause_after_ms; auto-set 220ms (loop) or 450ms (non-loop) on narrated final scene."""
+    """Preserve explicit pause_after_ms; auto-set 380ms (loop) or 450ms (non-loop) on narrated final scene."""
     if sc.get("pause_after_ms") is not None:
         return max(0, min(800, int(sc.get("pause_after_ms") or 0)))
     if not is_last:
@@ -1806,7 +1832,7 @@ def resolve_ending_pause_ms(sc: dict[str, Any], is_last: bool = False) -> int:
     has_speech = bool(str(sc.get("narration") or "").strip() or str(sc.get("voice_file") or "").strip())
     if not has_speech:
         return 0
-    return 220 if is_loop_ending_scene(sc) else 450
+    return 380 if is_loop_ending_scene(sc) else 450
 
 
 def resolve_scene_pause_ms(
@@ -1858,7 +1884,7 @@ def prepare_scene_voice(
 
     voice_manifest = work_dir / f"voice_{idx:02d}.json"
     pause_ms = resolve_scene_pause_ms(sc, is_last=is_last, next_sc=next_scene)
-    key_tag: Any = "voice-v7" if pause_ms == 0 else ["voice-v8", pause_ms]
+    key_tag: Any = "voice-v9-pad130" if pause_ms == 0 else ["voice-v9-pad130", pause_ms]
     if is_last:
         key_tag = [key_tag, "last-v1"]
     if storytelling:
@@ -2073,7 +2099,19 @@ def _subtitle_scene_meta(scene, timing, skill, raw_scene, loc_entry):
         "words": timing["word_timestamps"],
         "startSec": timing["startSec"],
         "endSec": timing["endSec"],
+        "suppress_subtitle": bool(scene.get("suppress_subtitle")),
+        "suppress_duplicate_subtitle": bool(scene.get("suppress_duplicate_subtitle")),
+        "loop_ending": is_loop_ending_scene(scene),
     }
+    if scene.get("suppress_duplicate_subtitle") and not meta["suppress_subtitle"]:
+        from stickman_layout import is_duplicate_graphic_text
+        gfx_texts = []
+        if isinstance(scene.get("card_anim"), dict):
+            gfx_texts.extend(str(v) for k, v in scene["card_anim"].items() if k in ("title", "subtitle", "lines", "header", "message") and v)
+        if scene.get("graphic_texts"):
+            gfx_texts.extend(str(t) for t in scene["graphic_texts"])
+        if is_duplicate_graphic_text(gfx_texts, scene.get("narration") or ""):
+            meta["suppress_subtitle"] = True
     if is_infographic_scene(scene):
         if subtitle_on_infographic_enabled():
             meta["is_infographic"] = True
@@ -2774,17 +2812,29 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         raw_sc_orig = raw_scenes[idx] if idx < len(raw_scenes) else {}
         loc_entry = loc_scenes_text.get(scene_id) if isinstance(loc_scenes_text, dict) else None
         captions = _subtitle_scene_meta(sc, timing, active_skill, raw_sc_orig, loc_entry)
-        if shots and height > width:
+        if height > width and (is_local(project) or sc.get("lock_subtitle_axis")):
+            from stickman_layout import SUBTITLE_FIXED_Y_RATIO
+            captions["subtitle_y_ratio"] = SUBTITLE_FIXED_Y_RATIO
+        elif shots and height > width:
             from shots import effective_scene
             from stickman_preview import has_caption_risk
             views = [effective_scene(sc, shot, 0) for shot in shots if shot.get("layered")]
             if sc.get("subtitle_y_ratio") is None:
-                captions["subtitle_y_ratio"] = .80
-                if any(has_caption_risk(project, view, captions) for view in views):
-                    captions["subtitle_y_ratio"] = .18
+                from stickman_layout import SUBTITLE_FIXED_Y_RATIO
+                captions["subtitle_y_ratio"] = SUBTITLE_FIXED_Y_RATIO
             for view in views:
                 if has_caption_risk(project, view, captions):
                     timing["caption_face_risk"] = True
+        if shots and not captions["suppress_subtitle"]:
+            off_s = timing["start_frame"] / FPS
+            sup_wins = []
+            for shot_i, (shot, n_fr) in enumerate(zip(shots, timing.get("sub_image_frames") or [])):
+                dur_s = n_fr / FPS
+                if shot.get("suppress_subtitle"):
+                    sup_wins.append((off_s, off_s + dur_s))
+                off_s += dur_s
+            if sup_wins:
+                captions["suppress_subtitle_windows"] = sup_wins
         captions["is_last_scene"] = (idx == len(scenes_list) - 1)
         scenes_meta.append(captions)
         if (subtitle == "ass" and layer_sigs and sc.get("stickman_overlay")
@@ -2809,22 +2859,9 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     voice_full = work_dir / "voice_full.mp3"
     concatenate_voice(ffmpeg_bin, voice_files, work_dir, voice_full, any(sc.get("narration", "").strip() for sc in project["scenes"]))
 
-    # 2. Join scene video clips (concat demuxer for >20 hard-cut clips, filter_complex otherwise)
+    # 2. Join scene video clips (lossless concat demuxer for all hard-cut clips, filter_complex otherwise)
     video_no_subs = work_dir / "video_concat.mp4"
-    if len(video_clips) == 1:
-        shutil.copy2(video_clips[0][0], video_no_subs)
-    elif (len(video_clips) > 20 or (is_local(project) and all(s.get("shots") for s in project["scenes"]))) and all(
-            t in {"cut", "none", "hard_cut"} for _, _, t, _ in video_clips[1:]):
-        concat_txt = work_dir / "video_concat_list.txt"
-        concat_txt.write_text(
-            "\n".join(f"file '{p.resolve().as_posix()}'" for p, _, _, _ in video_clips) + "\n",
-            encoding="utf-8",
-        )
-        run_cmd(
-            [ffmpeg_bin, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(video_no_subs)],
-            desc="concat demuxer video_clips",
-        )
-    else:
+    def _concat_filter_complex() -> None:
         vf_inputs: list[str] = []
         for p, _, _, _ in video_clips:
             vf_inputs += ["-i", str(p)]
@@ -2849,9 +2886,27 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
                     )
                 prev_lbl = out_lbl
                 offset += video_clips[i][1]
-
         encode(ffmpeg_bin, [*vf_inputs, "-filter_complex", ";".join(xf_parts), "-map", "[vout]",
                             "-frames:v", str(timeline["total_frames"]), "-pix_fmt", "yuv420p"], video_no_subs)
+
+    if len(video_clips) == 1:
+        shutil.copy2(video_clips[0][0], video_no_subs)
+    elif all(t in {"cut", "none", "hard_cut"} for _, _, t, _ in video_clips[1:]):
+        concat_txt = work_dir / "video_concat_list.txt"
+        concat_txt.write_text(
+            "\n".join(f"file '{p.resolve().as_posix()}'" for p, _, _, _ in video_clips) + "\n",
+            encoding="utf-8",
+        )
+        try:
+            run_cmd(
+                [ffmpeg_bin, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(video_no_subs)],
+                desc="concat demuxer video_clips",
+            )
+        except RuntimeError:
+            print("[WARN] Lossless concat failed; falling back to filter_complex encode.", flush=True)
+            _concat_filter_complex()
+    else:
+        _concat_filter_complex()
 
     # 3. Generate ASS & SRT subtitles
     ass_path = paths_map["ass"]
@@ -2977,6 +3032,11 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             filter_parts.append(f"[bgm_raw_pre]afade=t=out:st={max(0.0, total_dur - 0.45):.3f}:d=0.45[bgm_raw]")
         else:
             filter_parts.append("[bgm_raw_pre]anull[bgm_raw]")
+            # Seamless loop tail: attach a light whoosh_fast at the last 150ms for smooth wrap to 00:00.
+            if is_loop_ending_scene(last_scene_cfg) and total_dur > 0.35:
+                tail_whoosh = resolve_audio_file(project_dir, "sfx_cc0/whoosh_fast.wav")
+                if tail_whoosh and not any(p.name == tail_whoosh.name and abs(at - (total_dur - 0.15)) < 0.25 for p, at, _ in sfx_events):
+                    sfx_events.append((tail_whoosh, max(0.0, total_dur - 0.15), 0.38))
         for sc, timing in zip(project["scenes"], timeline["scenes"]):
             if sc.get("bgm_mode") == "build_tension":
                 start, end = timing["startSec"], timing["endSec"]
@@ -3057,7 +3117,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
                         "-pix_fmt", "yuv420p", "-r", str(FPS),
                         "-b:v", "13M", "-maxrate", "15M", "-bufsize", "26M",
                         "-c:a", "aac", "-ar", "48000", "-b:a", "320k", "-t", f"{output_duration:.9f}"],
-           pending_output, preset="veryfast" if preview_range is not None else "medium")
+           pending_output, preset="veryfast")
 
     if preview_range is not None:
         from phase2_common import safe_replace_file

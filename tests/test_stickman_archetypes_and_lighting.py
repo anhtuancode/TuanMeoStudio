@@ -25,7 +25,9 @@ class TestStickmanPhaseE(unittest.TestCase):
         }
 
     def test_archetypes_and_unknown(self):
-        self.assertEqual(len(ARCHETYPES), 6)
+        self.assertGreaterEqual(len(ARCHETYPES), 12)
+        for core in ("host_cam", "friend_blue", "boss_suit", "expert_coat", "villain_dark", "crowd_npc", "brain_staff"):
+            self.assertIn(core, ARCHETYPES)
         for name in ARCHETYPES:
             sprite = render_stickman_rgba({"character_archetype": name}, target_height=240, supersample=2)
             self.assertEqual(sprite.mode, "RGBA")
@@ -119,8 +121,11 @@ class TestStickmanPhaseE(unittest.TestCase):
             self.assertTrue(result["image"].startswith("data:image/jpeg;base64,"))
             self.assertEqual(result["warnings"], [])
             self.scene["shot_type"] = "close_reaction"
-            self.scene["subtitle_y_ratio"] = .84
+            self.scene["subtitle_y_ratio"] = .56
             self.scene["stickman_overlay"][1]["position"] = "center"
+            warnings = preview_shorts({}, self.scene, bg)["warnings"]
+            self.assertTrue(any("Phụ đề che thân" in w for w in warnings))
+            self.scene["subtitle_y_ratio"] = .65
             warnings = preview_shorts({}, self.scene, bg)["warnings"]
             self.assertTrue(any("Phụ đề che mặt" in w for w in warnings))
             self.assertTrue(any("Hai nhân vật" in w for w in warnings))

@@ -6,7 +6,8 @@ from phase2_common import safe_name
 MOTIONS = {"static", "zoom_in", "slow_zoom_in", "zoom_out", "pan_left", "pan_right", "shake", "punch_in", "arc_dolly_in"}
 FIELDS = {"id", "image", "view_id", "shot_type", "camera_angle", "motion", "cut_before",
           "stickman_overlay", "locked", "asset_id", "layered", "scene_mood_light",
-          "anchors", "mask", "window", "vehicle", "effect", "transfer", "slide", "props", "focus", "allow_blank", "acting"}
+          "anchors", "mask", "window", "vehicle", "effect", "transfer", "slide", "props", "focus", "allow_blank",
+          "acting", "card_anim", "suppress_subtitle", "beat", "acting_beats"}
 
 
 def is_local(project):
@@ -16,12 +17,14 @@ def is_local(project):
 def local_project(title, lines):
     return {
         "engine": "media", "render_mode": "sprite_overlay", "style_ref": "stickman_2d_on_3d",
-        "meta": {"title": title, "voice": "vieneu:Hải Đăng", "language": "vi"},
+        "meta": {"title": title, "voice": "vieneu:Hải Đăng", "language": "vi", "width": 1080, "height": 1920},
+        "audio": {"bgm_intro": "bgm/upbeat_quirky.mp3", "bgm_volume_db": -23.5},
         "review_status": "script_approved",
         "stickman_cast": [{"id": "host", "character_archetype": "host_cam"}],
         "pipeline": {"local_2d": True, "image": {"provider": "manual"}, "budget": {"max_project_cost": 0},
                      "i2v": {"driver": "web_dropin", "missing_clip_policy": "camera_fallback"}},
         "scenes": [{"id": f"scene_{i:02d}", "narration": line, "subtitle_text": line, "motion": "static",
+                    "transition": "cut", "lock_subtitle_axis": True, "subtitle_y_ratio": 0.74,
                     "stickman_overlay": [{"character_id": "host", "pose": "standing", "position": "center"}],
                     "visual": {"source": "image", "mode": "camera"}}
                    for i, line in enumerate(lines, 1)],
@@ -124,7 +127,7 @@ def effective_scene(scene, shot, offset):
     if not result.get("highlight_words"):
         result.pop("highlight_words", None)
     for key in ("shot_type", "camera_angle", "motion", "stickman_overlay", "scene_mood_light",
-                "anchors", "mask", "window", "vehicle", "effect", "transfer", "acting"):
+                "anchors", "mask", "window", "vehicle", "effect", "transfer", "acting", "card_anim", "beat", "acting_beats"):
         if key in shot:
             result[key] = shot[key]
     result.update(_view=shot.get("view_id"), disable_virtual_subshots=True, _shot_offset=offset,

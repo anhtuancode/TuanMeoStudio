@@ -481,13 +481,21 @@ def _make_shadow_patch(
     return Image.alpha_composite(patch, core)
 
 
-def _open_ffmpeg_pipe(ffmpeg_bin: str, out_mp4: Path, width: int, height: int, fps: int) -> tuple[subprocess.Popen, bool]:
+def _open_ffmpeg_pipe(
+    ffmpeg_bin: str,
+    out_mp4: Path,
+    width: int,
+    height: int,
+    fps: int,
+    vf_filter: str = "",
+) -> tuple[subprocess.Popen, bool]:
     use_nvenc = nvenc_available(ffmpeg_bin)
     codec_args = (
         ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "18"]
         if use_nvenc
         else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18"]
     )
+    vf_args = ["-vf", vf_filter] if vf_filter else []
     cmd = [
         ffmpeg_bin,
         "-y",
@@ -501,6 +509,7 @@ def _open_ffmpeg_pipe(ffmpeg_bin: str, out_mp4: Path, width: int, height: int, f
         str(fps),
         "-i",
         "pipe:0",
+        *vf_args,
         *codec_args,
         "-pix_fmt",
         "yuv420p",
@@ -849,6 +858,7 @@ def render_animated_stickman_clip(
     speech_words: list[dict[str, Any]] | None = None,
     voice_path: Path | None = None,
     voice_offset: float = 0.0,
+    vf_filter: str = "",
 ) -> Path:
     """Render true 30fps animated stickman (blink, expression pop, speech bounce, 2.5D parallax) over 3D bg."""
     chars = resolve_scene_characters(project, scene)
@@ -1055,15 +1065,17 @@ def render_animated_stickman_clip(
 
     def _encode_frames(force_cpu: bool = False) -> tuple[int, bytes]:
         if force_cpu:
+            vf_args = ["-vf", vf_filter] if vf_filter else []
             cmd = [
                 ffmpeg_bin, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                 "-s", f"{width}x{height}", "-r", str(fps), "-i", "pipe:0",
+                *vf_args,
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                 "-pix_fmt", "yuv420p", "-an", str(out_mp4),
             ]
             proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         else:
-            proc, _ = _open_ffmpeg_pipe(ffmpeg_bin, out_mp4, width, height, fps)
+            proc, _ = _open_ffmpeg_pipe(ffmpeg_bin, out_mp4, width, height, fps, vf_filter=vf_filter)
 
         stderr = b""
         static_frame_cache: dict[tuple, bytes] = {}
@@ -1278,13 +1290,19 @@ def render_animated_stickman_clip(
                     b_y_off = 0.96 if has_raised_prop else 0.88
                     bx = int(round(sx + side * lead["char_h"] * b_x_off * pz - bw / 2))
                     by = int(round(sy - lead["char_h"] * b_y_off * pz - bh / 2))
-                    # Icon & Badge Collision Guard: never enter the portrait subtitle safe band (y ≈ 14%..26%).
-                    sub_box = (
-                        (int(round(width * 0.08)), int(round(height * 0.14)), int(round(width * 0.92)), int(round(height * 0.27)))
-                        if height > width
-                        else None
-                    )
-                    bx, by = avoid_subtitle_overlap(bx, by, bw, bh, sub_box, width, height, min_gap_px=24)
+                    # Icon & Badge Collision Guard: clamp >= 60px (at 1920h) away from active subtitle safe zone.
+                    from stickman_layout import REACTION_ICON_SUBTITLE_GAP_PX, subtitle_safe_box
+                    if height > width:
+                        explicit_yr = scene.get("subtitle_y_ratio")
+                        if explicit_yr is not None and float(explicit_yr) < 0.40:
+                            sub_box = (int(round(width * 0.09)), int(round(height * 0.14)), int(round(width * 0.91)), int(round(height * 0.27)))
+                        else:
+                            sub_box = subtitle_safe_box(width, height)
+                        min_gap = max(24, round(REACTION_ICON_SUBTITLE_GAP_PX * height / 1920.0))
+                    else:
+                        sub_box = None
+                        min_gap = 24
+                    bx, by = avoid_subtitle_overlap(bx, by, bw, bh, sub_box, width, height, min_gap_px=min_gap)
                     frame.paste(b_draw, (bx, by), b_draw)
 
                 if fg_layer_img is not None:

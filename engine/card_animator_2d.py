@@ -1,0 +1,413 @@
+"""30fps step-by-step animated 2D infographic / mockup cards ($0 local, Pillow + FFmpeg pipe).
+
+Every card enforces:
+1. Full-bleed 1080x1920 layered gradient + depth-of-field location backdrop (never plain navy).
+2. Soft Gaussian drop shadow beneath every phone, clock, math card, calendar, and bill.
+3. Foreground bounding boxes strictly inside GRAPHIC_SAFE_BOX (x: 8%..92%, y: 12%..66%),
+   guaranteeing 0px overlap with SUBTITLE_SAFE_ZONE (y: 71%..77%).
+4. Compact labels/numbers only — ZERO verbatim narration duplication.
+5. Continuous motion + step-by-step ease-out pop-in (0.20–0.25s) so NO frame stays static > 1.2s.
+6. Frame 0.0 dynamic hook punch-in (6–8% over first 0.4s) + animated visual cue.
+"""
+from __future__ import annotations
+
+import math
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+from locations_2d import render_location_bg
+from stickman_layout import (
+    CANVAS_HEIGHT,
+    CANVAS_WIDTH,
+    fit_box_in_graphic_safe_zone,
+    graphic_safe_box,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+FONT_PATH = ROOT / "assets" / "fonts" / "BeVietnamPro-ExtraBold.ttf"
+
+INK = (15, 23, 42, 255)
+PAPER = (255, 250, 240, 255)
+TEAL = (13, 148, 136, 255)
+CYAN = (34, 211, 238, 255)
+GOLD = (250, 204, 21, 255)
+RED = (220, 38, 38, 255)
+EMERALD = (16, 185, 129, 255)
+SLATE = (30, 41, 59, 255)
+
+
+def _font(size: int) -> ImageFont.FreeTypeFont:
+    for candidate in (FONT_PATH, Path("arialbd.ttf"), Path("DejaVuSans-Bold.ttf")):
+        try:
+            if isinstance(candidate, Path) and candidate.is_file():
+                return ImageFont.truetype(str(candidate), max(14, int(size)))
+            if not candidate.is_absolute():
+                return ImageFont.truetype(str(candidate), max(14, int(size)))
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
+def _clamp01(x: float) -> float:
+    return max(0.0, min(1.0, float(x)))
+
+
+def _ease_out_cubic(t: float) -> float:
+    u = _clamp01(t)
+    return 1.0 - (1.0 - u) ** 3
+
+
+def _ease_out_back(t: float, s: float = 1.4) -> float:
+    u = _clamp01(t) - 1.0
+    return 1.0 + u * u * ((s + 1.0) * u + s)
+
+
+def _fit_text(draw: ImageDraw.ImageDraw, text: str, max_w: float, start_size: int) -> ImageFont.FreeTypeFont:
+    sz = int(start_size)
+    while sz > 18:
+        fnt = _font(sz)
+        if draw.textlength(text, font=fnt) <= max_w:
+            return fnt
+        sz -= 2
+    return _font(18)
+
+
+def _shadow_card(canvas: Image.Image, box: tuple[int, int, int, int], radius: int = 34, offset_y: int = 18) -> None:
+    x0, y0, x1, y1 = box
+    ov = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(ov).rounded_rectangle((x0 + 6, y0 + offset_y, x1 + 6, y1 + offset_y), radius=radius, fill=(2, 6, 23, 145))
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=16))
+    canvas.alpha_composite(ov)
+
+
+def _draw_clock(draw: ImageDraw.ImageDraw, cx: float, cy: float, r: float, minute: float) -> None:
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=PAPER, outline=INK, width=max(6, int(r * 0.05)))
+    for i in range(12):
+        a = math.tau * i / 12.0
+        dx, dy = math.sin(a), -math.cos(a)
+        lw = max(4, int(r * 0.032)) if i % 3 == 0 else max(2, int(r * 0.018))
+        draw.line((cx + dx * r * 0.74, cy + dy * r * 0.74, cx + dx * r * 0.89, cy + dy * r * 0.89), fill=INK, width=lw)
+    # Hour hand
+    ha = math.tau * (9.0 + minute / 60.0) / 12.0
+    draw.line((cx, cy, cx + r * 0.44 * math.sin(ha), cy - r * 0.44 * math.cos(ha)), fill=INK, width=max(8, int(r * 0.058)))
+    # Minute hand
+    ma = math.tau * (minute / 60.0)
+    draw.line((cx, cy, cx + r * 0.70 * math.sin(ma), cy - r * 0.70 * math.cos(ma)), fill=RED, width=max(6, int(r * 0.042)))
+    cr = max(8, r * 0.065)
+    draw.ellipse((cx - cr, cy - cr, cx + cr, cy + cr), fill=INK)
+
+
+def _render_backdrop(location: str, w: int, h: int, lighting: str = "night") -> Image.Image:
+    base = render_location_bg(location, "wide", lighting, w, h, blur_radius=12.0).convert("RGBA")
+    # Darken slightly for crisp adult-cartoon infographic contrast while keeping depth visible
+    tint = Image.new("RGBA", (w, h), (8, 18, 34, 96))
+    return Image.alpha_composite(base, tint)
+
+
+def card_content_box(kind: str, width: int = CANVAS_WIDTH, height: int = CANVAS_HEIGHT) -> tuple[int, int, int, int]:
+    """Return the guaranteed GRAPHIC_SAFE_BOX bounds for any animated card type."""
+    sizes = {
+        "hook_clock_burst": (820, 900),
+        "chat_mockup": (660, 960),
+        "clock_dial": (720, 880),
+        "people_grid": (840, 920),
+        "math_steps": (820, 840),
+        "calendar_alert": (680, 920),
+        "freeship_hook_wallet": (840, 900),
+        "cart_mockup": (740, 940),
+        "bill_compare": (840, 860),
+        "delivery_stack": (820, 880),
+        "empty_wallet": (780, 840),
+    }
+    sw, sh = sizes.get(kind, (780, 860))
+    return fit_box_in_graphic_safe_zone(sw * (width / 1080.0), sh * (height / 1920.0), width, height, center_y_ratio=0.39)
+
+
+def render_card_frame(
+    backdrop: Image.Image,
+    card_cfg: dict[str, Any],
+    frame_idx: int,
+    total_frames: int,
+    fps: int = 30,
+) -> Image.Image:
+    """Render one animated 1080x1920 card frame strictly inside GRAPHIC_SAFE_BOX."""
+    w, h = backdrop.size
+    t = frame_idx / float(max(1, fps))
+    dur = max(0.2, total_frames / float(max(1, fps)))
+    u = _clamp01(t / dur)
+    kind = str(card_cfg.get("kind") or "math_steps")
+    box = card_content_box(kind, w, h)
+    gx0, gy0, gx1, gy1 = graphic_safe_box(w, h)
+    cx = (box[0] + box[2]) * 0.5
+    cy = (box[1] + box[3]) * 0.5
+    bw = box[2] - box[0]
+    bh = box[3] - box[1]
+    scale_u = w / 1080.0
+
+    # Subtle dolly-in (3-5%) on backdrop for continuous motion; fast punch-in on hooks
+    zoom = (1.0 + 0.08 * _ease_out_cubic(min(1.0, t / 0.40))) if kind in {"hook_clock_burst", "freeship_hook_wallet"} else (1.0 + 0.04 * u)
+    zw, zh = max(w, round(w * zoom)), max(h, round(h * zoom))
+    fr = backdrop.resize((zw, zh), Image.Resampling.BILINEAR).crop(((zw - w) // 2, (zh - h) // 2, (zw - w) // 2 + w, (zh - h) // 2 + h))
+
+    # Draw card on dedicated layer clamped strictly to GRAPHIC_SAFE_BOX
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    pop = _ease_out_back(min(1.0, t / 0.24))
+
+    if kind == "hook_clock_burst":
+        # Dynamic spinning clock + badge popping from frame 0.0 (compact labels only, no sentence echo)
+        _shadow_card(fr, box, radius=int(48 * scale_u))
+        d.rounded_rectangle(box, radius=int(46 * scale_u), fill=(15, 31, 52, 238), outline=CYAN, width=max(4, int(7 * scale_u)))
+        badge_txt = str(card_cfg.get("label_top") or "5 PHÚT?")
+        bot_txt = str(card_cfg.get("label_bottom") or "→ 60 PHÚT!")
+        r = min(bw * 0.34, bh * 0.27) * (0.94 + 0.06 * pop)
+        clock_y = box[1] + bh * 0.47
+        _draw_clock(d, cx, clock_y, r, 5.0 + 55.0 * _ease_out_cubic(min(1.0, t / max(0.7, dur * 0.75))))
+        f_top = _fit_text(d, badge_txt, bw * 0.86, int(74 * scale_u))
+        f_bot = _fit_text(d, bot_txt, bw * 0.88, int(82 * scale_u))
+        d.text((cx, box[1] + bh * 0.13), badge_txt, fill=(255, 255, 255, 255), font=f_top, anchor="mm")
+        pill_w = bw * 0.80
+        pill_y0 = box[1] + bh * 0.79
+        d.rounded_rectangle((cx - pill_w / 2, pill_y0, cx + pill_w / 2, pill_y0 + bh * 0.14), radius=int(24 * scale_u), fill=RED, outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, pill_y0 + bh * 0.07), bot_txt, fill=GOLD, font=f_bot, anchor="mm")
+
+    elif kind == "chat_mockup":
+        # Phone frame strictly inside GRAPHIC_SAFE_BOX with animated typing -> message pop-in
+        jitter = math.sin(t * 28.0) * 6.0 * max(0.0, 1.0 - t / 0.35) * scale_u
+        px0, py0, px1, py1 = int(box[0] + jitter), box[1], int(box[2] + jitter), box[3]
+        _shadow_card(fr, (px0, py0, px1, py1), radius=int(56 * scale_u))
+        d.rounded_rectangle((px0, py0, px1, py1), radius=int(54 * scale_u), fill=(10, 22, 38, 255), outline=CYAN, width=max(4, int(7 * scale_u)))
+        pad = int(20 * scale_u)
+        d.rounded_rectangle((px0 + pad, py0 + pad, px1 - pad, py1 - pad), radius=int(40 * scale_u), fill=PAPER)
+        d.rounded_rectangle((cx - 72 * scale_u, py0 + pad + 10 * scale_u, cx + 72 * scale_u, py0 + pad + 32 * scale_u), radius=int(11 * scale_u), fill=INK)
+        header = str(card_cfg.get("header") or "TIN NHẮN MỚI")
+        d.text((cx + jitter, py0 + bh * 0.17), header, fill=TEAL, font=_fit_text(d, header, bw * 0.78, int(44 * scale_u)), anchor="mm")
+        bubble_txt = str(card_cfg.get("message") or "HỌP 5 PHÚT NHÉ")
+        b_prog = _ease_out_back(min(1.0, max(0.0, (t - 0.15) / 0.25)))
+        if b_prog > 0.05:
+            bh_cur = bh * 0.28 * b_prog
+            by0 = py0 + bh * 0.30
+            d.rounded_rectangle((px0 + pad * 2.2, by0, px1 - pad * 2.2, by0 + bh_cur), radius=int(32 * scale_u), fill=TEAL, outline=INK, width=max(2, int(4 * scale_u)))
+            if b_prog > 0.55:
+                d.text((cx + jitter, by0 + bh_cur * 0.5), bubble_txt, fill=(255, 255, 255, 255), font=_fit_text(d, bubble_txt, bw * 0.72, int(54 * scale_u)), anchor="mm")
+        # Animated typing dots below bubble
+        dot_y = py0 + bh * 0.72
+        for i in range(3):
+            bounce = abs(math.sin(t * 7.5 + i * 0.9)) * 10.0 * scale_u
+            dx = cx + jitter + (i - 1) * 44 * scale_u
+            dr = 13 * scale_u
+            d.ellipse((dx - dr, dot_y - dr - bounce, dx + dr, dot_y + dr - bounce), fill=SLATE)
+
+    elif kind == "clock_dial":
+        _shadow_card(fr, box, radius=int(48 * scale_u))
+        d.rounded_rectangle(box, radius=int(46 * scale_u), fill=(15, 31, 52, 238), outline=GOLD, width=max(4, int(6 * scale_u)))
+        r = min(bw * 0.36, bh * 0.31)
+        minute = float(card_cfg.get("minute") or 5.0)
+        sweep = minute + (1.5 * math.sin(t * 6.0) if t > 0.25 else (1.0 - _ease_out_cubic(t / 0.25)) * 15.0)
+        _draw_clock(d, cx, box[1] + bh * 0.43, r, sweep)
+        lbl = str(card_cfg.get("label") or "5 PHÚT")
+        d.text((cx, box[1] + bh * 0.85), lbl, fill=GOLD, font=_fit_text(d, lbl, bw * 0.84, int(86 * scale_u)), anchor="mm")
+
+    elif kind == "people_grid":
+        _shadow_card(fr, box, radius=int(44 * scale_u))
+        d.rounded_rectangle(box, radius=int(42 * scale_u), fill=(15, 31, 52, 236), outline=CYAN, width=max(4, int(6 * scale_u)))
+        # Meeting table strictly inside card box
+        tx0, ty0, tx1, ty1 = int(cx - bw * 0.14), int(box[1] + bh * 0.14), int(cx + bw * 0.14), int(box[3] - bh * 0.14)
+        d.rounded_rectangle((tx0, ty0, tx1, ty1), radius=int(40 * scale_u), fill=(216, 173, 112, 255), outline=INK, width=max(3, int(5 * scale_u)))
+        lit_count = int(min(12, math.ceil(12 * _ease_out_cubic(min(1.0, t / max(0.6, dur * 0.72))))))
+        for i in range(12):
+            side = 0 if i < 6 else 1
+            row = i % 6
+            sx = cx - bw * 0.30 if side == 0 else cx + bw * 0.30
+            sy = box[1] + bh * (0.19 + row * 0.125)
+            sr = min(bw * 0.068, bh * 0.048)
+            col = TEAL if i < lit_count else (71, 85, 105, 255)
+            d.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=col, outline=INK, width=max(2, int(4 * scale_u)))
+            hr = sr * 0.54
+            d.ellipse((sx - hr, sy - hr, sx + hr, sy + hr), fill=PAPER if i < lit_count else (148, 163, 184, 255), outline=INK, width=max(2, int(3 * scale_u)))
+        lbl = str(card_cfg.get("label") or f"{lit_count} NGƯỜI")
+        d.ellipse((cx - 72 * scale_u, cy - 72 * scale_u, cx + 72 * scale_u, cy + 72 * scale_u), fill=GOLD, outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, cy), str(lit_count), fill=INK, font=_font(int(76 * scale_u)), anchor="mm")
+        d.text((cx, box[1] + bh * 0.07), "PHÒNG HỌP", fill=CYAN, font=_fit_text(d, "PHÒNG HỌP", bw * 0.6, int(40 * scale_u)), anchor="mm")
+
+    elif kind == "math_steps":
+        # Step-by-step pop-in animation (0.22s ease-out per step) synced across scene duration
+        steps = card_cfg.get("steps") or [
+            ("12 NGƯỜI", (255, 255, 255, 255)),
+            ("× 5 PHÚT", CYAN),
+            ("= 60 PHÚT", GOLD),
+        ]
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 31, 52, 240), outline=CYAN, width=max(4, int(7 * scale_u)))
+        step_span = dur / float(max(1, len(steps) + 0.6))
+        for si, item in enumerate(steps):
+            txt, col = (item[0], item[1]) if isinstance(item, (list, tuple)) else (str(item), GOLD)
+            if isinstance(col, list):
+                col = tuple(col)
+            st_t = t - si * step_span * 0.45
+            if st_t < 0:
+                continue
+            p = _ease_out_back(min(1.0, st_t / 0.22))
+            sy = box[1] + bh * (0.22 + si * 0.28)
+            fnt = _fit_text(d, str(txt), bw * 0.84, int((84 if si == len(steps) - 1 else 72) * scale_u * (0.75 + 0.25 * p)))
+            if si == len(steps) - 1:
+                d.line((box[0] + bw * 0.12, sy - bh * 0.14, box[2] - bw * 0.12, sy - bh * 0.14), fill=PAPER, width=max(4, int(6 * scale_u)))
+                d.rounded_rectangle((cx - bw * 0.42, sy - bh * 0.09, cx + bw * 0.42, sy + bh * 0.10), radius=int(20 * scale_u), fill=RED, outline=INK, width=max(3, int(5 * scale_u)))
+            d.text((cx, sy), str(txt), fill=col, font=fnt, anchor="mm")
+
+    elif kind == "calendar_alert":
+        # Shake gently on arrival + popping date highlight
+        shake = math.sin(t * 36.0) * 10.0 * max(0.0, 1.0 - t / 0.40) * scale_u
+        cx0, cy0, cx1, cy1 = int(box[0] + shake), box[1], int(box[2] + shake), box[3]
+        _shadow_card(fr, (cx0, cy0, cx1, cy1), radius=int(48 * scale_u))
+        d.rounded_rectangle((cx0, cy0, cx1, cy1), radius=int(46 * scale_u), fill=PAPER)
+        hdr_h = bh * 0.22
+        d.rounded_rectangle((cx0, cy0, cx1, cy0 + hdr_h), radius=int(46 * scale_u), fill=RED)
+        d.rectangle((cx0, cy0 + hdr_h * 0.55, cx1, cy0 + hdr_h), fill=RED)
+        d.rounded_rectangle((cx0, cy0, cx1, cy1), radius=int(46 * scale_u), outline=INK, width=max(4, int(7 * scale_u)))
+        title = str(card_cfg.get("label") or "LỊCH HỌP MỚI")
+        d.text((cx + shake, cy0 + hdr_h * 0.52), title, fill=(255, 255, 255, 255), font=_fit_text(d, title, bw * 0.86, int(56 * scale_u)), anchor="mm")
+        # Animated calendar dots grid
+        for r in range(3):
+            for c in range(5):
+                dx = cx0 + bw * (0.16 + c * 0.17)
+                dy = cy0 + hdr_h + bh * (0.15 + r * 0.16)
+                active = (r == 1 and c == 2)
+                rr = (34 if active else 22) * scale_u * (0.85 + 0.15 * math.sin(t * 8.0) if active else 1.0)
+                d.ellipse((dx - rr, dy - rr, dx + rr, dy + rr), fill=TEAL if active else (203, 213, 225, 255), outline=INK if active else None, width=max(2, int(4 * scale_u)))
+        pill_txt = str(card_cfg.get("badge") or "TING! +1 HỌP")
+        d.rounded_rectangle((cx0 + bw * 0.12, cy1 - bh * 0.18, cx1 - bw * 0.12, cy1 - bh * 0.05), radius=int(20 * scale_u), fill=GOLD, outline=INK, width=max(3, int(4 * scale_u)))
+        d.text((cx + shake, cy1 - bh * 0.115), pill_txt, fill=INK, font=_fit_text(d, pill_txt, bw * 0.72, int(48 * scale_u)), anchor="mm")
+
+    elif kind == "freeship_hook_wallet":
+        _shadow_card(fr, box, radius=int(48 * scale_u))
+        d.rounded_rectangle(box, radius=int(46 * scale_u), fill=(15, 31, 52, 238), outline=GOLD, width=max(4, int(7 * scale_u)))
+        top_lbl = str(card_cfg.get("label_top") or "FREESHIP 15K")
+        bot_lbl = str(card_cfg.get("label_bottom") or "BAY 100K!")
+        d.text((cx, box[1] + bh * 0.14), top_lbl, fill=EMERALD, font=_fit_text(d, top_lbl, bw * 0.84, int(68 * scale_u)), anchor="mm")
+        # Wallet base + animated 100K bill pulled upward continuously
+        wy = box[1] + bh * 0.54
+        ww, wh = bw * 0.44, bh * 0.24
+        d.rounded_rectangle((cx - ww / 2, wy, cx + ww / 2, wy + wh), radius=int(24 * scale_u), fill=(120, 53, 15, 255), outline=INK, width=max(4, int(6 * scale_u)))
+        pull = _ease_out_cubic(min(1.0, (t * 1.1) % 1.3))
+        by_off = -bh * (0.04 + 0.17 * pull)
+        bw_b, bh_b = bw * 0.34, bh * 0.14
+        d.rounded_rectangle((cx - bw_b / 2, wy + by_off, cx + bw_b / 2, wy + by_off + bh_b), radius=int(14 * scale_u), fill=EMERALD, outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, wy + by_off + bh_b * 0.5), "-100K", fill=(255, 255, 255, 255), font=_fit_text(d, "-100K", bw_b * 0.8, int(56 * scale_u)), anchor="mm")
+        d.rounded_rectangle((cx - bw * 0.38, box[1] + bh * 0.81, cx + bw * 0.38, box[1] + bh * 0.94), radius=int(22 * scale_u), fill=RED, outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, box[1] + bh * 0.875), bot_lbl, fill=GOLD, font=_fit_text(d, bot_lbl, bw * 0.72, int(64 * scale_u)), anchor="mm")
+
+    elif kind == "cart_mockup":
+        _shadow_card(fr, box, radius=int(48 * scale_u))
+        d.rounded_rectangle(box, radius=int(46 * scale_u), fill=PAPER, outline=CYAN, width=max(4, int(7 * scale_u)))
+        hdr = str(card_cfg.get("header") or "GIỎ HÀNG")
+        d.rounded_rectangle((box[0], box[1], box[2], box[1] + bh * 0.16), radius=int(44 * scale_u), fill=TEAL)
+        d.rectangle((box[0], box[1] + bh * 0.08, box[2], box[1] + bh * 0.16), fill=TEAL)
+        d.text((cx, box[1] + bh * 0.08), hdr, fill=(255, 255, 255, 255), font=_fit_text(d, hdr, bw * 0.8, int(54 * scale_u)), anchor="mm")
+        rows = card_cfg.get("rows") or [("MÓN CẦN MUA", "199K"), ("PHÍ SHIP", "+15K"), ("MUA THÊM", "+100K")]
+        for i, (k_txt, v_txt) in enumerate(rows):
+            rt = t - i * 0.25
+            if rt < 0:
+                continue
+            rp = _ease_out_back(min(1.0, rt / 0.22))
+            ry = box[1] + bh * (0.29 + i * 0.20)
+            col = RED if i == 2 else SLATE
+            d.rounded_rectangle((box[0] + bw * 0.07, ry - bh * 0.065 * rp, box[2] - bw * 0.07, ry + bh * 0.065 * rp), radius=int(18 * scale_u), fill=(226, 232, 240, 255), outline=col, width=max(2, int(4 * scale_u)))
+            d.text((box[0] + bw * 0.12, ry), str(k_txt), fill=INK, font=_fit_text(d, str(k_txt), bw * 0.48, int(38 * scale_u)), anchor="lm")
+            d.text((box[2] - bw * 0.12, ry), str(v_txt), fill=col, font=_fit_text(d, str(v_txt), bw * 0.30, int(46 * scale_u)), anchor="rm")
+        badge = str(card_cfg.get("badge") or "FREESHIP 0Đ!")
+        d.rounded_rectangle((cx - bw * 0.36, box[1] + bh * 0.81, cx + bw * 0.36, box[1] + bh * 0.93), radius=int(22 * scale_u), fill=EMERALD, outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, box[1] + bh * 0.87), badge, fill=(255, 255, 255, 255), font=_fit_text(d, badge, bw * 0.66, int(52 * scale_u)), anchor="mm")
+
+    elif kind == "bill_compare":
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 31, 52, 240), outline=CYAN, width=max(4, int(7 * scale_u)))
+        half_w = bw * 0.42
+        gap = bw * 0.04
+        left_box = (int(cx - half_w - gap / 2), int(box[1] + bh * 0.16), int(cx - gap / 2), int(box[1] + bh * 0.72))
+        right_box = (int(cx + gap / 2), int(box[1] + bh * 0.16), int(cx + half_w + gap / 2), int(box[1] + bh * 0.72))
+        d.rounded_rectangle(left_box, radius=int(24 * scale_u), fill=PAPER, outline=EMERALD, width=max(4, int(6 * scale_u)))
+        d.text(((left_box[0] + left_box[2]) / 2, left_box[1] + bh * 0.12), "TRẢ SHIP", fill=TEAL, font=_font(int(36 * scale_u)), anchor="mm")
+        d.text(((left_box[0] + left_box[2]) / 2, left_box[1] + bh * 0.30), "214K", fill=EMERALD, font=_font(int(72 * scale_u)), anchor="mm")
+        if t > 0.22:
+            d.rounded_rectangle(right_box, radius=int(24 * scale_u), fill=PAPER, outline=RED, width=max(4, int(6 * scale_u)))
+            d.text(((right_box[0] + right_box[2]) / 2, right_box[1] + bh * 0.12), "FREESHIP", fill=RED, font=_font(int(36 * scale_u)), anchor="mm")
+            d.text(((right_box[0] + right_box[2]) / 2, right_box[1] + bh * 0.30), "299K", fill=RED, font=_font(int(72 * scale_u)), anchor="mm")
+        if t > 0.45:
+            d.rounded_rectangle((cx - bw * 0.40, box[1] + bh * 0.79, cx + bw * 0.40, box[1] + bh * 0.93), radius=int(22 * scale_u), fill=RED, outline=INK, width=max(3, int(5 * scale_u)))
+            d.text((cx, box[1] + bh * 0.86), "LỖ THÊM 85K", fill=GOLD, font=_fit_text(d, "LỖ THÊM 85K", bw * 0.72, int(62 * scale_u)), anchor="mm")
+
+    elif kind == "delivery_stack":
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 31, 52, 236), outline=CYAN, width=max(4, int(6 * scale_u)))
+        d.text((cx, box[1] + bh * 0.12), "GIAO HÀNG!", fill=GOLD, font=_font(int(64 * scale_u)), anchor="mm")
+        base_y = box[1] + bh * 0.82
+        for bi in range(4):
+            bt = t - bi * 0.18
+            if bt < 0:
+                continue
+            drop = (1.0 - _ease_out_back(min(1.0, bt / 0.22))) * 160.0 * scale_u
+            bw_c = bw * (0.62 - bi * 0.08)
+            bh_c = bh * 0.15
+            y1 = base_y - bi * bh_c * 0.96 - drop
+            y0 = y1 - bh_c
+            d.rounded_rectangle((cx - bw_c / 2, y0, cx + bw_c / 2, y1), radius=int(14 * scale_u), fill=(217, 119, 6, 255), outline=INK, width=max(3, int(5 * scale_u)))
+            d.rectangle((cx - bw_c * 0.08, y0, cx + bw_c * 0.08, y1), fill=(253, 230, 138, 255))
+
+    else:  # empty_wallet
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 31, 52, 236), outline=RED, width=max(4, int(6 * scale_u)))
+        wy = box[1] + bh * 0.44
+        ww, wh = bw * 0.62, bh * 0.36
+        wobble = math.sin(t * 14.0) * 6.0 * scale_u
+        d.rounded_rectangle((cx - ww / 2 + wobble, wy - wh / 2, cx + ww / 2 + wobble, wy + wh / 2), radius=int(30 * scale_u), fill=(120, 53, 15, 255), outline=INK, width=max(4, int(6 * scale_u)))
+        # Floating little moth/dust puff showing empty wallet
+        mx = cx + math.sin(t * 5.0) * 90.0 * scale_u
+        my = box[1] + bh * 0.24 - abs(math.cos(t * 3.0)) * 30.0 * scale_u
+        d.ellipse((mx - 16 * scale_u, my - 10 * scale_u, mx + 16 * scale_u, my + 10 * scale_u), fill=(226, 232, 240, 220))
+        d.text((cx, box[1] + bh * 0.80), "VÍ: 0Đ", fill=GOLD, font=_font(int(88 * scale_u)), anchor="mm")
+
+    # Hard clamp: ensure composite layer never bleeds outside GRAPHIC_SAFE_BOX
+    clipped = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    clipped.paste(layer.crop((gx0, gy0, gx1, gy1)), (gx0, gy0))
+    return Image.alpha_composite(fr, clipped).convert("RGB")
+
+
+def render_animated_card_clip(
+    ffmpeg_bin: str,
+    card_cfg: dict[str, Any],
+    out_mp4: Path,
+    frames: int,
+    *,
+    width: int = CANVAS_WIDTH,
+    height: int = CANVAS_HEIGHT,
+    fps: int = 30,
+) -> Path:
+    """Pipe 30fps dynamic card frames directly into H.264 MP4 ($0 local)."""
+    location = str(card_cfg.get("location") or "office_open")
+    lighting = str(card_cfg.get("lighting") or "night")
+    backdrop = _render_backdrop(location, width, height, lighting)
+    cmd = [
+        ffmpeg_bin, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+        "-s", f"{width}x{height}", "-r", str(fps), "-i", "pipe:0",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+        "-pix_fmt", "yuv420p", "-an", str(out_mp4),
+    ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    try:
+        assert proc.stdin is not None
+        for fi in range(max(1, frames)):
+            frame = render_card_frame(backdrop, card_cfg, fi, frames, fps=fps)
+            proc.stdin.write(frame.tobytes())
+        proc.stdin.close()
+        stderr = proc.stderr.read() if proc.stderr else b""
+        rc = proc.wait()
+    except BaseException:
+        proc.kill()
+        raise
+    if rc != 0:
+        raise RuntimeError(f"card_animator_2d encode failed: {stderr.decode('utf-8', errors='replace')[-600:]}")
+    return out_mp4

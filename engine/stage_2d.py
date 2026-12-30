@@ -69,8 +69,10 @@ def position_actor(scene, spec, placement, width, height):
     return x, y
 
 
-ACTIONS = {"idle", "walk", "run", "jump", "sit_down", "stand_up", "drink", "use_phone", "grab",
-           "release", "point", "shock", "stop", "check_watch", "shrug"}
+from actions_2d import ACTIONS_60, ACTION_SPECS, action_pose_offsets, draw_readable_prop
+
+ACTIONS = set(ACTIONS_60) | {"idle", "walk", "run", "jump", "sit_down", "stand_up", "drink", "use_phone", "grab",
+                             "release", "point", "shock", "stop", "check_watch", "shrug"}
 
 
 def validate_tracks(tracks):
@@ -101,10 +103,13 @@ def action_state(tracks, actor, seconds, seated=False):
         duration = track["end"] - track["start"]
         u = min(1., (seconds-track["start"])/duration)
         action = track["action"]
-        if action in {"walk","run"}:
-            state["distance"] += u * duration * (.28 if action == "walk" else .52)
-        if action in {"sit_down","stand_up"}:
-            state["seated"] = action == "sit_down"
+        if action in {"walk","run","sprint","flee","slide_in"}:
+            speed_ratio = ACTION_SPECS.get(action, ACTION_SPECS["walk"]).stride_speed or .28
+            state["distance"] += u * duration * speed_ratio
+        if action in {"step_back"}:
+            state["distance"] -= u * duration * 0.16
+        if action in {"sit_down","stand_up","sit_in_car","exit_car"}:
+            state["seated"] = action in {"sit_down","sit_in_car"}
         if action in {"grab","release"}:
             state["held"] = action == "grab"
             if action == "grab":
@@ -187,11 +192,13 @@ def rig_frame(frame, sprite, actor, scene, seconds):
     elif action == "stand_up":
         sit = 1-u
     pace = 0.
-    if action in {"walk","run"}:
-        speed = (.28 if action == "walk" else .52) * width
+    if action in {"walk","run","sprint","flee"}:
+        speed_ratio = abs(ACTION_SPECS.get(action, ACTION_SPECS["walk"]).stride_speed) or .28
+        speed = speed_ratio * width
         pace = state["elapsed"] * speed / (.54*h)
     lift = min(h*.28, max(0, floor-h*.82)) * 4*u*(1-u) if action == "jump" else 0
-    hip = floor - h*(.245 - .06*sit) - lift
+    pose_off = action_pose_offsets(action, u, seconds)
+    hip = floor - h*(.245 - .06*sit) - lift + h * float(pose_off["bob"])
     if seat and action == "sit_down":
         hip = floor - h*.245 + h*.06*u
     if action == "jump":
@@ -223,26 +230,14 @@ def rig_frame(frame, sprite, actor, scene, seconds):
     frame.paste(sprite,(round(x-sprite.width/2),round(top)),sprite)
     for side in (-1,1):
         shoulder = (x+sign*side*.09*h,top+.53*h)
-        hand = (x+sign*side*.16*h,top+.69*h)
+        off_pt = pose_off["right"] if side == 1 else pose_off["left"]
+        hand = (x+sign*off_pt[0]*h, top+off_pt[1]*h)
         if pace:
             hand = (hand[0]+sign*side*h*.1*math.cos(pace*math.tau),hand[1])
-        if action in {"jump","shock"}:
-            hand = (x+sign*side*h*.27,top+h*.30)
-        if action == "point" and side == 1:
-            hand = (x+sign*h*.29,top+h*.49)
-        if action == "shrug" or (action == "check_watch" and side == 1):
-            amount = min(1., 4*u, 4*(1-u))
-            target = (x+sign*side*h*.28, top+h*.54) if action == "shrug" else (x+sign*h*.12, top+h*.49)
-            hand = tuple(a+(b-a)*amount for a,b in zip(hand,target))
-        if action in {"drink","use_phone","grab","release"} and side == 1:
-            amount = min(1.,u*3,(1-u)*3) if action == "drink" else min(1.,u*3)
-            if action == "release":
-                amount = 1-amount
-            target = (x+sign*h*.09,top+h*.452) if action == "drink" else (x+sign*h*.22,top+h*.48)
-            if action in {"grab","release"} and anchor(scene,"cup",width,height):
-                cup_x, cup_y = anchor(scene,"cup",width,height)
-                target = (cup_x+sign*h*.055, cup_y-h*.055)
-                amount = min(1., u*3, (1-u)*3)
+        if action in {"grab","release"} and side == 1 and anchor(scene,"cup",width,height):
+            cup_x, cup_y = anchor(scene,"cup",width,height)
+            target = (cup_x+sign*h*.055, cup_y-h*.055)
+            amount = min(1., u*3, (1-u)*3)
             hand = tuple(a+(b-a)*amount for a,b in zip(hand,target))
         if scene.get("transfer") and side == 1 and actor["id"] in (scene["transfer"]["from"],scene["transfer"]["to"]):
             weight = max(0., 1-abs(seconds-scene["transfer"]["time"])/.45)
@@ -252,7 +247,9 @@ def rig_frame(frame, sprite, actor, scene, seconds):
             grip = (wheel[0]+side*min(width,height)*.04,wheel[1])
             hand = tuple(a+(b-a)*entry for a,b in zip(hand,grip))
         joint = elbow(shoulder, hand, h*.125)
-        if action in {"check_watch", "shrug"} and side == 1 and hand[1] > shoulder[1]:
+        if action == "hands_on_head":
+            joint = (x + sign * side * h * 0.28, top + h * 0.36)
+        elif action in {"check_watch", "shrug", "facepalm", "cross_arms", "chin_rest"} and side == 1 and hand[1] > shoulder[1]:
             joint = elbow(hand, shoulder, h*.125)
         limb([shoulder,joint,hand])
         hx, hy = hand
@@ -260,8 +257,9 @@ def rig_frame(frame, sprite, actor, scene, seconds):
         if scene.get("transfer"):
             has_cup = owner_at(scene, seconds) == actor["id"]
         held = state.get("prop") if has_cup else None
+        action_prop = pose_off.get("prop")
         if side == 1 and held == "phone":
-            draw.rounded_rectangle((hx-h*.04,hy-h*.1,hx+h*.04,hy+h*.04),4,"#67c4ec",ink,stroke)
+            draw_readable_prop(draw, "phone", hx, hy, h, sign, ink, stroke)
         elif side == 1 and (has_cup or (actor["prop"] == "coffee" and not scene.get("transfer") and not scene.get("anchors",{}).get("cup"))):
             r = h*.055
             cx = hx - sign*r
@@ -269,14 +267,16 @@ def rig_frame(frame, sprite, actor, scene, seconds):
             draw.ellipse((cx-r,hy-r,cx+r,hy-r*.5),"#814425",ink,1)
             if scene.get("effect") == "steam" and action != "drink" and hy > top+h*.56:
                 effects(frame,scene,seconds,(cx,hy-r))
-        elif side == 1 and (action == "use_phone" or (actor["prop"] == "phone" and not anchor(scene, "cup", width, height))):
-            draw.rounded_rectangle((hx-h*.04,hy-h*.1,hx+h*.04,hy+h*.04),4,"#67c4ec",ink,stroke)
+        elif side == 1 and action_prop in {"phone", "wallet", "money", "receipt", "box", "bag", "card", "laptop", "coffee"}:
+            draw_readable_prop(draw, str(action_prop), hx, hy, h, sign, ink, stroke)
+        elif side == -1 and action == "carry_bags":
+            draw_readable_prop(draw, "bag", hx, hy, h, sign, ink, stroke)
+        elif side == 1 and actor["prop"] == "phone" and not anchor(scene, "cup", width, height):
+            draw_readable_prop(draw, "phone", hx, hy, h, sign, ink, stroke)
         draw.ellipse((hx-stroke,hy-stroke,hx+stroke,hy+stroke),"white",ink,1)
-        if side == 1 and any(t["actor"] == actor["id"] and t["action"] == "check_watch"
-                             for t in scene["action_tracks"]):
-            r = h*.035
-            draw.ellipse((hx-r,hy-r,hx+r,hy+r),"#fff8e3",ink,stroke)
-            draw.line((hx,hy-r*.65,hx,hy,hx+r*.55,hy),ink,max(1,stroke//3))
+        if side == 1 and (action == "check_watch" or any(t["actor"] == actor["id"] and t["action"] == "check_watch"
+                             for t in scene["action_tracks"])):
+            draw_readable_prop(draw, "watch", hx, hy, h, sign, ink, stroke)
 
 def owner_at(scene, seconds):
     transfer = scene.get("transfer")
