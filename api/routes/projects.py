@@ -71,6 +71,7 @@ MAX_CLIP_UPLOAD_BYTES = 150 * 1024 * 1024
 
 class GenerateProjectRequest(BaseModel):
     local_2d: bool = False
+    office_2d: bool = False
     cafe_3d: bool = False
     stage3d: bool = False
     director_ref: str | None = Field(default=None, max_length=80)
@@ -452,7 +453,11 @@ def generate_project(body: GenerateProjectRequest, request: Request) -> dict[str
         except FileExistsError as exc:
             raise HTTPException(409, "Tên dự án đã tồn tại.") from exc
         (folder / "scenes").mkdir()
-        atomic_json(folder / "project.json", local_project(lines[0][:100], lines))
+        project = local_project(lines[0][:100], lines)
+        if body.office_2d:
+            from director_2d import direct
+            direct(project, folder / "scenes")
+        atomic_json(folder / "project.json", project)
         return {"slug": clean_slug, "auto_produce": False}
 
     try:

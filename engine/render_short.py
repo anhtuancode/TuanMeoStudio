@@ -2417,7 +2417,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     from camera_motion import encode
     if not _repair:
         timeline, voice_files = resolve_timeline(project, voice_dir, ffmpeg_bin, ffprobe_bin, FPS,
-                                                 preview_range=preview_range)
+                                                 preview_range=preview_range, save_timeline=not is_local(project))
         from shots import plan_actions
         for scene, timing in zip(project["scenes"][start:stop] if preview_range else project["scenes"], timeline["scenes"]):
             plan_actions(scene, timing)

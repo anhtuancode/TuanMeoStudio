@@ -105,6 +105,19 @@ def _build_scene_windows(
                                     "narration": str(s.get("narration") or sc_src.get("narration") or "").strip(),
                                 }
                             )
+                        for window, scene in zip(out, tl_scenes):
+                            ids = scene.get("shot_ids") or []
+                            sizes = scene.get("sub_image_frames") or []
+                            start, end = scene.get("start_frame",0), scene.get("end_frame",0)
+                            if len(ids) < 2 or len(ids) != len(sizes) or any(
+                                    type(n) is not int or n <= 0 for n in sizes) or sum(sizes[:-1]) >= end-start:
+                                continue
+                            shots = []
+                            for i, (sid, n) in enumerate(zip(ids, sizes)):
+                                stop = end if i == len(ids)-1 else start+n
+                                shots.append({"id":sid, "start_sec":round(start/fps,3), "end_sec":round(stop/fps,3)})
+                                start = stop
+                            window["shots"] = shots
                         total = max(out[-1]["end_sec"], float(tl.get("total_frames", 0)) / fps)
                         if total > 0 and all(0 <= w["start_sec"] < w["end_sec"] <= total for w in out):
                             return out, round(total, 3), False
@@ -183,6 +196,19 @@ def retention_snapshot(project_dir: Path, lang: str | None, video_sha: str = "")
         features["director_ref"] = director
     if timeline.is_file() and not estimated:
         resolved = json.loads(timeline.read_text(encoding="utf-8-sig"))
+        # A voice-only cache hit may replace the timeline. Use the encoded QA measurements.
+        fps = resolved.get("fps") or 30
+        measured = {row["scene_id"]:row.get("metrics",{}).get("shots",[])
+                    for row in (qa.get("creative") or {}).get("scenes",[]) if row.get("scene_id")}
+        for window in windows:
+            shots = measured.get(window["scene_id"], [])
+            if len(shots) < 2 or window.get("shots"):
+                continue
+            cuts = [round(shot["start_frame"]/fps,3) for shot in shots]
+            if cuts[0] != window["start_sec"] or cuts[-1] >= window["end_sec"]:
+                continue
+            window["shots"] = [{"id":shot["id"],"start_sec":start,"end_sec":stop}
+                               for shot,start,stop in zip(shots,cuts,cuts[1:]+[window["end_sec"]])]
         if any("sfx_events" in scene for scene in resolved.get("scenes", [])):
             features["sfx_count"] = sum(len(s.get("sfx_events") or []) for s in resolved["scenes"])
     return {
@@ -314,6 +340,18 @@ def analyze_points(raw_points, is_pct_axis, windows, total_sec, *, strict=False)
                 "narration": w["narration"],
             }
         )
+
+    for scene, window in zip(scene_breakdown, windows):
+        shots = window.get("shots") or []
+        if shots:
+            scene["shots"] = []
+            for shot in shots:
+                lo, hi = shot["start_sec"], shot["end_sec"]
+                # shortcut: only report shot-level loss with enough actual samples.
+                if sum(lo <= t <= hi for t, _ in points) < 2:
+                    continue
+                delta = _interpolate(points, lo) - _interpolate(points, hi)
+                scene["shots"].append({**shot, "drop_pct":round(delta, 2)})
 
     for i, scene in enumerate(scene_breakdown):
         drop = scene["drop_pct"]

@@ -93,6 +93,17 @@ def sample_media(path: Path, timeline: dict, *, reference=None) -> list[dict]:
                        "defects": defects,
                        "rms_db": round(20 * math.log10(max(rms, 1e-6)), 1),
                        "samples": len(samples)})
+        if scene.get("shot_ids"):
+            shots = []
+            offset = scene["start_frame"]
+            for sid, length in zip(scene["shot_ids"], scene["sub_image_frames"]):
+                lo, hi = round(offset * 5 / fps), round((offset + length) * 5 / fps)
+                movement = changes[max(0,lo-first):max(0,hi-first-1)]
+                shots.append({"id":sid, "start_frame":offset, "frames":length,
+                              "motion":round(mean(movement),2) if movement else None,
+                              "short":length < .8*fps})
+                offset += length
+            result[-1]["shots"] = shots
     return result
 
 

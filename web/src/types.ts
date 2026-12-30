@@ -603,6 +603,7 @@ export interface RetentionReport {
   end_pct: number;
   priority_scene_id: string | null;
   scene_breakdown: {
+    shots?: { id: string; start_sec: number; end_sec: number; drop_pct: number }[];
     scene_id: string;
     start_sec: number;
     end_sec: number;

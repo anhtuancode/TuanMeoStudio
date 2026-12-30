@@ -104,6 +104,7 @@ export default function ContentStudioPage() {
   const [style, setStyle] = useState("");
   const [duration, setDuration] = useState(45);
   const [local2d, setLocal2d] = useState(false);
+  const [office2d, setOffice2d] = useState(false);
   const [autoProduce, setAutoProduce] = useState(false);
   const [directorSkill, setDirectorSkill] = useState("");
   const cafe = directorSkill === CAFE;
@@ -218,6 +219,7 @@ export default function ContentStudioPage() {
         director_mix: false,
         director_skill: !is3d && selectedStyle === "stickman_2d_on_3d" ? directorSkill || undefined : undefined,
         local_2d: local2d,
+        office_2d: local2d && office2d,
         auto_produce: !local2d && autoProduce,
         image_provider: null,
         max_project_cost: 0,
@@ -419,6 +421,10 @@ export default function ContentStudioPage() {
             Hoạt hình 2D trên máy · 0đ
           </label>
         )}
+        {local2d && !is3d && <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={office2d} onChange={e => setOffice2d(e.target.checked)} />
+          Tự dựng cảnh công sở 2D từ lời thoại
+        </label>}
         <textarea
           id="idea"
           required

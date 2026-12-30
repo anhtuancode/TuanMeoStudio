@@ -70,7 +70,7 @@ def position_actor(scene, spec, placement, width, height):
 
 
 ACTIONS = {"idle", "walk", "run", "jump", "sit_down", "stand_up", "drink", "use_phone", "grab",
-           "release", "point", "shock", "stop"}
+           "release", "point", "shock", "stop", "check_watch", "shrug"}
 
 
 def validate_tracks(tracks):
@@ -230,6 +230,10 @@ def rig_frame(frame, sprite, actor, scene, seconds):
             hand = (x+sign*side*h*.27,top+h*.30)
         if action == "point" and side == 1:
             hand = (x+sign*h*.29,top+h*.49)
+        if action == "shrug" or (action == "check_watch" and side == 1):
+            amount = min(1., 4*u, 4*(1-u))
+            target = (x+sign*side*h*.28, top+h*.54) if action == "shrug" else (x+sign*h*.12, top+h*.49)
+            hand = tuple(a+(b-a)*amount for a,b in zip(hand,target))
         if action in {"drink","use_phone","grab","release"} and side == 1:
             amount = min(1.,u*3,(1-u)*3) if action == "drink" else min(1.,u*3)
             if action == "release":
@@ -248,6 +252,8 @@ def rig_frame(frame, sprite, actor, scene, seconds):
             grip = (wheel[0]+side*min(width,height)*.04,wheel[1])
             hand = tuple(a+(b-a)*entry for a,b in zip(hand,grip))
         joint = elbow(shoulder, hand, h*.125)
+        if action in {"check_watch", "shrug"} and side == 1 and hand[1] > shoulder[1]:
+            joint = elbow(hand, shoulder, h*.125)
         limb([shoulder,joint,hand])
         hx, hy = hand
         has_cup = cup_in_hand(scene["action_tracks"], actor["id"], seconds)
@@ -266,6 +272,11 @@ def rig_frame(frame, sprite, actor, scene, seconds):
         elif side == 1 and (action == "use_phone" or (actor["prop"] == "phone" and not anchor(scene, "cup", width, height))):
             draw.rounded_rectangle((hx-h*.04,hy-h*.1,hx+h*.04,hy+h*.04),4,"#67c4ec",ink,stroke)
         draw.ellipse((hx-stroke,hy-stroke,hx+stroke,hy+stroke),"white",ink,1)
+        if side == 1 and any(t["actor"] == actor["id"] and t["action"] == "check_watch"
+                             for t in scene["action_tracks"]):
+            r = h*.035
+            draw.ellipse((hx-r,hy-r,hx+r,hy+r),"#fff8e3",ink,stroke)
+            draw.line((hx,hy-r*.65,hx,hy,hx+r*.55,hy),ink,max(1,stroke//3))
 
 def owner_at(scene, seconds):
     transfer = scene.get("transfer")

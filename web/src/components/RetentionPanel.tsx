@@ -103,6 +103,11 @@ export default function RetentionPanel({ id }: { id: string }) {
                   <div className="h-full rounded-full bg-[#6366F1]" style={{ width: Math.min(100, scene.retention_end) + "%" }} />
                 </div>
                 <p className="text-xs text-[#64748B]">{scene.narration}</p>
+                {scene.shots?.map(shot => (
+                  <p key={shot.id} className="text-xs tabular-nums">
+                    {shot.id} · {shot.start_sec}–{shot.end_sec}s · {shot.drop_pct > 0 ? "Giảm" : "Tăng"} {Math.abs(shot.drop_pct)} điểm %
+                  </p>
+                ))}
                 <p className="text-[#334155]">{scene.suggestion}</p>
                 <Link className="text-xs font-semibold text-[#4F46E5] hover:underline"
                   to={`/projects/${encodeURIComponent(report.project_slug)}?step=analysis&retention=${encodeURIComponent(id)}&scene=${encodeURIComponent(scene.scene_id)}`}>

@@ -939,13 +939,15 @@ def render_animated_stickman_clip(
             char_h = round(min(width,height)*.45)
         if rigged:
             body = {**spec, "pose":"standing", "prop":"none", "_rig_body":True, "_profile":scene.get("_view") == "side"}
-            if scene.get("_view") == "front":
+            if scene.get("_view") == "front" and not scene.get("acting"):
                 body["facing"] = "front"
             peak_open, peak_blink, peak_talk = variants(body)
             shock_sprite = render_stickman_rgba({**body, "expression":"shocked"}, target_height=char_h, supersample=3)
         else:
             peak_open, peak_blink, peak_talk = variants(spec)
-        if start_expr == peak_expr and start_pose == peak_pose:
+        if scene.get("acting"):
+            start_open, start_blink, start_talk = variants({**(body if rigged else spec), "expression": scene["acting"]["from"]})
+        elif start_expr == peak_expr and start_pose == peak_pose:
             start_open, start_blink, start_talk = peak_open, peak_blink, peak_talk
         else:
             start_open, start_blink, start_talk = variants(start_spec)
@@ -1015,6 +1017,8 @@ def render_animated_stickman_clip(
         listener = not actor["is_speaking"] and not actor["crowd"] and chars[lead_index]["is_speaking"]
         actor["listener"] = listener
         actor["reaction"] = _reaction_timing(reaction_frame, frames, fps, listener)
+        if scene.get("acting"):
+            actor["reaction"] = round(frames * scene["acting"]["at"])
 
     dialogue = any(a["listener"] for a in actors)
     auto_icon = "none" if quiet or lead["crowd"] or (dialogue and not scene.get("reaction_icon")) else _resolve_auto_reaction_icon(scene, [lead])
@@ -1199,7 +1203,10 @@ def render_animated_stickman_clip(
                         from stage_2d import action_state
                         seconds = t_rel + scene.get("_shot_offset", 0) / fps
                         action = action_state(tracks, a["id"], seconds)["action"]
-                        sprite = a["shock_sprite"] if action == "shock" else a["peak_blink"] if is_blink else a["peak_talk"] if is_talk else a["peak_open"]
+                        if scene.get("acting"):
+                            sprite = sp
+                        else:
+                            sprite = a["shock_sprite"] if action == "shock" else a["peak_blink"] if is_blink else a["peak_talk"] if is_talk else a["peak_open"]
                         rig_frame(frame, sprite, a, scene, seconds)
                         continue
                     pop_scale = 1.0

@@ -6,7 +6,7 @@ from phase2_common import safe_name
 MOTIONS = {"static", "zoom_in", "slow_zoom_in", "zoom_out", "pan_left", "pan_right", "shake", "punch_in", "arc_dolly_in"}
 FIELDS = {"id", "image", "view_id", "shot_type", "camera_angle", "motion", "cut_before",
           "stickman_overlay", "locked", "asset_id", "layered", "scene_mood_light",
-          "anchors", "mask", "window", "vehicle", "effect", "transfer", "slide", "props", "focus", "allow_blank"}
+          "anchors", "mask", "window", "vehicle", "effect", "transfer", "slide", "props", "focus", "allow_blank", "acting"}
 
 
 def is_local(project):
@@ -100,6 +100,13 @@ def validate_shots(shots):
                 raise ValueError(f"Vị trí {key} cần nằm trong khung hình.")
             if area and (values[0] >= values[2] or values[1] >= values[3]):
                 raise ValueError(f"Vùng {key} không hợp lệ.")
+        if "acting" in shot:
+            from stickman_compositor import EXPRESSIONS
+            cue = shot["acting"]
+            if (not shot.get("layered") or not isinstance(cue, dict) or set(cue) != {"from", "at"}
+                    or cue["from"] not in EXPRESSIONS or type(cue["at"]) not in (int, float)
+                    or not 0 <= cue["at"] <= 1):
+                raise ValueError("Mốc chuyển biểu cảm cần nằm trong góc quay.")
         actors = shot.get("stickman_overlay", [])
         if not isinstance(actors, list):
             raise ValueError("Danh sách nhân vật không hợp lệ.")
@@ -117,7 +124,7 @@ def effective_scene(scene, shot, offset):
     if not result.get("highlight_words"):
         result.pop("highlight_words", None)
     for key in ("shot_type", "camera_angle", "motion", "stickman_overlay", "scene_mood_light",
-                "anchors", "mask", "window", "vehicle", "effect", "transfer"):
+                "anchors", "mask", "window", "vehicle", "effect", "transfer", "acting"):
         if key in shot:
             result[key] = shot[key]
     result.update(_view=shot.get("view_id"), disable_virtual_subshots=True, _shot_offset=offset,
