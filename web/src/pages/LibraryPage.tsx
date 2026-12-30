@@ -16,16 +16,30 @@ export default function LibraryPage({ choose, saveSource }: {
   const params = new URLSearchParams({ q:search, group, view, state: choose ? "approved" : hidden ? "hidden" : "visible",
                                       offset: String(offset) });
   const assets = useQuery({ queryKey:["library",params.toString()], queryFn: () => api.libraryAssets(params.toString()) });
+  const catalog = useQuery({ queryKey:["library-catalog-2d"], queryFn: api.libraryCatalog2D });
   const items = assets.data?.items ?? [];
   const refresh = () => qc.invalidateQueries({queryKey:["library"]});
   const save = useMutation({ mutationFn: api.addBackground, onSuccess: refresh });
+  const seed = useMutation({ mutationFn: () => api.seedBuiltinLocations({ view: "wide", lighting: "cool_studio" }), onSuccess: refresh });
   const edit = useMutation({
     mutationFn: ({ id, state, tags }: {id: string; state?: string; tags?: string}) => api.editBackground(id, {state,tags}),
     onSuccess: refresh,
   });
-  const error = assets.error || save.error || edit.error;
+  const error = assets.error || save.error || edit.error || seed.error;
   return <section className="space-y-4">
-    {!choose && <h1 className="text-xl font-bold">Kho tài nguyên 2D</h1>}
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      {!choose && <h1 className="text-xl font-bold">Kho tài nguyên 2D</h1>}
+      {catalog.data && (
+        <span className="text-xs px-3 py-1.5 rounded-full bg-[var(--studio-surface-2)] border border-[var(--studio-border)]">
+          {catalog.data.total_locations} địa điểm · {catalog.data.total_bg_combinations} tổ hợp nền · {catalog.data.expressions.length} biểu cảm · {catalog.data.actions.length} hành động
+        </span>
+      )}
+      <button type="button" disabled={seed.isPending} onClick={() => seed.mutate()}
+        className="studio-btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">
+        {seed.isPending ? "Đang nạp 30 địa điểm…" : "Nạp 30 địa điểm 2D có sẵn (0đ)"}
+      </button>
+    </div>
+    {seed.data && <p className="text-xs text-emerald-700">Đã nạp mới {seed.data.seeded}/{seed.data.total_locations} địa điểm (tổng {seed.data.total_approved} nền đã duyệt).</p>}
     {(!choose || saveSource) && <details className="studio-card p-4">
       <summary className="cursor-pointer font-semibold">{saveSource ? "Lưu nền của góc này" : "Nhập nền 2D"}</summary>
       <form className="flex flex-wrap gap-2 mt-3" onSubmit={e => {
@@ -54,7 +68,10 @@ export default function LibraryPage({ choose, saveSource }: {
         onChange={e => { setGroup(e.target.value); setOffset(0); }} />
       <select aria-label="Lọc góc vẽ" className="studio-input p-2" value={view}
         onChange={e => { setView(e.target.value); setOffset(0); }}>
-        <option value="">Mọi góc</option><option value="wide">Toàn cảnh</option>
+        <option value="">Mọi góc</option>
+        <option value="exterior">Mặt tiền</option><option value="wide">Toàn cảnh</option>
+        <option value="counter_or_desk">Quầy / Bàn</option><option value="over_shoulder">Qua vai</option>
+        <option value="top_down">Từ trên xuống</option><option value="window_side">Cạnh cửa sổ</option>
         <option value="front">Chính diện</option><option value="side">Ngang</option>
         <option value="window">Qua cửa</option><option value="detail">Cận vật</option>
       </select>

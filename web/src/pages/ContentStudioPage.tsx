@@ -105,6 +105,7 @@ export default function ContentStudioPage() {
   const [duration, setDuration] = useState(45);
   const [local2d, setLocal2d] = useState(false);
   const [office2d, setOffice2d] = useState(false);
+  const [topic2d, setTopic2d] = useState("auto");
   const [autoProduce, setAutoProduce] = useState(false);
   const [directorSkill, setDirectorSkill] = useState("");
   const cafe = directorSkill === CAFE;
@@ -181,7 +182,8 @@ export default function ContentStudioPage() {
           if (job.status === "COMPLETED" || job.status === "SUCCEEDED") {
             const targetSlug = job.project_slug || createdSlugRef.current;
             if (targetSlug) {
-              navigate(`/projects/${encodeURIComponent(targetSlug)}?step=${job.stage === "render" ? "review" : "analysis"}`);
+              const goReview = job.stage === "render" || job.stage === "full_auto" || job.kind === "full_auto";
+              navigate(`/projects/${encodeURIComponent(targetSlug)}?step=${goReview ? "review" : "analysis"}`);
               return;
             }
             showToast("Đã tạo kịch bản xong!");
@@ -220,6 +222,7 @@ export default function ContentStudioPage() {
         director_skill: !is3d && selectedStyle === "stickman_2d_on_3d" ? directorSkill || undefined : undefined,
         local_2d: local2d,
         office_2d: local2d && office2d,
+        topic_2d: local2d && office2d ? topic2d : undefined,
         auto_produce: !local2d && autoProduce,
         image_provider: null,
         max_project_cost: 0,
@@ -229,11 +232,17 @@ export default function ContentStudioPage() {
       qc.invalidateQueries({ queryKey: ["jobs"] });
       qc.invalidateQueries({ queryKey: ["projects"] });
       if (!res.job && res.slug) {
-        navigate(`/projects/${encodeURIComponent(res.slug)}?step=scenes`);
+        navigate(`/projects/${encodeURIComponent(res.slug)}?step=${is3d ? "analysis" : "scenes"}`);
         return;
       }
       if (!res.job) return;
       const targetSlug = res.slug || res.job.project_slug || null;
+      if (res.auto_produce && targetSlug) {
+        navigate(`/projects/${encodeURIComponent(targetSlug)}`, {
+          state: { autoJobId: res.job.id },
+        });
+        return;
+      }
       setActiveJob(res.job);
       setCreatedSlug(targetSlug);
     },
@@ -314,7 +323,19 @@ export default function ContentStudioPage() {
           <div className="flex items-center justify-between gap-2 font-semibold">
             <div className="flex items-center gap-2.5">
               <Loader2 className="w-4 h-4 text-[var(--studio-accent)] motion-safe:animate-spin shrink-0" strokeWidth={2.2} />
-              <span>{is3d ? "Đang dựng video 3D trên máy…" : "Đang viết kịch bản & chia cảnh…"}</span>
+              <span>
+                {activeJob.stage === "full_auto"
+                  ? activeJob.progress_pct >= 90
+                    ? "Đang hoàn thiện tiêu đề & SEO…"
+                    : activeJob.progress_pct >= 66
+                      ? "Đang ghép giọng đọc & dựng video MP4…"
+                      : activeJob.progress_pct >= 21
+                        ? "Đang tạo hình ảnh tự động (0đ)…"
+                        : "Đang viết kịch bản & chia cảnh…"
+                  : is3d
+                    ? "Đang dựng video 3D trên máy…"
+                    : "Đang viết kịch bản & chia cảnh…"}
+              </span>
             </div>
             <span className="text-[13px] font-bold text-[var(--studio-accent)] tabular-nums">
               {Math.max(8, activeJob.progress_pct)}%
@@ -421,10 +442,32 @@ export default function ContentStudioPage() {
             Hoạt hình 2D trên máy · 0đ
           </label>
         )}
-        {local2d && !is3d && <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={office2d} onChange={e => setOffice2d(e.target.checked)} />
-          Tự dựng cảnh công sở 2D từ lời thoại
-        </label>}
+        {local2d && !is3d && (
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={office2d} onChange={e => setOffice2d(e.target.checked)} />
+              Tự dựng cảnh 2D đa chủ đề từ lời thoại
+            </label>
+            {office2d && (
+              <select aria-label="Chủ đề 2D" className="studio-input px-2.5 py-1.5 text-xs" value={topic2d} onChange={e => setTopic2d(e.target.value)}>
+                <option value="auto">Tự động nhận diện (12 chủ đề)</option>
+                <option value="office">Công sở &amp; Họp hành</option>
+                <option value="freeship">Mua sắm &amp; Bẫy Freeship</option>
+                <option value="shopping">Siêu thị &amp; Bẫy giá</option>
+                <option value="finance">Tài chính &amp; Mã QR</option>
+                <option value="cafe">Ăn uống &amp; Cà phê</option>
+                <option value="home">Gia đình &amp; Đời thường</option>
+                <option value="transport">Giao thông &amp; Di chuyển</option>
+                <option value="tech">Công nghệ &amp; AI</option>
+                <option value="education">Giáo dục &amp; Học tập</option>
+                <option value="medical">Y tế &amp; Sức khỏe</option>
+                <option value="psychology">Tâm lý &amp; Hành vi</option>
+                <option value="science">Khoa học &amp; Nhà máy</option>
+                <option value="life">Đời sống &amp; Công viên</option>
+              </select>
+            )}
+          </div>
+        )}
         <textarea
           id="idea"
           required

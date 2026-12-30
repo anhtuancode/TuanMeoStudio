@@ -111,6 +111,7 @@ export interface StickmanOverlayItem {
   opening_pose?: string;
   position: string;
   facing: string;
+  view_id?: string;
   prop?: string;
   scale?: number;
 }
@@ -153,8 +154,25 @@ export interface Shot {
   stickman_overlay?: StickmanOverlayItem[];
 }
 
+export interface Catalog2D {
+  locations: { id: string; theme: string; label_vi: string; tags_vi: string; accent_hex: string }[];
+  total_locations: number;
+  views_6: string[];
+  lightings_3: string[];
+  total_bg_combinations: number;
+  expressions: string[];
+  expressions_by_group: Record<string, string[]>;
+  character_views: string[];
+  actions: string[];
+  actions_by_group: Record<string, string[]>;
+  cast: string[];
+  cast_12: string[];
+  props: string[];
+  topics: { id: string; label_vi: string }[];
+}
+
 export interface ActionTrack {
-  prop?: "coffee" | "phone";
+  prop?: "coffee" | "phone" | "wallet" | "money" | "receipt" | "box" | "bag" | "card" | "laptop" | "watch";
   actor: string;
   action: string;
   start: number;

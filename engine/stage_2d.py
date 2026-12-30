@@ -75,6 +75,8 @@ ACTIONS = set(ACTIONS_60) | {"idle", "walk", "run", "jump", "sit_down", "stand_u
                              "release", "point", "shock", "stop", "check_watch", "shrug"}
 
 
+TRACK_PROPS = ("coffee", "phone", "wallet", "money", "receipt", "box", "bag", "card", "laptop", "watch")
+
 def validate_tracks(tracks):
     if not isinstance(tracks, list):
         raise ValueError("Cần danh sách hành động.")
@@ -90,8 +92,8 @@ def validate_tracks(tracks):
             raise ValueError("Hai hành động trùng thời gian trên một nhân vật.")
         if track.get("action") not in ACTIONS:
             raise ValueError("Hành động chưa hỗ trợ.")
-        if "prop" in track and (track["action"] != "grab" or track["prop"] not in ("coffee", "phone")):
-            raise ValueError("Chọn ly hoặc điện thoại cho động tác cầm.")
+        if "prop" in track and (track["action"] != "grab" or track["prop"] not in TRACK_PROPS):
+            raise ValueError("Chọn đạo cụ hợp lệ cho động tác cầm.")
         ends[actor] = end
 
 
@@ -258,8 +260,8 @@ def rig_frame(frame, sprite, actor, scene, seconds):
             has_cup = owner_at(scene, seconds) == actor["id"]
         held = state.get("prop") if has_cup else None
         action_prop = pose_off.get("prop")
-        if side == 1 and held == "phone":
-            draw_readable_prop(draw, "phone", hx, hy, h, sign, ink, stroke)
+        if side == 1 and held in {"phone", "wallet", "money", "receipt", "box", "bag", "card", "laptop", "watch"}:
+            draw_readable_prop(draw, str(held), hx, hy, h, sign, ink, stroke)
         elif side == 1 and (has_cup or (actor["prop"] == "coffee" and not scene.get("transfer") and not scene.get("anchors",{}).get("cup"))):
             r = h*.055
             cx = hx - sign*r

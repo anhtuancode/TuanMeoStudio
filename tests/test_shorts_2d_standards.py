@@ -187,9 +187,78 @@ class Shorts2DStandardsTests(unittest.TestCase):
         self.assertTrue(set(ACTIONS_60).issubset(ACTIONS))
 
         # Smoke render all 30 locations at compact size -> 0 letterbox, cool non-orange walls
+        hashes = set()
         for loc in LOCATIONS_30:
             im = render_location_bg(loc.id, "wide", "cool_studio", width=270, height=480, blur_radius=2.0)
             self.assertEqual(detect_letterbox_edges(im, border_px=10), [], f"Letterbox on {loc.id}")
+            hashes.add(im.tobytes())
+        self.assertEqual(len(hashes), 30, "All 30 locations must have unique rendered silhouettes")
+
+    def test_all_10_track_props_and_12_topics_direction(self):
+        from director_2d import TOPICS_12
+        from stage_2d import TRACK_PROPS, validate_tracks
+
+        self.assertEqual(len(TRACK_PROPS), 10)
+        for p_name in TRACK_PROPS:
+            validate_tracks([{"actor": "host", "action": "grab", "prop": p_name, "start": 0.0, "end": 1.0}])
+
+        self.assertGreaterEqual(len(TOPICS_12), 12)
+        sample_lines = {
+            "office": ["Họp năm phút mất cả tiếng!", "Sếp đặt lịch họp tiếp."],
+            "freeship": ["Tiết kiệm 15K mất thêm 100K!", "Shipper giao cả đống hàng."],
+            "shopping": ["Siêu thị giảm 40%?", "Tổng đơn tăng gấp đôi."],
+            "finance": ["Quét mã QR mất 500K!", "Lãi suất thẻ tín dụng 30%."],
+            "cafe": ["Mua hai tặng một có thật rẻ?", "Tính lại giá thật mỗi ly."],
+            "home": ["Tại sao nhà bếp luôn bừa bộn?", "Cả nhà lại dọn tiếp."],
+            "transport": ["Kẹt xe 2 giờ vì một phút!", "Lái xe lại nhìn đồng hồ."],
+            "tech": ["AI viết code nhanh 10 lần?", "Server lỗi đúng lúc họp."],
+            "education": ["Học thuộc 100 trang trong một đêm?", "Điểm thi vẫn như cũ."],
+            "medical": ["Khám 5 phút chờ 3 giờ!", "Bác sĩ kê thêm lịch tái khám."],
+            "psychology": ["Tại sao não thích trì hoãn?", "Thói quen lặp lại mỗi tối."],
+            "science": ["Thí nghiệm 100 lần thất bại!", "Kết quả thật bất ngờ."],
+            "life": ["Chạy bộ công viên giảm 50% stress?", "Cuối tuần lại ngủ nướng."],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            for tid, lines in sample_lines.items():
+                proj = local_project(f"Test {tid}", lines)
+                direct(proj, Path(td) / tid, topic=tid, add_payoff=True)
+                self.assertEqual(proj["meta"]["width"], 1080)
+                self.assertEqual(proj["meta"]["height"], 1920)
+                for sc in proj["scenes"]:
+                    self.assertEqual(sc["subtitle_y_ratio"], SUBTITLE_FIXED_Y_RATIO)
+                    self.assertEqual(sc["transition"], "cut")
+                    validate_shots(sc["shots"])
+                self.assertEqual(proj["scenes"][-1]["shots"][-1]["shot_type"], "close_reaction")
+
+    def test_library_catalog_and_seed_api_zero_cost(self):
+        from fastapi.testclient import TestClient
+        from api.app import create_app
+        from api.paths import StudioPaths
+
+        with tempfile.TemporaryDirectory() as td:
+            paths = StudioPaths(root=Path(td))
+            paths.projects_dir.mkdir(parents=True, exist_ok=True)
+            app = create_app(paths=paths)
+            client = TestClient(app)
+            cat = client.get("/api/library/assets/catalog")
+            self.assertEqual(cat.status_code, 200)
+            data = cat.json()
+            self.assertEqual(data["total_locations"], 30)
+            self.assertEqual(data["total_bg_combinations"], 540)
+            self.assertEqual(len(data["expressions"]), 32)
+            self.assertEqual(len(data["character_views"]), 8)
+            self.assertEqual(len(data["actions"]), 60)
+            self.assertEqual(len(data["props"]), 10)
+            self.assertGreaterEqual(len(data["topics"]), 12)
+
+            r1 = client.post("/api/library/assets/seed-builtin", json={"theme": "finance", "width": 180, "height": 320})
+            self.assertEqual(r1.status_code, 200)
+            self.assertEqual(r1.json()["seeded"], 3)
+            # Second call is idempotent
+            r2 = client.post("/api/library/assets/seed-builtin", json={"theme": "finance", "width": 180, "height": 320})
+            self.assertEqual(r2.status_code, 200)
+            self.assertEqual(r2.json()["seeded"], 0)
+            self.assertEqual(r2.json()["total_approved"], 3)
 
         # Smoke render all 32 expressions
         for expr in EXPRESSIONS_32:

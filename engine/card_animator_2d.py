@@ -121,6 +121,10 @@ def card_content_box(kind: str, width: int = CANVAS_WIDTH, height: int = CANVAS_
         "bill_compare": (840, 860),
         "delivery_stack": (820, 880),
         "empty_wallet": (780, 840),
+        "qr_scan": (720, 920),
+        "cafe_promo": (820, 860),
+        "price_trap": (840, 840),
+        "stat_callout": (820, 820),
     }
     sw, sh = sizes.get(kind, (780, 860))
     return fit_box_in_graphic_safe_zone(sw * (width / 1080.0), sh * (height / 1920.0), width, height, center_y_ratio=0.39)
@@ -356,6 +360,80 @@ def render_card_frame(
             y0 = y1 - bh_c
             d.rounded_rectangle((cx - bw_c / 2, y0, cx + bw_c / 2, y1), radius=int(14 * scale_u), fill=(217, 119, 6, 255), outline=INK, width=max(3, int(5 * scale_u)))
             d.rectangle((cx - bw_c * 0.08, y0, cx + bw_c * 0.08, y1), fill=(253, 230, 138, 255))
+
+    elif kind == "qr_scan":
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=PAPER, outline=CYAN, width=max(4, int(7 * scale_u)))
+        hdr = str(card_cfg.get("header") or "QUÉT MÃ QR")
+        d.text((cx, box[1] + bh * 0.13), hdr, fill=TEAL, font=_fit_text(d, hdr, bw * 0.80, int(52 * scale_u)), anchor="mm")
+        qr_sz = min(bw * 0.56, bh * 0.46)
+        qx0, qy0 = cx - qr_sz / 2, box[1] + bh * 0.23
+        d.rounded_rectangle((qx0, qy0, qx0 + qr_sz, qy0 + qr_sz), radius=int(18 * scale_u), fill=(255, 255, 255, 255), outline=INK, width=max(3, int(5 * scale_u)))
+        cell = qr_sz / 7.0
+        for rr in range(7):
+            for cc in range(7):
+                corner = (rr < 2 and cc < 2) or (rr < 2 and cc > 4) or (rr > 4 and cc < 2)
+                if corner or ((rr * 5 + cc * 3) % 3 == 0):
+                    d.rectangle((qx0 + cc * cell + 3, qy0 + rr * cell + 3, qx0 + (cc + 1) * cell - 3, qy0 + (rr + 1) * cell - 3), fill=INK)
+        # Sweeping cyan laser scan line
+        scan_y = qy0 + qr_sz * (0.10 + 0.80 * (0.5 + 0.5 * math.sin(t * 5.0)))
+        d.line((qx0 - 12 * scale_u, scan_y, qx0 + qr_sz + 12 * scale_u, scan_y), fill=CYAN, width=max(4, int(8 * scale_u)))
+        badge = str(card_cfg.get("badge") or "-500K!")
+        d.rounded_rectangle((cx - bw * 0.36, box[1] + bh * 0.78, cx + bw * 0.36, box[1] + bh * 0.92), radius=int(22 * scale_u), fill=RED, outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, box[1] + bh * 0.85), badge, fill=GOLD, font=_fit_text(d, badge, bw * 0.64, int(62 * scale_u)), anchor="mm")
+
+    elif kind == "cafe_promo":
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 31, 52, 238), outline=GOLD, width=max(4, int(7 * scale_u)))
+        top_lbl = str(card_cfg.get("label_top") or "MUA 2 TẶNG 1")
+        d.text((cx, box[1] + bh * 0.14), top_lbl, fill=GOLD, font=_fit_text(d, top_lbl, bw * 0.84, int(62 * scale_u)), anchor="mm")
+        for ci in range(3):
+            ct = t - ci * 0.18
+            if ct < 0:
+                continue
+            cp = _ease_out_back(min(1.0, ct / 0.22))
+            cup_x = cx + (ci - 1) * bw * 0.27
+            cup_y = box[1] + bh * 0.48
+            cw, ch_c = bw * 0.14 * cp, bh * 0.22 * cp
+            col = EMERALD if ci == 2 else PAPER
+            d.rounded_rectangle((cup_x - cw / 2, cup_y - ch_c / 2, cup_x + cw / 2, cup_y + ch_c / 2), radius=int(16 * scale_u), fill=col, outline=INK, width=max(3, int(5 * scale_u)))
+            d.text((cup_x, cup_y), "0Đ" if ci == 2 else "45K", fill=INK, font=_fit_text(d, "45K", cw * 0.85, int(36 * scale_u)), anchor="mm")
+        badge = str(card_cfg.get("label_bottom") or "THỰC TRẢ 90K")
+        d.rounded_rectangle((cx - bw * 0.40, box[1] + bh * 0.78, cx + bw * 0.40, box[1] + bh * 0.92), radius=int(22 * scale_u), fill=TEAL, outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, box[1] + bh * 0.85), badge, fill=(255, 255, 255, 255), font=_fit_text(d, badge, bw * 0.72, int(54 * scale_u)), anchor="mm")
+
+    elif kind == "price_trap":
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 31, 52, 240), outline=RED, width=max(4, int(7 * scale_u)))
+        old_p = str(card_cfg.get("old_price") or "499K")
+        new_p = str(card_cfg.get("new_price") or "299K")
+        top_lbl = str(card_cfg.get("label_top") or "GIẢM 40%?")
+        d.text((cx, box[1] + bh * 0.14), top_lbl, fill=CYAN, font=_fit_text(d, top_lbl, bw * 0.80, int(58 * scale_u)), anchor="mm")
+        d.text((cx, box[1] + bh * 0.36), old_p, fill=(148, 163, 184, 255), font=_fit_text(d, old_p, bw * 0.60, int(76 * scale_u)), anchor="mm")
+        if t > 0.12:
+            lp = _ease_out_cubic(min(1.0, (t - 0.12) / 0.20))
+            d.line((cx - bw * 0.28, box[1] + bh * 0.40, cx - bw * 0.28 + bw * 0.56 * lp, box[1] + bh * 0.32), fill=RED, width=max(6, int(10 * scale_u)))
+        if t > 0.28:
+            np_scale = _ease_out_back(min(1.0, (t - 0.28) / 0.22))
+            d.text((cx, box[1] + bh * 0.60), new_p, fill=GOLD, font=_fit_text(d, new_p, bw * 0.78, int(92 * scale_u * (0.75 + 0.25 * np_scale))), anchor="mm")
+        badge = str(card_cfg.get("label_bottom") or "BẪY NEO GIÁ")
+        d.rounded_rectangle((cx - bw * 0.38, box[1] + bh * 0.79, cx + bw * 0.38, box[1] + bh * 0.92), radius=int(22 * scale_u), fill=RED, outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, box[1] + bh * 0.855), badge, fill=(255, 255, 255, 255), font=_fit_text(d, badge, bw * 0.70, int(52 * scale_u)), anchor="mm")
+
+    elif kind == "stat_callout":
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 31, 52, 238), outline=CYAN, width=max(4, int(7 * scale_u)))
+        top_lbl = str(card_cfg.get("label_top") or "SỐ LIỆU THẬT")
+        big_val = str(card_cfg.get("value") or "80%")
+        bot_lbl = str(card_cfg.get("label_bottom") or "CẦN BIẾT")
+        d.text((cx, box[1] + bh * 0.16), top_lbl, fill=CYAN, font=_fit_text(d, top_lbl, bw * 0.82, int(54 * scale_u)), anchor="mm")
+        d.text((cx, box[1] + bh * 0.44), big_val, fill=GOLD, font=_fit_text(d, big_val, bw * 0.82, int(112 * scale_u * (0.78 + 0.22 * pop))), anchor="mm")
+        bar_x0, bar_x1 = box[0] + bw * 0.12, box[2] - bw * 0.12
+        bar_y0, bar_y1 = box[1] + bh * 0.65, box[1] + bh * 0.71
+        d.rounded_rectangle((bar_x0, bar_y0, bar_x1, bar_y1), radius=int(16 * scale_u), fill=(51, 65, 85, 255))
+        pct = max(0.15, min(1.0, float(card_cfg.get("pct") or 0.78))) * _ease_out_cubic(min(1.0, t / max(0.5, dur * 0.65)))
+        d.rounded_rectangle((bar_x0, bar_y0, bar_x0 + (bar_x1 - bar_x0) * pct, bar_y1), radius=int(16 * scale_u), fill=EMERALD)
+        d.text((cx, box[1] + bh * 0.84), bot_lbl, fill=(255, 255, 255, 255), font=_fit_text(d, bot_lbl, bw * 0.82, int(50 * scale_u)), anchor="mm")
 
     else:  # empty_wallet
         _shadow_card(fr, box, radius=int(46 * scale_u))

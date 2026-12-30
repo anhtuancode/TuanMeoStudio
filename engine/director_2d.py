@@ -56,16 +56,68 @@ def extract_highlight_words(text: str) -> dict[str, str]:
     return out
 
 
+TOPICS_12: tuple[dict[str, str], ...] = (
+    {"id": "office", "label_vi": "Công sở & Họp hành"},
+    {"id": "freeship", "label_vi": "Mua sắm & Bẫy Freeship"},
+    {"id": "shopping", "label_vi": "Siêu thị & Bẫy giá"},
+    {"id": "finance", "label_vi": "Tài chính & Mã QR"},
+    {"id": "cafe", "label_vi": "Ăn uống & Cà phê"},
+    {"id": "home", "label_vi": "Gia đình & Đời thường"},
+    {"id": "transport", "label_vi": "Giao thông & Di chuyển"},
+    {"id": "tech", "label_vi": "Công nghệ & AI"},
+    {"id": "education", "label_vi": "Giáo dục & Học tập"},
+    {"id": "medical", "label_vi": "Y tế & Sức khỏe"},
+    {"id": "psychology", "label_vi": "Tâm lý & Hành vi"},
+    {"id": "science", "label_vi": "Khoa học & Nhà máy"},
+    {"id": "life", "label_vi": "Đời sống & Công viên"},
+)
+
+TOPIC_CONFIGS: dict[str, dict[str, str]] = {
+    "office": {"loc": "office_open", "loc2": "meeting_room", "role": "boss_suit", "cast_id": "boss", "action": "check_watch", "payoff_expr": "angry_purple"},
+    "freeship": {"loc": "living_room", "loc2": "city_street", "role": "shipper_fast", "cast_id": "shipper", "action": "tap_phone", "payoff_expr": "slumped"},
+    "shopping": {"loc": "supermarket", "loc2": "shopping_mall", "role": "seller_slick", "cast_id": "seller", "action": "carry_bags", "payoff_expr": "jaw_drop"},
+    "finance": {"loc": "bank", "loc2": "atm_booth", "role": "bank_teller", "cast_id": "teller", "action": "scan_qr", "payoff_expr": "shocked"},
+    "cafe": {"loc": "cafe", "loc2": "restaurant", "role": "cashier_calm", "cast_id": "cashier", "action": "hold_cup", "payoff_expr": "awkward_smile"},
+    "home": {"loc": "living_room", "loc2": "kitchen", "role": "friend_blue", "cast_id": "friend", "action": "chin_rest", "payoff_expr": "sighing"},
+    "transport": {"loc": "city_street", "loc2": "car_interior", "role": "guard_strict", "cast_id": "guard", "action": "drive_car", "payoff_expr": "sweating"},
+    "tech": {"loc": "computer_room", "loc2": "data_center", "role": "colleague_showoff", "cast_id": "dev", "action": "type_laptop", "payoff_expr": "frozen"},
+    "education": {"loc": "classroom", "loc2": "library", "role": "expert_coat", "cast_id": "teacher", "action": "point", "payoff_expr": "confused"},
+    "medical": {"loc": "clinic", "loc2": "hospital_hall", "role": "expert_coat", "cast_id": "doctor", "action": "receive_bill", "payoff_expr": "grit_teeth"},
+    "psychology": {"loc": "mind_void", "loc2": "inner_stage", "role": "brain_staff", "cast_id": "brain", "action": "hands_on_head", "payoff_expr": "embarrassed"},
+    "science": {"loc": "science_lab", "loc2": "factory_floor", "role": "expert_coat", "cast_id": "scientist", "action": "point", "payoff_expr": "eureka"},
+    "life": {"loc": "city_park", "loc2": "street_eatery", "role": "friend_blue", "cast_id": "friend", "action": "wave", "payoff_expr": "slumped"},
+    "general": {"loc": "city_street", "loc2": "office_open", "role": "friend_blue", "cast_id": "friend", "action": "shrug", "payoff_expr": "slumped"},
+}
+
+
 def detect_topic(lines: list[str]) -> str:
     joined = " ".join(lines).casefold()
     if any(k in joined for k in ("freeship", "miễn phí vận chuyển", "giỏ hàng", "shipper", "phí ship", "hóa đơn", "đơn hàng")):
         return "freeship"
     if any(k in joined for k in ("họp", "sếp", "đặt lịch", "phòng họp", "đồng nghiệp", "văn phòng")):
         return "office"
-    if any(k in joined for k in ("cà phê", "cafe", "quán", "mua hai tặng một", "ly")):
-        return "cafe"
-    if any(k in joined for k in ("ngân hàng", "thẻ tín dụng", "lãi suất", "atm", "trả góp")):
+    if any(k in joined for k in ("siêu thị", "giảm giá", "trung tâm thương mại", "mua sắm", "sale", "voucher")):
+        return "shopping"
+    if any(k in joined for k in ("ngân hàng", "thẻ tín dụng", "lãi suất", "atm", "trả góp", "quét mã", "qr", "chuyển khoản")):
         return "finance"
+    if any(k in joined for k in ("cà phê", "cafe", "quán", "mua hai tặng một", "trà sữa", "nhà hàng")):
+        return "cafe"
+    if any(k in joined for k in ("phòng khách", "nhà bếp", "phòng ngủ", "gia đình", "vợ", "chồng", "bố mẹ")):
+        return "home"
+    if any(k in joined for k in ("ô tô", "xe buýt", "sân bay", "kẹt xe", "tài xế", "giao thông", "đường phố")):
+        return "transport"
+    if any(k in joined for k in ("máy tính", "server", "dữ liệu", "công nghệ", "lập trình", "phần mềm")) or re.search(r"\bai\b", joined):
+        return "tech"
+    if any(k in joined for k in ("lớp học", "thư viện", "kiểm tra", "điểm thi", "học bài", "giáo viên")):
+        return "education"
+    if any(k in joined for k in ("bệnh viện", "phòng khám", "bác sĩ", "thuốc", "sức khỏe", "khám bệnh")):
+        return "medical"
+    if any(k in joined for k in ("não", "tâm lý", "cảm xúc", "nội tâm", "suy nghĩ", "thói quen", "lo âu")):
+        return "psychology"
+    if any(k in joined for k in ("thí nghiệm", "khoa học", "nhà máy", "nghiên cứu", "vật lý")):
+        return "science"
+    if any(k in joined for k in ("công viên", "chạy bộ", "đời sống", "cuối tuần")):
+        return "life"
     return "general"
 
 
@@ -109,6 +161,44 @@ def beats(line: str, first: bool = False, *, topic: str = "office") -> list[tupl
             return [("living_ask", "")]
         return [("living_host", "")]
 
+    if topic == "finance":
+        if first or any(k in text for k in ("quét mã", "qr", "chuyển khoản")):
+            return [("qr_scan", "")]
+        if any(k in text for k in ("lãi", "phí", "tiền", "%", "nghìn", "triệu")):
+            return [("stat_callout", "")]
+        if any(k in text for k in ("ví", "trống", "hết")):
+            return [("empty_wallet", "")]
+        if "?" in text or "hỏi" in text:
+            return [("pair", ""), ("reply", "")]
+        return [("host", "")]
+
+    if topic == "cafe":
+        if first or any(k in text for k in ("mua hai", "tặng một", "combo", "khuyến mãi")):
+            return [("cafe_promo", "")]
+        if any(k in text for k in ("giá", "tiền", "hóa đơn", "đắt", "rẻ")):
+            return [("price_trap", "")]
+        if "?" in text or "hỏi" in text:
+            return [("pair", ""), ("reply", "")]
+        return [("host", "")]
+
+    if topic == "shopping":
+        if first or any(k in text for k in ("giảm", "sale", "voucher", "giá", "%")):
+            return [("price_trap", "")]
+        if any(k in text for k in ("giỏ", "mua thêm", "tổng")):
+            return [("cart", "")]
+        if any(k in text for k in ("hóa đơn", "đắt", "ví")):
+            return [("empty_wallet", "")]
+        return [("pair", "")] if ("?" in text or "hỏi" in text) else [("host", "")]
+
+    if topic in {"home", "transport", "tech", "education", "medical", "psychology", "science", "life"}:
+        if first:
+            return [("stat_callout", "")] if re.search(r"\d|%", text) else [("wide", "")]
+        if any(k in text for k in ("%", "lần", "giờ", "phút", "người", "nghìn", "triệu")):
+            return [("stat_callout", "")]
+        if "?" in text or "hỏi" in text:
+            return [("pair", ""), ("reply", "")]
+        return [("host", "")]
+
     # Office & general cues
     if first and len(line) <= 46 and re.search(r"phút|giờ|tiếng", text) and re.search(r"mất|tốn|hết", text):
         return [("hook", "")]
@@ -135,33 +225,35 @@ def plan(lines: list[str], topic: str | None = None) -> list[list[tuple[str, str
 
 
 def _cast_for_view(view: str, beat: str, topic: str) -> list[dict[str, Any]]:
+    cfg = TOPIC_CONFIGS.get(topic, TOPIC_CONFIGS["general"])
+    secondary_id = cfg["cast_id"]
+    payoff_expr = cfg["payoff_expr"]
     host_expr = validate_expression_for_beat(beat, {
         "look": "focused",
         "reply": "hopeful",
         "pair": "pleading",
         "living_buy": "happy",
         "living_ask": "hopeful",
-        "payoff": "angry_purple" if topic == "office" else "slumped",
+        "payoff": payoff_expr,
         "living_host": "neutral",
     }.get(view, "neutral"))
-    boss_expr = validate_expression_for_beat(beat, "smug")
+    secondary_expr = validate_expression_for_beat(beat, "smug")
     host = {
         "character_id": "host",
-        "pose": "panicking" if view == "payoff" and topic == "office" else "standing",
+        "pose": "panicking" if view == "payoff" and payoff_expr in ("angry_purple", "shocked", "grit_teeth", "jaw_drop") else "standing",
         "facing": "right",
         "position": "center",
         "expression": host_expr,
     }
     if view == "payoff":
-        # Upper-body close reaction anchored cleanly so head/glasses sit strictly above y=0.66
         host.update(facing="front", view_id="front", scale=1.08, y_anchor=0.66)
         return [host]
     if view == "pair":
-        boss = {"character_id": "boss", "pose": "standing", "facing": "left", "position": "right", "expression": boss_expr}
+        other = {"character_id": secondary_id, "pose": "standing", "facing": "left", "position": "right", "expression": secondary_expr}
         host.update(position="left", facing="right", view_id="three_quarter_right", expression="pleading")
-        return [host, boss]
+        return [host, other]
     if view == "boss":
-        return [{"character_id": "boss", "pose": "standing", "facing": "left", "position": "center", "expression": boss_expr}]
+        return [{"character_id": secondary_id, "pose": "standing", "facing": "left", "position": "center", "expression": secondary_expr}]
     if view == "look":
         host.update(facing="right", view_id="side_right")
         return [host]
@@ -175,7 +267,9 @@ def _cast_for_view(view: str, beat: str, topic: str) -> list[dict[str, Any]]:
 
 
 def _card_cfg_for_view(view: str, line: str, topic: str) -> dict[str, Any] | None:
-    loc = "living_room" if topic == "freeship" else "meeting_room"
+    cfg = TOPIC_CONFIGS.get(topic, TOPIC_CONFIGS["general"])
+    loc = cfg["loc"]
+    loc2 = cfg["loc2"]
     if view == "hook":
         return {"kind": "hook_clock_burst", "location": "meeting_room", "lighting": "night", "label_top": "5 PHÚT?", "label_bottom": "→ 60 PHÚT!"}
     if view == "phone":
@@ -200,6 +294,16 @@ def _card_cfg_for_view(view: str, line: str, topic: str) -> dict[str, Any] | Non
         return {"kind": "delivery_stack", "location": "city_street", "lighting": "cool_studio"}
     if view == "empty_wallet":
         return {"kind": "empty_wallet", "location": loc, "lighting": "night"}
+    if view == "qr_scan":
+        return {"kind": "qr_scan", "location": loc2, "lighting": "night", "header": "QUÉT MÃ QR", "badge": "KIỂM TRA!"}
+    if view == "cafe_promo":
+        return {"kind": "cafe_promo", "location": loc, "lighting": "cool_studio", "label_top": "MUA 2 TẶNG 1", "label_bottom": "TÍNH GIÁ THẬT"}
+    if view == "price_trap":
+        return {"kind": "price_trap", "location": loc, "lighting": "night", "label_top": "ƯU ĐÃI?", "old_price": "499K", "new_price": "299K", "label_bottom": "SO SÁNH GIÁ"}
+    if view == "stat_callout":
+        num = re.search(r"\b\d+[kKđ₫%]?", line)
+        val = num.group(0).upper() if num else "SỰ THẬT"
+        return {"kind": "stat_callout", "location": loc2, "lighting": "cool_studio", "label_top": "CON SỐ", "value": val, "label_bottom": "ĐÁNG CHÚ Ý", "pct": 0.78}
     return None
 
 
@@ -246,23 +350,22 @@ def direct(
     if project["audio"].get("bgm_volume_db") is None:
         project["audio"]["bgm_volume_db"] = -23.5
 
-    # Ensure recurring secondary cast exists
+    # Ensure recurring secondary cast exists from the 12-role library
+    cfg = TOPIC_CONFIGS.get(eff_topic, TOPIC_CONFIGS["general"])
     cast_ids = {c.get("id") for c in project.setdefault("stickman_cast", [])}
-    if eff_topic == "office" and "boss" not in cast_ids:
-        project["stickman_cast"].append({"id": "boss", "character_archetype": "boss_suit"})
-    elif eff_topic == "freeship" and "shipper" not in cast_ids:
-        project["stickman_cast"].append({"id": "shipper", "character_archetype": "shipper_fast"})
+    if cfg["cast_id"] not in cast_ids:
+        project["stickman_cast"].append({"id": cfg["cast_id"], "character_archetype": cfg["role"]})
 
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     planned = plan(lines, topic=eff_topic)
 
     # Pre-generate clean full-bleed layered location PNGs (0 letterbox, cool contrasting tones)
-    loc_id = "living_room" if eff_topic == "freeship" else "office_open" if eff_topic == "office" else "cafe" if eff_topic == "cafe" else "city_street"
+    loc_id = cfg["loc"]
     bg_wide = cached_location_png(folder, loc_id, "wide", "cool_studio", CANVAS_WIDTH, CANVAS_HEIGHT, blur_radius=4.0).name
-    bg_desk = cached_location_png(folder, loc_id, "counter_or_desk", "cool_studio", CANVAS_WIDTH, CANVAS_HEIGHT, blur_radius=5.0).name
+    bg_desk = cached_location_png(folder, cfg["loc2"], "counter_or_desk", "cool_studio", CANVAS_WIDTH, CANVAS_HEIGHT, blur_radius=5.0).name
     bg_win = cached_location_png(folder, loc_id, "window_side", "day", CANVAS_WIDTH, CANVAS_HEIGHT, blur_radius=5.0).name
-    bg_night = cached_location_png(folder, loc_id, "wide", "night", CANVAS_WIDTH, CANVAS_HEIGHT, blur_radius=12.0).name
+    bg_night = cached_location_png(folder, cfg["loc2"], "wide", "night", CANVAS_WIDTH, CANVAS_HEIGHT, blur_radius=12.0).name
 
     for idx, (scene, views) in enumerate(zip(scenes, planned)):
         is_first = idx == 0
@@ -331,8 +434,8 @@ def direct(
                     "view_id": "front" if is_payoff or view in ("boss", "reply", "living_buy") else ("side_right" if view == "look" else "three_quarter_right"),
                     "beat": beat,
                 }
-                if view in ("look", "pair", "living_buy"):
-                    act = "check_watch" if view == "look" else ("tap_phone" if view == "living_buy" else "shrug")
+                if view in ("look", "pair", "living_buy") or (view == "host" and cfg["action"]):
+                    act = "check_watch" if view == "look" else ("tap_phone" if view == "living_buy" else ("shrug" if view == "pair" else cfg["action"]))
                     scene["action_tracks"] = [{"actor": "host", "action": act, "start": 0, "end": 0.85}]
             if phrase:
                 shot["cut_before"] = {"phrase": phrase}
@@ -350,7 +453,7 @@ def direct(
                     "motion": "punch_in",
                     "view_id": "front",
                     "beat": "payoff",
-                    "acting": {"from": "angry_purple" if eff_topic == "office" else "slumped", "at": 0.0},
+                    "acting": {"from": cfg["payoff_expr"], "at": 0.0},
                 }
                 if "đúng kiểu" in line.casefold():
                     payoff_shot["cut_before"] = {"phrase": "đúng kiểu"}
@@ -361,7 +464,7 @@ def direct(
                 shots[-1]["layered"] = True
                 shots[-1]["view_id"] = "front"
                 shots[-1]["stickman_overlay"] = _cast_for_view("payoff", "payoff", eff_topic)
-                shots[-1]["acting"] = {"from": "angry_purple" if eff_topic == "office" else "slumped", "at": 0.0}
+                shots[-1]["acting"] = {"from": cfg["payoff_expr"], "at": 0.0}
 
         scene["shots"] = validate_shots(shots)
         scene["motion"] = shots[0]["motion"]

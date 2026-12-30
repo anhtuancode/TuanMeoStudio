@@ -179,3 +179,21 @@ Cập nhật sau phản biện thực tế từ bản `output_vi.mp4` (12,73s). 
 
 - Toàn bộ bộ test dự án: **353 ca** (`unittest discover -s tests -v`), 3 ca bỏ qua; 5 ca bị ảnh hưởng bởi nâng cấp có chủ đích (loop pause `220→380ms`, TTS pad `120/130→130/140ms`, số archetype `7→14`, viền vòm `shopping_mall` & `airport`) đã được sửa và kiểm tra lại đạt 100%.
 - Video kiểm chứng (`output_vi_v2.mp4`, `freeship_before.mp4`, `freeship_after.mp4`) được lưu cục bộ ngoài Git. Chi phí API: **0đ**.
+
+---
+
+## Hoàn thiện đồng bộ kho 30 địa điểm, 32 biểu cảm, 60 hành động đa chủ đề (Engine + API + Studio UI)
+
+Triển khai xuyên suốt từ tầng render đến giao diện Studio để người dùng chọn và tự dựng trực tiếp toàn bộ kho 2D ($0 API):
+
+| Tầng | Hạng mục hoàn thiện | Tệp |
+|---|---|---|
+| Engine địa điểm | Nâng cấp **30/30 địa điểm có hình vẽ silhouette duy nhất** (kiểm chứng 30 hash ảnh khác nhau, 0 letterbox, bổ sung `supermarket`, `convenience_store`, `trading_desk`, `meeting_room`, `computer_room`, `data_center`, `classroom`, `library`, `mind_void`, `inner_stage`, `factory_floor`), thêm `label_vi`, `tags_vi`, `catalog_locations()` | `engine/locations_2d.py` |
+| Engine hành động / đạo cụ / card | Mở khóa toàn bộ **10 đạo cụ `TRACK_PROPS`** (`coffee`, `phone`, `wallet`, `money`, `receipt`, `box`, `bag`, `card`, `laptop`, `watch`) trong `validate_tracks` & `rig_frame`; bổ sung **4 card động đa chủ đề** (`qr_scan`, `cafe_promo`, `price_trap`, `stat_callout`); mở rộng đạo diễn `director_2d.py` sang **13 chủ đề** (gồm đủ 12 nhóm + `freeship`), sửa lỗi bắt nhầm `"ai "` trong `"mười hai"` bằng word boundary `\bai\b` | `engine/stage_2d.py`, `engine/card_animator_2d.py`, `engine/director_2d.py` |
+| Backend API | Thêm `GET /api/library/assets/catalog` (xuất toàn bộ 30 địa điểm, 540 tổ hợp, 32 biểu cảm, 8 góc, 60 hành động, 14 vai, 10 đạo cụ, 13 chủ đề) và `POST /api/library/assets/seed-builtin` (nạp idempotent 30 địa điểm đã duyệt ở `$0`); thêm `topic_2d` vào `GenerateProjectRequest` (giữ tương thích ngược `office_2d`) | `api/routes/library.py`, `api/routes/projects.py` |
+| Studio UI (React/TS) | Mở đủ **14 vai nhân vật**, **32 biểu cảm (+ `cold_bot`)**, **8 góc nhìn (`view_id`)** trong `StickmanEditor`; **60 hành động chia 9 `<optgroup>`** & **10 đạo cụ `grab`** trong `ShotStrip`; dropdown **12+ chủ đề** trong `ContentStudioPage`; badge thống kê + nút **“Nạp 30 địa điểm 2D có sẵn (0đ)”** + lọc đủ 6 góc trong `LibraryPage` | `web/src/types.ts`, `web/src/api.ts`, `web/src/components/storyboard/StickmanEditor.tsx`, `web/src/components/storyboard/ShotStrip.tsx`, `web/src/pages/ContentStudioPage.tsx`, `web/src/pages/LibraryPage.tsx` |
+
+### Kiểm định hoàn tất
+- Ảnh [sheet_30_locations.jpg](qa_2d/sheet_30_locations.jpg): **9,8/10** — 30/30 địa điểm rõ nét, khác biệt hoàn toàn, 0 letterbox, nền lạnh nổi hoodie cam `#F97316`.
+- `npx --prefix web tsc -p web/tsconfig.json --noEmit`: **0 lỗi**.
+- `tests/test_shorts_2d_standards.py` + `tests/test_director_2d.py`: **11/11 đạt** (bao gồm 30 hash ảnh duy nhất, 10 `TRACK_PROPS`, 13 chủ đề `direct()`, và TestClient cho `/api/library/assets/catalog` + `/api/library/assets/seed-builtin` idempotent).

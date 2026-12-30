@@ -6,27 +6,51 @@ import type { SceneItem, StickmanCastItem, StickmanOverlayItem, VoicePreset } fr
 import { newActor, type StickmanDraft } from "./stickmanDraft";
 
 const roles = {
-  host_cam: "Dẫn chuyện · Cam",
-  friend_blue: "Bạn bè · Xanh",
-  boss_suit: "Sếp · Vest",
+  host_cam: "Dẫn chuyện · Hoodie cam",
+  colleague_showoff: "Đồng nghiệp · Thích thể hiện",
+  boss_suit: "Sếp · Vest xanh",
+  cashier_calm: "Thu ngân · Tạp dề",
+  shipper_fast: "Shipper · Đồng phục xanh",
+  seller_slick: "Người bán hàng · Áo khoác",
+  rich_guy: "Ông nhà giàu · Mũ cao",
+  friend_blue: "Bạn thân · Áo xanh",
+  guard_strict: "Bác bảo vệ · Đồng phục",
+  bank_teller: "Nhân viên ngân hàng · Vest",
   expert_coat: "Chuyên gia · Áo blouse",
   villain_dark: "Phản diện · Áo đen",
+  brain_staff: "Nhân viên não bộ · Hồng",
   crowd_npc: "Đám đông nền",
 };
 
 const fields = {
   position: ["Vị trí", { left: "Trái", center: "Giữa", right: "Phải" }],
   facing: ["Hướng nhìn", { left: "Quay trái", right: "Quay phải", front: "Chính diện" }],
+  view_id: ["Góc nhân vật (8 góc)", {
+    front: "Chính diện",
+    three_quarter_left: "Nghiêng 45° trái",
+    three_quarter_right: "Nghiêng 45° phải",
+    side_left: "Nghiêng 90° trái",
+    side_right: "Nghiêng 90° phải",
+    back: "Quay lưng",
+    top_down: "Nhìn từ trên xuống",
+    low_angle: "Nhìn từ dưới lên",
+  }],
   pose: ["Tư thế khi nhấn câu", {
     shrug: "Nhún vai",
     standing: "Đứng", sitting: "Ngồi", pointing_up: "Chỉ lên", pointing_side: "Chỉ ngang",
     pushing: "Đẩy", celebrating: "Ăn mừng", panicking: "Hoảng loạn", leaning: "Nghiêng người",
     lying_down: "Nằm", faceplant: "Ngã",
   }],
-  expression: ["Biểu cảm", {
-    neutral: "Bình thường", smug: "Tự đắc", suspicious: "Nghi ngờ", angry_purple: "Giận tím mặt",
-    shocked: "Kinh ngạc", sweating: "Toát mồ hôi", happy: "Vui vẻ", wink: "Nháy mắt",
-    cold_bot: "Vô cảm", grit_teeth: "Nghiến răng", bliss_smile: "Mỉm cười",
+  expression: ["Biểu cảm (32 trạng thái)", {
+    neutral: "Bình thản", focused: "Tập trung", bored: "Chán", impatient: "Mất kiên nhẫn",
+    happy: "Sung sướng", bliss_smile: "Mỉm cười", smug: "Đắc ý", scheming: "Cười gian",
+    suspicious: "Nghi ngờ", confused: "Bối rối", hesitant: "Ngập ngừng", sweating: "Đổ mồ hôi",
+    startled: "Giật mình", shocked: "Mở to mắt", jaw_drop: "Há miệng", frozen: "Chết lặng",
+    frowning: "Cau mày", grit_teeth: "Nghiến răng", blushing_mad: "Đỏ mặt", angry_purple: "Bùng nổ tím mặt",
+    eyes_down: "Cụp mắt", pout: "Méo miệng", sighing: "Thở dài", slumped: "Bất lực",
+    side_eye: "Liếc mắt", calculating: "Tính toán", hopeful: "Hy vọng", eureka: "Chợt nhận ra",
+    awkward_smile: "Cười gượng", pleading: "Giả vờ bình tĩnh", embarrassed: "Quê độ", wink: "Nháy mắt",
+    cold_bot: "Vô cảm (cũ)",
   }],
   prop: ["Đạo cụ", {
     none: "Không", phone: "Điện thoại", bulb: "Bóng đèn", magnifier: "Kính lúp",

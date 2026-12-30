@@ -183,9 +183,48 @@ export function ShotStrip({ slug, scene, frames, onNotify, onChange, disabled, i
               {scene.stickman_overlay?.map(a => <option key={a.character_id}>{a.character_id}</option>)}
             </select>
             <select aria-label="Hành động" className="studio-input p-2" value={action} onChange={e => setAction(e.target.value)}>
-              {Object.entries({walk:"Đi",run:"Chạy",jump:"Nhảy",sit_down:"Ngồi xuống",stand_up:"Đứng dậy",
-                drink:"Uống",use_phone:"Dùng điện thoại",grab:"Cầm",release:"Đặt xuống",point:"Chỉ tay",
-                shock:"Giật mình",idle:"Chờ",stop:"Dừng"}).map(([id,title]) => <option key={id} value={id}>{title}</option>)}
+              <optgroup label="Di chuyển">
+                <option value="idle">Chờ</option><option value="walk">Đi bộ</option><option value="run">Chạy</option>
+                <option value="sprint">Tăng tốc</option><option value="stop">Dừng</option><option value="turn_around">Quay người</option>
+                <option value="slide_in">Trượt vào</option>
+              </optgroup>
+              <optgroup label="Sinh hoạt">
+                <option value="sit_down">Ngồi xuống</option><option value="stand_up">Đứng lên</option><option value="lie_down">Nằm</option>
+                <option value="chin_rest">Chống cằm</option><option value="stretch">Vươn vai</option><option value="jump">Nhảy</option>
+                <option value="slump_collapse">Gục xuống</option>
+              </optgroup>
+              <optgroup label="Ăn uống">
+                <option value="hold_cup">Cầm ly</option><option value="drink">Uống</option><option value="chew">Nhai</option>
+                <option value="choke">Sặc</option><option value="set_cup">Đặt ly</option><option value="spill_drink">Làm đổ nước</option>
+              </optgroup>
+              <optgroup label="Mua sắm">
+                <option value="pick_item">Lấy hàng</option><option value="drop_in_cart">Bỏ giỏ</option><option value="scan_qr">Quét mã QR</option>
+                <option value="tap_pay">Chạm thanh toán</option><option value="carry_bags">Xách túi</option><option value="open_box">Mở hộp</option>
+                <option value="return_item">Trả hàng</option>
+              </optgroup>
+              <optgroup label="Công nghệ">
+                <option value="use_phone">Dùng điện thoại</option><option value="tap_phone">Bấm điện thoại</option><option value="scroll_phone">Lướt màn hình</option>
+                <option value="type_laptop">Gõ laptop</option><option value="stare_screen">Nhìn màn hình</option><option value="drop_phone">Rơi điện thoại</option>
+              </optgroup>
+              <optgroup label="Tài chính">
+                <option value="pull_wallet">Rút ví</option><option value="count_money">Đếm tiền</option><option value="hand_cash">Đưa tiền</option>
+                <option value="receive_bill">Nhận hóa đơn</option><option value="check_empty_wallet">Xem ví trống</option><option value="swipe_card">Quẹt thẻ</option>
+                <option value="clutch_wallet">Ôm chặt ví</option>
+              </optgroup>
+              <optgroup label="Phương tiện">
+                <option value="open_car_door">Mở cửa xe</option><option value="sit_in_car">Ngồi trong xe</option><option value="drive_car">Lái xe</option>
+                <option value="brake_hard">Phanh gấp</option><option value="exit_car">Bước xuống xe</option>
+              </optgroup>
+              <optgroup label="Hội thoại">
+                <option value="point">Chỉ tay</option><option value="cross_arms">Khoanh tay</option><option value="nod">Gật đầu</option>
+                <option value="shake_head">Lắc đầu</option><option value="shrug">Nhún vai</option><option value="wave">Vẫy tay</option>
+                <option value="check_watch">Xem đồng hồ</option>
+              </optgroup>
+              <optgroup label="Phản ứng">
+                <option value="shock">Giật mình</option><option value="step_back">Lùi lại</option><option value="facepalm">Vỗ trán</option>
+                <option value="hands_on_head">Ôm đầu</option><option value="fall_back">Ngã ngửa</option><option value="flee">Bỏ chạy</option>
+                <option value="grab">Cầm đồ</option><option value="release">Đặt xuống</option>
+              </optgroup>
             </select>
             <label>Giây <input className="studio-input p-2 w-20" type="number" step=".1" min=".1" value={duration}
               onChange={e => setDuration(Number(e.target.value))} /></label>
@@ -199,8 +238,12 @@ export function ShotStrip({ slug, scene, frames, onNotify, onChange, disabled, i
             <span>{t.actor} · {t.start}–{t.end}s · {t.action}</span>
             {t.action === "grab" && <select aria-label="Vật cầm" disabled={busy} value={t.prop ?? "coffee"}
               onChange={e => editTracks.mutate(tracks.map((item, n) => n === i
-                ? {...item, prop: e.target.value as "coffee" | "phone"} : item))}>
-              <option value="coffee">Ly</option><option value="phone">Điện thoại</option>
+                ? {...item, prop: e.target.value as NonNullable<typeof t.prop>} : item))}>
+              <option value="coffee">Ly cà phê</option><option value="phone">Điện thoại</option>
+              <option value="wallet">Ví tiền</option><option value="money">Tiền mặt</option>
+              <option value="receipt">Hóa đơn</option><option value="box">Hộp hàng</option>
+              <option value="bag">Túi mua sắm</option><option value="card">Thẻ ngân hàng</option>
+              <option value="laptop">Laptop</option><option value="watch">Đồng hồ</option>
             </select>}
             <button type="button" disabled={busy} onClick={() => editTracks.mutate(tracks.filter((_,n) => n!==i))}>Bỏ</button>
           </div>)}

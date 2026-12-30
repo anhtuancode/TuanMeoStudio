@@ -124,6 +124,7 @@ export const api = {
   generateProject: (payload: {
     local_2d?: boolean;
     office_2d?: boolean;
+    topic_2d?: string;
     cafe_3d?: boolean;
     stage3d?: boolean;
     director_ref?: string;
@@ -348,6 +349,13 @@ export const api = {
     apiFetch<{ shots: import("./types").Shot[]; labels: string[] }>(
       `/api/library/assets/suggest/${encodeURIComponent(slug)}/${encodeURIComponent(scene)}?refresh=${refresh}`),
   libraryAssets: (query = "") => apiFetch<{ items: import("./types").LibraryAsset[] }>(`/api/library/assets?${query}`),
+  libraryCatalog2D: () => apiFetch<import("./types").Catalog2D>("/api/library/assets/catalog"),
+  seedBuiltinLocations: (params?: { theme?: string; view?: string; lighting?: string }) =>
+    apiFetch<{ seeded: number; total_locations: number; total_approved: number }>("/api/library/assets/seed-builtin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(params ?? {}),
+    }),
   addBackground: (form: FormData) => apiFetch("/api/library/assets", {method: "POST", body: form}),
   editBackground: (id: string, patch: { state?: string; tags?: string }) =>
     apiFetch(`/api/library/assets/${id}`, {method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(patch)}),

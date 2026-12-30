@@ -58,6 +58,98 @@ def list_assets(request: Request, q: str = "", group: str = "", view: str = "",
     return {"items": items}
 
 
+@router.get("/catalog")
+def get_catalog():
+    """Return the complete live $0 2D multi-topic asset catalog from engine modules."""
+    from actions_2d import ACTIONS_60, ACTIONS_BY_GROUP
+    from director_2d import TOPICS_12
+    from expressions_2d import EXPRESSIONS_32, EXPRESSIONS_BY_GROUP
+    from locations_2d import LIGHTINGS_3, TOTAL_COMBINATIONS, VIEWS_6, catalog_locations
+    from stage_2d import TRACK_PROPS
+    from stickman_archetypes import ARCHETYPES, CAST_12_ROLES
+    from stickman_compositor import CHARACTER_VIEWS_8
+
+    return {
+        "locations": catalog_locations(),
+        "total_locations": len(catalog_locations()),
+        "views_6": list(VIEWS_6),
+        "lightings_3": list(LIGHTINGS_3),
+        "total_bg_combinations": TOTAL_COMBINATIONS,
+        "expressions": list(EXPRESSIONS_32),
+        "expressions_by_group": {k: list(v) for k, v in EXPRESSIONS_BY_GROUP.items()},
+        "character_views": list(CHARACTER_VIEWS_8),
+        "actions": list(ACTIONS_60),
+        "actions_by_group": {k: list(v) for k, v in ACTIONS_BY_GROUP.items()},
+        "cast": list(ARCHETYPES.keys()),
+        "cast_12": list(CAST_12_ROLES),
+        "props": list(TRACK_PROPS),
+        "topics": list(TOPICS_12),
+    }
+
+
+class SeedBuiltinRequest(BaseModel):
+    theme: str = Field("", max_length=40)
+    view: str = Field("wide", max_length=32)
+    lighting: str = Field("cool_studio", max_length=32)
+    width: int = Field(1080, ge=180, le=1920)
+    height: int = Field(1920, ge=320, le=1920)
+
+
+@router.post("/seed-builtin")
+def seed_builtin_locations(request: Request, body: SeedBuiltinRequest | None = None):
+    """Idempotently render and register built-in procedural 2D locations ($0 local)."""
+    from locations_2d import LIGHTINGS_3, LOCATIONS_30, VIEWS_6, render_location_bg
+
+    cfg = body or SeedBuiltinRequest()
+    view = cfg.view if cfg.view in VIEWS_6 else "wide"
+    lighting = cfg.lighting if cfg.lighting in LIGHTINGS_3 else "cool_studio"
+    targets = [loc for loc in LOCATIONS_30 if not cfg.theme or loc.theme == cfg.theme]
+    if not targets:
+        raise HTTPException(422, f"Chủ đề không hợp lệ: {cfg.theme}")
+
+    folder = request.app.state.paths.library_dir
+    folder.mkdir(parents=True, exist_ok=True)
+    seeded = 0
+    with request.app.state.db._connect() as db:
+        for loc in targets:
+            existing = db.execute(
+                "SELECT id FROM library_assets WHERE location=? AND view=? AND source=?",
+                (loc.id, view, f"builtin:{loc.id}:{view}:{lighting}"),
+            ).fetchone()
+            if existing:
+                continue
+            img = render_location_bg(loc.id, view, lighting, width=cfg.width, height=cfg.height, blur_radius=4.0)
+            with tempfile.NamedTemporaryFile(dir=folder, suffix=".png", delete=False) as tmp:
+                tmp_path = Path(tmp.name)
+            try:
+                img.save(tmp_path, "PNG")
+                digest = media_signature(tmp_path)
+                target = folder / (digest + ".png")
+                if not target.is_file():
+                    safe_replace_file(tmp_path, target)
+                else:
+                    tmp_path.unlink(missing_ok=True)
+            except Exception:
+                tmp_path.unlink(missing_ok=True)
+                raise
+            cur = db.execute(
+                """INSERT OR IGNORE INTO library_assets
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    uuid.uuid4().hex, digest,
+                    f"{loc.label_vi} · {view}",
+                    loc.id, view, f"{loc.tags_vi} {lighting} builtin",
+                    cfg.width, cfg.height, "approved",
+                    f"builtin:{loc.id}:{view}:{lighting}", utc_now(),
+                ),
+            )
+            if cur.rowcount:
+                seeded += 1
+        db.commit()
+        total = db.execute("SELECT COUNT(*) FROM library_assets WHERE state='approved'").fetchone()[0]
+    return {"seeded": seeded, "total_locations": len(LOCATIONS_30), "total_approved": total}
+
+
 @router.get("/suggest/{slug}/{scene_id}")
 def suggest(request: Request, slug: str, scene_id: str, refresh: bool = False):
     from shots import suggest_shots
