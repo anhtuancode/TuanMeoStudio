@@ -6,6 +6,7 @@ depth-of-field palettes (never solid orange/red walls behind the orange hoodie m
 from __future__ import annotations
 
 import hashlib
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -120,6 +121,18 @@ HOSTILE_ARCH_LOCATIONS: tuple[LocationSpec, ...] = (
     LocationSpec("subway_bench_loop", "transport", "subway_loop", "#38bdf8", "#1b2836", "#0e1b29", "Sân ga đối xứng", "ga ngầm ánh đèn dải lạnh ghế sắt cô đơn"),
 )
 
+# Skeuomorphic / Engineered Fake Sounds episode-specific 3-layer cool locations
+FAKE_SOUND_LOCATIONS: tuple[LocationSpec, ...] = (
+    LocationSpec("foley_studio_booth", "tech", "foley_booth", "#38bdf8", "#14273d", "#0b1a2d", "Phòng thu foley", "phòng thu âm bọt tiêu âm micro thu giả lập"),
+    LocationSpec("smartphone_camera_macro", "tech", "camera_macro", "#22d3ee", "#1a3348", "#0f2236", "Cận cụm camera", "ống kính điện thoại cảm biến điện tử im lặng"),
+    LocationSpec("japan_metro_shutter", "transport", "metro_shutter", "#38bdf8", "#23394d", "#142638", "Tàu điện Nhật Bản", "khoang tàu thép xanh tiếng màn trập bảo mật"),
+    LocationSpec("car_door_acoustic_lab", "science", "car_door_lab", "#2dd4bf", "#172d38", "#0e1f2a", "Phòng test cửa xe", "buồng tiêu âm đo tiếng đóng cửa xe hơi nặng"),
+    LocationSpec("ev_cabin_speaker", "transport", "ev_speaker", "#38bdf8", "#112238", "#0a1728", "Cabin xe điện", "nội thất xe điện loa phát tiếng động cơ giả"),
+    LocationSpec("audio_mixer_desk", "tech", "audio_mixer", "#22d3ee", "#1b2f44", "#102032", "Bàn trộn âm thanh", "console fader đồng hồ mức dB kỹ sư âm thanh"),
+    LocationSpec("sound_library_archive", "science", "sound_archive", "#0ea5e9", "#94adb8", "#e0edf2", "Kho lưu trữ âm thanh", "kệ băng cuộn đĩa âm thanh sáng xanh băng"),
+    LocationSpec("foley_mic_loop", "tech", "foley_loop", "#38bdf8", "#0f2035", "#091526", "Micro khép vòng", "góc đối xứng micro thu âm ánh viền lạnh loop"),
+)
+
 # Deprecated flat warm-cream/corridor backgrounds forbidden from default selection on new episodes
 DEPRECATED_CREAM_BG_KEYS: tuple[str, ...] = (
     "pinboard",
@@ -132,7 +145,10 @@ DEPRECATED_CREAM_BG_KEYS: tuple[str, ...] = (
     "cream_wall",
 )
 
-LOCATIONS_BY_ID: dict[str, LocationSpec] = {loc.id: loc for loc in (*LOCATIONS_30, *EPISODE_LOCATIONS, *BRAESS_LOCATIONS, *HOSTILE_ARCH_LOCATIONS)}
+LOCATIONS_BY_ID: dict[str, LocationSpec] = {
+    loc.id: loc
+    for loc in (*LOCATIONS_30, *EPISODE_LOCATIONS, *BRAESS_LOCATIONS, *HOSTILE_ARCH_LOCATIONS, *FAKE_SOUND_LOCATIONS)
+}
 assert len(LOCATIONS_30) == 30, f"Expected 30 locations, got {len(LOCATIONS_30)}"
 
 TOTAL_COMBINATIONS = len(LOCATIONS_30) * len(VIEWS_6) * len(LIGHTINGS_3)
@@ -214,6 +230,15 @@ def _lighting_palette(spec: LocationSpec, lighting: str) -> dict[str, tuple[int,
     wall = _hex_to_rgb(spec.wall_hex)
     floor = _hex_to_rgb(spec.floor_hex)
     accent = _hex_to_rgb(spec.accent_hex)
+    if spec.id == "sound_library_archive":
+        # Bright icy slate-white modern sound archive (crisp contrast behind orange hoodie)
+        return {
+            "top": (224, 238, 244),
+            "bot": (192, 214, 226),
+            "floor": (124, 152, 168),
+            "accent": (14, 165, 233),
+            "window": (244, 250, 253),
+        }
     if spec.id == "drafting_table_light":
         # Icy cool slate-white architectural studio (fresh departure from pale mint!)
         return {
@@ -240,7 +265,7 @@ def _lighting_palette(spec: LocationSpec, lighting: str) -> dict[str, tuple[int,
             "accent": (13, 148, 136),
             "window": (244, 253, 252),
         }
-    if spec.id in {"dramatic_twist_void", "city_junction_night", "driver_cabin_loop", "subway_bench_loop"}:
+    if spec.id in {"dramatic_twist_void", "city_junction_night", "driver_cabin_loop", "subway_bench_loop", "foley_studio_booth", "ev_cabin_speaker", "foley_mic_loop"}:
         return {
             "top": (6, 15, 32),
             "bot": (10, 22, 44),
@@ -329,7 +354,7 @@ def _draw_motif(draw: ImageDraw.ImageDraw, spec: LocationSpec, view: str, pal: d
     lid = spec.id
     # Subtle wall molding wainscoting / ceiling trim below top 10%
     trim_c = _mix(pal["top"], (226, 232, 240), 0.14)
-    if lid not in {"city_street", "city_park", "mind_void", "inner_stage", "xray_studio", "dramatic_twist_void", "showroom_loop_close", "city_junction_night", "dual_road_overview", "shortcut_bridge_dawn", "gridlock_overpass_alert", "seoul_stream_night", "driver_cabin_loop", "hostile_park_bench", "bench_tilt_xray", "bank_bollard_plaza", "metro_arch_corridor", "subway_bench_loop"}:
+    if lid not in {"city_street", "city_park", "mind_void", "inner_stage", "xray_studio", "dramatic_twist_void", "showroom_loop_close", "city_junction_night", "dual_road_overview", "shortcut_bridge_dawn", "gridlock_overpass_alert", "seoul_stream_night", "driver_cabin_loop", "hostile_park_bench", "bench_tilt_xray", "bank_bollard_plaza", "metro_arch_corridor", "subway_bench_loop", "foley_studio_booth", "smartphone_camera_macro", "japan_metro_shutter", "car_door_acoustic_lab", "ev_cabin_speaker", "audio_mixer_desk", "sound_library_archive", "foley_mic_loop"}:
         draw.line((0, int(h * 0.66), w, int(h * 0.66)), fill=trim_c, width=3)
 
     # 100% unique 3-layer storytelling silhouette per location (kept clear of top 10% letterbox band)
@@ -1080,6 +1105,208 @@ def _draw_motif(draw: ImageDraw.ImageDraw, spec: LocationSpec, view: str, pal: d
         # Distant lonely divided bench silhouetted dead center
         draw.rounded_rectangle((int(w * 0.30), int(h * 0.52), int(w * 0.70), int(h * 0.57)), radius=8, fill=(56, 78, 102), outline=ink, width=3)
         draw.rectangle((int(w * 0.49), int(h * 0.49), int(w * 0.51), int(h * 0.56)), fill=(239, 68, 68))
+    elif lid == "foley_studio_booth":
+        # Midnight navy acoustic foam studio wall + condenser mic on boom arm + pop filter (no yellow ring!)
+        foam_c1, foam_c2 = (16, 34, 56), (26, 48, 76)
+        cols, rows = 6, 7
+        cw_f, ch_f = int(w * 0.13), int(h * 0.068)
+        sx0, sy0 = int(w * 0.11), int(h * 0.12)
+        for ri in range(rows):
+            for ci in range(cols):
+                fx = sx0 + ci * cw_f
+                fy = sy0 + ri * ch_f
+                draw.rounded_rectangle((fx + 4, fy + 4, fx + cw_f - 4, fy + ch_f - 4), radius=6, fill=foam_c1 if (ri + ci) % 2 == 0 else foam_c2, outline=(10, 22, 38), width=2)
+        # Overhead studio spotlight cone (cool ice-cyan)
+        if glow_draw:
+            _draw_light_cone(glow_draw, w * 0.50, h * 0.06, w * 0.68, h * 0.76, (125, 211, 252), 34)
+        # Boom arm + studio condenser mic + circular pop filter on right-mid
+        draw.line((int(w * 0.88), int(h * 0.14), int(w * 0.60), int(h * 0.28)), fill=(71, 85, 105), width=10)
+        draw.rounded_rectangle((int(w * 0.56), int(h * 0.26), int(w * 0.64), int(h * 0.39)), radius=18, fill=(51, 65, 85), outline=(186, 230, 253), width=4)
+        for gi in range(4):
+            gy = int(h * (0.285 + gi * 0.02))
+            draw.line((int(w * 0.57), gy, int(w * 0.63), gy), fill=(148, 163, 184), width=3)
+        # Dark pop filter disc slightly left of mic
+        draw.ellipse((int(w * 0.48), int(h * 0.27), int(w * 0.55), int(h * 0.36)), fill=(15, 23, 42), outline=(125, 211, 252), width=4)
+        # Subtle cyan acoustic wave arcs from mic (NOT yellow concentric target rings)
+        for r in (48, 86, 124):
+            draw.arc((int(w * 0.50) - r, int(h * 0.32) - r, int(w * 0.50) + r, int(h * 0.32) + r), 135, 225, fill=(56, 189, 248), width=5)
+    elif lid == "smartphone_camera_macro":
+        # Cool steel-blue smartphone back cutout showing silent glass camera lenses + tiny speaker grille
+        px0, py0, px1, py1 = int(w * 0.14), int(h * 0.11), int(w * 0.86), int(h * 0.58)
+        draw.rounded_rectangle((px0, py0, px1, py1), radius=48, fill=(28, 52, 74), outline=(125, 211, 252), width=5)
+        # Raised camera island module
+        ix0, iy0, ix1, iy1 = px0 + int(w * 0.06), py0 + int(h * 0.05), px0 + int(w * 0.38), py0 + int(h * 0.25)
+        draw.rounded_rectangle((ix0, iy0, ix1, iy1), radius=32, fill=(14, 28, 46), outline=(56, 189, 248), width=4)
+        # Twin silent camera lenses (cool cyan/teal reflections)
+        for ly_f in (0.31, 0.70):
+            lcx = (ix0 + ix1) // 2
+            lcy = int(iy0 + (iy1 - iy0) * ly_f)
+            lr = int(w * 0.072)
+            draw.ellipse((lcx - lr, lcy - lr, lcx + lr, lcy + lr), fill=(8, 16, 30), outline=(100, 116, 139), width=6)
+            draw.ellipse((lcx - int(lr * 0.58), lcy - int(lr * 0.58), lcx + int(lr * 0.58), lcy + int(lr * 0.58)), fill=(14, 62, 92), outline=(34, 211, 238), width=3)
+            draw.ellipse((lcx - int(lr * 0.26), lcy - int(lr * 0.32), lcx - int(lr * 0.04), lcy - int(lr * 0.10)), fill=(186, 230, 253))
+        # Silent flat microchip schematic + cyan waveform arrow toward bottom speaker grille
+        cx0, cy0, cx1, cy1 = int(w * 0.54), int(h * 0.21), int(w * 0.78), int(h * 0.36)
+        draw.rounded_rectangle((cx0, cy0, cx1, cy1), radius=14, fill=(16, 40, 62), outline=(45, 212, 191), width=4)
+        draw.line((cx0 + 22, (cy0 + cy1) // 2, cx1 - 22, (cy0 + cy1) // 2), fill=(52, 211, 153), width=6)
+        # Bottom speaker grille holes emitting tiny cool sound bars
+        for hi in range(6):
+            hx = int(w * (0.28 + hi * 0.088))
+            hy = int(h * 0.50)
+            draw.ellipse((hx - 11, hy - 11, hx + 11, hy + 11), fill=(8, 16, 30), outline=(34, 211, 238), width=2)
+        for wi, wh_bar in enumerate((18, 34, 50, 34, 20)):
+            wx = int(w * (0.34 + wi * 0.08))
+            wy = int(h * 0.445)
+            draw.line((wx, wy - wh_bar, wx, wy), fill=(56, 189, 248), width=6)
+        if glow_draw:
+            _draw_light_cone(glow_draw, w * 0.50, h * 0.08, w * 0.72, h * 0.68, (34, 211, 238), 28)
+    elif lid == "japan_metro_shutter":
+        # Cool steel-blue commuter train interior with arched windows, grab straps & phone flash sparkle
+        for lx_f in (0.26, 0.74):
+            draw.rounded_rectangle((int(w * (lx_f - 0.14)), int(h * 0.08), int(w * (lx_f + 0.14)), int(h * 0.105)), radius=6, fill=(224, 242, 254))
+        # Large steel train windows with distant cool night skyline slats
+        for wx0_f, wx1_f in ((0.06, 0.45), (0.55, 0.94)):
+            draw.rounded_rectangle((int(w * wx0_f), int(h * 0.16), int(w * wx1_f), int(h * 0.42)), radius=18, fill=(14, 32, 54), outline=(148, 163, 184), width=5)
+            for si in range(3):
+                sx = int(w * (wx0_f + 0.08 + si * 0.11))
+                draw.rectangle((sx, int(h * 0.24), sx + int(w * 0.06), int(h * 0.415)), fill=(22, 48, 76))
+        # Long brushed steel grab bar + dangling hanging commuter straps
+        draw.line((int(w * 0.04), int(h * 0.145), int(w * 0.96), int(h * 0.145)), fill=(203, 213, 225), width=8)
+        for st_f in (0.18, 0.34, 0.50, 0.66, 0.82):
+            sx = int(w * st_f)
+            draw.line((sx, int(h * 0.145), sx, int(h * 0.22)), fill=(148, 163, 184), width=4)
+            draw.ellipse((sx - 18, int(h * 0.22), sx + 18, int(h * 0.265)), outline=(226, 232, 240), width=5)
+        # Cool slate bench seat along lower wall
+        draw.rounded_rectangle((int(w * 0.04), int(h * 0.46), int(w * 0.96), int(h * 0.54)), radius=10, fill=(38, 66, 92), outline=ink, width=4)
+        draw.rectangle((int(w * 0.04), int(h * 0.54), int(w * 0.96), int(h * 0.59)), fill=(24, 46, 68), outline=ink, width=3)
+        # Subtle cyan privacy shield diamond silhouette on center pillar
+        pcx, pcy = int(w * 0.50), int(h * 0.29)
+        draw.polygon([(pcx, pcy - 34), (pcx + 28, pcy - 18), (pcx + 22, pcy + 18), (pcx, pcy + 36), (pcx - 22, pcy + 18), (pcx - 28, pcy - 18)], fill=(14, 116, 144), outline=(186, 230, 253), width=3)
+        if glow_draw:
+            _draw_light_cone(glow_draw, w * 0.50, h * 0.08, w * 0.78, h * 0.70, (125, 211, 252), 26)
+    elif lid == "car_door_acoustic_lab":
+        # Dark slate-teal automotive anechoic chamber + car door cross-section + test mic stand
+        # Wedge-panel anechoic acoustic grid
+        for ri in range(5):
+            wy = int(h * (0.12 + ri * 0.09))
+            draw.line((0, wy, w, wy), fill=(26, 52, 66), width=3)
+        for ci in range(7):
+            wx = int(w * (0.08 + ci * 0.14))
+            draw.line((wx, int(h * 0.10), wx, int(h * 0.58)), fill=(24, 48, 62), width=3)
+        # Sleek metallic car door silhouette angled center-left
+        door_pts = [(int(w * 0.16), int(h * 0.54)), (int(w * 0.16), int(h * 0.29)), (int(w * 0.34), int(h * 0.17)), (int(w * 0.72), int(h * 0.17)), (int(w * 0.76), int(h * 0.54))]
+        draw.polygon(door_pts, fill=(44, 72, 92), outline=(186, 230, 253), width=5)
+        # Door window cutout
+        win_pts = [(int(w * 0.21), int(h * 0.29)), (int(w * 0.36), int(h * 0.195)), (int(w * 0.67), int(h * 0.195)), (int(w * 0.70), int(h * 0.29))]
+        draw.polygon(win_pts, fill=(14, 34, 52), outline=(56, 189, 248), width=3)
+        # Thick rubber seal strip (teal) + metallic handle + heavy hinge bolts
+        draw.line((int(w * 0.16), int(h * 0.31), int(w * 0.16), int(h * 0.53)), fill=(45, 212, 191), width=10)
+        draw.rounded_rectangle((int(w * 0.56), int(h * 0.35), int(w * 0.67), int(h * 0.375)), radius=6, fill=(224, 242, 254), outline=ink, width=3)
+        for hy in (0.36, 0.47):
+            draw.rounded_rectangle((int(w * 0.145), int(h * hy), int(w * 0.185), int(h * (hy + 0.03))), radius=4, fill=(239, 68, 68), outline=ink, width=2)
+        # Lab decibel mic stand on right pointing at the door latch
+        draw.line((int(w * 0.86), int(h * 0.34), int(w * 0.86), prop_bot), fill=(100, 116, 139), width=8)
+        draw.line((int(w * 0.86), int(h * 0.34), int(w * 0.78), int(h * 0.34)), fill=(148, 163, 184), width=8)
+        draw.ellipse((int(w * 0.755), int(h * 0.325), int(w * 0.79), int(h * 0.355)), fill=(45, 212, 191))
+        if glow_draw:
+            _draw_light_cone(glow_draw, w * 0.46, h * 0.06, w * 0.74, h * 0.70, (45, 212, 191), 28)
+    elif lid == "ev_cabin_speaker":
+        # Midnight navy futuristic EV dashboard + steering wheel + glowing door speaker emitting engine waves
+        # Windshield arc horizon
+        draw.polygon([(0, int(h * 0.10)), (w, int(h * 0.10)), (w, int(h * 0.34)), (0, int(h * 0.34))], fill=(12, 28, 48))
+        for lx_f, r, col in ((0.20, 26, (56, 189, 248)), (0.50, 32, (125, 211, 252)), (0.80, 26, (45, 212, 191))):
+            cx, cy = int(w * lx_f), int(h * 0.24)
+            draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=_mix(pal["top"], col, 0.42))
+            if glow_draw:
+                glow_draw.ellipse((cx - r * 2, cy - r * 2, cx + r * 2, cy + r * 2), fill=(*col, 38))
+        # Sweeping EV dashboard console
+        draw.rounded_rectangle((int(w * 0.04), int(h * 0.33), int(w * 0.96), int(h * 0.49)), radius=28, fill=(22, 42, 64), outline=(56, 189, 248), width=4)
+        # Wide panoramic center infotainment screen
+        draw.rounded_rectangle((int(w * 0.38), int(h * 0.30), int(w * 0.80), int(h * 0.415)), radius=14, fill=(8, 18, 34), outline=(34, 211, 238), width=4)
+        # Minimal cyan waveform on screen representing fake V8 roar!
+        pts_ev = []
+        for wi in range(13):
+            wx = int(w * (0.41 + wi * 0.03))
+            wy = int(h * (0.358 + (-0.025 if wi % 2 == 0 else 0.025) * (0.4 + 0.6 * math.sin(wi * 0.7))))
+            pts_ev.append((wx, wy))
+        draw.line(pts_ev, fill=(34, 211, 238), width=5)
+        # Steering wheel silhouette on left
+        swx, swy, swr = int(w * 0.22), int(h * 0.41), int(w * 0.095)
+        draw.ellipse((swx - swr, swy - swr, swx + swr, swy + swr), outline=(100, 116, 139), width=14)
+        draw.ellipse((swx - 24, swy - 24, swx + 24, swy + 24), fill=(30, 41, 59), outline=(148, 163, 184), width=3)
+        # Prominent glowing door speaker emitting cool acoustic arcs (NOT yellow ring!)
+        spx, spy, spr = int(w * 0.84), int(h * 0.49), int(w * 0.068)
+        draw.ellipse((spx - spr, spy - spr, spx + spr, spy + spr), fill=(15, 23, 42), outline=(45, 212, 191), width=5)
+        draw.ellipse((spx - spr // 2, spy - spr // 2, spx + spr // 2, spy + spr // 2), fill=(34, 211, 238))
+        for r in (spr + 26, spr + 56, spr + 86):
+            draw.arc((spx - r, spy - r, spx + r, spy + r), 125, 235, fill=(56, 189, 248), width=5)
+    elif lid == "audio_mixer_desk":
+        # Cool slate-blue sound engineering studio: illuminated dB meter wall + angled fader console
+        # Back wall LED peak meter columns (cyan / emerald / crimson peaks)
+        mx0, my0, mx1, my1 = int(w * 0.08), int(h * 0.13), int(w * 0.92), int(h * 0.42)
+        draw.rounded_rectangle((mx0, my0, mx1, my1), radius=20, fill=(10, 22, 38), outline=(56, 189, 248), width=4)
+        heights = (0.35, 0.62, 0.82, 0.54, 0.90, 0.72, 0.48, 0.78, 0.60, 0.42)
+        bar_n = len(heights)
+        bw_m = (mx1 - mx0 - 60) / bar_n
+        for bi, hf in enumerate(heights):
+            bx = mx0 + 30 + bi * bw_m + 6
+            segs = max(2, int(hf * 9))
+            for si in range(segs):
+                sy1 = my1 - 24 - si * 28
+                sy0 = sy1 - 20
+                col = (16, 185, 129) if si < 5 else ((56, 189, 248) if si < 7 else (239, 68, 68))
+                draw.rounded_rectangle((bx, sy0, bx + bw_m - 12, sy1), radius=4, fill=col)
+        # Angled fader mixer console below meters
+        draw.polygon([(int(w * 0.06), int(h * 0.47)), (int(w * 0.94), int(h * 0.47)), (int(w * 0.98), int(h * 0.62)), (int(w * 0.02), int(h * 0.62))], fill=(30, 52, 74), outline=(148, 163, 184), width=4)
+        knob_pos = (0.28, 0.65, 0.44, 0.78, 0.35, 0.58, 0.72)
+        for fi, kf in enumerate(knob_pos):
+            fx = int(w * (0.14 + fi * 0.12))
+            draw.line((fx, int(h * 0.49), fx, int(h * 0.60)), fill=(8, 16, 30), width=8)
+            ky = int(h * (0.50 + kf * 0.09))
+            draw.rounded_rectangle((fx - 18, ky - 10, fx + 18, ky + 10), radius=4, fill=(224, 242, 254), outline=ink, width=3)
+    elif lid == "sound_library_archive":
+        # Bright icy slate-white modern sound lab shelves (tape reels, vinyl discs & labeled sound cassettes)
+        for ri in range(3):
+            ry = int(h * (0.26 + ri * 0.14))
+            draw.rounded_rectangle((int(w * 0.08), ry, int(w * 0.92), ry + 18), radius=6, fill=(148, 174, 190), outline=(92, 118, 134), width=2)
+        # Row 1: Classic magnetic tape reels
+        for rx_f in (0.24, 0.50, 0.76):
+            rx, ry, rr = int(w * rx_f), int(h * 0.205), int(w * 0.072)
+            draw.ellipse((rx - rr, ry - rr, rx + rr, ry + rr), fill=(244, 250, 253), outline=(14, 116, 144), width=5)
+            draw.ellipse((rx - 20, ry - 20, rx + 20, ry + 20), fill=(14, 165, 233))
+            for a_deg in (0, 120, 240):
+                ar = math.radians(a_deg)
+                hx, hy = int(rx + math.cos(ar) * rr * 0.58), int(ry + math.sin(ar) * rr * 0.58)
+                draw.ellipse((hx - 10, hy - 10, hx + 10, hy + 10), fill=(180, 206, 222))
+        # Row 2: Crisp cool-colored vinyl sleeve spines
+        spine_cols = ((14, 165, 233), (20, 184, 166), (56, 189, 248), (15, 118, 110), (2, 132, 199), (100, 116, 139))
+        for si, scol in enumerate(spine_cols):
+            sx = int(w * (0.14 + si * 0.12))
+            draw.rounded_rectangle((sx, int(h * 0.295), sx + int(w * 0.095), int(h * 0.40)), radius=8, fill=scol, outline=(244, 250, 253), width=3)
+        # Row 3: Minimal cassette sound-bank boxes
+        for ci in range(4):
+            cx = int(w * (0.14 + ci * 0.19))
+            draw.rounded_rectangle((cx, int(h * 0.445), cx + int(w * 0.15), int(h * 0.54)), radius=10, fill=(224, 242, 254), outline=(14, 116, 144), width=4)
+            draw.ellipse((cx + 28, int(h * 0.48), cx + 52, int(h * 0.505)), fill=(14, 165, 233))
+            draw.ellipse((cx + int(w * 0.15) - 52, int(h * 0.48), cx + int(w * 0.15) - 28, int(h * 0.505)), fill=(14, 165, 233))
+        if glow_draw:
+            _draw_light_cone(glow_draw, w * 0.50, h * 0.05, w * 0.78, h * 0.72, (255, 255, 255), 54)
+    elif lid == "foley_mic_loop":
+        # Symmetrical moody midnight-navy recording studio silhouette with cool rim-lit condenser mic (loops smoothly to scene_01)
+        if glow_draw:
+            _draw_light_cone(glow_draw, w * 0.50, h * 0.06, w * 0.56, h * 0.78, (56, 189, 248), 38)
+        # Flanking acoustic baffle panels for strong symmetry
+        for sx0_f, sx1_f in ((0.06, 0.22), (0.78, 0.94)):
+            draw.rounded_rectangle((int(w * sx0_f), int(h * 0.14), int(w * sx1_f), int(h * 0.62)), radius=14, fill=(18, 36, 58), outline=(34, 211, 238), width=3)
+            for li in range(6):
+                ly = int(h * (0.19 + li * 0.07))
+                draw.line((int(w * (sx0_f + 0.03)), ly, int(w * (sx1_f - 0.03)), ly), fill=(30, 58, 86), width=4)
+        # Symmetrical centered hanging condenser mic rim-lit in crisp cyan
+        draw.line((int(w * 0.50), 0, int(w * 0.50), int(h * 0.19)), fill=(71, 85, 105), width=8)
+        draw.rounded_rectangle((int(w * 0.44), int(h * 0.19), int(w * 0.56), int(h * 0.34)), radius=28, fill=(20, 34, 52), outline=(125, 211, 252), width=5)
+        for gi in range(4):
+            gy = int(h * (0.22 + gi * 0.025))
+            draw.line((int(w * 0.46), gy, int(w * 0.54), gy), fill=(56, 189, 248), width=3)
     else:  # city_park
         for i in range(5):
             tx = int(w * (0.10 + i * 0.20)) + shift_x // 2
@@ -1116,8 +1343,9 @@ def render_location_bg(
     if eff_blur > 0:
         bg_layer = bg_layer.filter(ImageFilter.GaussianBlur(radius=eff_blur))
 
-    # Layer 3: Ground plane aligned to y=79% (baseboard molding + AO shadow + subtle perspective)
-    horizon = int(height * (0.79 if v != "top_down" else 0.72))
+    # Layer 3: Ground plane aligned to GROUND_LEVEL_RATIO_FULLBODY (baseboard molding + AO shadow + subtle perspective)
+    from stickman_layout import GROUND_LEVEL_RATIO_FULLBODY
+    horizon = int(height * (GROUND_LEVEL_RATIO_FULLBODY if v != "top_down" else 0.72))
     draw = ImageDraw.Draw(bg_layer)
     if v != "top_down":
         # Clean baseboard molding above floor line

@@ -1399,9 +1399,9 @@ def _draw_face(
         # Raised startled brows
         _draw_round_stroke(draw, [(lx - hr * 0.18, brow_y - hr * 0.14), (lx + hr * 0.12, brow_y - hr * 0.24)], brow_w)
         _draw_round_stroke(draw, [(rx - hr * 0.12, brow_y - hr * 0.24), (rx + hr * 0.18, brow_y - hr * 0.14)], brow_w)
-        # Large open O mouth
-        mr_x, mr_y = hr * 0.19, hr * 0.23
-        draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.72, mouth_x + mr_x, mouth_y + mr_y), fill=(30, 41, 59, 255), outline=INK, width=stroke)
+        # Compact gasp 'o' mouth when closed so talk_open lip-sync clearly articulates
+        mr_x, mr_y = hr * 0.125, hr * 0.145
+        draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.68, mouth_x + mr_x, mouth_y + mr_y * 0.92), fill=(30, 41, 59, 255), outline=INK, width=stroke)
     elif expression == "angry_purple":
         # Intense dot eyes + heavy V brows
         for ex in (lx, rx):
@@ -1504,11 +1504,12 @@ def _draw_face(
         else:
             cover_fill = WHITE
         if expression in ("shocked", "grit_teeth", "angry_purple", "blushing_mad", "sweating", "jaw_drop", "startled", "frowning"):
-            # Panicked / angry talk mouth: tall alarmed oval (NEVER a happy smile!)
-            draw.ellipse((mouth_x - hr * 0.34, mouth_y - hr * 0.24, mouth_x + hr * 0.34, mouth_y + hr * 0.38), fill=cover_fill)
-            mr_x, mr_y = hr * 0.20, hr * 0.24
-            draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.75, mouth_x + mr_x, mouth_y + mr_y * 1.05), fill=(30, 41, 59, 255), outline=INK, width=max(3, int(stroke * 0.90)))
-            draw.rounded_rectangle((mouth_x - mr_x * 0.62, mouth_y - mr_y * 0.62, mouth_x + mr_x * 0.62, mouth_y - mr_y * 0.22), radius=max(2, int(hr * 0.04)), fill=WHITE)
+            # Panicked / angry speaking mouth: distinctly wider & taller than closed gasp 'o' (clear lip-sync!)
+            draw.ellipse((mouth_x - hr * 0.36, mouth_y - hr * 0.26, mouth_x + hr * 0.36, mouth_y + hr * 0.40), fill=cover_fill)
+            mr_x, mr_y = hr * 0.26, hr * 0.27
+            draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.72, mouth_x + mr_x, mouth_y + mr_y * 1.08), fill=(30, 41, 59, 255), outline=INK, width=max(3, int(stroke * 0.90)))
+            draw.rounded_rectangle((mouth_x - mr_x * 0.68, mouth_y - mr_y * 0.62, mouth_x + mr_x * 0.68, mouth_y - mr_y * 0.22), radius=max(2, int(hr * 0.04)), fill=WHITE)
+            draw.ellipse((mouth_x - mr_x * 0.46, mouth_y + mr_y * 0.34, mouth_x + mr_x * 0.46, mouth_y + mr_y * 0.96), fill=(244, 114, 114, 255))
         elif expression in ("bored", "slumped", "sighing", "frozen", "eyes_down"):
             # Subdued compact talking oval preserving gloomy/deadpan mood
             draw.ellipse((mouth_x - hr * 0.28, mouth_y - hr * 0.16, mouth_x + hr * 0.28, mouth_y + hr * 0.22), fill=cover_fill)
@@ -1581,6 +1582,7 @@ def render_stickman_rgba(
     blink: bool = False,
     talk_open: bool = False,
     lighting: BgLighting | None = None,
+    draw_legs: bool = True,
 ) -> Image.Image:
     """Render a crisp flat-2D stickman character on transparent RGBA using 4x supersampling."""
     archetype = spec.get("character_archetype")
@@ -1708,14 +1710,15 @@ def render_stickman_rgba(
         l_pts = [(cx - torso_w * 0.22, hip_y), (cx - torso_w * 0.28, hip_y + (foot_y - hip_y) * 0.52), (cx - torso_w * 0.32, foot_y)]
         r_pts = [(cx + torso_w * 0.22, hip_y), (cx + torso_w * 0.30, hip_y + (foot_y - hip_y) * 0.52), (cx + torso_w * 0.36, foot_y)]
 
-    if not spec.get("_rig_body"):
+    effective_draw_legs = bool(draw_legs) and (spec.get("draw_legs") is not False) and not spec.get("_rig_body")
+    if effective_draw_legs:
         halo_col = (226, 232, 240, 82)
         halo_w = limb_w + max(4, stroke // 2)
         _draw_round_stroke(draw, l_pts, halo_w, fill=halo_col)
         _draw_round_stroke(draw, r_pts, halo_w, fill=halo_col)
         _draw_round_stroke(draw, l_pts, limb_w)
         _draw_round_stroke(draw, r_pts, limb_w)
-    for fx, fy in (() if spec.get("_rig_body") else (l_pts[-1], r_pts[-1])):
+    for fx, fy in ((l_pts[-1], r_pts[-1]) if effective_draw_legs else ()):
         if is_back:
             sb = (fx - hr * 0.18, fy - hr * 0.11, fx + hr * 0.18, fy + hr * 0.09)
         elif is_low_angle:
@@ -2332,7 +2335,11 @@ def composite_scene(
         char_h = placement.height
         foot_cx, foot_y = placement.x, placement.foot_y
         eff_mood = scene_mood_light or spec.get("scene_mood_light")
-        sprite = render_stickman_rgba(spec, target_height=char_h, supersample=4, mood_light=eff_mood, lighting=lighting)
+        sprite = render_stickman_rgba(
+            spec, target_height=char_h, supersample=4,
+            mood_light=eff_mood, lighting=lighting,
+            draw_legs=not placement.close_up,
+        )
         paste_x = foot_cx - sprite.width // 2
         paste_y = placement.top(sprite.height, height)
 

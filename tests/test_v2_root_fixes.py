@@ -288,6 +288,97 @@ class TestV2RootFixes(unittest.TestCase):
         self.assertIn("volume=0.001", cs_flt)
         self.assertIn("between(t,17.300,17.700)", cs_flt)
 
+    def test_fake_sound_locations_and_waveform_compare_card(self) -> None:
+        from locations_2d import (
+            BRAESS_LOCATIONS,
+            EPISODE_LOCATIONS,
+            FAKE_SOUND_LOCATIONS,
+            HOSTILE_ARCH_LOCATIONS,
+            render_location_bg,
+        )
+
+        # 1. All 8 FAKE_SOUND_LOCATIONS are unique, disjoint from prior 24 episode BGs, and full-bleed
+        self.assertEqual(len(FAKE_SOUND_LOCATIONS), 8)
+        prior_ids = {s.id for s in (*EPISODE_LOCATIONS, *BRAESS_LOCATIONS, *HOSTILE_ARCH_LOCATIONS)}
+        new_ids = {s.id for s in FAKE_SOUND_LOCATIONS}
+        self.assertEqual(len(new_ids), 8)
+        self.assertEqual(new_ids & prior_ids, set())
+        for spec in FAKE_SOUND_LOCATIONS:
+            im = render_location_bg(spec.id, "wide", "day" if spec.id == "sound_library_archive" else "cool_studio", 360, 640)
+            self.assertEqual(im.size, (360, 640))
+            strip = im.crop((0, int(640 * 0.84), 360, 640))
+            mean_luma = sum(sum(px) / 3.0 for px in strip.getdata()) / (strip.width * strip.height)
+            self.assertGreater(mean_luma, 10.0, msg=f"{spec.id} bottom strip too dark: {mean_luma:.1f}")
+
+        # 2. waveform_compare renders via dispatcher and animates smoothly across frames
+        bg = Image.new("RGB", (540, 960), (11, 23, 42))
+        cfg = {
+            "header": "THẬT HAY GIẢ?",
+            "top_label": "THẬT: IM LẶNG 100%",
+            "top_badge": "0 dB",
+            "bot_label": "GIẢ: PHÁT FILE .WAV",
+            "bot_badge": "LOA GIẢ",
+            "badge": "CHỈ LÀ MỘT FILE GHI ÂM",
+        }
+        frames = [render_card_template("waveform_compare", cfg, bg, int(t * 30), 90, fps=30) for t in (0.12, 0.32, 0.70, 1.35)]
+        for idx in range(len(frames) - 1):
+            diff = sum(1 for a, b in zip(frames[idx].getdata(), frames[idx + 1].getdata()) if a != b)
+            self.assertGreater(diff, 400, msg=f"waveform_compare frame {idx}->{idx+1} did not animate")
+
+    def test_five_surgical_fixes_invariants(self) -> None:
+        from edit_styles import EDIT_STYLES
+        from render_short import VI_COMPOUND_PHRASES, _build_subtitle_chunks
+        from stickman_compositor import render_stickman_rgba
+        from stickman_layout import CLOSE_REACTION_MAX_Y_RATIO, clip_close_reaction_above_subtitle
+
+        # 1. close_reaction_no_legs == True + soft fade cutoff <= 0.65
+        self.assertLessEqual(CLOSE_REACTION_MAX_Y_RATIO, 0.65)
+        sp_legs = render_stickman_rgba({"character_archetype": "host_cam", "pose": "panicking", "expression": "shocked"}, target_height=500, supersample=2, draw_legs=True)
+        sp_nolegs = render_stickman_rgba({"character_archetype": "host_cam", "pose": "panicking", "expression": "shocked"}, target_height=500, supersample=2, draw_legs=False)
+        bot_legs = sum(1 for a in sp_legs.crop((0, int(500 * 0.76), sp_legs.width, 500)).getchannel("A").getdata() if a > 0)
+        bot_nolegs = sum(1 for a in sp_nolegs.crop((0, int(500 * 0.76), sp_nolegs.width, 500)).getchannel("A").getdata() if a > 0)
+        self.assertGreater(bot_legs, 200)
+        self.assertEqual(bot_nolegs, 0, msg="close_reaction with draw_legs=False must have 0 leg alpha pixels")
+        sp_close = render_stickman_rgba({"character_archetype": "host_cam", "pose": "panicking", "expression": "shocked"}, target_height=int(1920 * 0.66), supersample=1, draw_legs=False)
+        py_close = int(1920 * 0.145)
+        clipped = clip_close_reaction_above_subtitle(sp_close, py_close, 1920)
+        rel_cut = int(1920 * 0.65) - py_close
+        self.assertEqual(sum(1 for a in clipped.crop((0, rel_cut, clipped.width, clipped.height)).getchannel("A").getdata() if a > 0), 0)
+
+        # 2. shocked lip-sync articulates visibly (closed 'o' != wide speaking mouth)
+        m_closed = render_stickman_rgba({"character_archetype": "host_cam", "pose": "panicking", "expression": "shocked"}, target_height=500, supersample=2, talk_open=False)
+        m_open = render_stickman_rgba({"character_archetype": "host_cam", "pose": "panicking", "expression": "shocked"}, target_height=500, supersample=2, talk_open=True)
+        mouth_diff = sum(1 for a, b in zip(m_closed.getdata(), m_open.getdata()) if a != b)
+        self.assertGreater(mouth_diff, 350, msg="shocked talk_open mouth must visibly differ from closed mouth")
+
+        # 3. checklist_sequential_popin across full 5.5s duration (1 -> 2 -> 3 -> pill)
+        bg = Image.new("RGB", (540, 960), (224, 238, 244))
+        cl_cfg = {
+            "kind": "checklist",
+            "header": "3 ÂM THANH GIẢ",
+            "items": [["1", "CHỤP ẢNH"], ["2", "ĐÓNG CỬA"], ["3", "GÕ PHÍM"]],
+            "badge": "YÊN TÂM",
+        }
+        cl_frames = [render_card_template("checklist", cl_cfg, bg, int(t * 30), int(5.5 * 30), fps=30) for t in (0.25, 1.35, 2.35, 3.60)]
+        for idx in range(len(cl_frames) - 1):
+            diff = sum(1 for a, b in zip(cl_frames[idx].getdata(), cl_frames[idx + 1].getdata()) if a != b)
+            self.assertGreater(diff, 600, msg=f"checklist frame {idx}->{idx+1} stayed static")
+
+        # 4. no_1word_orphan_chunks & compound phrases protected & vivid highlight color
+        for phr in ("ĐÔNG NGƯỜI", "ĐÓNG CỬA", "CỐ TÌNH", "ĐỘNG CƠ", "BÊN TRONG", "HOÀN TOÀN", "GÕ PHÍM", "PHÍM ẢO", "GIẬT MÌNH"):
+            self.assertIn(phr, VI_COMPOUND_PHRASES)
+        sample_words = [
+            {"text": t, "startSec": i * 0.28, "endSec": i * 0.28 + 0.24}
+            for i, t in enumerate(["Tại", "Nhật", "Bản", "hãng", "khóa", "cứng", "tiếng", "tách", "đó", "ngăn", "chụp", "lén", "nơi", "đông", "người."])
+        ]
+        chunks = _build_subtitle_chunks([{"startSec": 0.0, "endSec": 4.5, "words": sample_words, "subtitle_text": "x"}], chunk_size=3)
+        punct = {".", ",", "!", "?", ";", ":", "—", "..."}
+        for ch in chunks:
+            wcnt = len([x for x in ch["words"] if x["text"].strip() not in punct])
+            self.assertGreaterEqual(wcnt, 2, msg=f"Found 1-word orphan chunk: {ch['words']}")
+        self.assertEqual(EDIT_STYLES["mystery_thriller"]["subtitle_highlight_bgr"], "&H003BD4FF&")
+        self.assertEqual(EDIT_STYLES["debunk_shock"]["subtitle_highlight_bgr"], "&H003BD4FF&")
+
 
 if __name__ == "__main__":
     unittest.main()

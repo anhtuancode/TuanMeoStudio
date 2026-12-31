@@ -14,7 +14,7 @@ SUBTITLE_Y_RATIO = 0.735
 SUBTITLE_FIXED_Y_RATIO = SUBTITLE_Y_RATIO
 GROUND_LEVEL_RATIO_FULLBODY = 0.645  # Shoes stay >= 35px above subtitle safe zone (0.71..0.77)
 REACTION_ICON_SUBTITLE_GAP_PX = 60
-CLOSE_REACTION_MAX_Y_RATIO = 0.695  # Strict bottom alpha cutoff above subtitle safe zone (0.71)
+CLOSE_REACTION_MAX_Y_RATIO = 0.65  # Strict waist/torso fade cutoff well above subtitle safe zone (0.71)
 
 
 def clip_close_reaction_above_subtitle(
@@ -23,7 +23,7 @@ def clip_close_reaction_above_subtitle(
     frame_height: int = CANVAS_HEIGHT,
     *,
     max_y_ratio: float = CLOSE_REACTION_MAX_Y_RATIO,
-    fade_px: int = 20,
+    fade_px: int = 28,
 ):
     """Zero mascot alpha pixels at/below max_y_ratio so close_reaction never overlaps subtitles."""
     cutoff_y = int(round(frame_height * max_y_ratio))

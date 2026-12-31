@@ -1078,17 +1078,33 @@ def _build_subtitle_chunks(
         if cur:
             grouped_words.append(cur)
 
-        # Split any single chunk that exceeds 38 chars and has >= 5 words so captions never wrap > 2 lines.
+        # Split any single chunk that exceeds 38 chars and has >= 5 words so captions never wrap > 2 lines,
+        # nudging split points off VI_COMPOUND_PHRASES and avoiding 1-word trailing orphans.
         split_groups: list[list[dict[str, Any]]] = []
         for g_words in grouped_words:
             content_words = [x for x in g_words if x["text"].strip() not in punct_set]
             joined_len = len(" ".join(x["text"].strip() for x in g_words))
             if joined_len > 38 and len(content_words) >= 5:
+                plain_g = [str(x["text"] or "").strip() for x in g_words]
                 step = 4 if len(content_words) >= 7 else max(2, (len(g_words) + 1) // 2)
-                for k in range(0, len(g_words), step):
-                    sub_g = g_words[k : k + step]
-                    if sub_g:
-                        split_groups.append(sub_g)
+                pos = 0
+                while pos < len(g_words):
+                    rem = len(g_words) - pos
+                    if rem <= step + 1 and rem <= 5:
+                        split_groups.append(g_words[pos:])
+                        break
+                    cut = pos + step
+                    # Avoid splitting inside a Vietnamese compound phrase
+                    if cut < len(g_words) and _splits_compound_phrase(plain_g, cut):
+                        if cut - 1 >= pos + 2 and not _splits_compound_phrase(plain_g, cut - 1):
+                            cut -= 1
+                        elif cut + 1 <= len(g_words) - 2 and not _splits_compound_phrase(plain_g, cut + 1):
+                            cut += 1
+                    # Never leave a 1-word orphan tail
+                    if len(g_words) - cut == 1:
+                        cut = max(pos + 2, cut - 1)
+                    split_groups.append(g_words[pos:cut])
+                    pos = cut
             else:
                 split_groups.append(g_words)
         grouped_words = split_groups
@@ -1129,6 +1145,41 @@ def _build_subtitle_chunks(
                 "subtitle_highlight_bgr": sc.get("subtitle_highlight_bgr"),
                 "subtitle_highlight_scale": sc.get("subtitle_highlight_scale"),
             })
+
+        # Hard anti-orphan guard: NEVER leave a 1-word chunk anywhere (e.g., "NGƯỜI." or "CHỈNH.")
+        oi = 0
+        while len(scene_chunks) >= 2 and oi < len(scene_chunks):
+            cw_cnt = len([x for x in scene_chunks[oi]["words"] if x["text"].strip() not in punct_set])
+            if cw_cnt <= 1:
+                if oi > 0:
+                    prev_c = scene_chunks[oi - 1]
+                    prev_w = prev_c["words"]
+                    prev_cnt = len([x for x in prev_w if x["text"].strip() not in punct_set])
+                    if prev_cnt >= 4:
+                        # Rebalance 1 word from previous chunk (or 2 if pulling would split a compound phrase)
+                        take = 1
+                        plain_prev = [str(x["text"] or "").strip() for x in prev_w]
+                        if _splits_compound_phrase(plain_prev, len(prev_w) - 1) and prev_cnt >= 5:
+                            take = 2
+                        moved = prev_w[-take:]
+                        scene_chunks[oi - 1]["words"] = prev_w[:-take]
+                        scene_chunks[oi]["words"] = moved + scene_chunks[oi]["words"]
+                        scene_chunks[oi]["start_sec"] = moved[0]["startSec"]
+                        scene_chunks[oi - 1]["end_sec"] = scene_chunks[oi]["start_sec"]
+                        oi += 1
+                    else:
+                        prev_c["words"].extend(scene_chunks[oi]["words"])
+                        prev_c["end_sec"] = max(prev_c["end_sec"], scene_chunks[oi]["end_sec"])
+                        scene_chunks.pop(oi)
+                        continue
+                else:
+                    nxt_c = scene_chunks[oi + 1]
+                    nxt_c["words"] = scene_chunks[oi]["words"] + nxt_c["words"]
+                    nxt_c["start_sec"] = min(scene_chunks[oi]["start_sec"], nxt_c["start_sec"])
+                    scene_chunks.pop(oi)
+                    continue
+            else:
+                oi += 1
 
         if not has_explicit_breaks and len(scene_chunks) >= 2:
             last = scene_chunks[-1]
@@ -1245,6 +1296,8 @@ VI_COMPOUND_PHRASES: tuple[str, ...] = (
     "ĐỒNG HỒ", "NĂM PHÚT", "MỘT DÒNG", "ĐẶT LỊCH", "LỊCH HỌP", "CẢ TIẾNG",
     "MƯỜI HAI", "SÁU MƯƠI", "VẬN CHUYỂN", "GIỎ HÀNG", "HÓA ĐƠN", "ĐƠN HÀNG",
     "MUA THÊM", "TIẾT KIỆM", "VÔ DỤNG", "CỬA HÀNG", "NHÂN VIÊN", "KHÁCH HÀNG",
+    "ĐÔNG NGƯỜI", "ĐÓNG CỬA", "CỐ TÌNH", "ĐỘNG CƠ", "BÊN TRONG",
+    "HOÀN TOÀN", "GÕ PHÍM", "PHÍM ẢO", "GIẬT MÌNH",
 )
 
 
@@ -1397,7 +1450,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 if same_scene and float(ch["end_sec"]) < nxt_start - 0.03:
                     ch["end_sec"] = min(nxt_start, clamp_end) if clamp_end is not None else nxt_start
                 elif not same_scene and clamp_end is not None:
-                    ch["end_sec"] = round(min(float(ch["end_sec"]), nxt_start, clamp_end), 3)
+                    # Keep last chunk of scene visible cleanly until just before hard cut (0 bleed, 0 dead flash)
+                    ch["end_sec"] = round(min(nxt_start - 0.01, clamp_end), 3)
                 elif clamp_end is not None and float(ch["end_sec"]) > clamp_end:
                     ch["end_sec"] = round(clamp_end, 3)
             elif sc_end is not None:
@@ -2768,7 +2822,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             craft_sig.extend([sc["highlight_words"], timing["speech_words"]])
         clip_key = None
         if preview_range is None:
-            clip_key = fingerprint(["clip-v16", [media_signature(path) for path in paths], layer_sigs, craft_sig, clip_dur, motion, phase, width, height, FPS, warning_seconds])
+            clip_key = fingerprint(["clip-v17", [media_signature(path) for path in paths], layer_sigs, craft_sig, clip_dur, motion, phase, width, height, FPS, warning_seconds])
         if _repair and scene_id not in changes:
             clip_mp4 = original_work_dir / clip_mp4.name
             clip_manifest = original_work_dir / clip_manifest.name

@@ -963,8 +963,11 @@ def render_animated_stickman_clip(
 
         def variants(state):
             def sprite(**options):
-                return render_stickman_rgba(state, target_height=char_h, supersample=3,
-                                            mood_light=actor_mood, lighting=lighting, **options)
+                return render_stickman_rgba(
+                    state, target_height=char_h, supersample=3,
+                    mood_light=actor_mood, lighting=lighting,
+                    draw_legs=not placement.close_up, **options,
+                )
             normal = sprite()
             blink = sprite(blink=True) if not spec["crowd"] else normal
             talk = sprite(talk_open=True) if spec["is_speaking"] else normal
@@ -980,7 +983,10 @@ def render_animated_stickman_clip(
             if scene.get("_view") == "front" and not scene.get("acting"):
                 body["facing"] = "front"
             peak_open, peak_blink, peak_talk = variants(body)
-            shock_sprite = render_stickman_rgba({**body, "expression":"shocked"}, target_height=char_h, supersample=3)
+            shock_sprite = render_stickman_rgba(
+                {**body, "expression": "shocked"},
+                target_height=char_h, supersample=3, draw_legs=not placement.close_up,
+            )
         else:
             peak_open, peak_blink, peak_talk = variants(spec)
         if scene.get("acting"):
