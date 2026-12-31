@@ -6,7 +6,7 @@
   "meta": {
     "title": "Tại sao máy in lại rẻ bất thường? Bẫy dao cạo và lưỡi dao",
     "voice": "vi-VN-NamMinhNeural",
-    "voiceRate": "+16%",
+    "voiceRate": "+4%",
     "language": "vi",
     "width": 1080,
     "height": 1920,
@@ -25,7 +25,7 @@
     },
     {
       "id": "rich",
-      "character_archetype": "rich_guy"
+      "character_archetype": "seller_slick"
     },
     {
       "id": "brain",
@@ -59,7 +59,7 @@
       },
       "enabled": true,
       "voice": "vi-VN-NamMinhNeural",
-      "voiceRate": "+16%",
+      "voiceRate": "+4%",
       "scenes_text": {
         "scene_01": {
           "narration": "Tại sao hãng dám bán lỗ máy in? Vì tiền nằm ở ruột.",
@@ -121,7 +121,7 @@
         },
         "scene_07": {
           "narration": "Mẹo gọn: trước khi chốt máy rẻ, nhớ tính đủ tiền mực hay lõi thay một năm.",
-          "subtitle_text": "Mẹo gọn trước khi chốt: | TÍNH ĐỦ PHÍ THAY 1 NĂM.",
+          "subtitle_text": "Mẹo gọn trước khi chốt: | TÍNH ĐỦ TIỀN MỰC 1 NĂM.",
           "highlight_words": {
             "tính": "emotion",
             "một": "numbers",
@@ -181,7 +181,7 @@
       "shots": [
         {
           "id": "hook_host_close",
-          "image": "bg_lab_cool.png",
+          "image": "bg_01_xray_studio.png",
           "layered": true,
           "shot_type": "close_reaction",
           "camera_angle": "close_up",
@@ -201,20 +201,20 @@
         },
         {
           "id": "hook_compare",
-          "image": "bg_mall_cool.png",
+          "image": "bg_01_xray_studio.png",
           "shot_type": "macro_object_only",
           "motion": "slow_zoom_in",
           "cut_before": {
-            "phrase": "Vì tiền"
+            "phrase": "bán lỗ"
           },
           "card_anim": {
             "kind": "compare",
-            "location": "shopping_mall",
-            "lighting": "cool_studio",
-            "header": "BẪY MÁY IN GIÁ RẺ",
+            "location": "xray_studio",
+            "lighting": "night",
+            "header": "BÁN LỖ CÁI MÁY?",
             "left_title": "THÂN MÁY",
             "left_badge": "RẺ BẤT NGỜ",
-            "right_title": "HỘP MỰC",
+            "right_title": "HỘP MỰC THAY",
             "right_badge": "ĐẮT ĐỊNH KỲ",
             "badge": "TIỀN NẰM Ở RUỘT!"
           },
@@ -297,7 +297,10 @@
       "visual": {
         "source": "image",
         "mode": "camera"
-      }
+      },
+      "bg_file": "bg_01_xray_studio.png",
+      "location_id": "xray_studio",
+      "pause_after_ms": 450
     },
     {
       "id": "scene_02",
@@ -331,7 +334,7 @@
       "shots": [
         {
           "id": "mall_browse",
-          "image": "bg_mall_cool.png",
+          "image": "bg_02_appliance_showroom.png",
           "layered": true,
           "shot_type": "wide_world",
           "camera_angle": "wide",
@@ -445,7 +448,9 @@
       "visual": {
         "source": "image",
         "mode": "camera"
-      }
+      },
+      "bg_file": "bg_02_appliance_showroom.png",
+      "location_id": "appliance_showroom"
     },
     {
       "id": "scene_03",
@@ -479,7 +484,7 @@
       "shots": [
         {
           "id": "carry_bags_home",
-          "image": "bg_store_cool.png",
+          "image": "bg_03_home_desk_new.png",
           "layered": true,
           "shot_type": "medium_scene",
           "camera_angle": "medium",
@@ -560,7 +565,9 @@
       "visual": {
         "source": "image",
         "mode": "camera"
-      }
+      },
+      "bg_file": "bg_03_home_desk_new.png",
+      "location_id": "home_desk_new"
     },
     {
       "id": "scene_04",
@@ -602,7 +609,7 @@
       "shots": [
         {
           "id": "host_empty_parts",
-          "image": "bg_office_cool.png",
+          "image": "bg_04_home_device_alert.png",
           "layered": true,
           "shot_type": "medium_scene",
           "camera_angle": "medium",
@@ -622,20 +629,20 @@
         },
         {
           "id": "cost_bar_chart",
-          "image": "bg_lab_cool.png",
+          "image": "bg_04_home_device_alert.png",
           "shot_type": "macro_object_only",
           "motion": "slow_zoom_in",
           "cut_before": {
-            "phrase": "Không thay"
+            "phrase": "viên nén"
           },
           "card_anim": {
             "kind": "bar_chart",
-            "location": "science_lab",
-            "lighting": "cool_studio",
-            "header": "CỘNG DỒN PHÍ THAY",
+            "location": "home_device_alert",
+            "lighting": "night",
+            "header": "CỘNG DỒN THEO THÁNG",
             "bars": [
               [
-                "MÁY",
+                "MÁY 1 LẦN",
                 0.22,
                 "emerald"
               ],
@@ -756,7 +763,10 @@
       "visual": {
         "source": "image",
         "mode": "camera"
-      }
+      },
+      "bg_file": "bg_04_home_device_alert.png",
+      "location_id": "home_device_alert",
+      "pause_after_ms": 450
     },
     {
       "id": "scene_05",
@@ -802,12 +812,12 @@
       "shots": [
         {
           "id": "diagram_vi",
-          "image": "bg_mind_night.png",
+          "image": "bg_05_consumables_counter.png",
           "shot_type": "macro_object_only",
           "motion": "slow_zoom_in",
           "card_anim": {
             "kind": "diagram",
-            "location": "mind_void",
+            "location": "consumables_counter",
             "lighting": "night",
             "top": "DAO CẠO & LƯỠI DAO",
             "bottom": "KHÓA HỆ SINH THÁI"
@@ -816,10 +826,10 @@
         },
         {
           "id": "brain_explain",
-          "image": "bg_mind_night.png",
+          "image": "bg_05_consumables_counter.png",
           "layered": true,
           "cut_before": {
-            "phrase": "bán rẻ"
+            "phrase": "khóa bạn"
           },
           "shot_type": "wide_world",
           "camera_angle": "wide",
@@ -937,7 +947,9 @@
       "visual": {
         "source": "image",
         "mode": "camera"
-      }
+      },
+      "bg_file": "bg_05_consumables_counter.png",
+      "location_id": "consumables_counter"
     },
     {
       "id": "scene_06",
@@ -971,12 +983,12 @@
       "shots": [
         {
           "id": "twist_strike_card",
-          "image": "bg_mall_cool.png",
+          "image": "bg_06_dramatic_twist_void.png",
           "shot_type": "macro_object_only",
           "motion": "slow_zoom_in",
           "card_anim": {
             "kind": "strike_reveal",
-            "location": "shopping_mall",
+            "location": "dramatic_twist_void",
             "lighting": "night",
             "strike_text": "MUA ĐỨT 1 LẦN",
             "reveal_text": "TRẢ PHÍ DÀI HẠN!"
@@ -985,7 +997,7 @@
         },
         {
           "id": "twist_angry_close",
-          "image": "bg_mind_night.png",
+          "image": "bg_06_dramatic_twist_void.png",
           "layered": true,
           "cut_before": {
             "phrase": "Đó mới"
@@ -1103,14 +1115,16 @@
       "visual": {
         "source": "image",
         "mode": "camera"
-      }
+      },
+      "bg_file": "bg_06_dramatic_twist_void.png",
+      "location_id": "dramatic_twist_void"
     },
     {
       "id": "scene_07",
       "media": "bg_living_mint.png",
       "beat": "payoff",
       "narration": "Mẹo gọn: trước khi chốt máy rẻ, nhớ tính đủ tiền mực hay lõi thay một năm.",
-      "subtitle_text": "Mẹo gọn trước khi chốt: | TÍNH ĐỦ PHÍ THAY 1 NĂM.",
+      "subtitle_text": "Mẹo gọn trước khi chốt: | TÍNH ĐỦ TIỀN MỰC 1 NĂM.",
       "highlight_words": {
         "tính": "emotion",
         "một": "numbers",
@@ -1144,7 +1158,7 @@
       "shots": [
         {
           "id": "tip_host_mint",
-          "image": "bg_living_mint.png",
+          "image": "bg_07_mint_smart_calc.png",
           "layered": true,
           "shot_type": "medium_scene",
           "camera_angle": "medium",
@@ -1165,15 +1179,15 @@
         },
         {
           "id": "tip_checklist_anim",
-          "image": "bg_living_mint.png",
+          "image": "bg_07_mint_smart_calc.png",
           "shot_type": "macro_object_only",
           "motion": "slow_zoom_in",
           "cut_before": {
-            "phrase": "nhớ tính"
+            "phrase": "chốt máy"
           },
           "card_anim": {
             "kind": "checklist",
-            "location": "living_room",
+            "location": "mint_smart_calc",
             "lighting": "cool_studio",
             "header": "TRƯỚC KHI CHỐT ĐƠN",
             "items": [
@@ -1183,7 +1197,7 @@
               ],
               [
                 "2",
-                "PHÍ THAY 1 NĂM"
+                "TIỀN MỰC 1 NĂM"
               ],
               [
                 "3",
@@ -1291,7 +1305,10 @@
       "visual": {
         "source": "image",
         "mode": "camera"
-      }
+      },
+      "bg_file": "bg_07_mint_smart_calc.png",
+      "location_id": "mint_smart_calc",
+      "pause_after_ms": 350
     },
     {
       "id": "scene_08",
@@ -1319,7 +1336,7 @@
       "shots": [
         {
           "id": "loop_close_sweat",
-          "image": "bg_office_cool.png",
+          "image": "bg_08_showroom_loop_close.png",
           "layered": true,
           "shot_type": "close_reaction",
           "camera_angle": "close_up",
@@ -1409,7 +1426,9 @@
       "visual": {
         "source": "image",
         "mode": "camera"
-      }
+      },
+      "bg_file": "bg_08_showroom_loop_close.png",
+      "location_id": "showroom_loop_close"
     }
   ]
 }

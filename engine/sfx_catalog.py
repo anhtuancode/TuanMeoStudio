@@ -133,6 +133,7 @@ MODERN_STORYTELLING_SKILLS: frozenset[str] = frozenset({
 _CANONICAL_SFX_ALIASES: dict[str, str] = {
     "soft_whoosh": "whoosh_soft",
     "paper_rustle": "paper_flip",
+    "calc_beep": "ui_click",
     "low_boom": "boom_deep",
     "bass_thud": "boom_deep",
     "heavy_stomp": "boom_deep",

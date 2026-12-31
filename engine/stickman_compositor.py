@@ -282,9 +282,9 @@ CAMERA_ANGLES = ("wide", "medium", "close_up", "low_angle", "over_shoulder", "wi
 
 # (min_height_ratio, default_height_ratio, max_height_ratio, default_y_anchor)
 SHOT_LAYOUT_RULES: dict[str, tuple[float, float, float, float]] = {
-    "wide_world": (0.26, 0.29, 0.32, 0.655),
-    "medium_scene": (0.35, 0.385, 0.42, 0.655),
-    "close_reaction": (0.48, 0.515, 0.55, 0.785),
+    "wide_world": (0.26, 0.29, 0.32, 0.645),
+    "medium_scene": (0.34, 0.375, 0.41, 0.645),
+    "close_reaction": (0.48, 0.52, 0.56, 0.695),
 }
 # Keep feet strictly above ASS MarginV=360 (1920 - 360 = 1560px; 0.810 * 1920 = 1555px)
 SUBTITLE_SAFE_MAX_Y_RATIO = 0.810
@@ -2361,7 +2361,10 @@ def composite_scene(
             core_layer = core_layer.filter(ImageFilter.GaussianBlur(radius=max(3, sh // 5)))
             fg_layer = Image.alpha_composite(fg_layer, core_layer)
 
-        # Paste character sprite onto transparent foreground layer
+        # Paste character sprite onto transparent foreground layer (strictly clear of subtitle band on close_reaction)
+        if placement.close_up:
+            from stickman_layout import clip_close_reaction_above_subtitle
+            sprite = clip_close_reaction_above_subtitle(sprite, paste_y, height)
         fg_layer.alpha_composite(sprite, (paste_x, paste_y))
         placements.append(
             {

@@ -1,0 +1,1502 @@
+{
+  "meta": {
+    "title": "Tại sao càng mở thêm đường, kẹt xe càng nặng? (Nghịch lý Braess)",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+8%",
+    "language": "vi",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "director_skill": "skill_paper_thriller",
+  "engine": "media",
+  "render_mode": "sprite_overlay",
+  "style_ref": "stickman_2d_on_3d",
+  "review_status": "rendered_review",
+  "pipeline": {
+    "local_2d": true,
+    "image": {
+      "provider": "manual"
+    },
+    "budget": {
+      "max_project_cost": 0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/dark_suspense.mp3",
+    "bgm_volume_db": -22.5
+  },
+  "stickman_cast": [
+    {
+      "id": "host",
+      "character_archetype": "host_cam"
+    },
+    {
+      "id": "friend",
+      "character_archetype": "friend_blue"
+    },
+    {
+      "id": "brain",
+      "character_archetype": "brain_staff"
+    }
+  ],
+  "first_comment_text": "Theo bạn đoạn ngã tư nào gần nhà càng mở rộng lại càng kẹt?",
+  "scenes": [
+    {
+      "id": "scene_01",
+      "media": "bg_01_city_junction_night.png",
+      "bg_file": "bg_01_city_junction_night.png",
+      "location_id": "city_junction_night",
+      "beat": "hook",
+      "narration": "Tại sao xây thêm 1 đường tắt mới toanh, cả khu lại kẹt nặng hơn trước?",
+      "subtitle_text": "Tại sao xây thêm 1 đường tắt, | cả khu lại KẸT NẶNG HƠN?",
+      "highlight_words": {
+        "1": "number",
+        "tắt": "twist",
+        "kẹt": "twist",
+        "nặng": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/shock_hit.ogg",
+          "volume": 0.58
+        },
+        {
+          "type": "beat",
+          "anchor_word": "kẹt",
+          "sfx": "sfx_cc0/boom_deep.ogg",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "hook_host_close",
+          "image": "bg_01_city_junction_night.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "hook",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "panicking",
+              "facing": "front",
+              "position": "center",
+              "expression": "shocked"
+            }
+          ]
+        },
+        {
+          "id": "hook_paradox_compare",
+          "image": "bg_01_city_junction_night.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "hook",
+          "cut_before": {
+            "phrase": "1 đường"
+          },
+          "card_anim": {
+            "kind": "compare",
+            "location": "city_junction_night",
+            "lighting": "night",
+            "header": "MỞ THÊM ĐƯỜNG TẮT?",
+            "left_title": "TƯỞNG",
+            "left_badge": "NHANH HƠN",
+            "right_title": "THỰC TẾ",
+            "right_badge": "KẸT NẶNG HƠN",
+            "badge": "NGHỊCH LÝ BRAESS!"
+          }
+        }
+      ],
+      "voice_file": "scene_01.mp3",
+      "word_timestamps": [
+        {
+          "text": "Tại",
+          "offset": 0.1,
+          "duration": 0.2315
+        },
+        {
+          "text": "sao",
+          "offset": 0.3315,
+          "duration": 0.173583
+        },
+        {
+          "text": "xây",
+          "offset": 0.505083,
+          "duration": 0.150458
+        },
+        {
+          "text": "thêm",
+          "offset": 0.655541,
+          "duration": 0.219916
+        },
+        {
+          "text": "1",
+          "offset": 0.875458,
+          "duration": 0.150458
+        },
+        {
+          "text": "đường",
+          "offset": 1.025916,
+          "duration": 0.208333
+        },
+        {
+          "text": "tắt",
+          "offset": 1.23425,
+          "duration": 0.208333
+        },
+        {
+          "text": "mới",
+          "offset": 1.442583,
+          "duration": 0.162041
+        },
+        {
+          "text": "toanh",
+          "offset": 1.604625,
+          "duration": 0.335666
+        },
+        {
+          "text": "cả",
+          "offset": 2.09075,
+          "duration": 0.185166
+        },
+        {
+          "text": "khu",
+          "offset": 2.275916,
+          "duration": 0.173625
+        },
+        {
+          "text": "lại",
+          "offset": 2.449541,
+          "duration": 0.150458
+        },
+        {
+          "text": "kẹt",
+          "offset": 2.6,
+          "duration": 0.219916
+        },
+        {
+          "text": "nặng",
+          "offset": 2.819916,
+          "duration": 0.219916
+        },
+        {
+          "text": "hơn",
+          "offset": 3.039833,
+          "duration": 0.208333
+        },
+        {
+          "text": "trước",
+          "offset": 3.248166,
+          "duration": 0.254625
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 450
+    },
+    {
+      "id": "scene_02",
+      "media": "bg_02_dual_road_overview.png",
+      "bg_file": "bg_02_dual_road_overview.png",
+      "location_id": "dual_road_overview",
+      "beat": "setup",
+      "narration": "Hãy hình dung có hai nhánh đường đi đến công ty, xe tự chia đều nên khá thoáng.",
+      "subtitle_text": "Hai nhánh đường đi đến công ty, | xe chia đều nên KHÁ THOÁNG.",
+      "highlight_words": {
+        "hai": "number",
+        "nhánh": "concept",
+        "thoáng": "positive"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "thoáng",
+          "sfx": "sfx_cc0/ui_chime.wav",
+          "volume": 0.45
+        }
+      ],
+      "shots": [
+        {
+          "id": "dual_road_wide",
+          "image": "bg_02_dual_road_overview.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "pointing_up",
+              "facing": "right",
+              "position": "left",
+              "expression": "happy"
+            },
+            {
+              "character_id": "friend",
+              "pose": "standing",
+              "facing": "left",
+              "position": "right",
+              "expression": "neutral"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_02.mp3",
+      "word_timestamps": [
+        {
+          "text": "Hãy",
+          "offset": 0.1,
+          "duration": 0.19675
+        },
+        {
+          "text": "hình",
+          "offset": 0.29675,
+          "duration": 0.173625
+        },
+        {
+          "text": "dung",
+          "offset": 0.470375,
+          "duration": 0.208333
+        },
+        {
+          "text": "có",
+          "offset": 0.678708,
+          "duration": 0.11575
+        },
+        {
+          "text": "hai",
+          "offset": 0.794458,
+          "duration": 0.150458
+        },
+        {
+          "text": "nhánh",
+          "offset": 0.944916,
+          "duration": 0.231458
+        },
+        {
+          "text": "đường",
+          "offset": 1.176375,
+          "duration": 0.208333
+        },
+        {
+          "text": "đi",
+          "offset": 1.384708,
+          "duration": 0.104166
+        },
+        {
+          "text": "đến",
+          "offset": 1.488875,
+          "duration": 0.173625
+        },
+        {
+          "text": "công",
+          "offset": 1.6625,
+          "duration": 0.173625
+        },
+        {
+          "text": "ty",
+          "offset": 1.836125,
+          "duration": 0.324083
+        },
+        {
+          "text": "xe",
+          "offset": 2.310666,
+          "duration": 0.254625
+        },
+        {
+          "text": "tự",
+          "offset": 2.565291,
+          "duration": 0.19675
+        },
+        {
+          "text": "chia",
+          "offset": 2.762041,
+          "duration": 0.266208
+        },
+        {
+          "text": "đều",
+          "offset": 3.02825,
+          "duration": 0.185166
+        },
+        {
+          "text": "nên",
+          "offset": 3.213416,
+          "duration": 0.208333
+        },
+        {
+          "text": "khá",
+          "offset": 3.42175,
+          "duration": 0.208333
+        },
+        {
+          "text": "thoáng",
+          "offset": 3.630083,
+          "duration": 0.347208
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    },
+    {
+      "id": "scene_03",
+      "media": "bg_03_shortcut_bridge_dawn.png",
+      "bg_file": "bg_03_shortcut_bridge_dawn.png",
+      "location_id": "shortcut_bridge_dawn",
+      "beat": "setup",
+      "narration": "Rồi người ta mở thêm cầu nối tắt ở giữa để ai cũng mong đi nhanh hơn.",
+      "subtitle_text": "Mở thêm cầu nối tắt ở giữa, | ai cũng mong ĐI NHANH HƠN.",
+      "highlight_words": {
+        "cầu": "twist",
+        "tắt": "twist",
+        "nhanh": "positive"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "tắt",
+          "sfx": "sfx_cc0/ding_idea.ogg",
+          "volume": 0.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "bridge_dawn_host",
+          "image": "bg_03_shortcut_bridge_dawn.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "pointing_side",
+              "facing": "right",
+              "position": "center",
+              "expression": "bliss_smile"
+            }
+          ]
+        },
+        {
+          "id": "shortcut_diagram",
+          "image": "bg_03_shortcut_bridge_dawn.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "setup",
+          "cut_before": {
+            "phrase": "cầu nối"
+          },
+          "card_anim": {
+            "kind": "diagram",
+            "location": "shortcut_bridge_dawn",
+            "lighting": "night",
+            "top": "THÊM 1 ĐƯỜNG TẮT",
+            "bottom": "MỌI XE CÙNG DỒN VÀO!"
+          }
+        }
+      ],
+      "voice_file": "scene_03.mp3",
+      "word_timestamps": [
+        {
+          "text": "Rồi",
+          "offset": 0.1,
+          "duration": 0.254625
+        },
+        {
+          "text": "người",
+          "offset": 0.354625,
+          "duration": 0.19675
+        },
+        {
+          "text": "ta",
+          "offset": 0.551375,
+          "duration": 0.162041
+        },
+        {
+          "text": "mở",
+          "offset": 0.713416,
+          "duration": 0.162041
+        },
+        {
+          "text": "thêm",
+          "offset": 0.875458,
+          "duration": 0.243041
+        },
+        {
+          "text": "cầu",
+          "offset": 1.1185,
+          "duration": 0.19675
+        },
+        {
+          "text": "nối",
+          "offset": 1.315291,
+          "duration": 0.173583
+        },
+        {
+          "text": "tắt",
+          "offset": 1.488875,
+          "duration": 0.277791
+        },
+        {
+          "text": "ở",
+          "offset": 1.766666,
+          "duration": 0.104166
+        },
+        {
+          "text": "giữa",
+          "offset": 1.870833,
+          "duration": 0.3125
+        },
+        {
+          "text": "để",
+          "offset": 2.183333,
+          "duration": 0.173625
+        },
+        {
+          "text": "ai",
+          "offset": 2.356958,
+          "duration": 0.231458
+        },
+        {
+          "text": "cũng",
+          "offset": 2.588416,
+          "duration": 0.208333
+        },
+        {
+          "text": "mong",
+          "offset": 2.79675,
+          "duration": 0.173625
+        },
+        {
+          "text": "đi",
+          "offset": 2.970375,
+          "duration": 0.11575
+        },
+        {
+          "text": "nhanh",
+          "offset": 3.086125,
+          "duration": 0.208333
+        },
+        {
+          "text": "hơn",
+          "offset": 3.294458,
+          "duration": 0.289333
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 400
+    },
+    {
+      "id": "scene_04",
+      "media": "bg_04_gridlock_overpass_alert.png",
+      "bg_file": "bg_04_gridlock_overpass_alert.png",
+      "location_id": "gridlock_overpass_alert",
+      "beat": "rising_tension",
+      "narration": "Mỗi tài xế đều chọn lối lợi nhất cho riêng mình, cả dòng xe dồn hết vào đúng một nút cổ chai.",
+      "subtitle_text": "Mỗi tài xế chọn lối lợi nhất, | dồn hết vào NÚT CỔ CHAI.",
+      "highlight_words": {
+        "dồn": "twist",
+        "nút": "twist",
+        "chai": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "lợi",
+          "sfx": "sfx_cc0/paper_flip.ogg",
+          "volume": 0.44
+        },
+        {
+          "type": "beat",
+          "anchor_word": "chai",
+          "sfx": "sfx_cc0/deep_sub_boom.wav",
+          "volume": 0.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "gridlock_host_sweat",
+          "image": "bg_04_gridlock_overpass_alert.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "rising_tension",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "panicking",
+              "facing": "front",
+              "position": "center",
+              "expression": "sweating"
+            }
+          ]
+        },
+        {
+          "id": "braess_bar_chart",
+          "image": "bg_04_gridlock_overpass_alert.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "rising_tension",
+          "cut_before": {
+            "phrase": "cho riêng"
+          },
+          "card_anim": {
+            "kind": "bar_chart",
+            "location": "gridlock_overpass_alert",
+            "lighting": "night",
+            "header": "MÔ HÌNH BRAESS (4.000 XE)",
+            "bars": [
+              [
+                "2 NHÁNH",
+                0.52,
+                "emerald"
+              ],
+              [
+                "65 PHÚT",
+                0.62,
+                "emerald"
+              ],
+              [
+                "CÓ TẮT",
+                0.78,
+                "red"
+              ],
+              [
+                "80 PHÚT",
+                0.96,
+                "red"
+              ]
+            ],
+            "badge": "ĐƯỜNG MỚI: CHẬM HƠN 15 PHÚT!"
+          }
+        }
+      ],
+      "voice_file": "scene_04.mp3",
+      "word_timestamps": [
+        {
+          "text": "Mỗi",
+          "offset": 0.1,
+          "duration": 0.347208
+        },
+        {
+          "text": "tài",
+          "offset": 0.447208,
+          "duration": 0.173625
+        },
+        {
+          "text": "xế",
+          "offset": 0.620833,
+          "duration": 0.289333
+        },
+        {
+          "text": "đều",
+          "offset": 0.910166,
+          "duration": 0.138875
+        },
+        {
+          "text": "chọn",
+          "offset": 1.049083,
+          "duration": 0.231458
+        },
+        {
+          "text": "lối",
+          "offset": 1.280541,
+          "duration": 0.185166
+        },
+        {
+          "text": "lợi",
+          "offset": 1.46575,
+          "duration": 0.185166
+        },
+        {
+          "text": "nhất",
+          "offset": 1.650916,
+          "duration": 0.208333
+        },
+        {
+          "text": "cho",
+          "offset": 1.85925,
+          "duration": 0.11575
+        },
+        {
+          "text": "riêng",
+          "offset": 1.975,
+          "duration": 0.185166
+        },
+        {
+          "text": "mình",
+          "offset": 2.160166,
+          "duration": 0.266208
+        },
+        {
+          "text": "cả",
+          "offset": 2.6,
+          "duration": 0.127333
+        },
+        {
+          "text": "dòng",
+          "offset": 2.727333,
+          "duration": 0.219875
+        },
+        {
+          "text": "xe",
+          "offset": 2.947208,
+          "duration": 0.185166
+        },
+        {
+          "text": "dồn",
+          "offset": 3.132416,
+          "duration": 0.219916
+        },
+        {
+          "text": "hết",
+          "offset": 3.352333,
+          "duration": 0.185166
+        },
+        {
+          "text": "vào",
+          "offset": 3.5375,
+          "duration": 0.173625
+        },
+        {
+          "text": "đúng",
+          "offset": 3.711125,
+          "duration": 0.208333
+        },
+        {
+          "text": "một",
+          "offset": 3.919458,
+          "duration": 0.150458
+        },
+        {
+          "text": "nút",
+          "offset": 4.069916,
+          "duration": 0.173583
+        },
+        {
+          "text": "cổ",
+          "offset": 4.2435,
+          "duration": 0.173625
+        },
+        {
+          "text": "chai",
+          "offset": 4.417125,
+          "duration": 0.324083
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 450
+    },
+    {
+      "id": "scene_05",
+      "media": "bg_05_seoul_stream_night.png",
+      "bg_file": "bg_05_seoul_stream_night.png",
+      "location_id": "seoul_stream_night",
+      "beat": "twist",
+      "narration": "Bất ngờ hơn, ở Seoul người ta từng phá bỏ hẳn một cao tốc trung tâm, vậy mà đường lại thoáng hơn.",
+      "subtitle_text": "Seoul từng PHÁ BỎ cao tốc, | vậy mà ĐƯỜNG LẠI THOÁNG HƠN.",
+      "highlight_words": {
+        "phá": "twist",
+        "bỏ": "twist",
+        "thoáng": "positive"
+      },
+      "motion": "punch_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.52
+        },
+        {
+          "type": "beat",
+          "anchor_word": "bỏ",
+          "sfx": "sfx_cc0/gavel_hit.wav",
+          "volume": 0.58
+        }
+      ],
+      "shots": [
+        {
+          "id": "seoul_strike_card",
+          "image": "bg_05_seoul_stream_night.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "twist",
+          "card_anim": {
+            "kind": "strike_reveal",
+            "location": "seoul_stream_night",
+            "lighting": "night",
+            "strike_text": "XÂY THÊM CAO TỐC",
+            "reveal_text": "PHÁ BỎ: LẠI THOÁNG!"
+          }
+        },
+        {
+          "id": "seoul_twist_close",
+          "image": "bg_05_seoul_stream_night.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "twist",
+          "cut_before": {
+            "phrase": "vậy mà"
+          },
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "panicking",
+              "facing": "front",
+              "position": "center",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_05.mp3",
+      "word_timestamps": [
+        {
+          "text": "Bất",
+          "offset": 0.1,
+          "duration": 0.243041
+        },
+        {
+          "text": "ngờ",
+          "offset": 0.343041,
+          "duration": 0.19675
+        },
+        {
+          "text": "hơn",
+          "offset": 0.539833,
+          "duration": 0.300916
+        },
+        {
+          "text": "ở",
+          "offset": 1.002791,
+          "duration": 0.162041
+        },
+        {
+          "text": "Seoul",
+          "offset": 1.164833,
+          "duration": 0.324041
+        },
+        {
+          "text": "người",
+          "offset": 1.488875,
+          "duration": 0.254625
+        },
+        {
+          "text": "ta",
+          "offset": 1.7435,
+          "duration": 0.162041
+        },
+        {
+          "text": "từng",
+          "offset": 1.905541,
+          "duration": 0.208333
+        },
+        {
+          "text": "phá",
+          "offset": 2.113875,
+          "duration": 0.185166
+        },
+        {
+          "text": "bỏ",
+          "offset": 2.299083,
+          "duration": 0.185166
+        },
+        {
+          "text": "hẳn",
+          "offset": 2.48425,
+          "duration": 0.208333
+        },
+        {
+          "text": "một",
+          "offset": 2.692583,
+          "duration": 0.185166
+        },
+        {
+          "text": "cao",
+          "offset": 2.877791,
+          "duration": 0.185166
+        },
+        {
+          "text": "tốc",
+          "offset": 3.062958,
+          "duration": 0.19675
+        },
+        {
+          "text": "trung",
+          "offset": 3.259708,
+          "duration": 0.208333
+        },
+        {
+          "text": "tâm",
+          "offset": 3.468041,
+          "duration": 0.324083
+        },
+        {
+          "text": "vậy",
+          "offset": 3.96575,
+          "duration": 0.254625
+        },
+        {
+          "text": "mà",
+          "offset": 4.220375,
+          "duration": 0.150458
+        },
+        {
+          "text": "đường",
+          "offset": 4.370833,
+          "duration": 0.2315
+        },
+        {
+          "text": "lại",
+          "offset": 4.602333,
+          "duration": 0.150458
+        },
+        {
+          "text": "thoáng",
+          "offset": 4.752791,
+          "duration": 0.208333
+        },
+        {
+          "text": "hơn",
+          "offset": 4.961125,
+          "duration": 0.300916
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "bgm_mode": "comedy_silence",
+      "comedy_silence_anchor_word": "phá bỏ"
+    },
+    {
+      "id": "scene_06",
+      "media": "bg_06_urban_blueprint_lab.png",
+      "bg_file": "bg_06_urban_blueprint_lab.png",
+      "location_id": "urban_blueprint_lab",
+      "beat": "explanation",
+      "narration": "Đó là nghịch lý Braess: tối ưu cho từng người không tốt nhất cho cả đám đông.",
+      "subtitle_text": "NGHỊCH LÝ BRAESS: tối ưu từng người | không tốt cho CẢ ĐÁM ĐÔNG.",
+      "highlight_words": {
+        "nghịch": "concept",
+        "braess": "concept",
+        "đông": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "đông",
+          "sfx": "sfx_cc0/go_stone_slam.wav",
+          "volume": 0.45
+        }
+      ],
+      "shots": [
+        {
+          "id": "urban_lab_explain",
+          "image": "bg_06_urban_blueprint_lab.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "explanation",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "right",
+              "position": "left",
+              "expression": "confused"
+            },
+            {
+              "character_id": "brain",
+              "pose": "pointing_up",
+              "facing": "left",
+              "position": "right",
+              "expression": "smug",
+              "prop": "brain_bulb"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_06.mp3",
+      "word_timestamps": [
+        {
+          "text": "Đó",
+          "offset": 0.1,
+          "duration": 0.254625
+        },
+        {
+          "text": "là",
+          "offset": 0.354625,
+          "duration": 0.069458
+        },
+        {
+          "text": "nghịch",
+          "offset": 0.424083,
+          "duration": 0.19675
+        },
+        {
+          "text": "lý",
+          "offset": 0.620833,
+          "duration": 0.219916
+        },
+        {
+          "text": "Braess",
+          "offset": 0.84075,
+          "duration": 0.405083
+        },
+        {
+          "text": "tối",
+          "offset": 1.431,
+          "duration": 0.243041
+        },
+        {
+          "text": "ưu",
+          "offset": 1.674083,
+          "duration": 0.173583
+        },
+        {
+          "text": "cho",
+          "offset": 1.847666,
+          "duration": 0.138875
+        },
+        {
+          "text": "từng",
+          "offset": 1.986583,
+          "duration": 0.173583
+        },
+        {
+          "text": "người",
+          "offset": 2.160166,
+          "duration": 0.208333
+        },
+        {
+          "text": "không",
+          "offset": 2.3685,
+          "duration": 0.219916
+        },
+        {
+          "text": "tốt",
+          "offset": 2.588416,
+          "duration": 0.208333
+        },
+        {
+          "text": "nhất",
+          "offset": 2.79675,
+          "duration": 0.208333
+        },
+        {
+          "text": "cho",
+          "offset": 3.005083,
+          "duration": 0.138875
+        },
+        {
+          "text": "cả",
+          "offset": 3.144,
+          "duration": 0.208333
+        },
+        {
+          "text": "đám",
+          "offset": 3.352333,
+          "duration": 0.19675
+        },
+        {
+          "text": "đông",
+          "offset": 3.549083,
+          "duration": 0.254625
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    },
+    {
+      "id": "scene_07",
+      "media": "bg_07_mint_transit_studio.png",
+      "bg_file": "bg_07_mint_transit_studio.png",
+      "location_id": "mint_transit_studio",
+      "beat": "payoff",
+      "narration": "Nên khi kẹt ở ngã tư lớn, nhớ ngay ba nguyên nhân thật sự thay vì chỉ đổ tại thiếu đường.",
+      "subtitle_text": "Nhớ ba nguyên nhân thật sự | thay vì đổ tại THIẾU ĐƯỜNG.",
+      "highlight_words": {
+        "ba": "number",
+        "thiếu": "twist",
+        "đường": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "ba",
+          "sfx": "sfx_cc0/ui_chime.wav",
+          "volume": 0.45
+        },
+        {
+          "type": "beat",
+          "anchor_word": "thiếu",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "mint_transit_host",
+          "image": "bg_07_mint_transit_studio.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "payoff",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "center",
+              "expression": "happy",
+              "prop": "magnifying_glass"
+            }
+          ]
+        },
+        {
+          "id": "braess_checklist",
+          "image": "bg_07_mint_transit_studio.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "payoff",
+          "cut_before": {
+            "phrase": "nhớ ngay"
+          },
+          "card_anim": {
+            "kind": "checklist",
+            "location": "mint_transit_studio",
+            "lighting": "cool_studio",
+            "header": "3 NGUYÊN NHÂN KẸT XE",
+            "items": [
+              [
+                "1",
+                "TẤT CẢ DỒN 1 LỐI"
+              ],
+              [
+                "2",
+                "THÊM ĐƯỜNG, THÊM XE"
+              ],
+              [
+                "3",
+                "THIẾU PHÂN LUỒNG"
+              ]
+            ],
+            "badge": "ĐỪNG CHỈ ĐỔ TẠI THIẾU ĐƯỜNG!"
+          }
+        }
+      ],
+      "voice_file": "scene_07.mp3",
+      "word_timestamps": [
+        {
+          "text": "Nên",
+          "offset": 0.1,
+          "duration": 0.405083
+        },
+        {
+          "text": "khi",
+          "offset": 0.505083,
+          "duration": 0.150458
+        },
+        {
+          "text": "kẹt",
+          "offset": 0.655541,
+          "duration": 0.277791
+        },
+        {
+          "text": "ở",
+          "offset": 0.933333,
+          "duration": 0.069458
+        },
+        {
+          "text": "ngã",
+          "offset": 1.002791,
+          "duration": 0.19675
+        },
+        {
+          "text": "tư",
+          "offset": 1.199541,
+          "duration": 0.173625
+        },
+        {
+          "text": "lớn",
+          "offset": 1.373166,
+          "duration": 0.3125
+        },
+        {
+          "text": "nhớ",
+          "offset": 1.870833,
+          "duration": 0.2315
+        },
+        {
+          "text": "ngay",
+          "offset": 2.102333,
+          "duration": 0.19675
+        },
+        {
+          "text": "ba",
+          "offset": 2.299083,
+          "duration": 0.173583
+        },
+        {
+          "text": "nguyên",
+          "offset": 2.472666,
+          "duration": 0.173625
+        },
+        {
+          "text": "nhân",
+          "offset": 2.646291,
+          "duration": 0.208333
+        },
+        {
+          "text": "thật",
+          "offset": 2.854625,
+          "duration": 0.150458
+        },
+        {
+          "text": "sự",
+          "offset": 3.005083,
+          "duration": 0.19675
+        },
+        {
+          "text": "thay",
+          "offset": 3.201833,
+          "duration": 0.173625
+        },
+        {
+          "text": "vì",
+          "offset": 3.375458,
+          "duration": 0.150458
+        },
+        {
+          "text": "chỉ",
+          "offset": 3.525916,
+          "duration": 0.208333
+        },
+        {
+          "text": "đổ",
+          "offset": 3.73425,
+          "duration": 0.243041
+        },
+        {
+          "text": "tại",
+          "offset": 3.977333,
+          "duration": 0.162
+        },
+        {
+          "text": "thiếu",
+          "offset": 4.139333,
+          "duration": 0.185166
+        },
+        {
+          "text": "đường",
+          "offset": 4.324541,
+          "duration": 0.289333
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 400
+    },
+    {
+      "id": "scene_08",
+      "media": "bg_08_driver_cabin_loop.png",
+      "bg_file": "bg_08_driver_cabin_loop.png",
+      "location_id": "driver_cabin_loop",
+      "beat": "loop_ending",
+      "narration": "Chứ không thì mỗi lần thấy biển công trường mở rộng làn xe, bạn lại giật mình nhớ ra...",
+      "subtitle_text": "Thấy biển mở rộng làn xe, | bạn lại giật mình nhớ ra...",
+      "highlight_words": {
+        "mở": "twist",
+        "giật": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "giật",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.45
+        }
+      ],
+      "shots": [
+        {
+          "id": "loop_cabin_close",
+          "image": "bg_08_driver_cabin_loop.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "loop_ending",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "front",
+              "position": "center",
+              "expression": "sweating"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_08.mp3",
+      "word_timestamps": [
+        {
+          "text": "Chứ",
+          "offset": 0.1,
+          "duration": 0.208333
+        },
+        {
+          "text": "không",
+          "offset": 0.308333,
+          "duration": 0.254625
+        },
+        {
+          "text": "thì",
+          "offset": 0.562958,
+          "duration": 0.138875
+        },
+        {
+          "text": "mỗi",
+          "offset": 0.701833,
+          "duration": 0.162041
+        },
+        {
+          "text": "lần",
+          "offset": 0.863875,
+          "duration": 0.173625
+        },
+        {
+          "text": "thấy",
+          "offset": 1.0375,
+          "duration": 0.162041
+        },
+        {
+          "text": "biển",
+          "offset": 1.199541,
+          "duration": 0.219916
+        },
+        {
+          "text": "công",
+          "offset": 1.419458,
+          "duration": 0.185166
+        },
+        {
+          "text": "trường",
+          "offset": 1.604625,
+          "duration": 0.243041
+        },
+        {
+          "text": "mở",
+          "offset": 1.847666,
+          "duration": 0.138875
+        },
+        {
+          "text": "rộng",
+          "offset": 1.986583,
+          "duration": 0.208333
+        },
+        {
+          "text": "làn",
+          "offset": 2.194916,
+          "duration": 0.173583
+        },
+        {
+          "text": "xe",
+          "offset": 2.3685,
+          "duration": 0.381958
+        },
+        {
+          "text": "bạn",
+          "offset": 2.9125,
+          "duration": 0.254625
+        },
+        {
+          "text": "lại",
+          "offset": 3.167125,
+          "duration": 0.150458
+        },
+        {
+          "text": "giật",
+          "offset": 3.317583,
+          "duration": 0.185166
+        },
+        {
+          "text": "mình",
+          "offset": 3.502791,
+          "duration": 0.162041
+        },
+        {
+          "text": "nhớ",
+          "offset": 3.664833,
+          "duration": 0.231458
+        },
+        {
+          "text": "ra",
+          "offset": 3.896291,
+          "duration": 0.277791
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 350
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+8%",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "title": "Tại sao càng mở thêm đường, kẹt xe càng nặng? (Nghịch lý Braess)",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Tại sao xây thêm 1 đường tắt mới toanh, cả khu lại kẹt nặng hơn trước?",
+          "subtitle_text": "Tại sao xây thêm 1 đường tắt, | cả khu lại KẸT NẶNG HƠN?",
+          "voice_file": "scene_01.mp3"
+        },
+        "scene_02": {
+          "narration": "Hãy hình dung có hai nhánh đường đi đến công ty, xe tự chia đều nên khá thoáng.",
+          "subtitle_text": "Hai nhánh đường đi đến công ty, | xe chia đều nên KHÁ THOÁNG.",
+          "voice_file": "scene_02.mp3"
+        },
+        "scene_03": {
+          "narration": "Rồi người ta mở thêm cầu nối tắt ở giữa để ai cũng mong đi nhanh hơn.",
+          "subtitle_text": "Mở thêm cầu nối tắt ở giữa, | ai cũng mong ĐI NHANH HƠN.",
+          "voice_file": "scene_03.mp3"
+        },
+        "scene_04": {
+          "narration": "Mỗi tài xế đều chọn lối lợi nhất cho riêng mình, cả dòng xe dồn hết vào đúng một nút cổ chai.",
+          "subtitle_text": "Mỗi tài xế chọn lối lợi nhất, | dồn hết vào NÚT CỔ CHAI.",
+          "voice_file": "scene_04.mp3"
+        },
+        "scene_05": {
+          "narration": "Bất ngờ hơn, ở Seoul người ta từng phá bỏ hẳn một cao tốc trung tâm, vậy mà đường lại thoáng hơn.",
+          "subtitle_text": "Seoul từng PHÁ BỎ cao tốc, | vậy mà ĐƯỜNG LẠI THOÁNG HƠN.",
+          "voice_file": "scene_05.mp3"
+        },
+        "scene_06": {
+          "narration": "Đó là nghịch lý Braess: tối ưu cho từng người không tốt nhất cho cả đám đông.",
+          "subtitle_text": "NGHỊCH LÝ BRAESS: tối ưu từng người | không tốt cho CẢ ĐÁM ĐÔNG.",
+          "voice_file": "scene_06.mp3"
+        },
+        "scene_07": {
+          "narration": "Nên khi kẹt ở ngã tư lớn, nhớ ngay ba nguyên nhân thật sự thay vì chỉ đổ tại thiếu đường.",
+          "subtitle_text": "Nhớ ba nguyên nhân thật sự | thay vì đổ tại THIẾU ĐƯỜNG.",
+          "voice_file": "scene_07.mp3"
+        },
+        "scene_08": {
+          "narration": "Chứ không thì mỗi lần thấy biển công trường mở rộng làn xe, bạn lại giật mình nhớ ra...",
+          "subtitle_text": "Thấy biển mở rộng làn xe, | bạn lại giật mình nhớ ra...",
+          "voice_file": "scene_08.mp3"
+        }
+      }
+    }
+  }
+}

@@ -433,9 +433,9 @@ def assert_subtitle_invariant(
         if audio_duration_sec is not None and audio_duration_sec > 0.15:
             expected_end = scene_start + audio_duration_sec
             if scene_end is not None and not is_loop_ending:
-                max_allowed = scene_end - 0.03
+                max_allowed = scene_end - 0.02
                 if chunks[-1]["end_sec"] > max_allowed + 1e-3:
-                    raise ValueError(f"Subtitle chunk exceeds scene_end - 0.03 ({chunks[-1]['end_sec']} > {max_allowed})")
+                    raise ValueError(f"Subtitle chunk exceeds scene_end - 0.02 ({chunks[-1]['end_sec']} > {max_allowed})")
             elif is_loop_ending and chunks[-1]["end_sec"] < expected_end - 0.55:
                 raise ValueError(f"Loop ending subtitle turns off too early ({chunks[-1]['end_sec']} vs {expected_end})")
 
@@ -993,7 +993,7 @@ def _build_subtitle_chunks(
         elif scene_end < float("inf"):
             hard_scene_end = max(scene_start + 0.04, scene_end - 0.03)
             if audio_dur is not None:
-                hard_scene_end = round(min(hard_scene_end, max(scene_start + 0.04, scene_start + float(audio_dur) - 0.02)), 3)
+                hard_scene_end = round(min(scene_end - 0.02, max(scene_start + 0.04, scene_start + float(audio_dur))), 3)
         else:
             hard_scene_end = scene_end
 
@@ -1112,6 +1112,7 @@ def _build_subtitle_chunks(
                 "y_ratio": sc.get("subtitle_y_ratio"),
                 "subtitle_y_ratio": sc.get("subtitle_y_ratio"),
                 "is_infographic": bool(sc.get("is_infographic")),
+                "scene_start_sec": scene_start,
                 "scene_end_sec": scene_end if scene_end < float("inf") else None,
                 "is_last_scene": bool(sc.get("is_last_scene")),
                 "subtitle_force_caps": sc.get("subtitle_force_caps"),
@@ -1379,12 +1380,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     chunks = _build_subtitle_chunks(scenes_meta, chunk_size=10 if is_landscape else 3)
     original_ranges = [(chunk["start_sec"], chunk["end_sec"]) for chunk in chunks]
-    # Subtitle Timing Clamp: keep non-loop chunks strictly <= scene_end - 0.03s;
-    # keep loop_ending / is_last_scene displaying cleanly to the end of narration.
+    # Subtitle Timing Clamp: keep chunks strictly within [scene_start, scene_end - 0.03s]
+    # for non-loop scenes; keep loop_ending / is_last_scene displaying cleanly to the end.
     if not is_landscape and chunks:
         max_scene_end = max((float(s.get("endSec") or 0.0) for s in scenes_meta), default=0.0)
         for ci, ch in enumerate(chunks):
+            sc_start = ch.get("scene_start_sec")
             sc_end = ch.get("scene_end_sec")
+            if sc_start is not None and float(ch["start_sec"]) < float(sc_start):
+                ch["start_sec"] = round(float(sc_start), 3)
             is_tail_hold = bool(ch.get("is_last_scene")) or str(ch.get("phase") or "").strip().lower() == "loop_ending"
             clamp_end = float(sc_end) if (sc_end is not None and is_tail_hold) else (float(sc_end) - 0.03 if sc_end is not None else None)
             if ci + 1 < len(chunks):
@@ -1393,10 +1397,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 if same_scene and float(ch["end_sec"]) < nxt_start - 0.03:
                     ch["end_sec"] = min(nxt_start, clamp_end) if clamp_end is not None else nxt_start
                 elif not same_scene and clamp_end is not None:
-                    ch["end_sec"] = round(min(nxt_start, clamp_end), 3)
+                    ch["end_sec"] = round(min(float(ch["end_sec"]), nxt_start, clamp_end), 3)
+                elif clamp_end is not None and float(ch["end_sec"]) > clamp_end:
+                    ch["end_sec"] = round(clamp_end, 3)
             elif sc_end is not None:
-                target_end = max(float(ch["end_sec"]), clamp_end, max_scene_end) if is_tail_hold else clamp_end
+                target_end = max(float(ch["end_sec"]), clamp_end, max_scene_end) if is_tail_hold else min(float(ch["end_sec"]), clamp_end)
                 ch["end_sec"] = round(target_end, 3)
+            if float(ch["end_sec"]) < float(ch["start_sec"]):
+                ch["end_sec"] = float(ch["start_sec"])
     hook_gaps = [] if is_landscape else check_hook_subtitle_gaps(chunks, hook_end_sec=3.5, max_gap_sec=0.30)
     if hook_gaps:
         print(f"[WARN] [HOOK_SUB_GUARD] Detected Hook subtitle gap > 0.3s: {hook_gaps}", flush=True)
@@ -1739,6 +1747,45 @@ def validate_project(project: dict, project_dir: Path, ffprobe_bin: str, engine:
     return media
 
 
+TTS_PRE_PAD_MS = 120
+TTS_POST_PAD_MS = 150
+
+
+def detect_last_speech_end_sec(
+    ffmpeg_bin: str,
+    audio_path: Path,
+    *,
+    db_threshold: float = -42.0,
+    window_ms: int = 20,
+) -> float | None:
+    """Measure true last non-silent speech timestamp (seconds) via mono 16kHz PCM RMS windows."""
+    import numpy as np
+
+    try:
+        proc = subprocess.run(
+            [ffmpeg_bin, "-v", "error", "-i", str(audio_path), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+            capture_output=True,
+            check=True,
+        )
+    except Exception:
+        return None
+    if not proc.stdout:
+        return None
+    pcm = np.frombuffer(proc.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+    sr = 16000
+    win = max(1, int(sr * window_ms / 1000.0))
+    n_win = len(pcm) // win
+    if n_win <= 0:
+        return None
+    frames = pcm[: n_win * win].reshape(n_win, win)
+    rms = np.sqrt(np.mean(frames * frames, axis=1) + 1e-12)
+    thresh = 10.0 ** (db_threshold / 20.0)
+    active = np.where(rms >= thresh)[0]
+    if len(active) == 0:
+        return None
+    return round((int(active[-1]) + 1) * (window_ms / 1000.0), 3)
+
+
 def _trim_silence_and_adjust_words(
     ffmpeg_bin: str,
     ffprobe_bin: str,
@@ -1748,27 +1795,32 @@ def _trim_silence_and_adjust_words(
     scene_id: str,
     is_last: bool = False,
 ) -> list[dict[str, Any]]:
-    """Trim excess trailing silence while strictly keeping >=130ms lead + >=140ms tail safety padding.
-
-    Uses start_duration=0.0 at -65dB so soft Vietnamese opening consonants (e.g. 'Tôi') are never clipped.
-    """
-    if is_last:
-        af_trim = (
-            "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
-            "adelay=130|130,"
-            "apad=pad_dur=0.140"
-        )
-    else:
-        af_trim = (
-            "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
-            "areverse,silenceremove=start_periods=1:start_duration=0.08:start_threshold=-58dB,areverse,"
-            "adelay=130|130,"
-            "apad=pad_dur=0.140"
-        )
+    """Trim excess silence while strictly keeping >=120ms pre-pad + >=150ms post-pad and intact final consonants."""
+    pre_sec = TTS_PRE_PAD_MS / 1000.0
+    post_sec = TTS_POST_PAD_MS / 1000.0
     try:
         raw_dur = get_duration(ffprobe_bin, raw_mp3)
     except Exception:
         raw_dur = 0.0
+
+    if is_last:
+        # True RMS/VAD loop tail guard: trim dead trailing silence right after last speech energy + 20ms
+        # (paired with 150ms post-pad + MP3 frame padding gives ~320-380ms clean loop wrap!)
+        last_sp = detect_last_speech_end_sec(ffmpeg_bin, raw_mp3)
+        trim_filter = f"atrim=0:{min(raw_dur, last_sp + 0.020):.3f},asetpts=PTS-STARTPTS," if (last_sp and raw_dur > 0.3) else ""
+        af_trim = (
+            f"{trim_filter}"
+            "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
+            f"adelay={TTS_PRE_PAD_MS}|{TTS_PRE_PAD_MS},"
+            f"apad=pad_dur={post_sec:.3f}"
+        )
+    else:
+        af_trim = (
+            "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
+            "areverse,silenceremove=start_periods=1:start_duration=0.14:start_threshold=-64dB,areverse,"
+            f"adelay={TTS_PRE_PAD_MS}|{TTS_PRE_PAD_MS},"
+            f"apad=pad_dur={post_sec:.3f}"
+        )
 
     trimmed_ok = False
     try:
@@ -1827,7 +1879,7 @@ def _trim_silence_and_adjust_words(
         return words
 
     if words and trimmed_dur > 0:
-        lead_pad = 0.130
+        lead_pad = pre_sec
         shift = 0.0
         if raw_dur > (trimmed_dur - lead_pad) and words[0]["startSec"] > 0.05:
             shift = max(0.0, min(words[0]["startSec"] - 0.02, raw_dur - max(0.0, trimmed_dur - lead_pad)))

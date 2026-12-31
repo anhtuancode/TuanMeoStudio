@@ -1286,7 +1286,9 @@ def render_animated_stickman_clip(
                         bounce -= 4.0 * math.sin(elapsed / 9 * math.pi)
                     paste_x = int(round(sx - sp_draw.width / 2))
                     if a["placement"].close_up:
+                        from stickman_layout import clip_close_reaction_above_subtitle
                         paste_y = round(a["placement"].top(sp_draw.height, height) - bounce)
+                        sp_draw = clip_close_reaction_above_subtitle(sp_draw, paste_y, height)
                     else:
                         paste_y = round(sy - sp_draw.height * .94 - bounce)
                     if burst_img is not None and idx_a == lead_index and burst_start <= i < burst_start + 18:

@@ -75,7 +75,7 @@ TOPICS_12: tuple[dict[str, str], ...] = (
 TOPIC_CONFIGS: dict[str, dict[str, str]] = {
     "office": {"loc": "office_open", "loc2": "meeting_room", "role": "boss_suit", "cast_id": "boss", "action": "check_watch", "payoff_expr": "angry_purple"},
     "freeship": {"loc": "living_room", "loc2": "city_street", "role": "shipper_fast", "cast_id": "shipper", "action": "tap_phone", "payoff_expr": "slumped"},
-    "shopping": {"loc": "supermarket", "loc2": "shopping_mall", "role": "seller_slick", "cast_id": "seller", "action": "carry_bags", "payoff_expr": "jaw_drop"},
+    "shopping": {"loc": "appliance_showroom", "loc2": "consumables_counter", "role": "seller_slick", "cast_id": "seller", "action": "carry_bags", "payoff_expr": "jaw_drop"},
     "finance": {"loc": "bank", "loc2": "atm_booth", "role": "bank_teller", "cast_id": "teller", "action": "scan_qr", "payoff_expr": "shocked"},
     "cafe": {"loc": "cafe", "loc2": "restaurant", "role": "cashier_calm", "cast_id": "cashier", "action": "hold_cup", "payoff_expr": "awkward_smile"},
     "home": {"loc": "living_room", "loc2": "kitchen", "role": "friend_blue", "cast_id": "friend", "action": "chin_rest", "payoff_expr": "sighing"},

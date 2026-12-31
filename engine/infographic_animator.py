@@ -470,6 +470,11 @@ def has_center_glow_ring_overlay(template: str | None = None) -> bool:
     return False
 
 
+def has_center_yellow_ring_overlay(template: str | None = None) -> bool:
+    """Return whether any infographic template draws a concentric yellow ring overlay."""
+    return has_center_glow_ring_overlay(template)
+
+
 def render_macro_spotlight_clip(
     ffmpeg_bin: str,
     bg_path: Path,
