@@ -289,24 +289,25 @@ def _find_snap_frames(
 
 
 def _snap_zoom_impulse(frame_idx: int, snap_frames: list[int], fps: int = 30) -> tuple[float, float]:
-    """Compute (zoom_delta, bg_dim_alpha) for a 5-frame attack + 12-frame decay snap zoom."""
+    """Compute (zoom_delta, bg_dim_alpha) for a smooth 8-frame attack + 16-frame decay emphasis zoom."""
     if not snap_frames:
         return 0.0, 0.0
-    attack = max(3, int(round(fps * 0.167)))
-    decay = max(6, int(round(fps * 0.40)))
+    attack = max(4, int(round(fps * 0.267)))
+    decay = max(8, int(round(fps * 0.533)))
     zoom_delta = 0.0
     bg_dim_alpha = 0.0
     for sf in snap_frames:
         dt = frame_idx - sf
         if 0 <= dt < attack:
-            u = (dt + 1) / float(attack)
-            zoom_delta = max(zoom_delta, 0.11 * ease_out_back(u, s=1.25))
-            bg_dim_alpha = max(bg_dim_alpha, 0.11 * clamp01(u))
+            u = clamp01((dt + 1) / float(attack))
+            smooth = u * u * (3.0 - 2.0 * u)
+            zoom_delta = max(zoom_delta, 0.045 * smooth)
+            bg_dim_alpha = max(bg_dim_alpha, 0.04 * smooth)
         elif attack <= dt < attack + decay:
-            v = (dt - attack) / float(decay)
-            fall = (1.0 - clamp01(v)) ** 2
-            zoom_delta = max(zoom_delta, 0.11 * fall)
-            bg_dim_alpha = max(bg_dim_alpha, 0.11 * fall)
+            v = clamp01((dt - attack) / float(decay))
+            fall = (1.0 - v) ** 2
+            zoom_delta = max(zoom_delta, 0.045 * fall)
+            bg_dim_alpha = max(bg_dim_alpha, 0.04 * fall)
     return zoom_delta, bg_dim_alpha
 
 

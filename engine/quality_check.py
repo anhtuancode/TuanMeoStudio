@@ -494,6 +494,37 @@ def validate_expression_rig(scenes: list[dict[str, Any]]) -> list[dict[str, Any]
                 issues.append({"scene_id": sid, "pose": pose, "expression": expr})
     return issues
 
+def check_duplicate_frame_ratio(path: Path | str, fps: int = 30, diff_threshold: float = 0.08) -> float | None:
+    """Measure ratio of near-identical consecutive frames at native fps (flags 12fps stutter/freezes)."""
+    try:
+        from render_short import find_binary
+        ff = find_binary("ffmpeg")
+        w, h = 90, 160
+        proc = subprocess.run(
+            [ff, "-v", "error", "-i", str(path), "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "pipe:1"],
+            capture_output=True, timeout=30, check=False,
+        )
+        if proc.returncode != 0 or not proc.stdout:
+            return None
+        frame_bytes = w * h
+        total = len(proc.stdout) // frame_bytes
+        if total < 4:
+            return None
+        buf = memoryview(proc.stdout)
+        # Subsample every 4th pixel for ~0.05s pure-stdlib check without requiring numpy
+        dups = 0
+        pairs = total - 1
+        for i in range(pairs):
+            a = buf[i * frame_bytes : (i + 1) * frame_bytes : 4]
+            b = buf[(i + 1) * frame_bytes : (i + 2) * frame_bytes : 4]
+            mean_diff = sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+            if mean_diff < diff_threshold:
+                dups += 1
+        return dups / pairs
+    except Exception:
+        return None
+
+
 def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, project=None, reference=None):
     from render_short import find_binary, write_json
     issues=[]
@@ -612,6 +643,10 @@ def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, projec
             issue("hook_body_redundancy", st, en, "warning")
             issues[-1]["overlap_ratio"] = red["overlap_ratio"]
             issues[-1]["shared_keywords"] = red["shared_keywords"]
+    dup_ratio = check_duplicate_frame_ratio(path, fps=fps)
+    if dup_ratio is not None and not is_storytelling and dup_ratio > 0.40:
+        issue("stuttering_or_frozen_frames", severity="warning")
+        issues[-1]["duplicate_frame_ratio"] = round(dup_ratio, 3)
     if not is_storytelling:
         for rep in check_background_diversity(scenes, max_per_location=2):
             issues.append({

@@ -149,13 +149,21 @@ def shot_action_signature(tracks, start, end, show_table_prop=False):
     return initial, [t for t in tracks if t["start"] < end and t["end"] > start]
 
 
-def elbow(shoulder, hand, length):
+def elbow(shoulder, hand, length, *, center_x=None, outward=0.0, down_weight=1.4, out_weight=0.75):
     dx, dy = hand[0]-shoulder[0], hand[1]-shoulder[1]
     distance = math.hypot(dx,dy)
     if distance < 1e-6:
-        return shoulder[0]+length, shoulder[1]
+        return shoulder[0]+(outward or 1.0)*length*0.45, shoulder[1]+length*0.85
     rise = math.sqrt(max(0.,length**2-distance**2/4))
-    return (shoulder[0]+dx/2-dy*rise/distance, shoulder[1]+dy/2+dx*rise/distance)
+    mx, my = shoulder[0]+dx/2, shoulder[1]+dy/2
+    ox, oy = -dy*rise/distance, dx*rise/distance
+    e_pos = (mx+ox, my+oy)
+    e_neg = (mx-ox, my-oy)
+    if center_x is None or outward == 0.0:
+        return e_pos
+    score_pos = e_pos[1]*down_weight + (e_pos[0]-center_x)*outward*out_weight
+    score_neg = e_neg[1]*down_weight + (e_neg[0]-center_x)*outward*out_weight
+    return e_pos if score_pos >= score_neg else e_neg
 
 
 def _detect_sleeve_color(sprite: Image.Image, actor: dict) -> str:
@@ -322,8 +330,10 @@ def rig_frame(frame, sprite, actor, scene, seconds):
         frame.paste(sprite,(round(x-sprite.width/2),round(top)),sprite)
 
     # Draw sleeved arms + wrist cuffs + readable props
+    seg_len = h * 0.145
+    hand_r = max(stroke * 1.15, sleeve_inner * 0.56)
     for side in (-1,1):
-        shoulder = (x+sign*side*.09*h,top+.53*h)
+        shoulder = (x+sign*side*.072*h,top+.545*h)
         off_pt = pose_off["right"] if side == 1 else pose_off["left"]
         hand = (x+sign*off_pt[0]*h, top+off_pt[1]*h)
         if pace:
@@ -340,13 +350,20 @@ def rig_frame(frame, sprite, actor, scene, seconds):
             wheel = anchor(scene,"wheel",width,height) or (seat[0]+min(width,height)*.115,seat[1]-min(width,height)*.062)
             grip = (wheel[0]+side*min(width,height)*.04,wheel[1])
             hand = tuple(a+(b-a)*entry for a,b in zip(hand,grip))
-        joint = elbow(shoulder, hand, h*.125)
+        # Clamp reach slightly below 2*seg_len and adapt bend depth so hanging arms curve softly (no spiky akimbo triangles)
+        dx_h, dy_h = hand[0] - shoulder[0], hand[1] - shoulder[1]
+        d_h = math.hypot(dx_h, dy_h)
+        max_reach = seg_len * 1.90
+        if d_h > max_reach > 1e-6:
+            hand = (shoulder[0] + dx_h * max_reach / d_h, shoulder[1] + dy_h * max_reach / d_h)
+            d_h = max_reach
+        arm_seg = min(seg_len, max(h * 0.072, d_h * 0.545))
         if action == "hands_on_head":
-            joint = (x + sign * side * h * 0.28, top + h * 0.36)
-        elif action == "cross_arms":
-            joint = (x + sign * side * h * 0.20, top + h * 0.60)
-        elif action in {"check_watch", "shrug", "facepalm", "chin_rest"} and side == 1 and hand[1] > shoulder[1]:
-            joint = elbow(hand, shoulder, h*.125)
+            joint = elbow(shoulder, hand, arm_seg, center_x=x, outward=sign*side, down_weight=0.2, out_weight=1.6)
+        elif action in {"stretch", "jump", "shock", "wave", "fall_back", "flee"}:
+            joint = elbow(shoulder, hand, arm_seg, center_x=x, outward=sign*side, down_weight=0.8, out_weight=1.2)
+        else:
+            joint = elbow(shoulder, hand, arm_seg, center_x=x, outward=sign*side, down_weight=1.5, out_weight=0.8)
         sleeved_arm([shoulder,joint,hand])
         hx, hy = hand
         has_cup = cup_in_hand(scene["action_tracks"], actor["id"], seconds)
@@ -354,21 +371,34 @@ def rig_frame(frame, sprite, actor, scene, seconds):
             has_cup = owner_at(scene, seconds) == actor["id"]
         held = state.get("prop") if has_cup else None
         action_prop = pose_off.get("prop")
+        drawn_prop = None
         if side == 1 and held in TRACK_PROPS:
-            draw_readable_prop(draw, str(held), hx, hy, h, sign, ink, stroke)
+            drawn_prop = str(held)
+            draw_readable_prop(draw, drawn_prop, hx, hy, h, sign, ink, stroke)
         elif side == 1 and (has_cup or (actor["prop"] == "coffee" and not scene.get("transfer") and not scene.get("anchors",{}).get("cup"))):
-            draw_readable_prop(draw, "coffee", hx, hy, h, sign, ink, stroke)
+            drawn_prop = "coffee"
+            draw_readable_prop(draw, drawn_prop, hx, hy, h, sign, ink, stroke)
             if scene.get("effect") == "steam" and action != "drink" and hy > top+h*.56:
                 effects(frame,scene,seconds,(hx - sign * h * 0.04, hy - h * 0.08))
         elif side == 1 and action_prop in TRACK_PROPS:
-            draw_readable_prop(draw, str(action_prop), hx, hy, h, sign, ink, stroke)
+            drawn_prop = str(action_prop)
+            if drawn_prop != "watch":
+                draw_readable_prop(draw, drawn_prop, hx, hy, h, sign, ink, stroke)
         elif side == -1 and action == "carry_bags":
-            draw_readable_prop(draw, "bag", hx, hy, h, sign, ink, stroke)
-        elif side == 1 and actor["prop"] == "phone" and not anchor(scene, "cup", width, height):
-            draw_readable_prop(draw, "phone", hx, hy, h, sign, ink, stroke)
-        draw.ellipse((hx-stroke,hy-stroke,hx+stroke,hy+stroke),"white",ink,max(1, stroke // 2))
-        if side == 1 and (action == "check_watch" or any(t["actor"] == actor["id"] and t["action"] == "check_watch"
-                             for t in scene["action_tracks"])):
+            drawn_prop = "bag"
+            draw_readable_prop(draw, drawn_prop, hx, hy, h, sign, ink, stroke)
+        elif side == 1 and actor["prop"] and actor["prop"] != "none" and not anchor(scene, "cup", width, height):
+            req_prop = str(actor["prop"]).strip().lower()
+            if req_prop in {"stamp_red", "joystick"}:
+                print(f"[MISSING_PROP] Blocked nonsensical prop={req_prop!r} on actor={actor.get('id')}", flush=True)
+            elif req_prop in TRACK_PROPS and req_prop != "watch":
+                drawn_prop = req_prop
+                draw_readable_prop(draw, drawn_prop, hx, hy, h, sign, ink, stroke)
+            elif req_prop != "watch":
+                print(f"[MISSING_PROP] prop={req_prop!r} unavailable on actor={actor.get('id')}", flush=True)
+        draw.ellipse((hx-hand_r,hy-hand_r,hx+hand_r,hy+hand_r),"white",ink,max(2, stroke // 2 + 1))
+        if side == 1 and (drawn_prop == "watch" or action == "check_watch" or actor["prop"] == "watch"
+                          or any(t["actor"] == actor["id"] and t["action"] == "check_watch" for t in scene["action_tracks"])):
             draw_readable_prop(draw, "watch", hx, hy, h, sign, ink, stroke)
 
 def owner_at(scene, seconds):

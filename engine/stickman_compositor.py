@@ -282,8 +282,8 @@ CAMERA_ANGLES = ("wide", "medium", "close_up", "low_angle", "over_shoulder", "wi
 
 # (min_height_ratio, default_height_ratio, max_height_ratio, default_y_anchor)
 SHOT_LAYOUT_RULES: dict[str, tuple[float, float, float, float]] = {
-    "wide_world": (0.26, 0.29, 0.32, 0.800),
-    "medium_scene": (0.35, 0.385, 0.42, 0.805),
+    "wide_world": (0.26, 0.29, 0.32, 0.655),
+    "medium_scene": (0.35, 0.385, 0.42, 0.655),
     "close_reaction": (0.48, 0.515, 0.55, 0.785),
 }
 # Keep feet strictly above ASS MarginV=360 (1920 - 360 = 1560px; 0.810 * 1920 = 1555px)
@@ -1596,6 +1596,8 @@ def render_stickman_rgba(
         mood_key = "daylight"
     outfit_color = _apply_ambient_tint(raw_outfit_color, mood_key)
     headgear = _norm_enum(spec.get("headgear"), HEADGEARS, "none")
+    if str(spec.get("character_archetype") or "").strip().lower() == "host_cam":
+        headgear = "glasses"
     facial_hair = _norm_enum(spec.get("facial_hair"), FACIAL_HAIRS, "none")
     prop = _norm_enum(spec.get("prop"), PROPS, "none")
     raw_expr = spec.get("expression")

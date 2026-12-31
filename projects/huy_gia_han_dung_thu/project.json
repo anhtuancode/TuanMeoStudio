@@ -1,0 +1,1736 @@
+{
+  "engine": "media",
+  "render_mode": "sprite_overlay",
+  "style_ref": "stickman_2d_on_3d",
+  "director_skill": "skill_whiteboard_explainer",
+  "meta": {
+    "title": "Vì sao nút Hủy gia hạn luôn khó hơn nút Dùng thử?",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+10%",
+    "language": "vi",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "bgm_intro": "bgm/upbeat_quirky.mp3",
+    "bgm_volume_db": -22.5
+  },
+  "review_status": "rendered_review",
+  "first_comment_text": "Bạn từng quên hủy gói dùng thử nào và bị trừ tiền đau nhất?",
+  "stickman_cast": [
+    {
+      "id": "host",
+      "character_archetype": "host_cam"
+    },
+    {
+      "id": "seller",
+      "character_archetype": "seller_slick"
+    },
+    {
+      "id": "brain",
+      "character_archetype": "brain_staff"
+    }
+  ],
+  "pipeline": {
+    "local_2d": true,
+    "image": {
+      "provider": "manual"
+    },
+    "budget": {
+      "max_project_cost": 0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "localizations": {
+    "vi": {
+      "metadata": {
+        "title": "Vì sao nút \"Hủy gia hạn\" luôn khó hơn nút \"Dùng thử\"? | Người Que Giải Mã",
+        "description": "Não bạn đang lừa bạn mỗi ngày — và Người Que sẽ bóc trần tất cả chỉ trong 45 giây!\n\nĐăng ký mất 3 giây, hủy gói phải qua 4 tầng menu: cơ chế Dark Pattern (mẫu hình tối) kết hợp tâm lý ngại mất mát để giữ bạn đến kỳ trừ tiền tiếp theo.\n\n#TamLyHoc #DarkPattern #TieuDungThongMinh #NguoiQueGiaiMa #QueXuongPhim #Shorts",
+        "pinned_comment": "Bạn từng quên hủy gói dùng thử nào và bị trừ tiền đau nhất?",
+        "title_options": [],
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "enabled": true,
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+10%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Bấm dùng thử mất đúng ba giây. Nhưng bấm hủy gói, bỗng nhiên bạn phải đi qua mê cung.",
+          "subtitle_text": "Dùng thử: 3 GIÂY. | Hủy gói: MÊ CUNG.",
+          "highlight_words": {
+            "ba": "numbers",
+            "giây": "numbers",
+            "mê": "twist",
+            "cung": "twist"
+          },
+          "voice_file": "scene_01.mp3"
+        },
+        "scene_02": {
+          "narration": "Đăng ký thì một nút xanh to đùng. Muốn hủy lại giấu sâu sau bốn tầng cài đặt rối rắm.",
+          "subtitle_text": "Đăng ký: 1 NÚT TO. | Hủy: 4 TẦNG CÀI ĐẶT.",
+          "highlight_words": {
+            "một": "numbers",
+            "bốn": "numbers",
+            "tầng": "twist"
+          },
+          "voice_file": "scene_02.mp3"
+        },
+        "scene_03": {
+          "narration": "Chưa hết đâu, màn hình còn hỏi lại bằng chữ mờ: bạn chắc chứ, bạn sắp mất ưu đãi đó.",
+          "subtitle_text": "Chữ mờ hỏi lại: | Sắp MẤT ƯU ĐÃI?",
+          "highlight_words": {
+            "mờ": "emotion",
+            "mất": "twist",
+            "ưu": "twist",
+            "đãi": "twist"
+          },
+          "voice_file": "scene_03.mp3"
+        },
+        "scene_04": {
+          "narration": "Tại sao app làm nút đăng ký đẹp thế, mà nút hủy lại như trò chơi trốn tìm?",
+          "subtitle_text": "Đăng ký rõ ràng. | Nút hủy TRỐN TÌM?",
+          "highlight_words": {
+            "trốn": "twist",
+            "tìm": "twist"
+          },
+          "voice_file": "scene_04.mp3"
+        },
+        "scene_05": {
+          "narration": "Giới thiết kế gọi đây là mẫu hình tối, tức là cố tình tạo thêm rào cản khi bạn rời đi.",
+          "subtitle_text": "MẪU HÌNH TỐI: | Cố tình TẠO RÀO CẢN.",
+          "highlight_words": {
+            "mẫu": "science",
+            "hình": "science",
+            "tối": "science",
+            "rào": "twist",
+            "cản": "twist"
+          },
+          "voice_file": "scene_05.mp3"
+        },
+        "scene_06": {
+          "narration": "Nó đánh thẳng vào tâm lý ngại mất mát. Não bạn thấy mất quyền lợi đau hơn là tiếc tiền.",
+          "subtitle_text": "Tâm lý NGẠI MẤT MÁT. | Đau hơn tiếc tiền.",
+          "highlight_words": {
+            "ngại": "science",
+            "mất": "twist",
+            "mát": "science",
+            "đau": "emotion"
+          },
+          "voice_file": "scene_06.mp3"
+        },
+        "scene_07": {
+          "narration": "Không phải app quên làm gọn trang hủy đâu. Chính những cú bấm thừa đó đang giữ ví của bạn.",
+          "subtitle_text": "KHÔNG phải lỗi thiết kế. | Đang GIỮ VÍ BẠN.",
+          "highlight_words": {
+            "quên": "emotion",
+            "bấm": "twist",
+            "giữ": "twist",
+            "ví": "twist"
+          },
+          "voice_file": "scene_07.mp3"
+        },
+        "scene_08": {
+          "narration": "Mẹo gọn cho bạn: vừa bấm dùng thử xong, hãy mở lịch đặt báo nhắc hủy ngay trước ngày gia hạn.",
+          "subtitle_text": "Vừa dùng thử xong: | ĐẶT LỊCH NHẮC HỦY.",
+          "highlight_words": {
+            "đặt": "emotion",
+            "báo": "emotion",
+            "nhắc": "emotion",
+            "hủy": "twist"
+          },
+          "voice_file": "scene_08.mp3"
+        },
+        "scene_09": {
+          "narration": "Vì nếu để quên, bạn sẽ nhớ mãi cảm giác...",
+          "subtitle_text": "Nếu để quên... | bạn sẽ nhớ mãi...",
+          "highlight_words": {
+            "quên": "emotion",
+            "nhớ": "emotion"
+          },
+          "voice_file": "scene_09.mp3"
+        }
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [],
+        "rendered_at": 1798686209.939,
+        "render_inputs": "af03a45e35d46524d8864ad5c1a7686562a9b23cf4cbb386827dc3fb61b86746"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "media": "card_hook_trial.png",
+      "beat": "hook",
+      "narration": "Bấm dùng thử mất đúng ba giây. Nhưng bấm hủy gói, bỗng nhiên bạn phải đi qua mê cung.",
+      "subtitle_text": "Dùng thử: 3 GIÂY. | Hủy gói: MÊ CUNG.",
+      "highlight_words": {
+        "ba": "numbers",
+        "giây": "numbers",
+        "mê": "twist",
+        "cung": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "smoothleft",
+      "scene_mood_light": "cool_tech_clean",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/pop.ogg",
+          "volume": 0.55
+        },
+        {
+          "type": "beat",
+          "anchor_word": "mê",
+          "sfx": "sfx_cc0/shock_hit.ogg",
+          "volume": 0.62
+        }
+      ],
+      "shots": [
+        {
+          "id": "hook_trial_btn",
+          "image": "card_hook_trial.png",
+          "shot_type": "macro_object_only",
+          "motion": "punch_in",
+          "beat": "hook"
+        },
+        {
+          "id": "hook_maze_react",
+          "image": "wb_board_bright.png",
+          "layered": true,
+          "cut_before": {
+            "phrase": "Nhưng bấm"
+          },
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "daylight",
+          "beat": "hook",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "panicking",
+              "facing": "front",
+              "position": "center",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_01.mp3",
+      "word_timestamps": [
+        {
+          "text": "Bấm",
+          "offset": 0.1,
+          "duration": 0.295458
+        },
+        {
+          "text": "dùng",
+          "offset": 0.395458,
+          "duration": 0.170458
+        },
+        {
+          "text": "thử",
+          "offset": 0.565916,
+          "duration": 0.204541
+        },
+        {
+          "text": "mất",
+          "offset": 0.770458,
+          "duration": 0.215916
+        },
+        {
+          "text": "đúng",
+          "offset": 0.986375,
+          "duration": 0.238625
+        },
+        {
+          "text": "ba",
+          "offset": 1.225,
+          "duration": 0.159083
+        },
+        {
+          "text": "giây",
+          "offset": 1.384083,
+          "duration": 0.284083
+        },
+        {
+          "text": "Nhưng",
+          "offset": 2.425,
+          "duration": 0.329541
+        },
+        {
+          "text": "bấm",
+          "offset": 2.754541,
+          "duration": 0.215916
+        },
+        {
+          "text": "hủy",
+          "offset": 2.970458,
+          "duration": 0.181833
+        },
+        {
+          "text": "gói",
+          "offset": 3.152291,
+          "duration": 0.363625
+        },
+        {
+          "text": "bỗng",
+          "offset": 3.652291,
+          "duration": 0.215875
+        },
+        {
+          "text": "nhiên",
+          "offset": 3.868166,
+          "duration": 0.238625
+        },
+        {
+          "text": "bạn",
+          "offset": 4.106833,
+          "duration": 0.22725
+        },
+        {
+          "text": "phải",
+          "offset": 4.334083,
+          "duration": 0.136375
+        },
+        {
+          "text": "đi",
+          "offset": 4.470458,
+          "duration": 0.136375
+        },
+        {
+          "text": "qua",
+          "offset": 4.606833,
+          "duration": 0.204541
+        },
+        {
+          "text": "mê",
+          "offset": 4.811375,
+          "duration": 0.170458
+        },
+        {
+          "text": "cung",
+          "offset": 4.981833,
+          "duration": 0.284083
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "hands_on_head",
+          "start": 0.0,
+          "end": 5.2
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "media": "wb_living_bright.png",
+      "beat": "setup",
+      "narration": "Đăng ký thì một nút xanh to đùng. Muốn hủy lại giấu sâu sau bốn tầng cài đặt rối rắm.",
+      "subtitle_text": "Đăng ký: 1 NÚT TO. | Hủy: 4 TẦNG CÀI ĐẶT.",
+      "highlight_words": {
+        "một": "numbers",
+        "bốn": "numbers",
+        "tầng": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "smoothleft",
+      "scene_mood_light": "daylight",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "to",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.48
+        },
+        {
+          "type": "beat",
+          "anchor_word": "bốn",
+          "sfx": "sfx_cc0/paper_flip.ogg",
+          "volume": 0.58
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "tap_phone",
+          "start": 0.0,
+          "end": 5.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "host_happy_tap",
+          "image": "wb_living_bright.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "daylight",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "center",
+              "expression": "happy",
+              "prop": "phone"
+            }
+          ],
+          "acting": {
+            "from": "smug",
+            "at": 0.45
+          }
+        },
+        {
+          "id": "cancel_maze",
+          "image": "wb_board_bright.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "cut_before": {
+            "phrase": "Muốn hủy"
+          },
+          "card_anim": {
+            "kind": "cart_mockup",
+            "location": "computer_room",
+            "lighting": "day",
+            "header": "MÊ CUNG HỦY GÓI",
+            "rows": [
+              [
+                "1. CÀI ĐẶT",
+                "ẨN"
+              ],
+              [
+                "2. THANH TOÁN",
+                "XA"
+              ],
+              [
+                "3. XÁC NHẬN?",
+                "MỜ"
+              ]
+            ],
+            "badge": "4 TẦNG RỐI RẮM!"
+          },
+          "beat": "setup"
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_02.mp3",
+      "word_timestamps": [
+        {
+          "text": "Đăng",
+          "offset": 0.1,
+          "duration": 0.272708
+        },
+        {
+          "text": "ký",
+          "offset": 0.372708,
+          "duration": 0.25
+        },
+        {
+          "text": "thì",
+          "offset": 0.622708,
+          "duration": 0.170458
+        },
+        {
+          "text": "một",
+          "offset": 0.793166,
+          "duration": 0.215916
+        },
+        {
+          "text": "nút",
+          "offset": 1.009083,
+          "duration": 0.147708
+        },
+        {
+          "text": "xanh",
+          "offset": 1.156833,
+          "duration": 0.261333
+        },
+        {
+          "text": "to",
+          "offset": 1.418166,
+          "duration": 0.193166
+        },
+        {
+          "text": "đùng",
+          "offset": 1.611375,
+          "duration": 0.25
+        },
+        {
+          "text": "Muốn",
+          "offset": 2.618166,
+          "duration": 0.352291
+        },
+        {
+          "text": "hủy",
+          "offset": 2.970458,
+          "duration": 0.204541
+        },
+        {
+          "text": "lại",
+          "offset": 3.175,
+          "duration": 0.181833
+        },
+        {
+          "text": "giấu",
+          "offset": 3.356833,
+          "duration": 0.204541
+        },
+        {
+          "text": "sâu",
+          "offset": 3.561375,
+          "duration": 0.238625
+        },
+        {
+          "text": "sau",
+          "offset": 3.8,
+          "duration": 0.170458
+        },
+        {
+          "text": "bốn",
+          "offset": 3.970458,
+          "duration": 0.238625
+        },
+        {
+          "text": "tầng",
+          "offset": 4.209083,
+          "duration": 0.204541
+        },
+        {
+          "text": "cài",
+          "offset": 4.413625,
+          "duration": 0.204541
+        },
+        {
+          "text": "đặt",
+          "offset": 4.618166,
+          "duration": 0.147708
+        },
+        {
+          "text": "rối",
+          "offset": 4.765916,
+          "duration": 0.204541
+        },
+        {
+          "text": "rắm",
+          "offset": 4.970458,
+          "duration": 0.306833
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "media": "wb_board_bright.png",
+      "beat": "setup",
+      "narration": "Chưa hết đâu, màn hình còn hỏi lại bằng chữ mờ: bạn chắc chứ, bạn sắp mất ưu đãi đó.",
+      "subtitle_text": "Chữ mờ hỏi lại: | Sắp MẤT ƯU ĐÃI?",
+      "highlight_words": {
+        "mờ": "emotion",
+        "mất": "twist",
+        "ưu": "twist",
+        "đãi": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "smoothleft",
+      "scene_mood_light": "cool_tech_clean",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "mất",
+          "sfx": "sfx_cc0/alarm_alert.wav",
+          "volume": 0.36
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "hands_on_head",
+          "start": 0.0,
+          "end": 4.8
+        },
+        {
+          "actor": "seller",
+          "action": "point",
+          "start": 0.0,
+          "end": 4.8
+        }
+      ],
+      "shots": [
+        {
+          "id": "guilt_prompt",
+          "image": "wb_board_bright.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "arc_dolly_in",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "daylight",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "left",
+              "expression": "sweating"
+            },
+            {
+              "character_id": "seller",
+              "pose": "pointing_side",
+              "facing": "left",
+              "position": "right",
+              "expression": "smug",
+              "prop": "price_tag"
+            }
+          ]
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_03.mp3",
+      "word_timestamps": [
+        {
+          "text": "Chưa",
+          "offset": 0.1,
+          "duration": 0.272708
+        },
+        {
+          "text": "hết",
+          "offset": 0.372708,
+          "duration": 0.159083
+        },
+        {
+          "text": "đâu",
+          "offset": 0.531833,
+          "duration": 0.295458
+        },
+        {
+          "text": "màn",
+          "offset": 0.963625,
+          "duration": 0.193166
+        },
+        {
+          "text": "hình",
+          "offset": 1.156833,
+          "duration": 0.170458
+        },
+        {
+          "text": "còn",
+          "offset": 1.327291,
+          "duration": 0.159083
+        },
+        {
+          "text": "hỏi",
+          "offset": 1.486375,
+          "duration": 0.147708
+        },
+        {
+          "text": "lại",
+          "offset": 1.634083,
+          "duration": 0.136375
+        },
+        {
+          "text": "bằng",
+          "offset": 1.770458,
+          "duration": 0.204541
+        },
+        {
+          "text": "chữ",
+          "offset": 1.975,
+          "duration": 0.170458
+        },
+        {
+          "text": "mờ",
+          "offset": 2.145458,
+          "duration": 0.329541
+        },
+        {
+          "text": "bạn",
+          "offset": 2.634083,
+          "duration": 0.261375
+        },
+        {
+          "text": "chắc",
+          "offset": 2.895458,
+          "duration": 0.170458
+        },
+        {
+          "text": "chứ",
+          "offset": 3.065916,
+          "duration": 0.284083
+        },
+        {
+          "text": "bạn",
+          "offset": 3.509083,
+          "duration": 0.227291
+        },
+        {
+          "text": "sắp",
+          "offset": 3.736375,
+          "duration": 0.215916
+        },
+        {
+          "text": "mất",
+          "offset": 3.952291,
+          "duration": 0.193166
+        },
+        {
+          "text": "ưu",
+          "offset": 4.145458,
+          "duration": 0.147708
+        },
+        {
+          "text": "đãi",
+          "offset": 4.293166,
+          "duration": 0.170458
+        },
+        {
+          "text": "đó",
+          "offset": 4.463625,
+          "duration": 0.318166
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "media": "wb_lab_bright.png",
+      "beat": "question",
+      "narration": "Tại sao app làm nút đăng ký đẹp thế, mà nút hủy lại như trò chơi trốn tìm?",
+      "subtitle_text": "Đăng ký rõ ràng. | Nút hủy TRỐN TÌM?",
+      "highlight_words": {
+        "trốn": "twist",
+        "tìm": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "smoothleft",
+      "scene_mood_light": "cool_tech_clean",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "trốn",
+          "sfx": "sfx_cc0/boing.mp3",
+          "volume": 0.45
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "shrug",
+          "start": 0.0,
+          "end": 4.2
+        }
+      ],
+      "shots": [
+        {
+          "id": "why_hidden",
+          "image": "wb_lab_bright.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "daylight",
+          "beat": "question",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "front",
+              "position": "center",
+              "expression": "confused"
+            }
+          ],
+          "acting": {
+            "from": "sighing",
+            "at": 0.55
+          }
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_04.mp3",
+      "word_timestamps": [
+        {
+          "text": "Tại",
+          "offset": 0.1,
+          "duration": 0.215916
+        },
+        {
+          "text": "sao",
+          "offset": 0.315916,
+          "duration": 0.204541
+        },
+        {
+          "text": "app",
+          "offset": 0.520458,
+          "duration": 0.204541
+        },
+        {
+          "text": "làm",
+          "offset": 0.725,
+          "duration": 0.215916
+        },
+        {
+          "text": "nút",
+          "offset": 0.940916,
+          "duration": 0.159083
+        },
+        {
+          "text": "đăng",
+          "offset": 1.1,
+          "duration": 0.181833
+        },
+        {
+          "text": "ký",
+          "offset": 1.281833,
+          "duration": 0.204541
+        },
+        {
+          "text": "đẹp",
+          "offset": 1.486375,
+          "duration": 0.170458
+        },
+        {
+          "text": "thế",
+          "offset": 1.656833,
+          "duration": 0.329541
+        },
+        {
+          "text": "mà",
+          "offset": 2.145458,
+          "duration": 0.204541
+        },
+        {
+          "text": "nút",
+          "offset": 2.35,
+          "duration": 0.170458
+        },
+        {
+          "text": "hủy",
+          "offset": 2.520458,
+          "duration": 0.215916
+        },
+        {
+          "text": "lại",
+          "offset": 2.736375,
+          "duration": 0.22725
+        },
+        {
+          "text": "như",
+          "offset": 2.963625,
+          "duration": 0.159083
+        },
+        {
+          "text": "trò",
+          "offset": 3.122708,
+          "duration": 0.193166
+        },
+        {
+          "text": "chơi",
+          "offset": 3.315916,
+          "duration": 0.193166
+        },
+        {
+          "text": "trốn",
+          "offset": 3.509083,
+          "duration": 0.227291
+        },
+        {
+          "text": "tìm",
+          "offset": 3.736375,
+          "duration": 0.272708
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "media": "wb_lab_bright.png",
+      "beat": "explanation",
+      "narration": "Giới thiết kế gọi đây là mẫu hình tối, tức là cố tình tạo thêm rào cản khi bạn rời đi.",
+      "subtitle_text": "MẪU HÌNH TỐI: | RÀO CẢN RỜI ĐI.",
+      "highlight_words": {
+        "mẫu": "science",
+        "hình": "science",
+        "tối": "science",
+        "rào": "twist",
+        "cản": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "smoothleft",
+      "scene_mood_light": "cool_tech_clean",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "tối",
+          "sfx": "sfx_cc0/ding_idea.ogg",
+          "volume": 0.58
+        }
+      ],
+      "shots": [
+        {
+          "id": "dark_pattern_badge",
+          "image": "wb_lab_bright.png",
+          "shot_type": "macro_object_only",
+          "motion": "punch_in",
+          "card_anim": {
+            "kind": "badge_callout",
+            "location": "science_lab",
+            "lighting": "day",
+            "value": "DARK PATTERN",
+            "label": "MA SÁT CHỦ ĐÍCH"
+          },
+          "beat": "explanation"
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_05.mp3",
+      "word_timestamps": [
+        {
+          "text": "Giới",
+          "offset": 0.1,
+          "duration": 0.25
+        },
+        {
+          "text": "thiết",
+          "offset": 0.35,
+          "duration": 0.170458
+        },
+        {
+          "text": "kế",
+          "offset": 0.520458,
+          "duration": 0.204541
+        },
+        {
+          "text": "gọi",
+          "offset": 0.725,
+          "duration": 0.193166
+        },
+        {
+          "text": "đây",
+          "offset": 0.918166,
+          "duration": 0.181833
+        },
+        {
+          "text": "là",
+          "offset": 1.1,
+          "duration": 0.079541
+        },
+        {
+          "text": "mẫu",
+          "offset": 1.179541,
+          "duration": 0.204541
+        },
+        {
+          "text": "hình",
+          "offset": 1.384083,
+          "duration": 0.181833
+        },
+        {
+          "text": "tối",
+          "offset": 1.565916,
+          "duration": 0.329541
+        },
+        {
+          "text": "tức",
+          "offset": 2.054541,
+          "duration": 0.227291
+        },
+        {
+          "text": "là",
+          "offset": 2.281833,
+          "duration": 0.147708
+        },
+        {
+          "text": "cố",
+          "offset": 2.429541,
+          "duration": 0.193166
+        },
+        {
+          "text": "tình",
+          "offset": 2.622708,
+          "duration": 0.204541
+        },
+        {
+          "text": "tạo",
+          "offset": 2.827291,
+          "duration": 0.170416
+        },
+        {
+          "text": "thêm",
+          "offset": 2.997708,
+          "duration": 0.238625
+        },
+        {
+          "text": "rào",
+          "offset": 3.236375,
+          "duration": 0.159083
+        },
+        {
+          "text": "cản",
+          "offset": 3.395458,
+          "duration": 0.22725
+        },
+        {
+          "text": "khi",
+          "offset": 3.622708,
+          "duration": 0.136375
+        },
+        {
+          "text": "bạn",
+          "offset": 3.759083,
+          "duration": 0.215916
+        },
+        {
+          "text": "rời",
+          "offset": 3.975,
+          "duration": 0.159083
+        },
+        {
+          "text": "đi",
+          "offset": 4.134083,
+          "duration": 0.227291
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "media": "wb_lab_bright.png",
+      "beat": "explanation",
+      "narration": "Nó đánh thẳng vào tâm lý ngại mất mát. Não bạn thấy mất quyền lợi đau hơn là tiếc tiền.",
+      "subtitle_text": "Tâm lý NGẠI MẤT MÁT. | Đau hơn tiếc tiền.",
+      "highlight_words": {
+        "ngại": "science",
+        "mất": "twist",
+        "mát": "science",
+        "đau": "emotion"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "smoothleft",
+      "scene_mood_light": "cool_tech_clean",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "mất",
+          "sfx": "sfx_cc0/deep_sub_boom.wav",
+          "volume": 0.46
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "clutch_wallet",
+          "start": 0.0,
+          "end": 4.8
+        },
+        {
+          "actor": "brain",
+          "action": "point",
+          "start": 0.0,
+          "end": 4.8
+        }
+      ],
+      "shots": [
+        {
+          "id": "loss_aversion",
+          "image": "wb_lab_bright.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "daylight",
+          "beat": "explanation",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "left",
+              "expression": "hesitant",
+              "prop": "wallet"
+            },
+            {
+              "character_id": "brain",
+              "pose": "pointing_up",
+              "facing": "left",
+              "position": "right",
+              "expression": "smug",
+              "prop": "brain_bulb"
+            }
+          ]
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_06.mp3",
+      "word_timestamps": [
+        {
+          "text": "Nó",
+          "offset": 0.1,
+          "duration": 0.363625
+        },
+        {
+          "text": "đánh",
+          "offset": 0.463625,
+          "duration": 0.181833
+        },
+        {
+          "text": "thẳng",
+          "offset": 0.645458,
+          "duration": 0.261375
+        },
+        {
+          "text": "vào",
+          "offset": 0.906833,
+          "duration": 0.147708
+        },
+        {
+          "text": "tâm",
+          "offset": 1.054541,
+          "duration": 0.227291
+        },
+        {
+          "text": "lý",
+          "offset": 1.281833,
+          "duration": 0.193166
+        },
+        {
+          "text": "ngại",
+          "offset": 1.475,
+          "duration": 0.227291
+        },
+        {
+          "text": "mất",
+          "offset": 1.702291,
+          "duration": 0.193166
+        },
+        {
+          "text": "mát",
+          "offset": 1.895458,
+          "duration": 0.238625
+        },
+        {
+          "text": "Não",
+          "offset": 2.890916,
+          "duration": 0.386375
+        },
+        {
+          "text": "bạn",
+          "offset": 3.277291,
+          "duration": 0.193166
+        },
+        {
+          "text": "thấy",
+          "offset": 3.470458,
+          "duration": 0.147708
+        },
+        {
+          "text": "mất",
+          "offset": 3.618166,
+          "duration": 0.181833
+        },
+        {
+          "text": "quyền",
+          "offset": 3.8,
+          "duration": 0.227291
+        },
+        {
+          "text": "lợi",
+          "offset": 4.027291,
+          "duration": 0.22725
+        },
+        {
+          "text": "đau",
+          "offset": 4.254541,
+          "duration": 0.181833
+        },
+        {
+          "text": "hơn",
+          "offset": 4.436375,
+          "duration": 0.25
+        },
+        {
+          "text": "là",
+          "offset": 4.686375,
+          "duration": 0.113625
+        },
+        {
+          "text": "tiếc",
+          "offset": 4.8,
+          "duration": 0.215916
+        },
+        {
+          "text": "tiền",
+          "offset": 5.015916,
+          "duration": 0.295458
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "media": "wb_lab_bright.png",
+      "beat": "twist",
+      "bgm_mode": "comedy_silence",
+      "narration": "Không phải app quên làm gọn trang hủy đâu. Chính những cú bấm thừa đó đang giữ ví của bạn.",
+      "subtitle_text": "Không phải lỗi app. | Chiêu GIỮ VÍ BẠN.",
+      "highlight_words": {
+        "bấm": "twist",
+        "giữ": "twist",
+        "ví": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/record_scratch_buzz.wav",
+          "volume": 0.36
+        },
+        {
+          "type": "beat",
+          "anchor_word": "ví",
+          "sfx": "sfx_cc0/coin_money.ogg",
+          "volume": 0.56
+        }
+      ],
+      "shots": [
+        {
+          "id": "twist_card",
+          "image": "wb_lab_bright.png",
+          "shot_type": "macro_object_only",
+          "motion": "arc_dolly_in",
+          "card_anim": {
+            "kind": "strike_reveal",
+            "location": "science_lab",
+            "lighting": "day",
+            "strike_text": "LỖI APP",
+            "reveal_text": "CHIÊU GIỮ VÍ!"
+          },
+          "beat": "twist"
+        },
+        {
+          "id": "twist_react_wallet",
+          "image": "wb_lab_bright.png",
+          "layered": true,
+          "cut_before": {
+            "phrase": "Chính những"
+          },
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "daylight",
+          "beat": "twist",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "front",
+              "position": "center",
+              "expression": "eureka",
+              "prop": "wallet"
+            }
+          ]
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_07.mp3",
+      "word_timestamps": [
+        {
+          "text": "Không",
+          "offset": 0.1,
+          "duration": 0.284083
+        },
+        {
+          "text": "phải",
+          "offset": 0.384083,
+          "duration": 0.204541
+        },
+        {
+          "text": "app",
+          "offset": 0.588625,
+          "duration": 0.136375
+        },
+        {
+          "text": "quên",
+          "offset": 0.725,
+          "duration": 0.238625
+        },
+        {
+          "text": "làm",
+          "offset": 0.963625,
+          "duration": 0.204541
+        },
+        {
+          "text": "gọn",
+          "offset": 1.168166,
+          "duration": 0.25
+        },
+        {
+          "text": "trang",
+          "offset": 1.418166,
+          "duration": 0.215916
+        },
+        {
+          "text": "hủy",
+          "offset": 1.634083,
+          "duration": 0.193166
+        },
+        {
+          "text": "đâu",
+          "offset": 1.827291,
+          "duration": 0.25
+        },
+        {
+          "text": "Chính",
+          "offset": 2.834083,
+          "duration": 0.272708
+        },
+        {
+          "text": "những",
+          "offset": 3.106833,
+          "duration": 0.181791
+        },
+        {
+          "text": "cú",
+          "offset": 3.288625,
+          "duration": 0.159083
+        },
+        {
+          "text": "bấm",
+          "offset": 3.447708,
+          "duration": 0.238625
+        },
+        {
+          "text": "thừa",
+          "offset": 3.686375,
+          "duration": 0.159083
+        },
+        {
+          "text": "đó",
+          "offset": 3.845458,
+          "duration": 0.22725
+        },
+        {
+          "text": "đang",
+          "offset": 4.072708,
+          "duration": 0.204541
+        },
+        {
+          "text": "giữ",
+          "offset": 4.277291,
+          "duration": 0.159083
+        },
+        {
+          "text": "ví",
+          "offset": 4.436375,
+          "duration": 0.204541
+        },
+        {
+          "text": "của",
+          "offset": 4.640916,
+          "duration": 0.10225
+        },
+        {
+          "text": "bạn",
+          "offset": 4.743166,
+          "duration": 0.352291
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "check_empty_wallet",
+          "start": 0.0,
+          "end": 4.9
+        }
+      ]
+    },
+    {
+      "id": "scene_08",
+      "media": "wb_office_bright.png",
+      "beat": "payoff",
+      "narration": "Mẹo gọn cho bạn: vừa bấm dùng thử xong, hãy mở lịch đặt báo nhắc hủy ngay trước ngày gia hạn.",
+      "subtitle_text": "Vừa dùng thử xong: | ĐẶT LỊCH NHẮC HỦY.",
+      "highlight_words": {
+        "đặt": "emotion",
+        "báo": "emotion",
+        "nhắc": "emotion",
+        "hủy": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "smoothleft",
+      "scene_mood_light": "daylight",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "lịch",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.52
+        },
+        {
+          "type": "beat",
+          "anchor_word": "nhắc",
+          "sfx": "sfx_cc0/ding_idea.ogg",
+          "volume": 0.45
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "point",
+          "start": 0.0,
+          "end": 4.8
+        }
+      ],
+      "shots": [
+        {
+          "id": "tip_host",
+          "image": "wb_office_bright.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "daylight",
+          "beat": "payoff",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "pointing_side",
+              "facing": "right",
+              "position": "center",
+              "expression": "happy",
+              "prop": "calendar_alert"
+            }
+          ]
+        },
+        {
+          "id": "tip_calendar_card",
+          "image": "wb_office_bright.png",
+          "shot_type": "macro_object_only",
+          "motion": "punch_in",
+          "cut_before": {
+            "phrase": "hãy mở lịch"
+          },
+          "card_anim": {
+            "kind": "calendar_alert",
+            "location": "office_open",
+            "lighting": "day",
+            "label": "ĐẶT LỊCH NHẮC HỦY",
+            "badge": "TRƯỚC NGÀY GIA HẠN!"
+          },
+          "beat": "payoff"
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_08.mp3",
+      "word_timestamps": [
+        {
+          "text": "Mẹo",
+          "offset": 0.1,
+          "duration": 0.386375
+        },
+        {
+          "text": "gọn",
+          "offset": 0.486375,
+          "duration": 0.238625
+        },
+        {
+          "text": "cho",
+          "offset": 0.725,
+          "duration": 0.113625
+        },
+        {
+          "text": "bạn",
+          "offset": 0.838625,
+          "duration": 0.329541
+        },
+        {
+          "text": "vừa",
+          "offset": 1.304541,
+          "duration": 0.215916
+        },
+        {
+          "text": "bấm",
+          "offset": 1.520458,
+          "duration": 0.22725
+        },
+        {
+          "text": "dùng",
+          "offset": 1.747708,
+          "duration": 0.159083
+        },
+        {
+          "text": "thử",
+          "offset": 1.906833,
+          "duration": 0.147708
+        },
+        {
+          "text": "xong",
+          "offset": 2.054541,
+          "duration": 0.318166
+        },
+        {
+          "text": "hãy",
+          "offset": 2.520458,
+          "duration": 0.159083
+        },
+        {
+          "text": "mở",
+          "offset": 2.679541,
+          "duration": 0.159083
+        },
+        {
+          "text": "lịch",
+          "offset": 2.838625,
+          "duration": 0.181833
+        },
+        {
+          "text": "đặt",
+          "offset": 3.020458,
+          "duration": 0.170458
+        },
+        {
+          "text": "báo",
+          "offset": 3.190916,
+          "duration": 0.215916
+        },
+        {
+          "text": "nhắc",
+          "offset": 3.406833,
+          "duration": 0.193166
+        },
+        {
+          "text": "hủy",
+          "offset": 3.6,
+          "duration": 0.238625
+        },
+        {
+          "text": "ngay",
+          "offset": 3.838625,
+          "duration": 0.204541
+        },
+        {
+          "text": "trước",
+          "offset": 4.043166,
+          "duration": 0.215916
+        },
+        {
+          "text": "ngày",
+          "offset": 4.259083,
+          "duration": 0.181833
+        },
+        {
+          "text": "gia",
+          "offset": 4.440916,
+          "duration": 0.181791
+        },
+        {
+          "text": "hạn",
+          "offset": 4.622708,
+          "duration": 0.318166
+        }
+      ]
+    },
+    {
+      "id": "scene_09",
+      "media": "wb_living_bright.png",
+      "beat": "loop_ending",
+      "loop_ending": true,
+      "pause_after_ms": 450,
+      "narration": "Vì nếu để quên, bạn sẽ nhớ mãi cảm giác...",
+      "subtitle_text": "Nếu để quên... | bạn sẽ nhớ mãi...",
+      "highlight_words": {
+        "quên": "emotion",
+        "nhớ": "emotion"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "daylight",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "nhớ",
+          "sfx": "sfx_cc0/fail_buzz.ogg",
+          "volume": 0.42
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "receive_bill",
+          "start": 0.0,
+          "end": 3.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "loop_receipt",
+          "image": "wb_living_bright.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "daylight",
+          "beat": "loop_ending",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "front",
+              "position": "center",
+              "expression": "awkward_smile",
+              "prop": "receipt",
+              "scale": 1.02
+            }
+          ],
+          "acting": {
+            "from": "sweating",
+            "at": 0.5
+          }
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_09.mp3",
+      "word_timestamps": [
+        {
+          "text": "Vì",
+          "offset": 0.1,
+          "duration": 0.238625
+        },
+        {
+          "text": "nếu",
+          "offset": 0.338625,
+          "duration": 0.215916
+        },
+        {
+          "text": "để",
+          "offset": 0.554541,
+          "duration": 0.125
+        },
+        {
+          "text": "quên",
+          "offset": 0.679541,
+          "duration": 0.375
+        },
+        {
+          "text": "bạn",
+          "offset": 1.179541,
+          "duration": 0.272708
+        },
+        {
+          "text": "sẽ",
+          "offset": 1.452291,
+          "duration": 0.147708
+        },
+        {
+          "text": "nhớ",
+          "offset": 1.6,
+          "duration": 0.204541
+        },
+        {
+          "text": "mãi",
+          "offset": 1.804541,
+          "duration": 0.204541
+        },
+        {
+          "text": "cảm",
+          "offset": 2.009083,
+          "duration": 0.227291
+        },
+        {
+          "text": "giác",
+          "offset": 2.236375,
+          "duration": 0.238625
+        }
+      ]
+    }
+  ],
+  "schedule_target": {
+    "publish_at_iso": "2027-01-02T07:00:00+07:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "display_vi": "07:00 sáng ngày 02/01/2027 (GMT+7)",
+    "mode": "scheduled"
+  }
+}

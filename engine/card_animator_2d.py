@@ -162,7 +162,7 @@ def render_card_frame(
     # Subtle dolly-in (3-5%) on backdrop for continuous motion; fast punch-in on hooks
     zoom = (1.0 + 0.08 * _ease_out_cubic(min(1.0, t / 0.40))) if kind in {"hook_clock_burst", "freeship_hook_wallet"} else (1.0 + 0.04 * u)
     zw, zh = max(w, round(w * zoom)), max(h, round(h * zoom))
-    fr = backdrop.resize((zw, zh), Image.Resampling.BILINEAR).crop(((zw - w) // 2, (zh - h) // 2, (zw - w) // 2 + w, (zh - h) // 2 + h))
+    fr = backdrop.convert("RGBA").resize((zw, zh), Image.Resampling.BILINEAR).crop(((zw - w) // 2, (zh - h) // 2, (zw - w) // 2 + w, (zh - h) // 2 + h))
 
     # Draw card on dedicated layer clamped strictly to GRAPHIC_SAFE_BOX
     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -518,6 +518,120 @@ def render_card_frame(
         d.rounded_rectangle((bar_x0, bar_y0, bar_x0 + (bar_x1 - bar_x0) * pct, bar_y1), radius=int(16 * scale_u), fill=EMERALD)
         d.text((cx, box[1] + bh * 0.84), bot_lbl, fill=(255, 255, 255, 255), font=_fit_text(d, bot_lbl, bw * 0.82, int(50 * scale_u)), anchor="mm")
 
+    elif kind == "compare":
+        # Two-column cool high-contrast comparison card with sequential slide/pop-in (ZERO glow rings!)
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 28, 48, 242), outline=CYAN, width=max(4, int(7 * scale_u)))
+        hdr = str(card_cfg.get("header") or "SO SÁNH NHANH")
+        d.text((cx, box[1] + bh * 0.11), hdr, fill=GOLD, font=_fit_text(d, hdr, bw * 0.86, int(52 * scale_u)), anchor="mm")
+        gap = bw * 0.04
+        cw = (bw * 0.86 - gap) * 0.5
+        cy0, cy1 = box[1] + bh * 0.21, box[1] + bh * 0.80
+        l_box = (int(box[0] + bw * 0.07), int(cy0), int(box[0] + bw * 0.07 + cw), int(cy1))
+        r_box = (int(l_box[2] + gap), int(cy0), int(l_box[2] + gap + cw), int(cy1))
+        l_p = _ease_out_back(min(1.0, max(0.0, t / 0.28)))
+        if l_p > 0.05:
+            d.rounded_rectangle(l_box, radius=int(26 * scale_u), fill=(241, 245, 249, 255), outline=EMERALD, width=max(4, int(6 * scale_u)))
+            lt = str(card_cfg.get("left_title") or "THÂN MÁY")
+            lb = str(card_cfg.get("left_badge") or "RẺ BẤT NGỜ")
+            lx_c = (l_box[0] + l_box[2]) * 0.5
+            d.text((lx_c, cy0 + (cy1 - cy0) * 0.30), lt, fill=INK, font=_fit_text(d, lt, cw * 0.84, int(44 * scale_u)), anchor="mm")
+            d.rounded_rectangle((l_box[0] + 18, cy1 - (cy1 - cy0) * 0.28, l_box[2] - 18, cy1 - (cy1 - cy0) * 0.10), radius=int(18 * scale_u), fill=EMERALD, outline=INK, width=max(2, int(4 * scale_u)))
+            d.text((lx_c, cy1 - (cy1 - cy0) * 0.19), lb, fill=(255, 255, 255, 255), font=_fit_text(d, lb, cw * 0.78, int(36 * scale_u)), anchor="mm")
+        r_p = _ease_out_back(min(1.0, max(0.0, (t - 0.32) / 0.30)))
+        if r_p > 0.05:
+            d.rounded_rectangle(r_box, radius=int(26 * scale_u), fill=(241, 245, 249, 255), outline=RED, width=max(4, int(6 * scale_u)))
+            rt = str(card_cfg.get("right_title") or "RUỘT THAY")
+            rb = str(card_cfg.get("right_badge") or "ĐẮT ĐỊNH KỲ")
+            rx_c = (r_box[0] + r_box[2]) * 0.5
+            d.text((rx_c, cy0 + (cy1 - cy0) * 0.30), rt, fill=RED, font=_fit_text(d, rt, cw * 0.84, int(44 * scale_u)), anchor="mm")
+            d.rounded_rectangle((r_box[0] + 18, cy1 - (cy1 - cy0) * 0.28, r_box[2] - 18, cy1 - (cy1 - cy0) * 0.10), radius=int(18 * scale_u), fill=RED, outline=INK, width=max(2, int(4 * scale_u)))
+            d.text((rx_c, cy1 - (cy1 - cy0) * 0.19), rb, fill=GOLD, font=_fit_text(d, rb, cw * 0.78, int(36 * scale_u)), anchor="mm")
+        foot = str(card_cfg.get("badge") or "BẪY PHỤ KIỆN")
+        d.rounded_rectangle((cx - bw * 0.36, box[1] + bh * 0.84, cx + bw * 0.36, box[1] + bh * 0.94), radius=int(18 * scale_u), fill=GOLD, outline=INK, width=max(3, int(4 * scale_u)))
+        d.text((cx, box[1] + bh * 0.89), foot, fill=INK, font=_fit_text(d, foot, bw * 0.66, int(40 * scale_u)), anchor="mm")
+
+    elif kind == "bar_chart":
+        # Sequential pop-in bar chart (bar 1 -> bar 2 -> bar 3 -> ...) with continuous subtle rise
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 28, 48, 242), outline=CYAN, width=max(4, int(7 * scale_u)))
+        hdr = str(card_cfg.get("header") or "CỘNG DỒN THEO THÁNG")
+        d.text((cx, box[1] + bh * 0.11), hdr, fill=GOLD, font=_fit_text(d, hdr, bw * 0.86, int(48 * scale_u)), anchor="mm")
+        bars = card_cfg.get("bars") or [
+            ("MÁY", 0.22, "emerald"), ("T3", 0.36, "red"), ("T6", 0.56, "red"), ("T9", 0.76, "red"), ("T12", 0.96, "red")
+        ]
+        base_y = box[1] + bh * 0.74
+        max_h = bh * 0.48
+        n = max(1, len(bars))
+        slot_w = (bw * 0.82) / n
+        start_x = box[0] + bw * 0.09
+        d.line((start_x - 8, base_y, box[2] - bw * 0.09 + 8, base_y), fill=(226, 232, 240, 255), width=max(4, int(6 * scale_u)))
+        for bi, (lbl, val, tone) in enumerate(bars):
+            bt = max(0.0, t - bi * 0.26)
+            bp = _ease_out_back(min(1.0, bt / 0.34)) if bt > 0 else 0.0
+            cur_h = max(0.0, max_h * float(val) * bp)
+            bx0 = start_x + bi * slot_w + slot_w * 0.14
+            bx1 = start_x + (bi + 1) * slot_w - slot_w * 0.14
+            col = EMERALD if tone == "emerald" else (RED if tone == "red" else CYAN)
+            if cur_h > 4:
+                d.rounded_rectangle((bx0, base_y - cur_h, bx1, base_y), radius=int(12 * scale_u), fill=col, outline=INK, width=max(2, int(4 * scale_u)))
+            d.text(((bx0 + bx1) * 0.5, base_y + bh * 0.055), str(lbl), fill=(255, 255, 255, 255), font=_fit_text(d, str(lbl), slot_w * 0.82, int(34 * scale_u)), anchor="mm")
+        badge = str(card_cfg.get("badge") or "KHÔNG THAY = NGỪNG DÙNG")
+        d.rounded_rectangle((cx - bw * 0.42, box[1] + bh * 0.84, cx + bw * 0.42, box[1] + bh * 0.94), radius=int(18 * scale_u), fill=RED, outline=INK, width=max(3, int(4 * scale_u)))
+        d.text((cx, box[1] + bh * 0.89), badge, fill=(255, 255, 255, 255), font=_fit_text(d, badge, bw * 0.78, int(36 * scale_u)), anchor="mm")
+
+    elif kind == "checklist":
+        # Sequential pop-in checklist 1 -> 2 -> 3 strictly inside GRAPHIC_SAFE_BOX
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(241, 245, 249, 255), outline=TEAL, width=max(4, int(7 * scale_u)))
+        hdr = str(card_cfg.get("header") or "CHECKLIST TRƯỚC KHI MUA")
+        d.rounded_rectangle((box[0], box[1], box[2], box[1] + bh * 0.16), radius=int(42 * scale_u), fill=TEAL)
+        d.rectangle((box[0], box[1] + bh * 0.09, box[2], box[1] + bh * 0.16), fill=TEAL)
+        d.text((cx, box[1] + bh * 0.085), hdr, fill=(255, 255, 255, 255), font=_fit_text(d, hdr, bw * 0.86, int(44 * scale_u)), anchor="mm")
+        items = card_cfg.get("items") or [
+            ("1", "GIÁ THÂN MÁY"),
+            ("2", "PHÍ THAY 1 NĂM"),
+            ("3", "CÓ ĐỘC QUYỀN?"),
+        ]
+        for ii, (num, label) in enumerate(items[:3]):
+            it_t = max(0.0, t - ii * 0.34)
+            ip = _ease_out_back(min(1.0, it_t / 0.30)) if it_t > 0 else 0.0
+            if ip <= 0.05:
+                continue
+            iy = box[1] + bh * (0.29 + ii * 0.20)
+            rh = bh * 0.145 * min(1.0, ip)
+            x_off = (1.0 - min(1.0, ip)) * bw * 0.12
+            d.rounded_rectangle((box[0] + bw * 0.07 + x_off, iy - rh * 0.5, box[2] - bw * 0.07 + x_off, iy + rh * 0.5), radius=int(20 * scale_u), fill=(255, 255, 255, 255), outline=INK, width=max(2, int(4 * scale_u)))
+            rr = int(min(rh * 0.36, 36 * scale_u))
+            nx = box[0] + bw * 0.16 + x_off
+            d.ellipse((nx - rr, iy - rr, nx + rr, iy + rr), fill=GOLD if ii == 1 else CYAN, outline=INK, width=max(2, int(4 * scale_u)))
+            d.text((nx, iy), str(num), fill=INK, font=_font(int(38 * scale_u)), anchor="mm")
+            d.text((nx + rr + 24 * scale_u, iy), str(label), fill=INK, font=_fit_text(d, str(label), bw * 0.62, int(42 * scale_u)), anchor="lm")
+        foot = str(card_cfg.get("badge") or "CỘNG ĐỦ RỒI HÃY MUA!")
+        d.rounded_rectangle((cx - bw * 0.40, box[1] + bh * 0.84, cx + bw * 0.40, box[1] + bh * 0.94), radius=int(18 * scale_u), fill=INK)
+        d.text((cx, box[1] + bh * 0.89), foot, fill=GOLD, font=_fit_text(d, foot, bw * 0.74, int(38 * scale_u)), anchor="mm")
+
+    elif kind == "diagram":
+        # Vietnamese sequential flow diagram (e.g. DAO CẠO & LƯỠI DAO -> KHÓA HỆ SINH THÁI)
+        _shadow_card(fr, box, radius=int(46 * scale_u))
+        d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 28, 48, 242), outline=CYAN, width=max(4, int(7 * scale_u)))
+        top_txt = str(card_cfg.get("top") or "DAO CẠO & LƯỠI DAO")
+        bot_txt = str(card_cfg.get("bottom") or "KHÓA HỆ SINH THÁI")
+        tp = _ease_out_back(min(1.0, t / 0.28))
+        d.rounded_rectangle((box[0] + bw * 0.08, box[1] + bh * 0.16, box[2] - bw * 0.08, box[1] + bh * (0.16 + 0.26 * tp)), radius=int(24 * scale_u), fill=RED, outline=INK, width=max(3, int(5 * scale_u)))
+        if tp > 0.5:
+            d.text((cx, box[1] + bh * 0.29), top_txt, fill=GOLD, font=_fit_text(d, top_txt, bw * 0.76, int(54 * scale_u)), anchor="mm")
+        if t > 0.26:
+            ap = _ease_out_cubic(min(1.0, (t - 0.26) / 0.24))
+            ay0, ay1 = box[1] + bh * 0.46, box[1] + bh * (0.46 + 0.14 * ap)
+            d.line((cx, ay0, cx, ay1), fill=CYAN, width=max(8, int(12 * scale_u)))
+            d.polygon([(cx, ay1 + 20 * scale_u), (cx - 26 * scale_u, ay1 - 4 * scale_u), (cx + 26 * scale_u, ay1 - 4 * scale_u)], fill=CYAN)
+        if t > 0.42:
+            bp = _ease_out_back(min(1.0, (t - 0.42) / 0.28))
+            d.rounded_rectangle((box[0] + bw * 0.08, box[1] + bh * 0.65, box[2] - bw * 0.08, box[1] + bh * (0.65 + 0.24 * bp)), radius=int(24 * scale_u), fill=EMERALD, outline=INK, width=max(3, int(5 * scale_u)))
+            if bp > 0.5:
+                d.text((cx, box[1] + bh * 0.77), bot_txt, fill=INK, font=_fit_text(d, bot_txt, bw * 0.76, int(50 * scale_u)), anchor="mm")
+
     else:  # empty_wallet
         _shadow_card(fr, box, radius=int(46 * scale_u))
         d.rounded_rectangle(box, radius=int(44 * scale_u), fill=(15, 31, 52, 236), outline=RED, width=max(4, int(6 * scale_u)))
@@ -554,6 +668,10 @@ def render_card_template(
         "number_counter": "number_counter",
         "chat_mockup": "chat_mockup",
         "calendar_card": "calendar_card",
+        "compare": "compare",
+        "bar_chart": "bar_chart",
+        "checklist": "checklist",
+        "diagram": "diagram",
     }
     kind = mapping.get(tpl)
     if not kind:
@@ -571,17 +689,19 @@ def render_animated_card_clip(
     height: int = CANVAS_HEIGHT,
     fps: int = 30,
 ) -> Path:
-    """Pipe 30fps dynamic card frames directly into H.264 MP4 ($0 local)."""
+    """Pipe 30fps dynamic card frames directly into H.264 MP4 with gentle 4% zoompan ($0 local)."""
     location = str(card_cfg.get("location") or "office_open")
-    lighting = str(card_cfg.get("lighting") or "night")
+    lighting = str(card_cfg.get("lighting") or "cool_studio")
     backdrop = _render_backdrop(location, width, height, lighting)
     if str(card_cfg.get("kind","")).startswith("az_"):
         # Compose at the logical canvas size and scale once in FFmpeg.
         backdrop = backdrop.resize((540,960), Image.Resampling.LANCZOS)
+    total = max(1, int(frames))
+    zp_expr = f"zoompan=z='1+0.04*on/{total}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={width}x{height}:fps={fps}"
     cmd = [
         ffmpeg_bin, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
         "-s", f"{backdrop.width}x{backdrop.height}", "-r", str(fps), "-i", "pipe:0",
-        "-vf", f"scale={width}:{height}:flags=bicubic",
+        "-vf", f"scale={width}:{height}:flags=bicubic,{zp_expr}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-pix_fmt", "yuv420p", "-an", str(out_mp4),
     ]

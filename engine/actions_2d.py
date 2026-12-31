@@ -65,62 +65,62 @@ ACTION_SPECS: dict[str, ActionSpec] = {
     "stand_up": ActionSpec("stand_up", "daily", (-0.16, 0.69), (0.16, 0.69), sit_weight=0.0),
     "lie_down": ActionSpec("lie_down", "daily", (-0.22, 0.64), (0.22, 0.64), sit_weight=0.5),
     "chin_rest": ActionSpec("chin_rest", "daily", (-0.14, 0.68), (0.06, 0.45)),
-    "stretch": ActionSpec("stretch", "daily", (-0.24, 0.28), (0.24, 0.28), bob=-0.01),
-    "jump": ActionSpec("jump", "daily", (-0.27, 0.30), (0.27, 0.30)),
-    "slump_collapse": ActionSpec("slump_collapse", "daily", (-0.19, 0.79), (0.19, 0.79), bob=0.065, lean_deg=12.0, motion_cue="gloom_lines"),
+    "stretch": ActionSpec("stretch", "daily", (-0.19, 0.34), (0.19, 0.34), bob=-0.01),
+    "jump": ActionSpec("jump", "daily", (-0.23, 0.33), (0.23, 0.33)),
+    "slump_collapse": ActionSpec("slump_collapse", "daily", (-0.15, 0.76), (0.15, 0.76), bob=0.055, lean_deg=10.0, motion_cue="gloom_lines"),
     # Food (6)
-    "hold_cup": ActionSpec("hold_cup", "food", (-0.16, 0.69), (0.20, 0.57), held_prop="coffee"),
-    "drink": ActionSpec("drink", "food", (-0.16, 0.69), (0.09, 0.45), held_prop="coffee"),
-    "chew": ActionSpec("chew", "food", (-0.15, 0.68), (0.16, 0.56), pulse_hz=4.0, pulse_amp=0.012),
+    "hold_cup": ActionSpec("hold_cup", "food", (-0.14, 0.69), (0.19, 0.57), held_prop="coffee"),
+    "drink": ActionSpec("drink", "food", (-0.14, 0.69), (0.09, 0.46), held_prop="coffee"),
+    "chew": ActionSpec("chew", "food", (-0.14, 0.68), (0.15, 0.56), pulse_hz=4.0, pulse_amp=0.012),
     "choke": ActionSpec("choke", "food", (-0.07, 0.47), (0.07, 0.47), pulse_hz=8.0, pulse_amp=0.025),
-    "set_cup": ActionSpec("set_cup", "food", (-0.16, 0.69), (0.26, 0.64), held_prop="coffee"),
-    "spill_drink": ActionSpec("spill_drink", "food", (-0.22, 0.56), (0.28, 0.52), held_prop="coffee", pulse_hz=6.0, pulse_amp=0.03),
+    "set_cup": ActionSpec("set_cup", "food", (-0.14, 0.69), (0.24, 0.64), held_prop="coffee"),
+    "spill_drink": ActionSpec("spill_drink", "food", (-0.20, 0.56), (0.25, 0.53), held_prop="coffee", pulse_hz=6.0, pulse_amp=0.03),
     # Shopping (7)
-    "pick_item": ActionSpec("pick_item", "shopping", (-0.16, 0.69), (0.28, 0.52), held_prop="box"),
-    "drop_in_cart": ActionSpec("drop_in_cart", "shopping", (-0.16, 0.68), (0.26, 0.60), held_prop="box"),
-    "scan_qr": ActionSpec("scan_qr", "shopping", (-0.16, 0.69), (0.27, 0.48), held_prop="phone"),
-    "tap_pay": ActionSpec("tap_pay", "shopping", (-0.16, 0.69), (0.25, 0.50), held_prop="card"),
-    "carry_bags": ActionSpec("carry_bags", "shopping", (-0.22, 0.72), (0.22, 0.72), held_prop="bag"),
-    "open_box": ActionSpec("open_box", "shopping", (-0.14, 0.56), (0.20, 0.52), held_prop="box", pulse_hz=3.5, pulse_amp=0.02),
-    "return_item": ActionSpec("return_item", "shopping", (-0.14, 0.60), (0.28, 0.56), held_prop="box"),
+    "pick_item": ActionSpec("pick_item", "shopping", (-0.14, 0.69), (0.25, 0.53), held_prop="box"),
+    "drop_in_cart": ActionSpec("drop_in_cart", "shopping", (-0.14, 0.68), (0.24, 0.60), held_prop="box"),
+    "scan_qr": ActionSpec("scan_qr", "shopping", (-0.14, 0.69), (0.25, 0.50), held_prop="phone"),
+    "tap_pay": ActionSpec("tap_pay", "shopping", (-0.14, 0.69), (0.23, 0.52), held_prop="card"),
+    "carry_bags": ActionSpec("carry_bags", "shopping", (-0.19, 0.72), (0.19, 0.72), held_prop="bag"),
+    "open_box": ActionSpec("open_box", "shopping", (-0.13, 0.57), (0.19, 0.53), held_prop="box", pulse_hz=3.5, pulse_amp=0.02),
+    "return_item": ActionSpec("return_item", "shopping", (-0.13, 0.60), (0.25, 0.56), held_prop="box"),
     # Tech (6)
-    "use_phone": ActionSpec("use_phone", "tech", (-0.16, 0.69), (0.21, 0.49), held_prop="phone"),
-    "tap_phone": ActionSpec("tap_phone", "tech", (-0.12, 0.52), (0.20, 0.49), held_prop="phone", pulse_hz=5.0, pulse_amp=0.015),
-    "scroll_phone": ActionSpec("scroll_phone", "tech", (-0.14, 0.54), (0.21, 0.48), held_prop="phone", pulse_hz=2.8, pulse_amp=0.022),
-    "type_laptop": ActionSpec("type_laptop", "tech", (-0.14, 0.60), (0.22, 0.60), held_prop="laptop", pulse_hz=7.0, pulse_amp=0.014),
-    "stare_screen": ActionSpec("stare_screen", "tech", (-0.16, 0.68), (0.18, 0.52), held_prop="phone"),
-    "drop_phone": ActionSpec("drop_phone", "tech", (-0.24, 0.46), (0.26, 0.74), held_prop="phone"),
+    "use_phone": ActionSpec("use_phone", "tech", (-0.13, 0.69), (0.16, 0.52), held_prop="phone"),
+    "tap_phone": ActionSpec("tap_phone", "tech", (0.04, 0.55), (0.16, 0.52), held_prop="phone", pulse_hz=5.0, pulse_amp=0.012),
+    "scroll_phone": ActionSpec("scroll_phone", "tech", (-0.01, 0.55), (0.15, 0.52), held_prop="phone", pulse_hz=2.8, pulse_amp=0.015),
+    "type_laptop": ActionSpec("type_laptop", "tech", (-0.09, 0.61), (0.15, 0.61), held_prop="laptop", pulse_hz=7.0, pulse_amp=0.010),
+    "stare_screen": ActionSpec("stare_screen", "tech", (-0.13, 0.68), (0.16, 0.53), held_prop="phone"),
+    "drop_phone": ActionSpec("drop_phone", "tech", (-0.21, 0.48), (0.23, 0.72), held_prop="phone"),
     # Finance (7)
-    "pull_wallet": ActionSpec("pull_wallet", "finance", (-0.16, 0.69), (0.20, 0.58), held_prop="wallet"),
+    "pull_wallet": ActionSpec("pull_wallet", "finance", (-0.14, 0.69), (0.19, 0.58), held_prop="wallet"),
     "count_money": ActionSpec("count_money", "finance", (-0.10, 0.55), (0.18, 0.53), held_prop="money", pulse_hz=4.5, pulse_amp=0.02),
-    "hand_cash": ActionSpec("hand_cash", "finance", (-0.16, 0.69), (0.30, 0.54), held_prop="money"),
+    "hand_cash": ActionSpec("hand_cash", "finance", (-0.14, 0.69), (0.27, 0.54), held_prop="money"),
     "receive_bill": ActionSpec("receive_bill", "finance", (-0.14, 0.64), (0.22, 0.52), held_prop="receipt"),
     "check_empty_wallet": ActionSpec("check_empty_wallet", "finance", (-0.10, 0.54), (0.18, 0.50), held_prop="wallet", pulse_hz=2.5, pulse_amp=0.015),
-    "swipe_card": ActionSpec("swipe_card", "finance", (-0.16, 0.69), (0.26, 0.52), held_prop="card", pulse_hz=3.0, pulse_amp=0.03),
+    "swipe_card": ActionSpec("swipe_card", "finance", (-0.14, 0.69), (0.25, 0.52), held_prop="card", pulse_hz=3.0, pulse_amp=0.03),
     "clutch_wallet": ActionSpec("clutch_wallet", "finance", (-0.06, 0.56), (0.08, 0.56), held_prop="wallet"),
     # Vehicle (5)
-    "open_car_door": ActionSpec("open_car_door", "vehicle", (-0.18, 0.68), (0.29, 0.55)),
+    "open_car_door": ActionSpec("open_car_door", "vehicle", (-0.17, 0.68), (0.27, 0.55)),
     "sit_in_car": ActionSpec("sit_in_car", "vehicle", (-0.12, 0.56), (0.18, 0.56), sit_weight=1.0),
     "drive_car": ActionSpec("drive_car", "vehicle", (-0.06, 0.58), (0.24, 0.56), sit_weight=1.0, pulse_hz=2.0, pulse_amp=0.01),
-    "brake_hard": ActionSpec("brake_hard", "vehicle", (-0.22, 0.42), (0.28, 0.44), sit_weight=1.0, lean_deg=10.0),
-    "exit_car": ActionSpec("exit_car", "vehicle", (-0.20, 0.62), (0.22, 0.62)),
+    "brake_hard": ActionSpec("brake_hard", "vehicle", (-0.21, 0.44), (0.26, 0.46), sit_weight=1.0, lean_deg=10.0),
+    "exit_car": ActionSpec("exit_car", "vehicle", (-0.18, 0.62), (0.21, 0.62)),
     # Dialogue (7)
-    "point": ActionSpec("point", "dialogue", (-0.16, 0.69), (0.29, 0.49)),
+    "point": ActionSpec("point", "dialogue", (-0.135, 0.70), (0.25, 0.51)),
     "cross_arms": ActionSpec("cross_arms", "dialogue", (0.08, 0.59), (-0.08, 0.59)),
-    "nod": ActionSpec("nod", "dialogue", (-0.16, 0.69), (0.16, 0.69), bob=0.014, pulse_hz=3.2, pulse_amp=0.018),
-    "shake_head": ActionSpec("shake_head", "dialogue", (-0.18, 0.68), (0.18, 0.68), pulse_hz=5.0, pulse_amp=0.012),
-    "shrug": ActionSpec("shrug", "dialogue", (-0.28, 0.54), (0.28, 0.54)),
-    "wave": ActionSpec("wave", "dialogue", (-0.16, 0.69), (0.25, 0.34), pulse_hz=5.5, pulse_amp=0.045),
-    "check_watch": ActionSpec("check_watch", "dialogue", (-0.16, 0.69), (0.14, 0.49), held_prop="watch"),
+    "nod": ActionSpec("nod", "dialogue", (-0.135, 0.70), (0.135, 0.70), bob=0.012, pulse_hz=3.2, pulse_amp=0.015),
+    "shake_head": ActionSpec("shake_head", "dialogue", (-0.145, 0.69), (0.145, 0.69), pulse_hz=5.0, pulse_amp=0.012),
+    "shrug": ActionSpec("shrug", "dialogue", (-0.21, 0.53), (0.21, 0.53)),
+    "wave": ActionSpec("wave", "dialogue", (-0.14, 0.69), (0.22, 0.37), pulse_hz=5.5, pulse_amp=0.038),
+    "check_watch": ActionSpec("check_watch", "dialogue", (-0.135, 0.70), (0.11, 0.56), held_prop="watch"),
     # Reaction (8)
-    "shock": ActionSpec("shock", "reaction", (-0.27, 0.30), (0.27, 0.30)),
-    "step_back": ActionSpec("step_back", "reaction", (-0.24, 0.52), (0.24, 0.52), stride_speed=-0.16, lean_deg=-7.0),
-    "facepalm": ActionSpec("facepalm", "reaction", (-0.16, 0.69), (0.04, 0.36)),
-    "hands_on_head": ActionSpec("hands_on_head", "reaction", (-0.16, 0.25), (0.16, 0.25)),
-    "fall_back": ActionSpec("fall_back", "reaction", (-0.29, 0.34), (0.29, 0.34), bob=0.07, lean_deg=-15.0),
-    "flee": ActionSpec("flee", "reaction", (-0.28, 0.32), (0.28, 0.32), stride_speed=0.62, lean_deg=20.0, motion_cue="speed_lines"),
-    "grab": ActionSpec("grab", "reaction", (-0.16, 0.69), (0.24, 0.52), held_prop="coffee"),
-    "release": ActionSpec("release", "reaction", (-0.16, 0.69), (0.24, 0.54), held_prop="coffee"),
+    "shock": ActionSpec("shock", "reaction", (-0.23, 0.34), (0.23, 0.34)),
+    "step_back": ActionSpec("step_back", "reaction", (-0.22, 0.53), (0.22, 0.53), stride_speed=-0.16, lean_deg=-7.0),
+    "facepalm": ActionSpec("facepalm", "reaction", (-0.135, 0.69), (0.04, 0.38)),
+    "hands_on_head": ActionSpec("hands_on_head", "reaction", (-0.16, 0.30), (0.16, 0.30)),
+    "fall_back": ActionSpec("fall_back", "reaction", (-0.24, 0.38), (0.24, 0.38), bob=0.07, lean_deg=-15.0),
+    "flee": ActionSpec("flee", "reaction", (-0.24, 0.36), (0.24, 0.36), stride_speed=0.62, lean_deg=20.0, motion_cue="speed_lines"),
+    "grab": ActionSpec("grab", "reaction", (-0.14, 0.69), (0.22, 0.53), held_prop="coffee"),
+    "release": ActionSpec("release", "reaction", (-0.14, 0.69), (0.22, 0.55), held_prop="coffee"),
 }
 
 assert set(ACTION_SPECS) == set(ACTIONS_60)
@@ -152,27 +152,29 @@ def draw_readable_prop(draw, prop: str, hx: float, hy: float, h: float, sign: in
     hs = h * 1.22
 
     if prop == "watch":
-        r = max(14.0, hs * 0.052)
-        draw.rectangle((hx - r * 0.38, hy - r * 1.48, hx + r * 0.38, hy + r * 1.48), "#1e293b", ink, max(2, pw // 2))
-        draw.line((hx - r * 0.18, hy - r * 1.22, hx + r * 0.18, hy - r * 1.22), "#475569", 2)
-        draw.line((hx - r * 0.18, hy + r * 1.22, hx + r * 0.18, hy + r * 1.22), "#475569", 2)
-        draw.ellipse((hx - r * 1.08, hy - r * 1.08, hx + r * 1.08, hy + r * 1.08), "#cbd5e1", ink, pw)
-        draw.ellipse((hx - r * 0.86, hy - r * 0.86, hx + r * 0.86, hy + r * 0.86), "#fff8e3", ink, max(1, pw // 2))
+        r = max(12.0, hs * 0.036)
+        wx, wy = hx + sign * r * 0.22, hy - r * 0.10
+        draw.rectangle((wx - r * 0.38, wy - r * 1.48, wx + r * 0.38, wy + r * 1.48), "#1e293b", ink, max(2, pw // 2))
+        draw.line((wx - r * 0.18, wy - r * 1.22, wx + r * 0.18, wy - r * 1.22), "#475569", 2)
+        draw.line((wx - r * 0.18, wy + r * 1.22, wx + r * 0.18, wy + r * 1.22), "#475569", 2)
+        draw.ellipse((wx - r * 1.08, wy - r * 1.08, wx + r * 1.08, wy + r * 1.08), "#cbd5e1", ink, pw)
+        draw.ellipse((wx - r * 0.86, wy - r * 0.86, wx + r * 0.86, wy + r * 0.86), "#fff8e3", ink, max(1, pw // 2))
         for ang in (0, 90, 180, 270):
             rad = math.radians(ang)
-            draw.line((hx + math.cos(rad) * r * 0.62, hy + math.sin(rad) * r * 0.62,
-                       hx + math.cos(rad) * r * 0.80, hy + math.sin(rad) * r * 0.80), ink, 2)
-        draw.line((hx, hy - r * 0.64, hx, hy, hx + r * 0.52, hy + r * 0.14), "#dc2626", max(2, pw // 2 + 1))
-        draw.ellipse((hx - r * 0.12, hy - r * 0.12, hx + r * 0.12, hy + r * 0.12), ink)
+            draw.line((wx + math.cos(rad) * r * 0.62, wy + math.sin(rad) * r * 0.62,
+                       wx + math.cos(rad) * r * 0.80, wy + math.sin(rad) * r * 0.80), ink, 2)
+        draw.line((wx, wy - r * 0.64, wx, wy, wx + r * 0.52, wy + r * 0.14), "#dc2626", max(2, pw // 2 + 1))
+        draw.ellipse((wx - r * 0.12, wy - r * 0.12, wx + r * 0.12, wy + r * 0.12), ink)
     elif prop == "phone":
-        w, hh = max(18.0, hs * 0.056), max(32.0, hs * 0.105)
-        x0, y0, x1, y1 = hx - w, hy - hh * 0.85, hx + w, hy + hh * 0.25
+        w, hh = max(17.0, hs * 0.052), max(30.0, hs * 0.098)
+        px = hx + sign * w * 0.28
+        x0, y0, x1, y1 = px - w, hy - hh * 0.78, px + w, hy + hh * 0.30
         draw.rounded_rectangle((x0, y0, x1, y1), 8, "#1e293b", ink, pw)
         # Shaded right bevel
         draw.rounded_rectangle((x0 + w * 1.45, y0 + 2, x1 - 2, y1 - 2), 6, "#0f172a")
         draw.rounded_rectangle((x0 + w * 0.20, y0 + hh * 0.14, x1 - w * 0.20, y1 - hh * 0.14), 5, "#38bdf8")
         # Camera notch + diagonal glass sheen
-        draw.rounded_rectangle((hx - w * 0.26, y0 + hh * 0.16, hx + w * 0.26, y0 + hh * 0.24), 3, "#0f172a")
+        draw.rounded_rectangle((px - w * 0.26, y0 + hh * 0.16, px + w * 0.26, y0 + hh * 0.24), 3, "#0f172a")
         draw.polygon([(x0 + w * 0.30, y0 + hh * 0.26), (x0 + w * 0.72, y0 + hh * 0.26),
                       (x0 + w * 0.30, y0 + hh * 0.72)], fill="#bae6fd")
         draw.rounded_rectangle((x0, y0, x1, y1), 8, outline=ink, width=pw)

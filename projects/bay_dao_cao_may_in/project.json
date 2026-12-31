@@ -1,0 +1,1415 @@
+{
+  "engine": "media",
+  "render_mode": "sprite_overlay",
+  "style_ref": "stickman_2d_on_3d",
+  "director_skill": "skill_paper_thriller",
+  "meta": {
+    "title": "Tại sao máy in lại rẻ bất thường? Bẫy dao cạo và lưỡi dao",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+16%",
+    "language": "vi",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "bgm_intro": "bgm/dark_suspense.mp3",
+    "bgm_volume_db": -22.5
+  },
+  "review_status": "rendered_review",
+  "first_comment_text": "Món đồ nào trong nhà bạn mua rẻ nhưng tiền thay phụ kiện lại đắt?",
+  "stickman_cast": [
+    {
+      "id": "host",
+      "character_archetype": "host_cam"
+    },
+    {
+      "id": "rich",
+      "character_archetype": "rich_guy"
+    },
+    {
+      "id": "brain",
+      "character_archetype": "brain_staff"
+    }
+  ],
+  "pipeline": {
+    "local_2d": true,
+    "image": {
+      "provider": "manual"
+    },
+    "budget": {
+      "max_project_cost": 0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "localizations": {
+    "vi": {
+      "metadata": {
+        "title": "Tại sao máy in lại rẻ bất thường? Bẫy dao cạo & lưỡi dao | Người Que Giải Mã",
+        "description": "Não bạn đang lừa bạn mỗi ngày — và Người Que sẽ bóc trần tất cả chỉ trong 35 giây!\n\nVì sao máy in, máy lọc nước hay máy pha cà phê viên nén lại rẻ bất ngờ? Bóc trần mô hình dao cạo và lưỡi dao: bán rẻ thân máy để khóa bạn vào chi phí thay phụ kiện định kỳ.\n\n#KinhTeHoc #TieuDungThongMinh #NguoiQueGiaiMa #QueXuongPhim #Shorts",
+        "pinned_comment": "Món đồ nào trong nhà bạn mua rẻ nhưng tiền thay phụ kiện lại đắt?",
+        "title_options": [],
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "enabled": true,
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+16%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Tại sao hãng dám bán lỗ máy in? Vì tiền nằm ở ruột.",
+          "subtitle_text": "Tại sao hãng BÁN LỖ máy in? | Vì tiền nằm ở RUỘT.",
+          "highlight_words": {
+            "bán": "twist",
+            "lỗ": "twist",
+            "ruột": "twist"
+          },
+          "voice_file": "scene_01.mp3"
+        },
+        "scene_02": {
+          "narration": "Máy in, lọc nước hay cà phê viên nén, thân máy luôn rẻ bất ngờ.",
+          "subtitle_text": "Máy in, lọc nước, cà phê viên nén, | thân máy luôn RẺ BẤT NGỜ.",
+          "highlight_words": {
+            "rẻ": "numbers",
+            "máy": "emotion"
+          },
+          "voice_file": "scene_02.mp3"
+        },
+        "scene_03": {
+          "narration": "Tưởng săn hời, bạn chốt đơn xách ngay về nhà.",
+          "subtitle_text": "Tưởng săn hời, | bạn CHỐT ĐƠN xách về nhà.",
+          "highlight_words": {
+            "chốt": "emotion",
+            "đơn": "emotion"
+          },
+          "voice_file": "scene_03.mp3"
+        },
+        "scene_04": {
+          "narration": "Vài tháng sau, mực cạn, lõi bẩn, viên nén hết. Không thay thì thành cục sắt.",
+          "subtitle_text": "Mực cạn, LÕI BẨN, viên nén hết. | Không thay thành CỤC SẮT.",
+          "highlight_words": {
+            "cạn": "twist",
+            "lõi": "twist",
+            "bẩn": "twist",
+            "sắt": "twist"
+          },
+          "voice_file": "scene_04.mp3"
+        },
+        "scene_05": {
+          "narration": "Đó là mô hình dao cạo và lưỡi dao: bán rẻ máy để khóa bạn lại.",
+          "subtitle_text": "Mô hình DAO CẠO & LƯỠI DAO: | bán rẻ để KHÓA BẠN.",
+          "highlight_words": {
+            "dao": "science",
+            "khóa": "twist"
+          },
+          "voice_file": "scene_05.mp3"
+        },
+        "scene_06": {
+          "narration": "Xách máy về chưa phải mua xong. Đó mới là lúc hợp đồng trả góp bắt đầu.",
+          "subtitle_text": "Chưa phải mua xong. | HỢP ĐỒNG TRẢ GÓP bắt đầu!",
+          "highlight_words": {
+            "trả": "twist",
+            "góp": "twist",
+            "bắt": "twist"
+          },
+          "voice_file": "scene_06.mp3"
+        },
+        "scene_07": {
+          "narration": "Mẹo gọn: trước khi chốt máy rẻ, nhớ tính đủ tiền mực hay lõi thay một năm.",
+          "subtitle_text": "Mẹo gọn trước khi chốt: | TÍNH ĐỦ PHÍ THAY 1 NĂM.",
+          "highlight_words": {
+            "tính": "emotion",
+            "một": "numbers",
+            "năm": "numbers"
+          },
+          "voice_file": "scene_07.mp3"
+        },
+        "scene_08": {
+          "narration": "Kẻo mỗi lần thay ruột mới, bạn lại giật mình tự hỏi...",
+          "subtitle_text": "Kẻo mỗi lần thay ruột mới, | bạn lại giật mình tự hỏi...",
+          "highlight_words": {
+            "ruột": "twist",
+            "giật": "emotion"
+          },
+          "voice_file": "scene_08.mp3"
+        }
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [],
+        "rendered_at": 1798689391.706,
+        "render_inputs": "73758bdd9634b5a1ada491f3bbc20d483b2be88f4bdafd3f5b38e95f59192a46"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "media": "bg_lab_cool.png",
+      "beat": "hook",
+      "narration": "Tại sao hãng dám bán lỗ máy in? Vì tiền nằm ở ruột.",
+      "subtitle_text": "Tại sao hãng BÁN LỖ máy in? | Vì tiền nằm ở RUỘT.",
+      "highlight_words": {
+        "bán": "twist",
+        "lỗ": "twist",
+        "ruột": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/shock_hit.ogg",
+          "volume": 0.58
+        },
+        {
+          "type": "beat",
+          "anchor_word": "ruột",
+          "sfx": "sfx_cc0/boom_deep.ogg",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "hook_host_close",
+          "image": "bg_lab_cool.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "hook",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "panicking",
+              "facing": "front",
+              "position": "center",
+              "expression": "shocked"
+            }
+          ]
+        },
+        {
+          "id": "hook_compare",
+          "image": "bg_mall_cool.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "cut_before": {
+            "phrase": "Vì tiền"
+          },
+          "card_anim": {
+            "kind": "compare",
+            "location": "shopping_mall",
+            "lighting": "cool_studio",
+            "header": "BẪY MÁY IN GIÁ RẺ",
+            "left_title": "THÂN MÁY",
+            "left_badge": "RẺ BẤT NGỜ",
+            "right_title": "HỘP MỰC",
+            "right_badge": "ĐẮT ĐỊNH KỲ",
+            "badge": "TIỀN NẰM Ở RUỘT!"
+          },
+          "beat": "hook"
+        }
+      ],
+      "voice_file": "scene_01.mp3",
+      "word_timestamps": [
+        {
+          "text": "Tại",
+          "offset": 0.1,
+          "duration": 0.247833
+        },
+        {
+          "text": "sao",
+          "offset": 0.347833,
+          "duration": 0.2155
+        },
+        {
+          "text": "hãng",
+          "offset": 0.563375,
+          "duration": 0.193958
+        },
+        {
+          "text": "dám",
+          "offset": 0.757333,
+          "duration": 0.226291
+        },
+        {
+          "text": "bán",
+          "offset": 0.983625,
+          "duration": 0.2155
+        },
+        {
+          "text": "lỗ",
+          "offset": 1.199125,
+          "duration": 0.172416
+        },
+        {
+          "text": "máy",
+          "offset": 1.371541,
+          "duration": 0.183208
+        },
+        {
+          "text": "in",
+          "offset": 1.55475,
+          "duration": 0.226291
+        },
+        {
+          "text": "Vì",
+          "offset": 2.496125,
+          "duration": 0.237083
+        },
+        {
+          "text": "tiền",
+          "offset": 2.733208,
+          "duration": 0.290916
+        },
+        {
+          "text": "nằm",
+          "offset": 3.024125,
+          "duration": 0.20475
+        },
+        {
+          "text": "ở",
+          "offset": 3.228875,
+          "duration": 0.097
+        },
+        {
+          "text": "ruột",
+          "offset": 3.325875,
+          "duration": 0.247833
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    },
+    {
+      "id": "scene_02",
+      "media": "bg_mall_cool.png",
+      "beat": "setup",
+      "narration": "Máy in, lọc nước hay cà phê viên nén, thân máy luôn rẻ bất ngờ.",
+      "subtitle_text": "Máy in, lọc nước, cà phê viên nén, | thân máy luôn RẺ BẤT NGỜ.",
+      "highlight_words": {
+        "rẻ": "numbers",
+        "máy": "emotion"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "rẻ",
+          "sfx": "sfx_cc0/coin_money.ogg",
+          "volume": 0.48
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "pick_item",
+          "start": 0.0,
+          "end": 3.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "mall_browse",
+          "image": "bg_mall_cool.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "slow_zoom_in",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "left",
+              "expression": "happy",
+              "prop": "box"
+            },
+            {
+              "character_id": "rich",
+              "pose": "pointing_side",
+              "facing": "left",
+              "position": "right",
+              "expression": "smug",
+              "prop": "price_tag"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_02.mp3",
+      "word_timestamps": [
+        {
+          "text": "Máy",
+          "offset": 0.1,
+          "duration": 0.377166
+        },
+        {
+          "text": "in",
+          "offset": 0.477166,
+          "duration": 0.301708
+        },
+        {
+          "text": "lọc",
+          "offset": 0.865083,
+          "duration": 0.2155
+        },
+        {
+          "text": "nước",
+          "offset": 1.080583,
+          "duration": 0.193958
+        },
+        {
+          "text": "hay",
+          "offset": 1.274583,
+          "duration": 0.150833
+        },
+        {
+          "text": "cà",
+          "offset": 1.425416,
+          "duration": 0.172416
+        },
+        {
+          "text": "phê",
+          "offset": 1.597833,
+          "duration": 0.150875
+        },
+        {
+          "text": "viên",
+          "offset": 1.748708,
+          "duration": 0.161625
+        },
+        {
+          "text": "nén",
+          "offset": 1.910333,
+          "duration": 0.301708
+        },
+        {
+          "text": "thân",
+          "offset": 2.362916,
+          "duration": 0.20475
+        },
+        {
+          "text": "máy",
+          "offset": 2.567666,
+          "duration": 0.161625
+        },
+        {
+          "text": "luôn",
+          "offset": 2.729291,
+          "duration": 0.161625
+        },
+        {
+          "text": "rẻ",
+          "offset": 2.890958,
+          "duration": 0.183166
+        },
+        {
+          "text": "bất",
+          "offset": 3.074125,
+          "duration": 0.20475
+        },
+        {
+          "text": "ngờ",
+          "offset": 3.278875,
+          "duration": 0.258625
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    },
+    {
+      "id": "scene_03",
+      "media": "bg_store_cool.png",
+      "beat": "setup",
+      "narration": "Tưởng săn hời, bạn chốt đơn xách ngay về nhà.",
+      "subtitle_text": "Tưởng săn hời, | bạn CHỐT ĐƠN xách về nhà.",
+      "highlight_words": {
+        "chốt": "emotion",
+        "đơn": "emotion"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "chốt",
+          "sfx": "sfx_cc0/ui_chime.wav",
+          "volume": 0.45
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "carry_bags",
+          "start": 0.0,
+          "end": 2.4
+        }
+      ],
+      "shots": [
+        {
+          "id": "carry_bags_home",
+          "image": "bg_store_cool.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "front",
+              "position": "center",
+              "expression": "bliss_smile",
+              "prop": "bag"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_03.mp3",
+      "word_timestamps": [
+        {
+          "text": "Tưởng",
+          "offset": 0.1,
+          "duration": 0.2155
+        },
+        {
+          "text": "săn",
+          "offset": 0.3155,
+          "duration": 0.193958
+        },
+        {
+          "text": "hời",
+          "offset": 0.5095,
+          "duration": 0.280166
+        },
+        {
+          "text": "bạn",
+          "offset": 0.918958,
+          "duration": 0.247833
+        },
+        {
+          "text": "chốt",
+          "offset": 1.166791,
+          "duration": 0.193958
+        },
+        {
+          "text": "đơn",
+          "offset": 1.360791,
+          "duration": 0.172416
+        },
+        {
+          "text": "xách",
+          "offset": 1.533208,
+          "duration": 0.204708
+        },
+        {
+          "text": "ngay",
+          "offset": 1.737916,
+          "duration": 0.183208
+        },
+        {
+          "text": "về",
+          "offset": 1.921125,
+          "duration": 0.140083
+        },
+        {
+          "text": "nhà",
+          "offset": 2.061208,
+          "duration": 0.323291
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    },
+    {
+      "id": "scene_04",
+      "media": "bg_office_cool.png",
+      "beat": "rising_tension",
+      "narration": "Vài tháng sau, mực cạn, lõi bẩn, viên nén hết. Không thay thì thành cục sắt.",
+      "subtitle_text": "Mực cạn, LÕI BẨN, viên nén hết. | Không thay thành CỤC SẮT.",
+      "highlight_words": {
+        "cạn": "twist",
+        "lõi": "twist",
+        "bẩn": "twist",
+        "sắt": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "lõi",
+          "sfx": "sfx_cc0/paper_flip.ogg",
+          "volume": 0.45
+        },
+        {
+          "type": "beat",
+          "anchor_word": "sắt",
+          "sfx": "sfx_cc0/deep_sub_boom.wav",
+          "volume": 0.5
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "hands_on_head",
+          "start": 0.0,
+          "end": 3.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "host_empty_parts",
+          "image": "bg_office_cool.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "rising_tension",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "front",
+              "position": "center",
+              "expression": "sweating"
+            }
+          ]
+        },
+        {
+          "id": "cost_bar_chart",
+          "image": "bg_lab_cool.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "cut_before": {
+            "phrase": "Không thay"
+          },
+          "card_anim": {
+            "kind": "bar_chart",
+            "location": "science_lab",
+            "lighting": "cool_studio",
+            "header": "CỘNG DỒN PHÍ THAY",
+            "bars": [
+              [
+                "MÁY",
+                0.22,
+                "emerald"
+              ],
+              [
+                "T3",
+                0.36,
+                "red"
+              ],
+              [
+                "T6",
+                0.56,
+                "red"
+              ],
+              [
+                "T9",
+                0.76,
+                "red"
+              ],
+              [
+                "T12",
+                0.96,
+                "red"
+              ]
+            ],
+            "badge": "KHÔNG THAY = NGỪNG DÙNG"
+          },
+          "beat": "rising_tension"
+        }
+      ],
+      "voice_file": "scene_04.mp3",
+      "word_timestamps": [
+        {
+          "text": "Vài",
+          "offset": 0.1,
+          "duration": 0.269416
+        },
+        {
+          "text": "tháng",
+          "offset": 0.369416,
+          "duration": 0.193958
+        },
+        {
+          "text": "sau",
+          "offset": 0.563375,
+          "duration": 0.355583
+        },
+        {
+          "text": "mực",
+          "offset": 1.048291,
+          "duration": 0.2155
+        },
+        {
+          "text": "cạn",
+          "offset": 1.263791,
+          "duration": 0.323291
+        },
+        {
+          "text": "lõi",
+          "offset": 1.716375,
+          "duration": 0.237083
+        },
+        {
+          "text": "bẩn",
+          "offset": 1.953458,
+          "duration": 0.355583
+        },
+        {
+          "text": "viên",
+          "offset": 2.438375,
+          "duration": 0.258625
+        },
+        {
+          "text": "nén",
+          "offset": 2.697,
+          "duration": 0.193958
+        },
+        {
+          "text": "hết",
+          "offset": 2.890958,
+          "duration": 0.193958
+        },
+        {
+          "text": "Không",
+          "offset": 3.8,
+          "duration": 0.280166
+        },
+        {
+          "text": "thay",
+          "offset": 4.080166,
+          "duration": 0.20475
+        },
+        {
+          "text": "thì",
+          "offset": 4.284916,
+          "duration": 0.183166
+        },
+        {
+          "text": "thành",
+          "offset": 4.468083,
+          "duration": 0.2155
+        },
+        {
+          "text": "cục",
+          "offset": 4.683625,
+          "duration": 0.150875
+        },
+        {
+          "text": "sắt",
+          "offset": 4.8345,
+          "duration": 0.237083
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    },
+    {
+      "id": "scene_05",
+      "media": "bg_mind_night.png",
+      "beat": "explanation",
+      "narration": "Đó là mô hình dao cạo và lưỡi dao: bán rẻ máy để khóa bạn lại.",
+      "subtitle_text": "Mô hình DAO CẠO & LƯỠI DAO: | bán rẻ để KHÓA BẠN.",
+      "highlight_words": {
+        "dao": "science",
+        "khóa": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "night_blue",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "dao",
+          "sfx": "sfx_cc0/ding_idea.ogg",
+          "volume": 0.55
+        },
+        {
+          "type": "beat",
+          "anchor_word": "khóa",
+          "sfx": "sfx_cc0/go_stone_slam.wav",
+          "volume": 0.45
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "shrug",
+          "start": 0.0,
+          "end": 3.4
+        },
+        {
+          "actor": "brain",
+          "action": "point",
+          "start": 0.0,
+          "end": 3.4
+        }
+      ],
+      "shots": [
+        {
+          "id": "diagram_vi",
+          "image": "bg_mind_night.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "card_anim": {
+            "kind": "diagram",
+            "location": "mind_void",
+            "lighting": "night",
+            "top": "DAO CẠO & LƯỠI DAO",
+            "bottom": "KHÓA HỆ SINH THÁI"
+          },
+          "beat": "explanation"
+        },
+        {
+          "id": "brain_explain",
+          "image": "bg_mind_night.png",
+          "layered": true,
+          "cut_before": {
+            "phrase": "bán rẻ"
+          },
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "slow_zoom_in",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "night_blue",
+          "beat": "explanation",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "right",
+              "position": "left",
+              "expression": "confused"
+            },
+            {
+              "character_id": "brain",
+              "pose": "pointing_up",
+              "facing": "left",
+              "position": "right",
+              "expression": "smug",
+              "prop": "brain_bulb"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_05.mp3",
+      "word_timestamps": [
+        {
+          "text": "Đó",
+          "offset": 0.1,
+          "duration": 0.226291
+        },
+        {
+          "text": "là",
+          "offset": 0.326291,
+          "duration": 0.086208
+        },
+        {
+          "text": "mô",
+          "offset": 0.4125,
+          "duration": 0.183208
+        },
+        {
+          "text": "hình",
+          "offset": 0.595708,
+          "duration": 0.172375
+        },
+        {
+          "text": "dao",
+          "offset": 0.768083,
+          "duration": 0.161625
+        },
+        {
+          "text": "cạo",
+          "offset": 0.92975,
+          "duration": 0.237041
+        },
+        {
+          "text": "và",
+          "offset": 1.166791,
+          "duration": 0.097
+        },
+        {
+          "text": "lưỡi",
+          "offset": 1.263791,
+          "duration": 0.183208
+        },
+        {
+          "text": "dao",
+          "offset": 1.447,
+          "duration": 0.323291
+        },
+        {
+          "text": "bán",
+          "offset": 1.931916,
+          "duration": 0.247833
+        },
+        {
+          "text": "rẻ",
+          "offset": 2.17975,
+          "duration": 0.150833
+        },
+        {
+          "text": "máy",
+          "offset": 2.330583,
+          "duration": 0.2155
+        },
+        {
+          "text": "để",
+          "offset": 2.546125,
+          "duration": 0.10775
+        },
+        {
+          "text": "khóa",
+          "offset": 2.653875,
+          "duration": 0.2155
+        },
+        {
+          "text": "bạn",
+          "offset": 2.869416,
+          "duration": 0.193958
+        },
+        {
+          "text": "lại",
+          "offset": 3.063375,
+          "duration": 0.280166
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    },
+    {
+      "id": "scene_06",
+      "media": "bg_mall_cool.png",
+      "beat": "twist",
+      "bgm_mode": "comedy_silence",
+      "comedy_silence_anchor_word": "bắt đầu",
+      "narration": "Xách máy về chưa phải mua xong. Đó mới là lúc hợp đồng trả góp bắt đầu.",
+      "subtitle_text": "Chưa phải mua xong. | HỢP ĐỒNG TRẢ GÓP bắt đầu!",
+      "highlight_words": {
+        "trả": "twist",
+        "góp": "twist",
+        "bắt": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "cut",
+      "scene_mood_light": "night_blue",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.55
+        },
+        {
+          "type": "beat",
+          "anchor_word": "bắt",
+          "sfx": "sfx_cc0/gavel_hit.wav",
+          "volume": 0.58
+        }
+      ],
+      "shots": [
+        {
+          "id": "twist_strike_card",
+          "image": "bg_mall_cool.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "card_anim": {
+            "kind": "strike_reveal",
+            "location": "shopping_mall",
+            "lighting": "night",
+            "strike_text": "MUA ĐỨT 1 LẦN",
+            "reveal_text": "TRẢ PHÍ DÀI HẠN!"
+          },
+          "beat": "twist"
+        },
+        {
+          "id": "twist_angry_close",
+          "image": "bg_mind_night.png",
+          "layered": true,
+          "cut_before": {
+            "phrase": "Đó mới"
+          },
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "night_blue",
+          "beat": "twist",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "panicking",
+              "facing": "front",
+              "position": "center",
+              "expression": "angry_purple"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_06.mp3",
+      "word_timestamps": [
+        {
+          "text": "Xách",
+          "offset": 0.1,
+          "duration": 0.258625
+        },
+        {
+          "text": "máy",
+          "offset": 0.358625,
+          "duration": 0.237083
+        },
+        {
+          "text": "về",
+          "offset": 0.595708,
+          "duration": 0.161625
+        },
+        {
+          "text": "chưa",
+          "offset": 0.757333,
+          "duration": 0.226291
+        },
+        {
+          "text": "phải",
+          "offset": 0.983625,
+          "duration": 0.193958
+        },
+        {
+          "text": "mua",
+          "offset": 1.177583,
+          "duration": 0.161625
+        },
+        {
+          "text": "xong",
+          "offset": 1.339208,
+          "duration": 0.301708
+        },
+        {
+          "text": "Đó",
+          "offset": 2.356041,
+          "duration": 0.2155
+        },
+        {
+          "text": "mới",
+          "offset": 2.571541,
+          "duration": 0.2155
+        },
+        {
+          "text": "là",
+          "offset": 2.787083,
+          "duration": 0.096958
+        },
+        {
+          "text": "lúc",
+          "offset": 2.884041,
+          "duration": 0.140083
+        },
+        {
+          "text": "hợp",
+          "offset": 3.024125,
+          "duration": 0.183208
+        },
+        {
+          "text": "đồng",
+          "offset": 3.207333,
+          "duration": 0.20475
+        },
+        {
+          "text": "trả",
+          "offset": 3.412083,
+          "duration": 0.172416
+        },
+        {
+          "text": "góp",
+          "offset": 3.5845,
+          "duration": 0.193958
+        },
+        {
+          "text": "bắt",
+          "offset": 3.778458,
+          "duration": 0.161625
+        },
+        {
+          "text": "đầu",
+          "offset": 3.940083,
+          "duration": 0.237083
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    },
+    {
+      "id": "scene_07",
+      "media": "bg_living_mint.png",
+      "beat": "payoff",
+      "narration": "Mẹo gọn: trước khi chốt máy rẻ, nhớ tính đủ tiền mực hay lõi thay một năm.",
+      "subtitle_text": "Mẹo gọn trước khi chốt: | TÍNH ĐỦ PHÍ THAY 1 NĂM.",
+      "highlight_words": {
+        "tính": "emotion",
+        "một": "numbers",
+        "năm": "numbers"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "mẹo",
+          "sfx": "sfx_cc0/ui_chime.wav",
+          "volume": 0.45
+        },
+        {
+          "type": "beat",
+          "anchor_word": "năm",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.48
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "point",
+          "start": 0.0,
+          "end": 3.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "tip_host_mint",
+          "image": "bg_living_mint.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "payoff",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "pointing_side",
+              "facing": "right",
+              "position": "center",
+              "expression": "happy",
+              "prop": "magnifying_glass"
+            }
+          ]
+        },
+        {
+          "id": "tip_checklist_anim",
+          "image": "bg_living_mint.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "cut_before": {
+            "phrase": "nhớ tính"
+          },
+          "card_anim": {
+            "kind": "checklist",
+            "location": "living_room",
+            "lighting": "cool_studio",
+            "header": "TRƯỚC KHI CHỐT ĐƠN",
+            "items": [
+              [
+                "1",
+                "GIÁ THÂN MÁY"
+              ],
+              [
+                "2",
+                "PHÍ THAY 1 NĂM"
+              ],
+              [
+                "3",
+                "CÓ ĐỘC QUYỀN?"
+              ]
+            ],
+            "badge": "CỘNG ĐỦ RỒI HÃY MUA!"
+          },
+          "beat": "payoff"
+        }
+      ],
+      "voice_file": "scene_07.mp3",
+      "word_timestamps": [
+        {
+          "text": "Mẹo",
+          "offset": 0.1,
+          "duration": 0.377166
+        },
+        {
+          "text": "gọn",
+          "offset": 0.477166,
+          "duration": 0.3125
+        },
+        {
+          "text": "trước",
+          "offset": 0.897416,
+          "duration": 0.150875
+        },
+        {
+          "text": "khi",
+          "offset": 1.048291,
+          "duration": 0.150833
+        },
+        {
+          "text": "chốt",
+          "offset": 1.199125,
+          "duration": 0.20475
+        },
+        {
+          "text": "máy",
+          "offset": 1.403875,
+          "duration": 0.150875
+        },
+        {
+          "text": "rẻ",
+          "offset": 1.55475,
+          "duration": 0.366375
+        },
+        {
+          "text": "nhớ",
+          "offset": 2.08275,
+          "duration": 0.20475
+        },
+        {
+          "text": "tính",
+          "offset": 2.2875,
+          "duration": 0.20475
+        },
+        {
+          "text": "đủ",
+          "offset": 2.49225,
+          "duration": 0.172416
+        },
+        {
+          "text": "tiền",
+          "offset": 2.664666,
+          "duration": 0.20475
+        },
+        {
+          "text": "mực",
+          "offset": 2.869416,
+          "duration": 0.150833
+        },
+        {
+          "text": "hay",
+          "offset": 3.02025,
+          "duration": 0.161625
+        },
+        {
+          "text": "lõi",
+          "offset": 3.181916,
+          "duration": 0.2155
+        },
+        {
+          "text": "thay",
+          "offset": 3.397416,
+          "duration": 0.140083
+        },
+        {
+          "text": "một",
+          "offset": 3.5375,
+          "duration": 0.161625
+        },
+        {
+          "text": "năm",
+          "offset": 3.699125,
+          "duration": 0.258625
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    },
+    {
+      "id": "scene_08",
+      "media": "bg_office_cool.png",
+      "beat": "loop_ending",
+      "loop_ending": true,
+      "pause_after_ms": 350,
+      "narration": "Kẻo mỗi lần thay ruột mới, bạn lại giật mình tự hỏi...",
+      "subtitle_text": "Kẻo mỗi lần thay ruột mới, | bạn lại giật mình tự hỏi...",
+      "highlight_words": {
+        "ruột": "twist",
+        "giật": "emotion"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "giật",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.45
+        }
+      ],
+      "shots": [
+        {
+          "id": "loop_close_sweat",
+          "image": "bg_office_cool.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "loop_ending",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "front",
+              "position": "center",
+              "expression": "sweating"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_08.mp3",
+      "word_timestamps": [
+        {
+          "text": "Kẻo",
+          "offset": 0.1,
+          "duration": 0.193958
+        },
+        {
+          "text": "mỗi",
+          "offset": 0.293958,
+          "duration": 0.183208
+        },
+        {
+          "text": "lần",
+          "offset": 0.477166,
+          "duration": 0.172416
+        },
+        {
+          "text": "thay",
+          "offset": 0.649583,
+          "duration": 0.140083
+        },
+        {
+          "text": "ruột",
+          "offset": 0.789666,
+          "duration": 0.150833
+        },
+        {
+          "text": "mới",
+          "offset": 0.9405,
+          "duration": 0.3125
+        },
+        {
+          "text": "bạn",
+          "offset": 1.393083,
+          "duration": 0.247833
+        },
+        {
+          "text": "lại",
+          "offset": 1.640958,
+          "duration": 0.150833
+        },
+        {
+          "text": "giật",
+          "offset": 1.791791,
+          "duration": 0.183208
+        },
+        {
+          "text": "mình",
+          "offset": 1.975,
+          "duration": 0.20475
+        },
+        {
+          "text": "tự",
+          "offset": 2.17975,
+          "duration": 0.172416
+        },
+        {
+          "text": "hỏi",
+          "offset": 2.352166,
+          "duration": 0.344833
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    }
+  ]
+}

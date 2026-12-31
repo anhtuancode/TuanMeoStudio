@@ -12,6 +12,7 @@ GRAPHIC_SAFE_BOX_RATIO = (0.08, 0.12, 0.92, 0.66)  # x: 8%..92%, y: 12%..66% (ma
 SUBTITLE_SAFE_ZONE_RATIO = (0.09, 0.71, 0.91, 0.77)  # fixed y: 71%..77%, x margin >= 9%
 SUBTITLE_Y_RATIO = 0.735
 SUBTITLE_FIXED_Y_RATIO = SUBTITLE_Y_RATIO
+GROUND_LEVEL_RATIO_FULLBODY = 0.655  # Shoes stay >= 35px above subtitle safe zone (0.71..0.77)
 REACTION_ICON_SUBTITLE_GAP_PX = 60
 
 

@@ -41,12 +41,12 @@
   "bgm_mood": "dark_suspense",
   "sfx_intensity": "high",
   "use_counter_badge": true,
-  "use_paper_stop_motion": true,
+  "use_paper_stop_motion": false,
   "retro_scanlines": false,
   "layout_rules": {
     "preferred_layouts": ["standard", "whiteboard_side"],
     "stamp_labels": ["REJECTED", "SỰ THẬT"],
-    "note_vi": "Chạy nhịp paper_stop_motion 12fps kèm flash_in, punch_shake, badge số liệu và đóng dấu đỏ REJECTED / SỰ THẬT."
+    "note_vi": "Chạy mượt 30fps kèm chuyển động camera nhẹ, badge số liệu và đóng dấu đỏ REJECTED / SỰ THẬT."
   },
   "max_infographic_slides": 1
 }
