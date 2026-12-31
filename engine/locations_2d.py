@@ -145,9 +145,29 @@ DEPRECATED_CREAM_BG_KEYS: tuple[str, ...] = (
     "cream_wall",
 )
 
+from locations_pack_b import (
+    AC_MYTH_SPEC_ROWS,
+    LOADING_FAKE_SPEC_ROWS,
+    MIRROR_OPTICS_SPEC_ROWS,
+    PACK_B_IDS,
+    YAWN_CHALLENGE_SPEC_ROWS,
+    draw_pack_b_motif,
+    pack_b_palette,
+)
+
+LOADING_FAKE_LOCATIONS: tuple[LocationSpec, ...] = tuple(LocationSpec(*row) for row in LOADING_FAKE_SPEC_ROWS)
+AC_MYTH_LOCATIONS: tuple[LocationSpec, ...] = tuple(LocationSpec(*row) for row in AC_MYTH_SPEC_ROWS)
+MIRROR_OPTICS_LOCATIONS: tuple[LocationSpec, ...] = tuple(LocationSpec(*row) for row in MIRROR_OPTICS_SPEC_ROWS)
+YAWN_CHALLENGE_LOCATIONS: tuple[LocationSpec, ...] = tuple(LocationSpec(*row) for row in YAWN_CHALLENGE_SPEC_ROWS)
+
 LOCATIONS_BY_ID: dict[str, LocationSpec] = {
     loc.id: loc
-    for loc in (*LOCATIONS_30, *EPISODE_LOCATIONS, *BRAESS_LOCATIONS, *HOSTILE_ARCH_LOCATIONS, *FAKE_SOUND_LOCATIONS)
+    for loc in (
+        *LOCATIONS_30, *EPISODE_LOCATIONS, *BRAESS_LOCATIONS,
+        *HOSTILE_ARCH_LOCATIONS, *FAKE_SOUND_LOCATIONS,
+        *LOADING_FAKE_LOCATIONS, *AC_MYTH_LOCATIONS,
+        *MIRROR_OPTICS_LOCATIONS, *YAWN_CHALLENGE_LOCATIONS,
+    )
 }
 assert len(LOCATIONS_30) == 30, f"Expected 30 locations, got {len(LOCATIONS_30)}"
 
@@ -230,6 +250,9 @@ def _lighting_palette(spec: LocationSpec, lighting: str) -> dict[str, tuple[int,
     wall = _hex_to_rgb(spec.wall_hex)
     floor = _hex_to_rgb(spec.floor_hex)
     accent = _hex_to_rgb(spec.accent_hex)
+    pb_pal = pack_b_palette(spec.id)
+    if pb_pal is not None:
+        return pb_pal
     if spec.id == "sound_library_archive":
         # Bright icy slate-white modern sound archive (crisp contrast behind orange hoodie)
         return {
@@ -352,6 +375,8 @@ def _draw_motif(draw: ImageDraw.ImageDraw, spec: LocationSpec, view: str, pal: d
         return
 
     lid = spec.id
+    if lid in PACK_B_IDS and draw_pack_b_motif(draw, lid, pal, w, h, glow_draw=glow_draw):
+        return
     # Subtle wall molding wainscoting / ceiling trim below top 10%
     trim_c = _mix(pal["top"], (226, 232, 240), 0.14)
     if lid not in {"city_street", "city_park", "mind_void", "inner_stage", "xray_studio", "dramatic_twist_void", "showroom_loop_close", "city_junction_night", "dual_road_overview", "shortcut_bridge_dawn", "gridlock_overpass_alert", "seoul_stream_night", "driver_cabin_loop", "hostile_park_bench", "bench_tilt_xray", "bank_bollard_plaza", "metro_arch_corridor", "subway_bench_loop", "foley_studio_booth", "smartphone_camera_macro", "japan_metro_shutter", "car_door_acoustic_lab", "ev_cabin_speaker", "audio_mixer_desk", "sound_library_archive", "foley_mic_loop"}:

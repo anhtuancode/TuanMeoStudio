@@ -379,6 +379,46 @@ class TestV2RootFixes(unittest.TestCase):
         self.assertEqual(EDIT_STYLES["mystery_thriller"]["subtitle_highlight_bgr"], "&H003BD4FF&")
         self.assertEqual(EDIT_STYLES["debunk_shock"]["subtitle_highlight_bgr"], "&H003BD4FF&")
 
+    def test_pack_b_locations_and_four_new_cards(self) -> None:
+        from locations_2d import (
+            AC_MYTH_LOCATIONS,
+            BRAESS_LOCATIONS,
+            EPISODE_LOCATIONS,
+            FAKE_SOUND_LOCATIONS,
+            HOSTILE_ARCH_LOCATIONS,
+            LOADING_FAKE_LOCATIONS,
+            MIRROR_OPTICS_LOCATIONS,
+            YAWN_CHALLENGE_LOCATIONS,
+            render_location_bg,
+        )
+
+        # 1. All 32 pack B locations are unique, disjoint from prior 32 episode BGs, and full-bleed
+        pack_b = (*LOADING_FAKE_LOCATIONS, *AC_MYTH_LOCATIONS, *MIRROR_OPTICS_LOCATIONS, *YAWN_CHALLENGE_LOCATIONS)
+        self.assertEqual(len(pack_b), 32)
+        prior_ids = {s.id for s in (*EPISODE_LOCATIONS, *BRAESS_LOCATIONS, *HOSTILE_ARCH_LOCATIONS, *FAKE_SOUND_LOCATIONS)}
+        new_ids = {s.id for s in pack_b}
+        self.assertEqual(len(new_ids), 32)
+        self.assertEqual(new_ids & prior_ids, set())
+        for spec in pack_b:
+            im = render_location_bg(spec.id, "wide", "cool_studio", 240, 426)
+            self.assertEqual(im.size, (240, 426))
+            strip = im.crop((0, int(426 * 0.84), 240, 426))
+            mean_luma = sum(sum(px) / 3.0 for px in strip.getdata()) / (strip.width * strip.height)
+            self.assertGreater(mean_luma, 10.0, msg=f"{spec.id} bottom strip too dark: {mean_luma:.1f}")
+
+        # 2. All 4 new reusable card templates animate cleanly across frames
+        bg = Image.new("RGB", (540, 960), (11, 23, 42))
+        for kind, cfg in (
+            ("loading_race", {"header": "CẢM GIÁC CHỜ"}),
+            ("thermostat_race", {"header": "34°C -> 25°C"}),
+            ("axis_flip_diagram", {"header": "LẬT TRỤC NÀO?"}),
+            ("countdown_challenge", {"header": "NHỊN NGÁP", "seconds": 30, "start_seconds": 0}),
+        ):
+            f0 = render_card_template(kind, cfg, bg, 6, 120, fps=30)
+            f1 = render_card_template(kind, cfg, bg, 78, 120, fps=30)
+            diff = sum(1 for a, b in zip(f0.getdata(), f1.getdata()) if a != b)
+            self.assertGreater(diff, 400, msg=f"{kind} did not animate between frames")
+
 
 if __name__ == "__main__":
     unittest.main()

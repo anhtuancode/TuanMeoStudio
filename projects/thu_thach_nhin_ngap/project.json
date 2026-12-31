@@ -1,0 +1,2699 @@
+{
+  "meta": {
+    "title": "Thử thách 30 giây: Video này cố tình làm bạn ngáp!",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+8%",
+    "language": "vi",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "director_skill": "skill_paper_thriller",
+  "engine": "media",
+  "render_mode": "sprite_overlay",
+  "style_ref": "stickman_2d_on_3d",
+  "review_status": "rendered_review",
+  "pipeline": {
+    "local_2d": true,
+    "image": {
+      "provider": "manual"
+    },
+    "budget": {
+      "max_project_cost": 0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/emotional_warm.mp3",
+    "bgm_volume_db": -22.0
+  },
+  "stickman_cast": [
+    {
+      "id": "host",
+      "character_archetype": "host_cam"
+    }
+  ],
+  "first_comment_text": "Thật lòng nhé: bạn thua ở giây thứ mấy hay thắng trọn 30 giây?",
+  "scenes": [
+    {
+      "id": "scene_01",
+      "location_id": "fourth_wall_stage",
+      "bg_file": "bg_01_fourth_wall_stage.png",
+      "media": "bg_01_fourth_wall_stage.png",
+      "beat": "hook",
+      "narration": "Bạn có cá xem hết 30 giây này 60% người sẽ không nhịn được ngáp?",
+      "subtitle_text": "Bạn có cá xem hết 30 giây này | 60% người sẽ KHÔNG NHỊN được ngáp?",
+      "highlight_words": {
+        "30": "number",
+        "ngáp": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/shock_hit.ogg",
+          "volume": 0.46
+        },
+        {
+          "type": "beat",
+          "anchor_word": "30",
+          "sfx": "sfx_cc0/fast_clock_tick.wav",
+          "volume": 0.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "e5_s1_close",
+          "image": "bg_01_fourth_wall_stage.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "hook",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "right",
+              "position": "center",
+              "expression": "confused"
+            }
+          ]
+        },
+        {
+          "id": "e5_s1_timer",
+          "image": "bg_01_fourth_wall_stage.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "hook",
+          "card_anim": {
+            "location": "fourth_wall_stage",
+            "lighting": "night",
+            "kind": "countdown_challenge",
+            "header": "BẮT ĐẦU NHỊN NGÁP",
+            "start_seconds": 0,
+            "seconds": 30,
+            "badge": "THỬ THÁCH TƯƠNG TÁC!"
+          },
+          "cut_before": {
+            "phrase": "xem"
+          }
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_01.mp3",
+      "word_timestamps": [
+        {
+          "text": "Bạn",
+          "offset": 0.1,
+          "duration": 0.3125
+        },
+        {
+          "text": "có",
+          "offset": 0.4125,
+          "duration": 0.104166
+        },
+        {
+          "text": "cá",
+          "offset": 0.516666,
+          "duration": 0.11575
+        },
+        {
+          "text": "xem",
+          "offset": 0.632416,
+          "duration": 0.243041
+        },
+        {
+          "text": "hết",
+          "offset": 0.875458,
+          "duration": 0.162041
+        },
+        {
+          "text": "30",
+          "offset": 1.0375,
+          "duration": 0.266208
+        },
+        {
+          "text": "giây",
+          "offset": 1.303708,
+          "duration": 0.219916
+        },
+        {
+          "text": "này",
+          "offset": 1.523625,
+          "duration": 0.208333
+        },
+        {
+          "text": "60%",
+          "offset": 1.731958,
+          "duration": 0.671291
+        },
+        {
+          "text": "người",
+          "offset": 2.40325,
+          "duration": 0.243041
+        },
+        {
+          "text": "sẽ",
+          "offset": 2.646291,
+          "duration": 0.127333
+        },
+        {
+          "text": "không",
+          "offset": 2.773625,
+          "duration": 0.173583
+        },
+        {
+          "text": "nhịn",
+          "offset": 2.947208,
+          "duration": 0.243041
+        },
+        {
+          "text": "được",
+          "offset": 3.190291,
+          "duration": 0.150458
+        },
+        {
+          "text": "ngáp",
+          "offset": 3.34075,
+          "duration": 0.243041
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "location_id": "sleepy_moon_room",
+      "bg_file": "bg_02_sleepy_moon_room.png",
+      "media": "bg_02_sleepy_moon_room.png",
+      "beat": "setup",
+      "narration": "Thử hít thở thật chậm, thả lỏng quai hàm và tưởng tượng bạn đang buồn ngủ giữa đêm khuya tĩnh lặng.",
+      "subtitle_text": "Hít thở thật chậm, thả lỏng quai hàm | giữa đêm khuya tĩnh lặng.",
+      "highlight_words": {
+        "chậm": "key",
+        "ngủ": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "ngủ",
+          "sfx": "sfx_cc0/whoosh_soft.wav",
+          "volume": 0.44
+        }
+      ],
+      "shots": [
+        {
+          "id": "e5_s2_wide",
+          "image": "bg_02_sleepy_moon_room.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "center",
+              "expression": "bored"
+            }
+          ]
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_02.mp3",
+      "word_timestamps": [
+        {
+          "text": "Thử",
+          "offset": 0.1,
+          "duration": 0.208333
+        },
+        {
+          "text": "hít",
+          "offset": 0.308333,
+          "duration": 0.185166
+        },
+        {
+          "text": "thở",
+          "offset": 0.4935,
+          "duration": 0.162041
+        },
+        {
+          "text": "thật",
+          "offset": 0.655541,
+          "duration": 0.185166
+        },
+        {
+          "text": "chậm",
+          "offset": 0.84075,
+          "duration": 0.324083
+        },
+        {
+          "text": "thả",
+          "offset": 1.315291,
+          "duration": 0.162041
+        },
+        {
+          "text": "lỏng",
+          "offset": 1.477333,
+          "duration": 0.231458
+        },
+        {
+          "text": "quai",
+          "offset": 1.708791,
+          "duration": 0.185166
+        },
+        {
+          "text": "hàm",
+          "offset": 1.894,
+          "duration": 0.266166
+        },
+        {
+          "text": "và",
+          "offset": 2.160166,
+          "duration": 0.092583
+        },
+        {
+          "text": "tưởng",
+          "offset": 2.252791,
+          "duration": 0.219875
+        },
+        {
+          "text": "tượng",
+          "offset": 2.472666,
+          "duration": 0.208333
+        },
+        {
+          "text": "bạn",
+          "offset": 2.681,
+          "duration": 0.2315
+        },
+        {
+          "text": "đang",
+          "offset": 2.9125,
+          "duration": 0.150458
+        },
+        {
+          "text": "buồn",
+          "offset": 3.062958,
+          "duration": 0.162041
+        },
+        {
+          "text": "ngủ",
+          "offset": 3.225,
+          "duration": 0.208333
+        },
+        {
+          "text": "giữa",
+          "offset": 3.433333,
+          "duration": 0.254625
+        },
+        {
+          "text": "đêm",
+          "offset": 3.687958,
+          "duration": 0.208333
+        },
+        {
+          "text": "khuya",
+          "offset": 3.896291,
+          "duration": 0.162041
+        },
+        {
+          "text": "tĩnh",
+          "offset": 4.058333,
+          "duration": 0.208333
+        },
+        {
+          "text": "lặng",
+          "offset": 4.266666,
+          "duration": 0.289333
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "location_id": "mirror_neuron_radar",
+      "bg_file": "bg_03_mirror_neuron_radar.png",
+      "media": "bg_03_mirror_neuron_radar.png",
+      "beat": "setup",
+      "narration": "Chỉ cần nghe chữ ngáp hoặc đọc chữ ngáp trên màn hình, tế bào thần kinh gương đã bật lên rồi.",
+      "subtitle_text": "Chỉ nghe hoặc đọc chữ NGÁP, | tế bào thần kinh gương đã bật lên rồi.",
+      "highlight_words": {
+        "ngáp": "twist",
+        "gương": "key"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "ngáp",
+          "sfx": "sfx_cc0/ui_chime.wav",
+          "volume": 0.46
+        }
+      ],
+      "shots": [
+        {
+          "id": "e5_s3_wide",
+          "image": "bg_03_mirror_neuron_radar.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "pointing_up",
+              "facing": "right",
+              "position": "center",
+              "expression": "focused"
+            }
+          ]
+        },
+        {
+          "id": "e5_s3_badge",
+          "image": "bg_03_mirror_neuron_radar.png",
+          "shot_type": "macro_object_only",
+          "motion": "arc_dolly_in",
+          "beat": "setup",
+          "card_anim": {
+            "location": "mirror_neuron_radar",
+            "lighting": "night",
+            "kind": "badge_callout",
+            "value": "NEURON GƯƠNG",
+            "label": "PHẢN XẠ TỰ ĐỘNG CỦA NÃO"
+          },
+          "cut_before": {
+            "phrase": "tế"
+          }
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_03.mp3",
+      "word_timestamps": [
+        {
+          "text": "Chỉ",
+          "offset": 0.1,
+          "duration": 0.19675
+        },
+        {
+          "text": "cần",
+          "offset": 0.29675,
+          "duration": 0.185166
+        },
+        {
+          "text": "nghe",
+          "offset": 0.481958,
+          "duration": 0.19675
+        },
+        {
+          "text": "chữ",
+          "offset": 0.678708,
+          "duration": 0.173625
+        },
+        {
+          "text": "ngáp",
+          "offset": 0.852333,
+          "duration": 0.266166
+        },
+        {
+          "text": "hoặc",
+          "offset": 1.1185,
+          "duration": 0.208333
+        },
+        {
+          "text": "đọc",
+          "offset": 1.326833,
+          "duration": 0.173625
+        },
+        {
+          "text": "chữ",
+          "offset": 1.500458,
+          "duration": 0.162041
+        },
+        {
+          "text": "ngáp",
+          "offset": 1.6625,
+          "duration": 0.243041
+        },
+        {
+          "text": "trên",
+          "offset": 1.905541,
+          "duration": 0.19675
+        },
+        {
+          "text": "màn",
+          "offset": 2.102333,
+          "duration": 0.150458
+        },
+        {
+          "text": "hình",
+          "offset": 2.252791,
+          "duration": 0.243041
+        },
+        {
+          "text": "tế",
+          "offset": 2.669458,
+          "duration": 0.219875
+        },
+        {
+          "text": "bào",
+          "offset": 2.889333,
+          "duration": 0.19675
+        },
+        {
+          "text": "thần",
+          "offset": 3.086125,
+          "duration": 0.208333
+        },
+        {
+          "text": "kinh",
+          "offset": 3.294458,
+          "duration": 0.208333
+        },
+        {
+          "text": "gương",
+          "offset": 3.502791,
+          "duration": 0.254625
+        },
+        {
+          "text": "đã",
+          "offset": 3.757416,
+          "duration": 0.104166
+        },
+        {
+          "text": "bật",
+          "offset": 3.861583,
+          "duration": 0.173583
+        },
+        {
+          "text": "lên",
+          "offset": 4.035166,
+          "duration": 0.208333
+        },
+        {
+          "text": "rồi",
+          "offset": 4.2435,
+          "duration": 0.254625
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "location_id": "cinema_dim_row",
+      "bg_file": "bg_04_cinema_dim_row.png",
+      "media": "bg_04_cinema_dim_row.png",
+      "beat": "twist",
+      "narration": "Và buồn cười nhất là người càng giàu sự đồng cảm lại càng dễ ngáp lây ngay lập tức.",
+      "subtitle_text": "Người càng giàu sự đồng cảm | lại càng dễ NGÁP LÂY ngay lập tức.",
+      "highlight_words": {
+        "đồng": "key",
+        "ngáp": "twist"
+      },
+      "motion": "zoom_out",
+      "transition": "cut",
+      "scene_mood_light": "dramatic_dusk",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "ngáp",
+          "sfx": "sfx_cc0/comic_cut.wav",
+          "volume": 0.62
+        }
+      ],
+      "shots": [
+        {
+          "id": "e5_s4_twist",
+          "image": "bg_04_cinema_dim_row.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "zoom_out",
+          "view_id": "front",
+          "scene_mood_light": "dramatic_dusk",
+          "beat": "twist",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "panicking",
+              "facing": "right",
+              "position": "center",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "bgm_mode": "comedy_silence",
+      "comedy_silence_anchor_word": "ngáp",
+      "voice_file": "scene_04.mp3",
+      "word_timestamps": [
+        {
+          "text": "Và",
+          "offset": 0.1,
+          "duration": 0.219916
+        },
+        {
+          "text": "buồn",
+          "offset": 0.319916,
+          "duration": 0.19675
+        },
+        {
+          "text": "cười",
+          "offset": 0.516666,
+          "duration": 0.185166
+        },
+        {
+          "text": "nhất",
+          "offset": 0.701833,
+          "duration": 0.277791
+        },
+        {
+          "text": "là",
+          "offset": 0.979625,
+          "duration": 0.162041
+        },
+        {
+          "text": "người",
+          "offset": 1.141666,
+          "duration": 0.173625
+        },
+        {
+          "text": "càng",
+          "offset": 1.315291,
+          "duration": 0.231458
+        },
+        {
+          "text": "giàu",
+          "offset": 1.54675,
+          "duration": 0.185166
+        },
+        {
+          "text": "sự",
+          "offset": 1.731958,
+          "duration": 0.138875
+        },
+        {
+          "text": "đồng",
+          "offset": 1.870833,
+          "duration": 0.219916
+        },
+        {
+          "text": "cảm",
+          "offset": 2.09075,
+          "duration": 0.231458
+        },
+        {
+          "text": "lại",
+          "offset": 2.322208,
+          "duration": 0.150458
+        },
+        {
+          "text": "càng",
+          "offset": 2.472666,
+          "duration": 0.266208
+        },
+        {
+          "text": "dễ",
+          "offset": 2.738875,
+          "duration": 0.150458
+        },
+        {
+          "text": "ngáp",
+          "offset": 2.889333,
+          "duration": 0.254625
+        },
+        {
+          "text": "lây",
+          "offset": 3.144,
+          "duration": 0.219875
+        },
+        {
+          "text": "ngay",
+          "offset": 3.363875,
+          "duration": 0.185166
+        },
+        {
+          "text": "lập",
+          "offset": 3.549083,
+          "duration": 0.19675
+        },
+        {
+          "text": "tức",
+          "offset": 3.745833,
+          "duration": 0.19675
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "location_id": "dog_owner_couch",
+      "bg_file": "bg_05_dog_owner_couch.png",
+      "media": "bg_05_dog_owner_couch.png",
+      "beat": "rising_tension",
+      "narration": "Các nhà khoa học còn phát hiện cả chó cưng cũng ngáp lây theo chủ dù không cùng ngôn ngữ.",
+      "subtitle_text": "Ngay cả chó cưng cũng NGÁP LÂY theo chủ | dù không cùng ngôn ngữ.",
+      "highlight_words": {
+        "chó": "key",
+        "ngáp": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "chó",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "e5_s5_strike",
+          "image": "bg_05_dog_owner_couch.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "rising_tension",
+          "card_anim": {
+            "location": "dog_owner_couch",
+            "lighting": "night",
+            "kind": "strike_reveal",
+            "strike_text": "NGÁP LÂY = THIẾU OXY?",
+            "reveal_text": "DO SỰ ĐỒNG CẢM!"
+          }
+        },
+        {
+          "id": "e5_s5_wide",
+          "image": "bg_05_dog_owner_couch.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "rising_tension",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "pointing_side",
+              "facing": "right",
+              "position": "center",
+              "expression": "focused"
+            }
+          ],
+          "cut_before": {
+            "phrase": "dù"
+          }
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_05.mp3",
+      "word_timestamps": [
+        {
+          "text": "Các",
+          "offset": 0.1,
+          "duration": 0.19675
+        },
+        {
+          "text": "nhà",
+          "offset": 0.29675,
+          "duration": 0.150458
+        },
+        {
+          "text": "khoa",
+          "offset": 0.447208,
+          "duration": 0.173625
+        },
+        {
+          "text": "học",
+          "offset": 0.620833,
+          "duration": 0.185166
+        },
+        {
+          "text": "còn",
+          "offset": 0.806,
+          "duration": 0.138875
+        },
+        {
+          "text": "phát",
+          "offset": 0.944916,
+          "duration": 0.173583
+        },
+        {
+          "text": "hiện",
+          "offset": 1.1185,
+          "duration": 0.2315
+        },
+        {
+          "text": "cả",
+          "offset": 1.35,
+          "duration": 0.150458
+        },
+        {
+          "text": "chó",
+          "offset": 1.500458,
+          "duration": 0.173625
+        },
+        {
+          "text": "cưng",
+          "offset": 1.674083,
+          "duration": 0.254625
+        },
+        {
+          "text": "cũng",
+          "offset": 1.928708,
+          "duration": 0.173625
+        },
+        {
+          "text": "ngáp",
+          "offset": 2.102333,
+          "duration": 0.208333
+        },
+        {
+          "text": "lây",
+          "offset": 2.310666,
+          "duration": 0.162
+        },
+        {
+          "text": "theo",
+          "offset": 2.472666,
+          "duration": 0.138875
+        },
+        {
+          "text": "chủ",
+          "offset": 2.611583,
+          "duration": 0.208333
+        },
+        {
+          "text": "dù",
+          "offset": 2.819916,
+          "duration": 0.231458
+        },
+        {
+          "text": "không",
+          "offset": 3.051375,
+          "duration": 0.208333
+        },
+        {
+          "text": "cùng",
+          "offset": 3.259708,
+          "duration": 0.19675
+        },
+        {
+          "text": "ngôn",
+          "offset": 3.4565,
+          "duration": 0.173583
+        },
+        {
+          "text": "ngữ",
+          "offset": 3.630083,
+          "duration": 0.347208
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "location_id": "empathy_wave_lab",
+      "bg_file": "bg_06_empathy_wave_lab.png",
+      "media": "bg_06_empathy_wave_lab.png",
+      "beat": "explanation",
+      "narration": "Đừng chớp mắt nhé, bạn đã đi qua hơn nửa thử thách rồi mà hàm vẫn đang muốn mở ra đúng không?",
+      "subtitle_text": "Đi qua hơn nửa thử thách rồi, | hàm vẫn đang muốn MỞ RA đúng không?",
+      "highlight_words": {
+        "nửa": "key",
+        "mở": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "nửa",
+          "sfx": "sfx_cc0/fast_clock_tick.wav",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "e5_s6_timer",
+          "image": "bg_06_empathy_wave_lab.png",
+          "shot_type": "macro_object_only",
+          "motion": "arc_dolly_in",
+          "beat": "explanation",
+          "card_anim": {
+            "location": "empathy_wave_lab",
+            "lighting": "night",
+            "kind": "countdown_challenge",
+            "header": "CỐ LÊN! SẮP HẾT GIỜ",
+            "start_seconds": 15,
+            "seconds": 28,
+            "badge": "ĐỪNG MỞ MIỆNG NGÁP NHÉ!"
+          }
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_06.mp3",
+      "word_timestamps": [
+        {
+          "text": "Đừng",
+          "offset": 0.1,
+          "duration": 0.266208
+        },
+        {
+          "text": "chớp",
+          "offset": 0.366208,
+          "duration": 0.219916
+        },
+        {
+          "text": "mắt",
+          "offset": 0.586125,
+          "duration": 0.162041
+        },
+        {
+          "text": "nhé",
+          "offset": 0.748166,
+          "duration": 0.254625
+        },
+        {
+          "text": "bạn",
+          "offset": 1.15325,
+          "duration": 0.266208
+        },
+        {
+          "text": "đã",
+          "offset": 1.419458,
+          "duration": 0.092583
+        },
+        {
+          "text": "đi",
+          "offset": 1.512041,
+          "duration": 0.138875
+        },
+        {
+          "text": "qua",
+          "offset": 1.650916,
+          "duration": 0.185166
+        },
+        {
+          "text": "hơn",
+          "offset": 1.836125,
+          "duration": 0.185166
+        },
+        {
+          "text": "nửa",
+          "offset": 2.021291,
+          "duration": 0.162041
+        },
+        {
+          "text": "thử",
+          "offset": 2.183333,
+          "duration": 0.173625
+        },
+        {
+          "text": "thách",
+          "offset": 2.356958,
+          "duration": 0.185166
+        },
+        {
+          "text": "rồi",
+          "offset": 2.542125,
+          "duration": 0.185166
+        },
+        {
+          "text": "mà",
+          "offset": 2.727333,
+          "duration": 0.150458
+        },
+        {
+          "text": "hàm",
+          "offset": 2.877791,
+          "duration": 0.289333
+        },
+        {
+          "text": "vẫn",
+          "offset": 3.167125,
+          "duration": 0.173625
+        },
+        {
+          "text": "đang",
+          "offset": 3.34075,
+          "duration": 0.162041
+        },
+        {
+          "text": "muốn",
+          "offset": 3.502791,
+          "duration": 0.162041
+        },
+        {
+          "text": "mở",
+          "offset": 3.664833,
+          "duration": 0.185166
+        },
+        {
+          "text": "ra",
+          "offset": 3.85,
+          "duration": 0.138875
+        },
+        {
+          "text": "đúng",
+          "offset": 3.988875,
+          "duration": 0.162041
+        },
+        {
+          "text": "không",
+          "offset": 4.150916,
+          "duration": 0.277791
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "location_id": "daylight_awake_studio",
+      "bg_file": "bg_07_daylight_awake_studio.png",
+      "media": "bg_07_daylight_awake_studio.png",
+      "beat": "payoff",
+      "narration": "Nếu nãy giờ bạn chỉ hơi rưng rưng hoặc nuốt khan một cái, não bạn vẫn đã kích hoạt phản xạ đó rồi.",
+      "subtitle_text": "Nếu bạn hơi rưng rưng hoặc nuốt khan, | não vẫn đã kích hoạt phản xạ rồi.",
+      "highlight_words": {
+        "nuốt": "key",
+        "não": "money"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "não",
+          "sfx": "sfx_cc0/ding_idea.ogg",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "e5_s7_list",
+          "image": "bg_07_daylight_awake_studio.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "payoff",
+          "card_anim": {
+            "location": "daylight_awake_studio",
+            "lighting": "day",
+            "kind": "checklist",
+            "header": "3 DẤU HIỆU NÃO ĐÃ ĐỒNG CẢM",
+            "items": [
+              [
+                "1",
+                "HƠI MUỐN NGÁP"
+              ],
+              [
+                "2",
+                "MỎI QUAI HÀM"
+              ],
+              [
+                "3",
+                "NUỐT KHAN CHẶN LẠI"
+              ]
+            ],
+            "badge": "ĐIỂM ĐỒNG CẢM RẤT CAO!"
+          }
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_07.mp3",
+      "word_timestamps": [
+        {
+          "text": "Nếu",
+          "offset": 0.1,
+          "duration": 0.3935
+        },
+        {
+          "text": "nãy",
+          "offset": 0.4935,
+          "duration": 0.173625
+        },
+        {
+          "text": "giờ",
+          "offset": 0.667125,
+          "duration": 0.162041
+        },
+        {
+          "text": "bạn",
+          "offset": 0.829166,
+          "duration": 0.2315
+        },
+        {
+          "text": "chỉ",
+          "offset": 1.060666,
+          "duration": 0.150458
+        },
+        {
+          "text": "hơi",
+          "offset": 1.211125,
+          "duration": 0.173583
+        },
+        {
+          "text": "rưng",
+          "offset": 1.384708,
+          "duration": 0.208333
+        },
+        {
+          "text": "rưng",
+          "offset": 1.593041,
+          "duration": 0.219916
+        },
+        {
+          "text": "hoặc",
+          "offset": 1.812958,
+          "duration": 0.173625
+        },
+        {
+          "text": "nuốt",
+          "offset": 1.986583,
+          "duration": 0.150458
+        },
+        {
+          "text": "khan",
+          "offset": 2.137041,
+          "duration": 0.19675
+        },
+        {
+          "text": "một",
+          "offset": 2.333791,
+          "duration": 0.150458
+        },
+        {
+          "text": "cái",
+          "offset": 2.48425,
+          "duration": 0.347208
+        },
+        {
+          "text": "não",
+          "offset": 2.9935,
+          "duration": 0.2315
+        },
+        {
+          "text": "bạn",
+          "offset": 3.225,
+          "duration": 0.243041
+        },
+        {
+          "text": "vẫn",
+          "offset": 3.468041,
+          "duration": 0.162041
+        },
+        {
+          "text": "đã",
+          "offset": 3.630083,
+          "duration": 0.081
+        },
+        {
+          "text": "kích",
+          "offset": 3.711125,
+          "duration": 0.185166
+        },
+        {
+          "text": "hoạt",
+          "offset": 3.896291,
+          "duration": 0.19675
+        },
+        {
+          "text": "phản",
+          "offset": 4.093041,
+          "duration": 0.208333
+        },
+        {
+          "text": "xạ",
+          "offset": 4.301375,
+          "duration": 0.19675
+        },
+        {
+          "text": "đó",
+          "offset": 4.498166,
+          "duration": 0.19675
+        },
+        {
+          "text": "rồi",
+          "offset": 4.694916,
+          "duration": 0.266208
+        }
+      ]
+    },
+    {
+      "id": "scene_08",
+      "location_id": "yawn_spotlight_loop",
+      "bg_file": "bg_08_yawn_spotlight_loop.png",
+      "media": "bg_08_yawn_spotlight_loop.png",
+      "beat": "loop_ending",
+      "narration": "Chúc mừng nếu bạn trụ vững tới đây — nhưng thử nhìn lại từ đầu xem...",
+      "subtitle_text": "Chúc mừng nếu bạn trụ vững, | nhưng thử nhìn lại từ đầu xem...",
+      "highlight_words": {
+        "vững": "money",
+        "đầu": "key"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "vững",
+          "sfx": "sfx_cc0/ui_chime.wav",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "e5_s8_loop",
+          "image": "bg_08_yawn_spotlight_loop.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "loop_ending",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "right",
+              "position": "center",
+              "expression": "wink"
+            }
+          ]
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 0,
+      "voice_file": "scene_08.mp3",
+      "word_timestamps": [
+        {
+          "text": "Chúc",
+          "offset": 0.1,
+          "duration": 0.243041
+        },
+        {
+          "text": "mừng",
+          "offset": 0.343041,
+          "duration": 0.185166
+        },
+        {
+          "text": "nếu",
+          "offset": 0.52825,
+          "duration": 0.19675
+        },
+        {
+          "text": "bạn",
+          "offset": 0.725,
+          "duration": 0.208333
+        },
+        {
+          "text": "trụ",
+          "offset": 0.933333,
+          "duration": 0.150458
+        },
+        {
+          "text": "vững",
+          "offset": 1.083791,
+          "duration": 0.19675
+        },
+        {
+          "text": "tới",
+          "offset": 1.280541,
+          "duration": 0.150458
+        },
+        {
+          "text": "đây",
+          "offset": 1.431,
+          "duration": 0.277791
+        },
+        {
+          "text": "nhưng",
+          "offset": 1.870833,
+          "duration": 0.277791
+        },
+        {
+          "text": "thử",
+          "offset": 2.148625,
+          "duration": 0.185166
+        },
+        {
+          "text": "nhìn",
+          "offset": 2.333791,
+          "duration": 0.2315
+        },
+        {
+          "text": "lại",
+          "offset": 2.565291,
+          "duration": 0.173583
+        },
+        {
+          "text": "từ",
+          "offset": 2.738875,
+          "duration": 0.173625
+        },
+        {
+          "text": "đầu",
+          "offset": 2.9125,
+          "duration": 0.138875
+        },
+        {
+          "text": "xem",
+          "offset": 3.051375,
+          "duration": 0.335666
+        }
+      ]
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "title": "Thử thách 30 giây: Video này cố tình làm bạn ngáp!",
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+8%",
+      "scenes": [
+        {
+          "id": "scene_01",
+          "location_id": "fourth_wall_stage",
+          "bg_file": "bg_01_fourth_wall_stage.png",
+          "media": "bg_01_fourth_wall_stage.png",
+          "beat": "hook",
+          "narration": "Bạn có cá xem hết 30 giây này 60% người sẽ không nhịn được ngáp?",
+          "subtitle_text": "Bạn có cá xem hết 30 giây này | 60% người sẽ KHÔNG NHỊN được ngáp?",
+          "highlight_words": {
+            "30": "number",
+            "ngáp": "twist"
+          },
+          "motion": "punch_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "entry",
+              "sfx": "sfx_cc0/shock_hit.ogg",
+              "volume": 0.46
+            },
+            {
+              "type": "beat",
+              "anchor_word": "30",
+              "sfx": "sfx_cc0/fast_clock_tick.wav",
+              "volume": 0.5
+            }
+          ],
+          "shots": [
+            {
+              "id": "e5_s1_close",
+              "image": "bg_01_fourth_wall_stage.png",
+              "layered": true,
+              "shot_type": "close_reaction",
+              "camera_angle": "close_up",
+              "motion": "punch_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "hook",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "shrug",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "confused"
+                }
+              ]
+            },
+            {
+              "id": "e5_s1_timer",
+              "image": "bg_01_fourth_wall_stage.png",
+              "shot_type": "macro_object_only",
+              "motion": "slow_zoom_in",
+              "beat": "hook",
+              "card_anim": {
+                "location": "fourth_wall_stage",
+                "lighting": "night",
+                "kind": "countdown_challenge",
+                "header": "BẮT ĐẦU NHỊN NGÁP",
+                "start_seconds": 0,
+                "seconds": 30,
+                "badge": "THỬ THÁCH TƯƠNG TÁC!"
+              },
+              "cut_before": {
+                "phrase": "xem"
+              }
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_01.mp3",
+          "word_timestamps": [
+            {
+              "text": "Bạn",
+              "offset": 0.1,
+              "duration": 0.3125
+            },
+            {
+              "text": "có",
+              "offset": 0.4125,
+              "duration": 0.104166
+            },
+            {
+              "text": "cá",
+              "offset": 0.516666,
+              "duration": 0.11575
+            },
+            {
+              "text": "xem",
+              "offset": 0.632416,
+              "duration": 0.243041
+            },
+            {
+              "text": "hết",
+              "offset": 0.875458,
+              "duration": 0.162041
+            },
+            {
+              "text": "30",
+              "offset": 1.0375,
+              "duration": 0.266208
+            },
+            {
+              "text": "giây",
+              "offset": 1.303708,
+              "duration": 0.219916
+            },
+            {
+              "text": "này",
+              "offset": 1.523625,
+              "duration": 0.208333
+            },
+            {
+              "text": "60%",
+              "offset": 1.731958,
+              "duration": 0.671291
+            },
+            {
+              "text": "người",
+              "offset": 2.40325,
+              "duration": 0.243041
+            },
+            {
+              "text": "sẽ",
+              "offset": 2.646291,
+              "duration": 0.127333
+            },
+            {
+              "text": "không",
+              "offset": 2.773625,
+              "duration": 0.173583
+            },
+            {
+              "text": "nhịn",
+              "offset": 2.947208,
+              "duration": 0.243041
+            },
+            {
+              "text": "được",
+              "offset": 3.190291,
+              "duration": 0.150458
+            },
+            {
+              "text": "ngáp",
+              "offset": 3.34075,
+              "duration": 0.243041
+            }
+          ]
+        },
+        {
+          "id": "scene_02",
+          "location_id": "sleepy_moon_room",
+          "bg_file": "bg_02_sleepy_moon_room.png",
+          "media": "bg_02_sleepy_moon_room.png",
+          "beat": "setup",
+          "narration": "Thử hít thở thật chậm, thả lỏng quai hàm và tưởng tượng bạn đang buồn ngủ giữa đêm khuya tĩnh lặng.",
+          "subtitle_text": "Hít thở thật chậm, thả lỏng quai hàm | giữa đêm khuya tĩnh lặng.",
+          "highlight_words": {
+            "chậm": "key",
+            "ngủ": "twist"
+          },
+          "motion": "arc_dolly_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "ngủ",
+              "sfx": "sfx_cc0/whoosh_soft.wav",
+              "volume": 0.44
+            }
+          ],
+          "shots": [
+            {
+              "id": "e5_s2_wide",
+              "image": "bg_02_sleepy_moon_room.png",
+              "layered": true,
+              "shot_type": "wide_world",
+              "camera_angle": "wide",
+              "motion": "arc_dolly_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "setup",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "standing",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "bored"
+                }
+              ]
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_02.mp3",
+          "word_timestamps": [
+            {
+              "text": "Thử",
+              "offset": 0.1,
+              "duration": 0.208333
+            },
+            {
+              "text": "hít",
+              "offset": 0.308333,
+              "duration": 0.185166
+            },
+            {
+              "text": "thở",
+              "offset": 0.4935,
+              "duration": 0.162041
+            },
+            {
+              "text": "thật",
+              "offset": 0.655541,
+              "duration": 0.185166
+            },
+            {
+              "text": "chậm",
+              "offset": 0.84075,
+              "duration": 0.324083
+            },
+            {
+              "text": "thả",
+              "offset": 1.315291,
+              "duration": 0.162041
+            },
+            {
+              "text": "lỏng",
+              "offset": 1.477333,
+              "duration": 0.231458
+            },
+            {
+              "text": "quai",
+              "offset": 1.708791,
+              "duration": 0.185166
+            },
+            {
+              "text": "hàm",
+              "offset": 1.894,
+              "duration": 0.266166
+            },
+            {
+              "text": "và",
+              "offset": 2.160166,
+              "duration": 0.092583
+            },
+            {
+              "text": "tưởng",
+              "offset": 2.252791,
+              "duration": 0.219875
+            },
+            {
+              "text": "tượng",
+              "offset": 2.472666,
+              "duration": 0.208333
+            },
+            {
+              "text": "bạn",
+              "offset": 2.681,
+              "duration": 0.2315
+            },
+            {
+              "text": "đang",
+              "offset": 2.9125,
+              "duration": 0.150458
+            },
+            {
+              "text": "buồn",
+              "offset": 3.062958,
+              "duration": 0.162041
+            },
+            {
+              "text": "ngủ",
+              "offset": 3.225,
+              "duration": 0.208333
+            },
+            {
+              "text": "giữa",
+              "offset": 3.433333,
+              "duration": 0.254625
+            },
+            {
+              "text": "đêm",
+              "offset": 3.687958,
+              "duration": 0.208333
+            },
+            {
+              "text": "khuya",
+              "offset": 3.896291,
+              "duration": 0.162041
+            },
+            {
+              "text": "tĩnh",
+              "offset": 4.058333,
+              "duration": 0.208333
+            },
+            {
+              "text": "lặng",
+              "offset": 4.266666,
+              "duration": 0.289333
+            }
+          ]
+        },
+        {
+          "id": "scene_03",
+          "location_id": "mirror_neuron_radar",
+          "bg_file": "bg_03_mirror_neuron_radar.png",
+          "media": "bg_03_mirror_neuron_radar.png",
+          "beat": "setup",
+          "narration": "Chỉ cần nghe chữ ngáp hoặc đọc chữ ngáp trên màn hình, tế bào thần kinh gương đã bật lên rồi.",
+          "subtitle_text": "Chỉ nghe hoặc đọc chữ NGÁP, | tế bào thần kinh gương đã bật lên rồi.",
+          "highlight_words": {
+            "ngáp": "twist",
+            "gương": "key"
+          },
+          "motion": "slow_zoom_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "ngáp",
+              "sfx": "sfx_cc0/ui_chime.wav",
+              "volume": 0.46
+            }
+          ],
+          "shots": [
+            {
+              "id": "e5_s3_wide",
+              "image": "bg_03_mirror_neuron_radar.png",
+              "layered": true,
+              "shot_type": "wide_world",
+              "camera_angle": "wide",
+              "motion": "slow_zoom_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "setup",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "pointing_up",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "focused"
+                }
+              ]
+            },
+            {
+              "id": "e5_s3_badge",
+              "image": "bg_03_mirror_neuron_radar.png",
+              "shot_type": "macro_object_only",
+              "motion": "arc_dolly_in",
+              "beat": "setup",
+              "card_anim": {
+                "location": "mirror_neuron_radar",
+                "lighting": "night",
+                "kind": "badge_callout",
+                "value": "NEURON GƯƠNG",
+                "label": "PHẢN XẠ TỰ ĐỘNG CỦA NÃO"
+              },
+              "cut_before": {
+                "phrase": "tế"
+              }
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_03.mp3",
+          "word_timestamps": [
+            {
+              "text": "Chỉ",
+              "offset": 0.1,
+              "duration": 0.19675
+            },
+            {
+              "text": "cần",
+              "offset": 0.29675,
+              "duration": 0.185166
+            },
+            {
+              "text": "nghe",
+              "offset": 0.481958,
+              "duration": 0.19675
+            },
+            {
+              "text": "chữ",
+              "offset": 0.678708,
+              "duration": 0.173625
+            },
+            {
+              "text": "ngáp",
+              "offset": 0.852333,
+              "duration": 0.266166
+            },
+            {
+              "text": "hoặc",
+              "offset": 1.1185,
+              "duration": 0.208333
+            },
+            {
+              "text": "đọc",
+              "offset": 1.326833,
+              "duration": 0.173625
+            },
+            {
+              "text": "chữ",
+              "offset": 1.500458,
+              "duration": 0.162041
+            },
+            {
+              "text": "ngáp",
+              "offset": 1.6625,
+              "duration": 0.243041
+            },
+            {
+              "text": "trên",
+              "offset": 1.905541,
+              "duration": 0.19675
+            },
+            {
+              "text": "màn",
+              "offset": 2.102333,
+              "duration": 0.150458
+            },
+            {
+              "text": "hình",
+              "offset": 2.252791,
+              "duration": 0.243041
+            },
+            {
+              "text": "tế",
+              "offset": 2.669458,
+              "duration": 0.219875
+            },
+            {
+              "text": "bào",
+              "offset": 2.889333,
+              "duration": 0.19675
+            },
+            {
+              "text": "thần",
+              "offset": 3.086125,
+              "duration": 0.208333
+            },
+            {
+              "text": "kinh",
+              "offset": 3.294458,
+              "duration": 0.208333
+            },
+            {
+              "text": "gương",
+              "offset": 3.502791,
+              "duration": 0.254625
+            },
+            {
+              "text": "đã",
+              "offset": 3.757416,
+              "duration": 0.104166
+            },
+            {
+              "text": "bật",
+              "offset": 3.861583,
+              "duration": 0.173583
+            },
+            {
+              "text": "lên",
+              "offset": 4.035166,
+              "duration": 0.208333
+            },
+            {
+              "text": "rồi",
+              "offset": 4.2435,
+              "duration": 0.254625
+            }
+          ]
+        },
+        {
+          "id": "scene_04",
+          "location_id": "cinema_dim_row",
+          "bg_file": "bg_04_cinema_dim_row.png",
+          "media": "bg_04_cinema_dim_row.png",
+          "beat": "twist",
+          "narration": "Và buồn cười nhất là người càng giàu sự đồng cảm lại càng dễ ngáp lây ngay lập tức.",
+          "subtitle_text": "Người càng giàu sự đồng cảm | lại càng dễ NGÁP LÂY ngay lập tức.",
+          "highlight_words": {
+            "đồng": "key",
+            "ngáp": "twist"
+          },
+          "motion": "zoom_out",
+          "transition": "cut",
+          "scene_mood_light": "dramatic_dusk",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "ngáp",
+              "sfx": "sfx_cc0/comic_cut.wav",
+              "volume": 0.62
+            }
+          ],
+          "shots": [
+            {
+              "id": "e5_s4_twist",
+              "image": "bg_04_cinema_dim_row.png",
+              "layered": true,
+              "shot_type": "close_reaction",
+              "camera_angle": "close_up",
+              "motion": "zoom_out",
+              "view_id": "front",
+              "scene_mood_light": "dramatic_dusk",
+              "beat": "twist",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "panicking",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "shocked"
+                }
+              ]
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "bgm_mode": "comedy_silence",
+          "comedy_silence_anchor_word": "ngáp",
+          "voice_file": "scene_04.mp3",
+          "word_timestamps": [
+            {
+              "text": "Và",
+              "offset": 0.1,
+              "duration": 0.219916
+            },
+            {
+              "text": "buồn",
+              "offset": 0.319916,
+              "duration": 0.19675
+            },
+            {
+              "text": "cười",
+              "offset": 0.516666,
+              "duration": 0.185166
+            },
+            {
+              "text": "nhất",
+              "offset": 0.701833,
+              "duration": 0.277791
+            },
+            {
+              "text": "là",
+              "offset": 0.979625,
+              "duration": 0.162041
+            },
+            {
+              "text": "người",
+              "offset": 1.141666,
+              "duration": 0.173625
+            },
+            {
+              "text": "càng",
+              "offset": 1.315291,
+              "duration": 0.231458
+            },
+            {
+              "text": "giàu",
+              "offset": 1.54675,
+              "duration": 0.185166
+            },
+            {
+              "text": "sự",
+              "offset": 1.731958,
+              "duration": 0.138875
+            },
+            {
+              "text": "đồng",
+              "offset": 1.870833,
+              "duration": 0.219916
+            },
+            {
+              "text": "cảm",
+              "offset": 2.09075,
+              "duration": 0.231458
+            },
+            {
+              "text": "lại",
+              "offset": 2.322208,
+              "duration": 0.150458
+            },
+            {
+              "text": "càng",
+              "offset": 2.472666,
+              "duration": 0.266208
+            },
+            {
+              "text": "dễ",
+              "offset": 2.738875,
+              "duration": 0.150458
+            },
+            {
+              "text": "ngáp",
+              "offset": 2.889333,
+              "duration": 0.254625
+            },
+            {
+              "text": "lây",
+              "offset": 3.144,
+              "duration": 0.219875
+            },
+            {
+              "text": "ngay",
+              "offset": 3.363875,
+              "duration": 0.185166
+            },
+            {
+              "text": "lập",
+              "offset": 3.549083,
+              "duration": 0.19675
+            },
+            {
+              "text": "tức",
+              "offset": 3.745833,
+              "duration": 0.19675
+            }
+          ]
+        },
+        {
+          "id": "scene_05",
+          "location_id": "dog_owner_couch",
+          "bg_file": "bg_05_dog_owner_couch.png",
+          "media": "bg_05_dog_owner_couch.png",
+          "beat": "rising_tension",
+          "narration": "Các nhà khoa học còn phát hiện cả chó cưng cũng ngáp lây theo chủ dù không cùng ngôn ngữ.",
+          "subtitle_text": "Ngay cả chó cưng cũng NGÁP LÂY theo chủ | dù không cùng ngôn ngữ.",
+          "highlight_words": {
+            "chó": "key",
+            "ngáp": "twist"
+          },
+          "motion": "punch_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "chó",
+              "sfx": "sfx_cc0/soft_pop.wav",
+              "volume": 0.48
+            }
+          ],
+          "shots": [
+            {
+              "id": "e5_s5_strike",
+              "image": "bg_05_dog_owner_couch.png",
+              "shot_type": "macro_object_only",
+              "motion": "slow_zoom_in",
+              "beat": "rising_tension",
+              "card_anim": {
+                "location": "dog_owner_couch",
+                "lighting": "night",
+                "kind": "strike_reveal",
+                "strike_text": "NGÁP LÂY = THIẾU OXY?",
+                "reveal_text": "DO SỰ ĐỒNG CẢM!"
+              }
+            },
+            {
+              "id": "e5_s5_wide",
+              "image": "bg_05_dog_owner_couch.png",
+              "layered": true,
+              "shot_type": "wide_world",
+              "camera_angle": "wide",
+              "motion": "punch_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "rising_tension",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "pointing_side",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "focused"
+                }
+              ],
+              "cut_before": {
+                "phrase": "dù"
+              }
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_05.mp3",
+          "word_timestamps": [
+            {
+              "text": "Các",
+              "offset": 0.1,
+              "duration": 0.19675
+            },
+            {
+              "text": "nhà",
+              "offset": 0.29675,
+              "duration": 0.150458
+            },
+            {
+              "text": "khoa",
+              "offset": 0.447208,
+              "duration": 0.173625
+            },
+            {
+              "text": "học",
+              "offset": 0.620833,
+              "duration": 0.185166
+            },
+            {
+              "text": "còn",
+              "offset": 0.806,
+              "duration": 0.138875
+            },
+            {
+              "text": "phát",
+              "offset": 0.944916,
+              "duration": 0.173583
+            },
+            {
+              "text": "hiện",
+              "offset": 1.1185,
+              "duration": 0.2315
+            },
+            {
+              "text": "cả",
+              "offset": 1.35,
+              "duration": 0.150458
+            },
+            {
+              "text": "chó",
+              "offset": 1.500458,
+              "duration": 0.173625
+            },
+            {
+              "text": "cưng",
+              "offset": 1.674083,
+              "duration": 0.254625
+            },
+            {
+              "text": "cũng",
+              "offset": 1.928708,
+              "duration": 0.173625
+            },
+            {
+              "text": "ngáp",
+              "offset": 2.102333,
+              "duration": 0.208333
+            },
+            {
+              "text": "lây",
+              "offset": 2.310666,
+              "duration": 0.162
+            },
+            {
+              "text": "theo",
+              "offset": 2.472666,
+              "duration": 0.138875
+            },
+            {
+              "text": "chủ",
+              "offset": 2.611583,
+              "duration": 0.208333
+            },
+            {
+              "text": "dù",
+              "offset": 2.819916,
+              "duration": 0.231458
+            },
+            {
+              "text": "không",
+              "offset": 3.051375,
+              "duration": 0.208333
+            },
+            {
+              "text": "cùng",
+              "offset": 3.259708,
+              "duration": 0.19675
+            },
+            {
+              "text": "ngôn",
+              "offset": 3.4565,
+              "duration": 0.173583
+            },
+            {
+              "text": "ngữ",
+              "offset": 3.630083,
+              "duration": 0.347208
+            }
+          ]
+        },
+        {
+          "id": "scene_06",
+          "location_id": "empathy_wave_lab",
+          "bg_file": "bg_06_empathy_wave_lab.png",
+          "media": "bg_06_empathy_wave_lab.png",
+          "beat": "explanation",
+          "narration": "Đừng chớp mắt nhé, bạn đã đi qua hơn nửa thử thách rồi mà hàm vẫn đang muốn mở ra đúng không?",
+          "subtitle_text": "Đi qua hơn nửa thử thách rồi, | hàm vẫn đang muốn MỞ RA đúng không?",
+          "highlight_words": {
+            "nửa": "key",
+            "mở": "twist"
+          },
+          "motion": "arc_dolly_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "nửa",
+              "sfx": "sfx_cc0/fast_clock_tick.wav",
+              "volume": 0.48
+            }
+          ],
+          "shots": [
+            {
+              "id": "e5_s6_timer",
+              "image": "bg_06_empathy_wave_lab.png",
+              "shot_type": "macro_object_only",
+              "motion": "arc_dolly_in",
+              "beat": "explanation",
+              "card_anim": {
+                "location": "empathy_wave_lab",
+                "lighting": "night",
+                "kind": "countdown_challenge",
+                "header": "CỐ LÊN! SẮP HẾT GIỜ",
+                "start_seconds": 15,
+                "seconds": 28,
+                "badge": "ĐỪNG MỞ MIỆNG NGÁP NHÉ!"
+              }
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_06.mp3",
+          "word_timestamps": [
+            {
+              "text": "Đừng",
+              "offset": 0.1,
+              "duration": 0.266208
+            },
+            {
+              "text": "chớp",
+              "offset": 0.366208,
+              "duration": 0.219916
+            },
+            {
+              "text": "mắt",
+              "offset": 0.586125,
+              "duration": 0.162041
+            },
+            {
+              "text": "nhé",
+              "offset": 0.748166,
+              "duration": 0.254625
+            },
+            {
+              "text": "bạn",
+              "offset": 1.15325,
+              "duration": 0.266208
+            },
+            {
+              "text": "đã",
+              "offset": 1.419458,
+              "duration": 0.092583
+            },
+            {
+              "text": "đi",
+              "offset": 1.512041,
+              "duration": 0.138875
+            },
+            {
+              "text": "qua",
+              "offset": 1.650916,
+              "duration": 0.185166
+            },
+            {
+              "text": "hơn",
+              "offset": 1.836125,
+              "duration": 0.185166
+            },
+            {
+              "text": "nửa",
+              "offset": 2.021291,
+              "duration": 0.162041
+            },
+            {
+              "text": "thử",
+              "offset": 2.183333,
+              "duration": 0.173625
+            },
+            {
+              "text": "thách",
+              "offset": 2.356958,
+              "duration": 0.185166
+            },
+            {
+              "text": "rồi",
+              "offset": 2.542125,
+              "duration": 0.185166
+            },
+            {
+              "text": "mà",
+              "offset": 2.727333,
+              "duration": 0.150458
+            },
+            {
+              "text": "hàm",
+              "offset": 2.877791,
+              "duration": 0.289333
+            },
+            {
+              "text": "vẫn",
+              "offset": 3.167125,
+              "duration": 0.173625
+            },
+            {
+              "text": "đang",
+              "offset": 3.34075,
+              "duration": 0.162041
+            },
+            {
+              "text": "muốn",
+              "offset": 3.502791,
+              "duration": 0.162041
+            },
+            {
+              "text": "mở",
+              "offset": 3.664833,
+              "duration": 0.185166
+            },
+            {
+              "text": "ra",
+              "offset": 3.85,
+              "duration": 0.138875
+            },
+            {
+              "text": "đúng",
+              "offset": 3.988875,
+              "duration": 0.162041
+            },
+            {
+              "text": "không",
+              "offset": 4.150916,
+              "duration": 0.277791
+            }
+          ]
+        },
+        {
+          "id": "scene_07",
+          "location_id": "daylight_awake_studio",
+          "bg_file": "bg_07_daylight_awake_studio.png",
+          "media": "bg_07_daylight_awake_studio.png",
+          "beat": "payoff",
+          "narration": "Nếu nãy giờ bạn chỉ hơi rưng rưng hoặc nuốt khan một cái, não bạn vẫn đã kích hoạt phản xạ đó rồi.",
+          "subtitle_text": "Nếu bạn hơi rưng rưng hoặc nuốt khan, | não vẫn đã kích hoạt phản xạ rồi.",
+          "highlight_words": {
+            "nuốt": "key",
+            "não": "money"
+          },
+          "motion": "slow_zoom_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "não",
+              "sfx": "sfx_cc0/ding_idea.ogg",
+              "volume": 0.48
+            }
+          ],
+          "shots": [
+            {
+              "id": "e5_s7_list",
+              "image": "bg_07_daylight_awake_studio.png",
+              "shot_type": "macro_object_only",
+              "motion": "slow_zoom_in",
+              "beat": "payoff",
+              "card_anim": {
+                "location": "daylight_awake_studio",
+                "lighting": "day",
+                "kind": "checklist",
+                "header": "3 DẤU HIỆU NÃO ĐÃ ĐỒNG CẢM",
+                "items": [
+                  [
+                    "1",
+                    "HƠI MUỐN NGÁP"
+                  ],
+                  [
+                    "2",
+                    "MỎI QUAI HÀM"
+                  ],
+                  [
+                    "3",
+                    "NUỐT KHAN CHẶN LẠI"
+                  ]
+                ],
+                "badge": "ĐIỂM ĐỒNG CẢM RẤT CAO!"
+              }
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_07.mp3",
+          "word_timestamps": [
+            {
+              "text": "Nếu",
+              "offset": 0.1,
+              "duration": 0.3935
+            },
+            {
+              "text": "nãy",
+              "offset": 0.4935,
+              "duration": 0.173625
+            },
+            {
+              "text": "giờ",
+              "offset": 0.667125,
+              "duration": 0.162041
+            },
+            {
+              "text": "bạn",
+              "offset": 0.829166,
+              "duration": 0.2315
+            },
+            {
+              "text": "chỉ",
+              "offset": 1.060666,
+              "duration": 0.150458
+            },
+            {
+              "text": "hơi",
+              "offset": 1.211125,
+              "duration": 0.173583
+            },
+            {
+              "text": "rưng",
+              "offset": 1.384708,
+              "duration": 0.208333
+            },
+            {
+              "text": "rưng",
+              "offset": 1.593041,
+              "duration": 0.219916
+            },
+            {
+              "text": "hoặc",
+              "offset": 1.812958,
+              "duration": 0.173625
+            },
+            {
+              "text": "nuốt",
+              "offset": 1.986583,
+              "duration": 0.150458
+            },
+            {
+              "text": "khan",
+              "offset": 2.137041,
+              "duration": 0.19675
+            },
+            {
+              "text": "một",
+              "offset": 2.333791,
+              "duration": 0.150458
+            },
+            {
+              "text": "cái",
+              "offset": 2.48425,
+              "duration": 0.347208
+            },
+            {
+              "text": "não",
+              "offset": 2.9935,
+              "duration": 0.2315
+            },
+            {
+              "text": "bạn",
+              "offset": 3.225,
+              "duration": 0.243041
+            },
+            {
+              "text": "vẫn",
+              "offset": 3.468041,
+              "duration": 0.162041
+            },
+            {
+              "text": "đã",
+              "offset": 3.630083,
+              "duration": 0.081
+            },
+            {
+              "text": "kích",
+              "offset": 3.711125,
+              "duration": 0.185166
+            },
+            {
+              "text": "hoạt",
+              "offset": 3.896291,
+              "duration": 0.19675
+            },
+            {
+              "text": "phản",
+              "offset": 4.093041,
+              "duration": 0.208333
+            },
+            {
+              "text": "xạ",
+              "offset": 4.301375,
+              "duration": 0.19675
+            },
+            {
+              "text": "đó",
+              "offset": 4.498166,
+              "duration": 0.19675
+            },
+            {
+              "text": "rồi",
+              "offset": 4.694916,
+              "duration": 0.266208
+            }
+          ]
+        },
+        {
+          "id": "scene_08",
+          "location_id": "yawn_spotlight_loop",
+          "bg_file": "bg_08_yawn_spotlight_loop.png",
+          "media": "bg_08_yawn_spotlight_loop.png",
+          "beat": "loop_ending",
+          "narration": "Chúc mừng nếu bạn trụ vững tới đây — nhưng thử nhìn lại từ đầu xem...",
+          "subtitle_text": "Chúc mừng nếu bạn trụ vững, | nhưng thử nhìn lại từ đầu xem...",
+          "highlight_words": {
+            "vững": "money",
+            "đầu": "key"
+          },
+          "motion": "slow_zoom_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "vững",
+              "sfx": "sfx_cc0/ui_chime.wav",
+              "volume": 0.48
+            }
+          ],
+          "shots": [
+            {
+              "id": "e5_s8_loop",
+              "image": "bg_08_yawn_spotlight_loop.png",
+              "layered": true,
+              "shot_type": "close_reaction",
+              "camera_angle": "close_up",
+              "motion": "slow_zoom_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "loop_ending",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "shrug",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "wink"
+                }
+              ]
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 0,
+          "voice_file": "scene_08.mp3",
+          "word_timestamps": [
+            {
+              "text": "Chúc",
+              "offset": 0.1,
+              "duration": 0.243041
+            },
+            {
+              "text": "mừng",
+              "offset": 0.343041,
+              "duration": 0.185166
+            },
+            {
+              "text": "nếu",
+              "offset": 0.52825,
+              "duration": 0.19675
+            },
+            {
+              "text": "bạn",
+              "offset": 0.725,
+              "duration": 0.208333
+            },
+            {
+              "text": "trụ",
+              "offset": 0.933333,
+              "duration": 0.150458
+            },
+            {
+              "text": "vững",
+              "offset": 1.083791,
+              "duration": 0.19675
+            },
+            {
+              "text": "tới",
+              "offset": 1.280541,
+              "duration": 0.150458
+            },
+            {
+              "text": "đây",
+              "offset": 1.431,
+              "duration": 0.277791
+            },
+            {
+              "text": "nhưng",
+              "offset": 1.870833,
+              "duration": 0.277791
+            },
+            {
+              "text": "thử",
+              "offset": 2.148625,
+              "duration": 0.185166
+            },
+            {
+              "text": "nhìn",
+              "offset": 2.333791,
+              "duration": 0.2315
+            },
+            {
+              "text": "lại",
+              "offset": 2.565291,
+              "duration": 0.173583
+            },
+            {
+              "text": "từ",
+              "offset": 2.738875,
+              "duration": 0.173625
+            },
+            {
+              "text": "đầu",
+              "offset": 2.9125,
+              "duration": 0.138875
+            },
+            {
+              "text": "xem",
+              "offset": 3.051375,
+              "duration": 0.335666
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
