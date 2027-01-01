@@ -232,6 +232,22 @@ def catalog_locations() -> list[dict[str, Any]]:
     ]
 
 
+def catalog_episode_locations() -> list[dict[str, Any]]:
+    """Return all 64 episode-specific cool 3-layer backgrounds without altering LOCATIONS_30 compat."""
+    base_ids = {loc.id for loc in LOCATIONS_30}
+    return [
+        {
+            "id": loc.id,
+            "theme": loc.theme,
+            "label_vi": loc.label_vi or loc.id,
+            "tags_vi": loc.tags_vi,
+            "accent_hex": loc.accent_hex,
+        }
+        for loc in LOCATIONS_BY_ID.values()
+        if loc.id not in base_ids
+    ]
+
+
 def _hex_to_rgb(value: str) -> tuple[int, int, int]:
     s = value.lstrip("#")
     return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))

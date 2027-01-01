@@ -64,14 +64,18 @@ def get_catalog():
     from actions_2d import ACTIONS_60, ACTIONS_BY_GROUP
     from director_2d import TOPICS_12
     from expressions_2d import EXPRESSIONS_32, EXPRESSIONS_BY_GROUP
-    from locations_2d import LIGHTINGS_3, TOTAL_COMBINATIONS, VIEWS_6, catalog_locations
+    from locations_2d import LIGHTINGS_3, TOTAL_COMBINATIONS, VIEWS_6, catalog_episode_locations, catalog_locations
     from stage_2d import TRACK_PROPS
     from stickman_archetypes import ARCHETYPES, CAST_12_ROLES
     from stickman_compositor import CHARACTER_VIEWS_8
 
+    base_locs = catalog_locations()
+    ep_locs = catalog_episode_locations()
     return {
-        "locations": catalog_locations(),
-        "total_locations": len(catalog_locations()),
+        "locations": base_locs,
+        "total_locations": len(base_locs),
+        "episode_locations": ep_locs,
+        "total_all_locations": len(base_locs) + len(ep_locs),
         "views_6": list(VIEWS_6),
         "lightings_3": list(LIGHTINGS_3),
         "total_bg_combinations": TOTAL_COMBINATIONS,
