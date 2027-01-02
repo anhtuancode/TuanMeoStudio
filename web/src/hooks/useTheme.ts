@@ -7,9 +7,9 @@ const STORAGE_KEY = "tuanmeo_theme";
 function readStoredTheme(): StudioTheme {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved === "light" ? "light" : "dark";
+    return saved === "dark" ? "dark" : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 

@@ -1,16 +1,14 @@
 """Creator Command Center dashboard overview, channel goals, and duplicate check API."""
 from __future__ import annotations
 
-import csv
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
-from retention_analyzer import analyze_points, parse_retention_text, retention_snapshot
 from api.paths import safe_resolve, safe_slug
 from api.routes.projects import _summarize_project
 from content_dedup import (
@@ -46,67 +44,6 @@ class ChannelGoalRequest(BaseModel):
 class DuplicateCheckRequest(BaseModel):
     text: str = Field(..., min_length=2, max_length=2000)
     exclude_slug: str | None = None
-
-
-@router.get("/retention")
-def list_retention(request: Request):
-    return request.app.state.db.retention_summaries()
-
-
-def _uploaded_video(request: Request, schedule_id: str):
-    schedule = request.app.state.db.get_schedule(schedule_id)
-    if not schedule or schedule["status"] != "UPLOADED" or not schedule["youtube_video_id"]:
-        raise HTTPException(404, "Chọn video đã tải lên YouTube.")
-    return schedule
-
-
-@router.get("/retention/{schedule_id}")
-def get_retention(request: Request, schedule_id: str):
-    schedule = _uploaded_video(request, schedule_id)
-    saved = request.app.state.db.get_retention(schedule["youtube_video_id"])
-    return saved["report"] if saved else None
-
-
-@router.post("/retention/{schedule_id}")
-def import_retention(request: Request, schedule_id: str, file: UploadFile = File(...),
-                     chose_to_view: float | None = Form(None, ge=0, le=100),
-                     average_view_sec: float | None = Form(None, ge=0),
-                     average_viewed_pct: float | None = Form(None, ge=0),
-                     views: int | None = Form(None, ge=0), shares: int | None = Form(None, ge=0)):
-    schedule = _uploaded_video(request, schedule_id)
-    db = request.app.state.db
-    video_id = schedule["youtube_video_id"]
-    limit = 1024 * 1024
-    data = file.file.read(limit + 1)
-    if len(data) > limit:
-        raise HTTPException(413, "CSV tối đa 1 MB.")
-    try:
-        points, percent = parse_retention_text(data.decode("utf-8-sig"), strict=True)
-        saved = db.get_retention(video_id)
-        if saved:
-            snapshot = saved["snapshot"]
-        else:
-            root = safe_resolve(request.app.state.paths.projects_dir, safe_slug(schedule["project_slug"]))
-            sha = schedule["approved_video_sha256"] or (schedule["idempotency_key"] or "").partition(":")[0]
-            snapshot = retention_snapshot(root, schedule["language"] or None, sha)
-        report = analyze_points(points, percent, snapshot["windows"], snapshot["total"], strict=True)
-    except UnicodeDecodeError as exc:
-        raise HTTPException(422, "Lưu CSV dưới dạng UTF-8.") from exc
-    except (OSError, TypeError, AttributeError, IndexError) as exc:
-        raise HTTPException(409, "Thiếu dữ liệu cảnh hoặc QA của bản đã đăng.") from exc
-    except (ValueError, csv.Error) as exc:
-        raise HTTPException(422, str(exc)) from exc
-    report.pop("markdown")
-    report.update({key: snapshot[key] for key in ("style", "topic", "estimated")})
-    report["features"] = snapshot.get("features") or {}
-    metrics = dict((saved or {}).get("report") or {}).get("metrics", {})
-    metrics.update({k: v for k, v in {"chose_to_view": chose_to_view, "average_view_sec": average_view_sec,
-                                      "average_viewed_pct": average_viewed_pct, "views": views, "shares": shares}.items()
-                    if v is not None})
-    report["metrics"] = metrics
-    report.update(project_slug=schedule["project_slug"], video_id=video_id, title=schedule["title"])
-    db.save_retention(video_id, snapshot, report)
-    return report
 
 
 def _parse_iso(ts: str | None) -> datetime | None:
@@ -373,8 +310,12 @@ def get_dashboard_overview(
     public_count = sum(
         1 for p in active_projects if project_publish_map.get(p["slug"], {}).get("state") == "public"
     )
+    # Schedules are newest first. A successful retry supersedes the previous error.
+    latest = {}
+    for s in channel_schedules:
+        latest.setdefault((s["project_slug"], s["channel_id"]), s)
     failed_schedules_count = sum(
-        1 for s in channel_schedules if _classify_schedule_state(s, now_utc) == "failed"
+        1 for s in latest.values() if _classify_schedule_state(s, now_utc) == "failed"
     )
 
     funnel = {
@@ -541,8 +482,8 @@ def get_dashboard_overview(
                     else f"Kênh {selected_channel.get('title')} cần kết nối lại"
                 ),
                 "detail": "Kết nối lại kênh để tiếp tục tải lên và đồng bộ trạng thái.",
-                "cta_label": "Mở YouTube",
-                "to": "/youtube",
+                "cta_label": "Kết nối kênh",
+                "to": "/settings",
             }
         )
     if failed_schedules_count > 0:
@@ -553,7 +494,7 @@ def get_dashboard_overview(
                 "title": f"{failed_schedules_count} video cần kiểm tra",
                 "detail": "Xem trạng thái tải lên và phản hồi từ YouTube.",
                 "cta_label": "Xử lý ngay",
-                "to": "/youtube",
+                "to": "/videos?filter=needs",
             }
         )
     if duplicates["high_count"] > 0:
@@ -580,8 +521,8 @@ def get_dashboard_overview(
                 "tone": "warning",
                 "title": f"{private_draft_count} video đang ở Bản nháp riêng tư",
                 "detail": f"Chưa công khai: {preview}. Hãy kiểm tra và bật Công khai trên YouTube Studio.",
-                "cta_label": "Mở YouTube",
-                "to": "/youtube",
+                "cta_label": "Mở dự án",
+                "to": "/videos?filter=all",
             }
         )
     if ready_unpublished == 0:
@@ -602,7 +543,7 @@ def get_dashboard_overview(
                 "tone": "info",
                 "title": f"Có {ready_unpublished} video sẵn sàng để xem lại",
                 "detail": "Mở dự án, duyệt video và chọn giờ công khai khi tải lên.",
-                "cta_label": "Mở Kho video",
+                "cta_label": "Mở Dự án",
                 "to": "/videos",
             }
         )
@@ -614,7 +555,7 @@ def get_dashboard_overview(
                 "tone": "success",
                 "title": "Xưởng đang vận hành trơn tru",
                 "detail": "Không có lỗi tải lên hay nội dung trùng lặp cần xử lý.",
-                "cta_label": "Mở Kho video",
+                "cta_label": "Mở Dự án",
                 "to": "/videos",
             }
         )

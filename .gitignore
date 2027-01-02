@@ -2,6 +2,7 @@
 data/
 studio.db
 studio.db-*
+*.bak
 
 # Secrets
 .env
@@ -12,6 +13,11 @@ client_secret.json
 remotion/node_modules/
 web/node_modules/
 web/dist/
+web/src/generated/
+website/node_modules/
+website/.next/
+website/src/generated/
+website/.env.local
 
 # Python caches
 **/__pycache__/
@@ -22,10 +28,14 @@ web/dist/
 archive/
 backups/
 scratch_qa/
+review_agloe/
 tmp*/
+*_test_*/
+docs/qa_2d/*.log
 *.render.lock
 
 # Generated media outputs (optional local projects)
+exports/
 projects/*/.build_tmp/
 projects/*/output*.mp4
 output.mp4

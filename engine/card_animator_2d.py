@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FONT_PATH = ROOT / "assets" / "fonts" / "BeVietnamPro-ExtraBold.ttf"
 
 INK = (15, 23, 42, 255)
+WHITE = (255, 255, 255, 255)
 PAPER = (255, 250, 240, 255)
 TEAL = (13, 148, 136, 255)
 CYAN = (34, 211, 238, 255)
@@ -151,6 +152,12 @@ def render_card_frame(
     if kind.startswith("az_"):
         from az_graphics import frame
         return frame(backdrop, card_cfg, frame_idx, total_frames, fps)
+    if kind in {"breakdown_3", "compare_2"}:
+        ov = render_card_overlay_rgba(kind, card_cfg, w, h, frame_idx, total_frames, fps=fps)
+        fr_rgba = backdrop.convert("RGBA")
+        if ov is not None:
+            fr_rgba = Image.alpha_composite(fr_rgba, ov)
+        return fr_rgba.convert("RGB")
     box = card_content_box(kind, w, h)
     gx0, gy0, gx1, gy1 = graphic_safe_box(w, h)
     cx = (box[0] + box[2]) * 0.5
@@ -535,6 +542,552 @@ def render_card_frame(
     clipped = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     clipped.paste(layer.crop((gx0, gy0, gx1, gy1)), (gx0, gy0))
     return Image.alpha_composite(fr, clipped).convert("RGB")
+
+
+_UI_PROP_KEYWORDS = (
+    "mockup_", "biểu_đồ", "bieu_do", "bảng_phấn", "bang_phan",
+    "price_", "chart", "calendar", "receipt_card", "bảng_giá", "bang_gia",
+)
+_SUPPORTED_CARD_TEMPLATES = frozenset({
+    "price_compare_3", "badge_callout", "strike_reveal",
+    "number_counter", "chat_mockup", "calendar_card",
+    "price_trap", "price_history_chart",
+    "breakdown_3", "compare_2",
+})
+
+
+def infer_card_template_from_scene(scene: dict[str, Any] | None) -> str:
+    """Resolve effective card_template from explicit field OR auto-infer from overlay_labels + beat."""
+    if not isinstance(scene, dict):
+        return ""
+    explicit = str(scene.get("card_template") or "").strip().lower()
+    if explicit and explicit != "none" and explicit in _SUPPORTED_CARD_TEMPLATES:
+        return explicit
+    raw_labels = scene.get("overlay_labels")
+    labels = [str(x).strip() for x in (raw_labels if isinstance(raw_labels, list) else []) if str(x or "").strip()]
+    if not labels:
+        return ""
+    joined = " ".join(labels).casefold()
+    beat = str(scene.get("beat") or scene.get("phase") or "").strip().lower()
+    if beat == "hook":
+        return "badge_callout"
+    if any(k in joined for k in ("chênh", "trả thẳng", "so với", "so sánh")) and len(labels) >= 2:
+        return "compare_2"
+    if len(labels) >= 3 and any(k in joined for k in ("tổng", "phí", "cộng", "=")):
+        return "breakdown_3"
+    if beat == "twist" and len(labels) >= 3:
+        return "breakdown_3"
+    if beat in {"payoff", "outro"} and len(labels) >= 2:
+        return "compare_2"
+    return "badge_callout"
+
+
+def _draw_arrow(
+    draw: ImageDraw.ImageDraw,
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+    color: tuple[int, int, int, int] = CYAN,
+    width: int = 8,
+) -> None:
+    """Crisp vector arrow replacing missing Unicode '→' glyphs in BeVietnamPro-ExtraBold."""
+    dx, dy = x1 - x0, y1 - y0
+    length = max(1.0, math.hypot(dx, dy))
+    ux, uy = dx / length, dy / length
+    head_len = max(14.0, width * 2.4)
+    head_w = max(10.0, width * 1.55)
+    bx, by = x1 - ux * head_len, y1 - uy * head_len
+    draw.line((x0, y0, bx, by), fill=color, width=max(3, int(width)))
+    px, py = -uy, ux
+    draw.polygon([(x1, y1), (bx + px * head_w, by + py * head_w), (bx - px * head_w, by - py * head_w)], fill=color)
+
+
+def _parse_numeric_price(text: str) -> float | None:
+    """Parse Vietnamese price labels ('280K', '300.000Đ', '45K') into comparable numbers."""
+    import re as _re
+    s = str(text or "").upper().replace(",", ".").replace(" ", "")
+    m = _re.search(r"(\d+(?:\.\d+)?)\s*(TR|TRIỆU|K|NGHÌN|NGÀN)?", s)
+    if not m:
+        return None
+    val = float(m.group(1))
+    unit = m.group(2) or ""
+    if unit in ("TR", "TRIỆU"):
+        return val * 1_000_000
+    if unit in ("K", "NGHÌN", "NGÀN"):
+        return val * 1_000
+    if "." in m.group(1) and len(m.group(1).split(".")[-1]) == 3:
+        return float(m.group(1).replace(".", ""))
+    return val
+
+
+def anchor_safe_bbox(width: int = CANVAS_WIDTH, height: int = CANVAS_HEIGHT) -> tuple[int, int, int, int]:
+    """Guaranteed bounding box for vector anchor inside (x: 0.08..0.92, y: 0.14..0.66)."""
+    cx = int(round(width * 0.80))
+    cy = int(round(height * 0.49))
+    aw = int(round(width * 0.15))
+    ah = int(round(height * 0.20))
+    x0 = max(int(round(width * 0.08)), cx - aw // 2)
+    x1 = min(int(round(width * 0.92)), cx + aw // 2)
+    y0 = max(int(round(height * 0.14)), cy - ah // 2)
+    y1 = min(int(round(height * 0.66)), cy + ah // 2)
+    return (x0, y0, x1, y1)
+
+
+def _draw_vector_anchor(draw: ImageDraw.ImageDraw, bbox: tuple[int, int, int, int], stroke: int = 8) -> None:
+    """Draw a complete maritime anchor (chain + ring + stock + shank + curved flukes) 100% inside bbox."""
+    x0, y0, x1, y1 = bbox
+    cx = (x0 + x1) * 0.5
+    bw = max(20, x1 - x0)
+    bh = max(40, y1 - y0)
+    col = (245, 158, 11, 255)
+    # Chain links rising inside upper 20% of bbox
+    for li in range(3):
+        ly0 = y0 + bh * (0.02 + li * 0.075)
+        draw.ellipse((cx - bw * 0.07, ly0, cx + bw * 0.07, ly0 + bh * 0.09), outline=(203, 213, 225, 255), width=max(3, stroke - 2))
+    # Ring & horizontal stock
+    ry_c = y0 + bh * 0.27
+    rr = min(bw * 0.15, bh * 0.08)
+    draw.ellipse((cx - rr, ry_c - rr, cx + rr, ry_c + rr), outline=col, width=max(4, stroke))
+    draw.line((cx - bw * 0.34, y0 + bh * 0.42, cx + bw * 0.34, y0 + bh * 0.42), fill=INK, width=stroke + 6)
+    draw.line((cx - bw * 0.34, y0 + bh * 0.42, cx + bw * 0.34, y0 + bh * 0.42), fill=col, width=stroke)
+    # Main vertical shank
+    draw.line((cx, ry_c + rr * 0.8, cx, y0 + bh * 0.90), fill=INK, width=stroke + 8)
+    draw.line((cx, ry_c + rr * 0.8, cx, y0 + bh * 0.90), fill=col, width=stroke + 2)
+    # Curved lower arms & flukes strictly within bbox
+    arc_box = (x0 + bw * 0.06, y0 + bh * 0.52, x1 - bw * 0.06, y0 + bh * 0.93)
+    draw.arc(arc_box, 10, 170, fill=INK, width=stroke + 8)
+    draw.arc(arc_box, 10, 170, fill=col, width=stroke + 2)
+    # Left & right fluke arrowheads
+    for sx in (-1, 1):
+        tip_x = cx + sx * bw * 0.44
+        tip_y = y0 + bh * 0.68
+        draw.polygon(
+            [(tip_x, tip_y - bh * 0.07), (tip_x - sx * bw * 0.11, tip_y + bh * 0.04), (tip_x + sx * bw * 0.02, tip_y + bh * 0.06)],
+            fill=col, outline=INK, width=max(2, stroke // 2),
+        )
+
+
+def _draw_bolt_icon(draw: ImageDraw.ImageDraw, cx: float, cy: float, r: float) -> None:
+    """Crisp lightning bolt badge pinned to peak price point."""
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(239, 68, 68, 255), outline=INK, width=max(3, int(r * 0.13)))
+    draw.polygon([
+        (cx + r * 0.14, cy - r * 0.62),
+        (cx - r * 0.36, cy + r * 0.06),
+        (cx + r * 0.02, cy + r * 0.06),
+        (cx - r * 0.12, cy + r * 0.62),
+        (cx + r * 0.38, cy - r * 0.08),
+        (cx + r * 0.00, cy - r * 0.08),
+    ], fill=GOLD, outline=INK, width=max(2, int(r * 0.06)))
+
+
+def validate_scene_card_binding(scene: dict[str, Any], *, strict: bool = False) -> list[str]:
+    """Fail-fast check when a scene declares overlay_labels or UI required_props without a valid card_template."""
+    issues: list[str] = []
+    if not isinstance(scene, dict):
+        return issues
+    sid = str(scene.get("id") or "scene")
+    tpl = str(scene.get("card_template") or "").strip().lower()
+    labels = scene.get("overlay_labels")
+    has_labels = isinstance(labels, list) and any(str(x or "").strip() for x in labels)
+    req_props = scene.get("required_props") if isinstance(scene.get("required_props"), list) else []
+    ui_props = [str(p) for p in req_props if any(kw in str(p or "").casefold() for kw in _UI_PROP_KEYWORDS)]
+    if (has_labels or ui_props) and tpl in {"", "none"}:
+        detail = f"{sid}: missing card_template for overlay_labels={bool(has_labels)} ui_props={ui_props}"
+        issues.append(detail)
+        if strict:
+            raise ValueError(f"CARD_BINDING_ERROR {detail}")
+        print(f"[CARD_MISSING] {detail}", flush=True)
+    elif tpl not in {"", "none"} and tpl not in _SUPPORTED_CARD_TEMPLATES:
+        detail = f"{sid}: unsupported card_template={tpl!r}"
+        issues.append(detail)
+        if strict:
+            raise ValueError(f"CARD_BINDING_ERROR {detail}")
+        print(f"[CARD_MISSING] {detail}", flush=True)
+    return issues
+
+
+def _parse_card_cfg_from_scene(scene: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    tpl = infer_card_template_from_scene(scene)
+    raw_cfg = scene.get("card_config") if isinstance(scene.get("card_config"), dict) else {}
+    labels = [str(x).strip() for x in (scene.get("overlay_labels") or []) if str(x or "").strip()]
+    cfg: dict[str, Any] = dict(raw_cfg)
+    if tpl == "breakdown_3" and "rows" not in cfg and labels:
+        cfg["rows"] = labels[:3]
+    elif tpl == "compare_2" and "items" not in cfg and labels:
+        items = []
+        badge = ""
+        for raw in labels:
+            if "chênh" in raw.casefold() and len(items) >= 2:
+                badge = raw
+                continue
+            items.append(raw)
+        cfg["items"] = items[:2]
+        if badge:
+            cfg["badge"] = badge
+    elif tpl == "price_compare_3" and "items" not in cfg and labels:
+        items = []
+        for idx, raw in enumerate(labels[:3]):
+            parts = [p.strip() for p in raw.replace("·", "|").split("|") if p.strip()]
+            lbl = parts[0] if parts else raw
+            price = parts[1] if len(parts) > 1 else ""
+            items.append((lbl, price, idx == len(labels[:3]) - 1))
+        cfg["items"] = items
+    elif tpl == "badge_callout":
+        if "value" not in cfg and labels:
+            cfg["value"] = labels[0]
+        if "label" not in cfg:
+            cfg["label"] = labels[1] if len(labels) > 1 else ""
+    elif tpl == "strike_reveal":
+        if "strike_text" not in cfg and labels:
+            cfg["strike_text"] = labels[0]
+        if "reveal_text" not in cfg and len(labels) > 1:
+            cfg["reveal_text"] = labels[1]
+    elif tpl == "number_counter":
+        if "label" not in cfg and labels:
+            cfg["label"] = labels[0]
+        if "display_text" not in cfg and len(labels) > 1:
+            cfg["display_text"] = labels[1]
+    elif tpl == "chat_mockup":
+        if "header" not in cfg and labels:
+            cfg["header"] = labels[0]
+        if "message" not in cfg and len(labels) > 1:
+            cfg["message"] = labels[1]
+    elif tpl == "calendar_card":
+        if "title" not in cfg and labels:
+            cfg["title"] = labels[0]
+    return tpl, cfg
+
+
+def render_card_overlay_rgba(
+    scene_or_template: dict[str, Any] | str,
+    cfg: dict[str, Any] | None = None,
+    width: int = CANVAS_WIDTH,
+    height: int = CANVAS_HEIGHT,
+    frame_idx: int = 0,
+    total_frames: int = 30,
+    fps: int = 30,
+    *,
+    target_box: tuple[int, int, int, int] | None = None,
+) -> Image.Image | None:
+    """Render a transparent RGBA UI card strictly inside GRAPHIC_SAFE_BOX for compositing behind mascot_sprite."""
+    if isinstance(scene_or_template, dict):
+        tpl, eff_cfg = _parse_card_cfg_from_scene(scene_or_template)
+        if cfg:
+            eff_cfg.update(cfg)
+    else:
+        tpl = str(scene_or_template or "").strip().lower()
+        eff_cfg = dict(cfg or {})
+    if tpl not in _SUPPORTED_CARD_TEMPLATES:
+        return None
+
+    gx0, gy0, gx1, gy1 = graphic_safe_box(width, height)
+    scale_u = width / 1080.0
+    t = frame_idx / float(max(1, fps))
+    dur = max(0.2, total_frames / float(max(1, fps)))
+    pop = _ease_out_back(min(1.0, t / 0.22))
+
+    # Default compact upper-zone box inside GRAPHIC_SAFE_BOX so full-body actors stay unobstructed
+    if target_box is None:
+        box = (gx0, gy0, gx1, int(round(height * 0.40)))
+    else:
+        box = (
+            max(gx0, int(target_box[0])),
+            max(gy0, int(target_box[1])),
+            min(gx1, int(target_box[2])),
+            min(gy1, int(target_box[3])),
+        )
+    bw = max(80, box[2] - box[0])
+    bh = max(80, box[3] - box[1])
+    cx = (box[0] + box[2]) * 0.5
+    cy = (box[1] + box[3]) * 0.5
+
+    # Pop-in animated height/scale around center for crisp dynamic motion
+    anim_s = 0.88 + 0.12 * pop
+    abw = bw * anim_s
+    abh = bh * anim_s
+    abox = (int(round(cx - abw * 0.5)), int(round(cy - abh * 0.5)), int(round(cx + abw * 0.5)), int(round(cy + abh * 0.5)))
+
+    out = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    _shadow_card(out, abox, radius=int(36 * scale_u), offset_y=int(14 * scale_u))
+    d = ImageDraw.Draw(out)
+
+    if tpl == "breakdown_3":
+        # 3-row breakdown card (e.g., 20TR + 1TR PHÍ = 21TR) with sequential pop-in
+        rows = [str(r).strip() for r in (eff_cfg.get("rows") or ["GIÁ 20TR", "PHÍ 1TR", "TỔNG 21TR"])][:3]
+        d.rounded_rectangle(abox, radius=int(36 * scale_u), fill=(15, 31, 52, 242), outline=CYAN, width=max(4, int(6 * scale_u)))
+        hdr = str(eff_cfg.get("header") or "BÓC TÁCH CHI PHÍ")
+        d.text((cx, abox[1] + abh * 0.13), hdr, fill=CYAN, font=_fit_text(d, hdr, abw * 0.86, int(40 * scale_u)), anchor="mm")
+        row_h = abh * 0.21
+        gap = abh * 0.035
+        start_y = abox[1] + abh * 0.24
+        for ri, row_txt in enumerate(rows):
+            rt = t - ri * 0.12
+            if rt < -0.01:
+                continue
+            rp = _ease_out_back(min(1.0, max(0.05, (rt + 0.02) / 0.20)))
+            y0_r = start_y + ri * (row_h + gap)
+            y1_r = y0_r + row_h * rp
+            is_total = ri == len(rows) - 1
+            fill_c = RED if is_total else (30, 41, 59, 255)
+            out_c = GOLD if is_total else CYAN
+            txt_c = GOLD if is_total else WHITE
+            d.rounded_rectangle((abox[0] + abw * 0.06, y0_r, abox[2] - abw * 0.06, y1_r), radius=int(18 * scale_u), fill=fill_c, outline=out_c, width=max(3, int(5 * scale_u)))
+            prefix = "= " if is_total else ("+ " if ri > 0 else "")
+            disp = f"{prefix}{row_txt.upper()}" if not row_txt.startswith(("+", "=")) else row_txt.upper()
+            d.text((cx, (y0_r + y1_r) * 0.5), disp, fill=txt_c, font=_fit_text(d, disp, abw * 0.80, int((52 if is_total else 44) * scale_u)), anchor="mm")
+
+    elif tpl == "compare_2":
+        # 2-column comparison card: auto green + checkmark for LOWER price, auto red for HIGHER price + diff badge
+        raw_items = list(eff_cfg.get("items") or ["TRẢ THẲNG 18TR", "TRẢ GÓP 21TR"])[:2]
+        badge_txt = str(eff_cfg.get("badge") or "").strip().upper()
+        parsed_nums = [_parse_numeric_price(str(it)) for it in raw_items]
+        valid = [(i, v) for i, v in enumerate(parsed_nums) if v is not None]
+        if len(valid) == 2 and valid[0][1] != valid[1][1]:
+            low_i = min(valid, key=lambda pair: pair[1])[0]
+            high_i = max(valid, key=lambda pair: pair[1])[0]
+        else:
+            low_i, high_i = 0, 1
+        d.rounded_rectangle(abox, radius=int(36 * scale_u), fill=(15, 31, 52, 242), outline=CYAN, width=max(4, int(6 * scale_u)))
+        hdr = str(eff_cfg.get("header") or "SO SÁNH TRỰC TIẾP")
+        d.text((cx, abox[1] + abh * 0.13), hdr, fill=CYAN, font=_fit_text(d, hdr, abw * 0.86, int(40 * scale_u)), anchor="mm")
+        col_w = abw * 0.41
+        gap = abw * 0.045
+        sx = cx - (col_w * 2 + gap) * 0.5
+        col_y0 = abox[1] + abh * 0.24
+        col_y1 = abox[1] + abh * (0.71 if badge_txt else 0.88)
+        for ci, item_txt in enumerate(raw_items):
+            is_low = ci == low_i
+            x0_c = sx + ci * (col_w + gap)
+            x1_c = x0_c + col_w
+            fill_c = (209, 250, 229, 255) if is_low else (254, 226, 226, 255)
+            out_c = EMERALD if is_low else RED
+            txt_c = (6, 95, 70, 255) if is_low else (153, 27, 27, 255)
+            d.rounded_rectangle((x0_c, col_y0, x1_c, col_y1), radius=int(20 * scale_u), fill=fill_c, outline=out_c, width=max(4, int(7 * scale_u)))
+            d.text(((x0_c + x1_c) * 0.5, (col_y0 + col_y1) * 0.5), str(item_txt).upper(), fill=txt_c, font=_fit_text(d, str(item_txt).upper(), col_w * 0.86, int(42 * scale_u)), anchor="mm")
+            if is_low:
+                cr = int(20 * scale_u)
+                ccx, ccy = x1_c - cr * 0.65, col_y0 + cr * 0.25
+                d.ellipse((ccx - cr, ccy - cr, ccx + cr, ccy + cr), fill=EMERALD, outline=INK, width=max(2, int(3 * scale_u)))
+                d.line([(ccx - cr * 0.42, ccy + cr * 0.02), (ccx - cr * 0.08, ccy + cr * 0.38), (ccx + cr * 0.46, ccy - cr * 0.34)], fill=WHITE, width=max(3, int(5 * scale_u)), joint="curve")
+        if badge_txt:
+            by0 = abox[1] + abh * 0.77
+            by1 = abox[1] + abh * 0.93
+            pw = abw * 0.68
+            d.rounded_rectangle((cx - pw * 0.5, by0, cx + pw * 0.5, by1), radius=int(20 * scale_u), fill=RED, outline=GOLD, width=max(3, int(5 * scale_u)))
+            d.text((cx, (by0 + by1) * 0.5), badge_txt, fill=GOLD, font=_fit_text(d, badge_txt, pw * 0.88, int(44 * scale_u)), anchor="mm")
+
+    elif tpl == "price_compare_3":
+        cols = list(eff_cfg.get("items") or [("SHOP A", "280K"), ("SHOP B", "290K"), ("SALE", "300K")])[:3]
+        # Auto-highlight LOWEST numeric price in emerald green + checkmark; gray/strike HIGHEST trap price!
+        parsed_vals = [_parse_numeric_price(str(it[1]) if len(it) > 1 else str(it[0])) for it in cols]
+        valid_nums = [(i, v) for i, v in enumerate(parsed_vals) if v is not None]
+        if valid_nums and eff_cfg.get("highlight_mode") != "explicit":
+            low_idx = min(valid_nums, key=lambda pair: pair[1])[0]
+            high_idx = max(valid_nums, key=lambda pair: pair[1])[0] if len(valid_nums) >= 2 and min(v for _, v in valid_nums) < max(v for _, v in valid_nums) else -1
+        else:
+            low_idx = next((i for i, it in enumerate(cols) if len(it) > 2 and it[2]), 0)
+            high_idx = -1
+        d.rounded_rectangle(abox, radius=int(34 * scale_u), fill=(15, 31, 52, 238), outline=CYAN, width=max(4, int(6 * scale_u)))
+        hdr = str(eff_cfg.get("header") or "SO SÁNH GIÁ THẬT")
+        d.text((cx, abox[1] + abh * 0.16), hdr, fill=CYAN, font=_fit_text(d, hdr, abw * 0.86, int(42 * scale_u)), anchor="mm")
+        col_w = abw * 0.28
+        gap = abw * 0.035
+        start_x = cx - (col_w * 3 + gap * 2) * 0.5
+        for ci, item in enumerate(cols):
+            ct = t - ci * 0.16
+            if ct < 0:
+                continue
+            cp = _ease_out_back(min(1.0, ct / 0.20))
+            lbl = str(item[0])
+            price = str(item[1]) if len(item) > 1 else ""
+            is_low = ci == low_idx
+            is_high = ci == high_idx
+            x0 = start_x + ci * (col_w + gap)
+            x1 = x0 + col_w
+            y1 = abox[1] + abh * 0.88
+            full_h = abh * (0.60 if is_low else 0.52)
+            cur_h = full_h * cp
+            y0_c = y1 - cur_h
+            if is_low:
+                fill_c, out_c, price_c, bw_c = (209, 250, 229, 255), EMERALD, (5, 150, 105, 255), 8
+            elif is_high:
+                fill_c, out_c, price_c, bw_c = (203, 213, 225, 220), (100, 116, 139, 255), (100, 116, 139, 255), 4
+            else:
+                fill_c, out_c, price_c, bw_c = PAPER, INK, TEAL, 5
+            d.rounded_rectangle((x0, y0_c, x1, y1), radius=int(18 * scale_u), fill=fill_c, outline=out_c, width=max(3, int(bw_c * scale_u)))
+            if cp > 0.45:
+                d.text(((x0 + x1) * 0.5, y1 - cur_h * 0.68), lbl, fill=INK if not is_high else (71, 85, 105, 255), font=_fit_text(d, lbl, col_w * 0.86, int(36 * scale_u)), anchor="mm")
+                d.text(((x0 + x1) * 0.5, y1 - cur_h * 0.30), price, fill=price_c, font=_fit_text(d, price, col_w * 0.86, int(44 * scale_u)), anchor="mm")
+                if is_low:
+                    # Crisp emerald checkmark circle badge on lowest price
+                    cr = int(20 * scale_u)
+                    ccx, ccy = x1 - cr * 0.65, y0_c + cr * 0.20
+                    d.ellipse((ccx - cr, ccy - cr, ccx + cr, ccy + cr), fill=EMERALD, outline=INK, width=max(2, int(3 * scale_u)))
+                    d.line([(ccx - cr * 0.42, ccy + cr * 0.02), (ccx - cr * 0.08, ccy + cr * 0.38), (ccx + cr * 0.46, ccy - cr * 0.34)], fill=WHITE, width=max(3, int(5 * scale_u)), joint="curve")
+                elif is_high:
+                    # Red diagonal strikethrough on highest/trap price
+                    sp = _ease_out_cubic(min(1.0, max(0.0, (ct - 0.14) / 0.22)))
+                    sx0, sy0 = x0 + col_w * 0.14, y1 - cur_h * 0.16
+                    sx1, sy1 = x1 - col_w * 0.14, y1 - cur_h * 0.44
+                    d.line((sx0, sy0, sx0 + (sx1 - sx0) * sp, sy0 + (sy1 - sy0) * sp), fill=RED, width=max(5, int(7 * scale_u)))
+
+    elif tpl == "price_trap" or (tpl == "badge_callout" and any(sep in str(eff_cfg.get("value") or "") for sep in ("→", "->"))):
+        raw_v = str(eff_cfg.get("value") or "")
+        if "→" in raw_v or "->" in raw_v:
+            parts = [p.strip() for p in raw_v.replace("→", "->").split("->", 1)]
+            old_p = str(eff_cfg.get("old_price") or parts[0])
+            new_p = str(eff_cfg.get("new_price") or (parts[1] if len(parts) > 1 else "300K"))
+        else:
+            old_p = str(eff_cfg.get("old_price") or "600K")
+            new_p = str(eff_cfg.get("new_price") or "300K")
+        disc = str(eff_cfg.get("discount") or "-50%")
+        top_lbl = str(eff_cfg.get("label_top") or eff_cfg.get("label") or "GIẢM NỬA GIÁ?")
+        d.rounded_rectangle(abox, radius=int(36 * scale_u), fill=(15, 31, 52, 240), outline=CYAN, width=max(4, int(6 * scale_u)))
+        d.text((cx - abw * 0.08, abox[1] + abh * 0.20), top_lbl, fill=CYAN, font=_fit_text(d, top_lbl, abw * 0.68, int(44 * scale_u)), anchor="mm")
+        # Red discount pill badge anchored cleanly at top-right inside card
+        dp_w, dp_h = abw * 0.23, abh * 0.22
+        dp_x1, dp_y0 = abox[2] - abw * 0.04, abox[1] + abh * 0.08
+        d.rounded_rectangle((dp_x1 - dp_w, dp_y0, dp_x1, dp_y0 + dp_h), radius=int(18 * scale_u), fill=RED, outline=INK, width=max(3, int(4 * scale_u)))
+        d.text((dp_x1 - dp_w * 0.5, dp_y0 + dp_h * 0.5), disc, fill=GOLD, font=_fit_text(d, disc, dp_w * 0.84, int(42 * scale_u)), anchor="mm")
+        # Old price (muted + red diagonal strikethrough) -> vector arrow -> bold new price
+        mid_y = abox[1] + abh * 0.62
+        old_cx = abox[0] + abw * 0.24
+        new_cx = abox[0] + abw * 0.76
+        d.text((old_cx, mid_y), old_p, fill=(148, 163, 184, 255), font=_fit_text(d, old_p, abw * 0.34, int(74 * scale_u)), anchor="mm")
+        lp = _ease_out_cubic(min(1.0, t / 0.25))
+        d.line((old_cx - abw * 0.14, mid_y + abh * 0.10, old_cx - abw * 0.14 + abw * 0.28 * lp, mid_y - abh * 0.10), fill=RED, width=max(7, int(10 * scale_u)))
+        _draw_arrow(d, abox[0] + abw * 0.42, mid_y, abox[0] + abw * 0.58, mid_y, color=GOLD, width=max(6, int(10 * scale_u)))
+        np_s = 0.82 + 0.18 * _ease_out_back(min(1.0, max(0.0, (t - 0.12) / 0.24)))
+        d.text((new_cx, mid_y), new_p, fill=GOLD, font=_fit_text(d, new_p, abw * 0.36, int(86 * scale_u * np_s)), anchor="mm")
+
+    elif tpl == "price_history_chart":
+        title = str(eff_cfg.get("title") or "LỊCH SỬ GIÁ")
+        pts_raw = eff_cfg.get("points") or [("TUẦN TRƯỚC", 280, "280K"), ("KÊ GIÁ", 600, "600K"), ("SALE", 300, "300K")]
+        d.rounded_rectangle(abox, radius=int(36 * scale_u), fill=(15, 31, 52, 242), outline=CYAN, width=max(4, int(6 * scale_u)))
+        d.text((cx, abox[1] + abh * 0.13), title, fill=CYAN, font=_fit_text(d, title, abw * 0.86, int(42 * scale_u)), anchor="mm")
+        # Subtle horizontal grid inside plot area
+        px0, px1 = abox[0] + abw * 0.14, abox[2] - abw * 0.14
+        py0, py1 = abox[1] + abh * 0.27, abox[1] + abh * 0.75
+        for gf in (0.0, 0.5, 1.0):
+            gy = py0 + (py1 - py0) * gf
+            d.line((px0, gy, px1, gy), fill=(51, 65, 85, 210), width=max(2, int(3 * scale_u)))
+        vals = [float(p[1]) for p in pts_raw]
+        vmin, vmax = min(vals) * 0.78, max(vals) * 1.08
+        vspan = max(1.0, vmax - vmin)
+        peak_i = vals.index(max(vals))
+        coords = []
+        for idx_p, (lbl_p, v_p, disp_p) in enumerate(pts_raw):
+            u_x = idx_p / float(max(1, len(pts_raw) - 1))
+            sx = px0 + (px1 - px0) * u_x
+            sy = py1 - (py1 - py0) * ((float(v_p) - vmin) / vspan)
+            coords.append((sx, sy, str(lbl_p), str(disp_p)))
+        # Animated polyline drawing left-to-right
+        draw_u = _ease_out_cubic(min(1.0, t / max(0.35, min(0.9, dur * 0.55))))
+        seg_count = max(1, len(coords) - 1)
+        for si in range(seg_count):
+            seg_lo, seg_hi = si / float(seg_count), (si + 1) / float(seg_count)
+            if draw_u <= seg_lo:
+                continue
+            su = _clamp01((draw_u - seg_lo) / (seg_hi - seg_lo))
+            a_x, a_y = coords[si][0], coords[si][1]
+            b_x, b_y = coords[si + 1][0], coords[si + 1][1]
+            seg_col = RED if (si + 1) == peak_i else (EMERALD if vals[si + 1] <= vals[si] else GOLD)
+            d.line((a_x, a_y, a_x + (b_x - a_x) * su, a_y + (b_y - a_y) * su), fill=seg_col, width=max(6, int(10 * scale_u)))
+        for idx_p, (sx, sy, lbl_p, disp_p) in enumerate(coords):
+            if draw_u < (idx_p / float(seg_count)) - 0.05:
+                continue
+            is_pk = idx_p == peak_i
+            dot_c = RED if is_pk else (EMERALD if idx_p == 0 else GOLD)
+            dr = int((14 if is_pk else 11) * scale_u)
+            d.ellipse((sx - dr, sy - dr, sx + dr, sy + dr), fill=dot_c, outline=INK, width=max(2, int(4 * scale_u)))
+            d.text((sx, sy + (28 if not is_pk else -30) * scale_u), disp_p, fill=dot_c, font=_fit_text(d, disp_p, abw * 0.28, int(38 * scale_u)), anchor="mm")
+            d.text((sx, py1 + abh * 0.12), lbl_p, fill=(226, 232, 240, 255), font=_fit_text(d, lbl_p, abw * 0.30, int(30 * scale_u)), anchor="mm")
+            if is_pk:
+                # Pin lightning bolt icon strictly to the inflated peak price (600K), NEVER to sale price (300K)!
+                _draw_bolt_icon(d, sx + 48 * scale_u, sy - 6 * scale_u, max(16, int(22 * scale_u)))
+
+    elif tpl == "badge_callout":
+        d.rounded_rectangle(abox, radius=int(36 * scale_u), fill=(15, 31, 52, 238), outline=GOLD, width=max(4, int(6 * scale_u)))
+        val = str(eff_cfg.get("value") or "CHÚ Ý!")
+        lbl = str(eff_cfg.get("label") or "").strip()
+        pill_w = abw * 0.86
+        pill_y0 = abox[1] + abh * (0.16 if lbl else 0.24)
+        pill_y1 = abox[1] + abh * (0.56 if lbl else 0.76)
+        d.rounded_rectangle((cx - pill_w * 0.5, pill_y0, cx + pill_w * 0.5, pill_y1), radius=int(24 * scale_u), fill=RED, outline=INK, width=max(3, int(5 * scale_u)))
+        d.text((cx, (pill_y0 + pill_y1) * 0.5), val, fill=GOLD, font=_fit_text(d, val, pill_w * 0.88, int(64 * scale_u)), anchor="mm")
+        if lbl:
+            if "✓" in lbl:
+                lbl_clean = lbl.replace("✓", "").strip()
+                d.text((cx - 18 * scale_u, abox[1] + abh * 0.77), lbl_clean, fill=(255, 255, 255, 255), font=_fit_text(d, lbl_clean, abw * 0.74, int(44 * scale_u)), anchor="mm")
+                chk_x = min(abox[2] - 42 * scale_u, cx + abw * 0.30)
+                chk_y = abox[1] + abh * 0.77
+                cr = int(18 * scale_u)
+                d.ellipse((chk_x - cr, chk_y - cr, chk_x + cr, chk_y + cr), fill=EMERALD, outline=INK, width=max(2, int(3 * scale_u)))
+                d.line([(chk_x - cr * 0.42, chk_y + cr * 0.02), (chk_x - cr * 0.08, chk_y + cr * 0.38), (chk_x + cr * 0.44, chk_y - cr * 0.32)], fill=WHITE, width=max(3, int(4 * scale_u)), joint="curve")
+            else:
+                d.text((cx, abox[1] + abh * 0.77), lbl, fill=(255, 255, 255, 255), font=_fit_text(d, lbl, abw * 0.88, int(46 * scale_u)), anchor="mm")
+
+    elif tpl == "strike_reveal":
+        # Sequential pop-in: 0.0-0.28s top box -> 0.28-0.58s red strike sweep -> 0.58-0.85s bottom green reveal pill
+        d.rounded_rectangle(abox, radius=int(34 * scale_u), fill=(15, 31, 52, 238), outline=CYAN, width=max(4, int(6 * scale_u)))
+        top_txt = str(eff_cfg.get("strike_text") or "600K")
+        rev_txt = str(eff_cfg.get("reveal_text") or "300K")
+        top_p = _ease_out_back(min(1.0, t / 0.28))
+        s_h = abh * 0.30 * max(0.05, top_p)
+        s_yc = abox[1] + abh * 0.29
+        s_box = (abox[0] + abw * 0.08, s_yc - s_h * 0.5, abox[2] - abw * 0.08, s_yc + s_h * 0.5)
+        d.rounded_rectangle(s_box, radius=int(18 * scale_u), fill=(226, 232, 240, 255), outline=INK, width=max(3, int(4 * scale_u)))
+        if top_p > 0.45:
+            d.text((cx, s_yc), top_txt, fill=(71, 85, 105, 255), font=_fit_text(d, top_txt, abw * 0.76, int(52 * scale_u)), anchor="mm")
+        if t >= 0.26:
+            lp = _ease_out_cubic(min(1.0, (t - 0.26) / 0.30))
+            d.line((s_box[0] + abw * 0.04, s_box[3] - 8 * scale_u, s_box[0] + abw * 0.04 + (s_box[2] - s_box[0] - abw * 0.08) * lp, s_box[1] + 8 * scale_u), fill=RED, width=max(8, int(12 * scale_u)))
+        if t >= 0.54:
+            rp = _ease_out_back(min(1.0, (t - 0.54) / 0.26))
+            r_h = abh * 0.34 * max(0.05, rp)
+            r_yc = abox[1] + abh * 0.71
+            d.rounded_rectangle((abox[0] + abw * 0.08, r_yc - r_h * 0.5, abox[2] - abw * 0.08, r_yc + r_h * 0.5), radius=int(20 * scale_u), fill=EMERALD, outline=INK, width=max(3, int(5 * scale_u)))
+            if rp > 0.45:
+                d.text((cx, r_yc), rev_txt, fill=INK, font=_fit_text(d, rev_txt, abw * 0.78, int(56 * scale_u)), anchor="mm")
+
+    elif tpl == "number_counter":
+        d.rounded_rectangle(abox, radius=int(36 * scale_u), fill=(15, 31, 52, 240), outline=GOLD, width=max(4, int(6 * scale_u)))
+        lbl = str(eff_cfg.get("label") or "GIÁ THỰC TẾ")
+        disp = str(eff_cfg.get("display_text") or "").strip()
+        d.text((cx, abox[1] + abh * 0.24), lbl, fill=CYAN, font=_fit_text(d, lbl, abw * 0.88, int(44 * scale_u)), anchor="mm")
+        if disp:
+            if "→" in disp or "->" in disp:
+                ps = [p.strip() for p in disp.replace("→", "->").split("->", 1)]
+                d.text((abox[0] + abw * 0.26, abox[1] + abh * 0.62), ps[0], fill=RED, font=_fit_text(d, ps[0], abw * 0.36, int(72 * scale_u)), anchor="mm")
+                _draw_arrow(d, abox[0] + abw * 0.45, abox[1] + abh * 0.62, abox[0] + abw * 0.57, abox[1] + abh * 0.62, color=GOLD, width=max(6, int(9 * scale_u)))
+                d.text((abox[0] + abw * 0.75, abox[1] + abh * 0.62), ps[1], fill=GOLD, font=_fit_text(d, ps[1], abw * 0.36, int(78 * scale_u)), anchor="mm")
+            else:
+                d.text((cx, abox[1] + abh * 0.62), disp, fill=GOLD, font=_fit_text(d, disp, abw * 0.88, int(84 * scale_u)), anchor="mm")
+        else:
+            start_v = float(eff_cfg.get("start_value") or 0)
+            end_v = float(eff_cfg.get("end_value") if eff_cfg.get("end_value") is not None else 60)
+            suffix = str(eff_cfg.get("suffix") or "")
+            cur_v = int(round(start_v + (end_v - start_v) * _ease_out_cubic(min(1.0, t / max(0.4, dur * 0.65)))))
+            d.text((cx, abox[1] + abh * 0.62), f"{cur_v:,}{suffix}", fill=GOLD, font=_fit_text(d, f"{int(end_v):,}{suffix}", abw * 0.86, int(92 * scale_u)), anchor="mm")
+
+    else:  # chat_mockup / calendar_card compact RGBA overlay
+        d.rounded_rectangle(abox, radius=int(34 * scale_u), fill=PAPER, outline=CYAN, width=max(4, int(6 * scale_u)))
+        hdr = str(eff_cfg.get("header") or eff_cfg.get("title") or ("TIN NHẮN MỚI" if tpl == "chat_mockup" else "LỊCH MỚI"))
+        msg = str(eff_cfg.get("message") or "")
+        d.text((cx, abox[1] + abh * (0.30 if msg else 0.50)), hdr, fill=TEAL, font=_fit_text(d, hdr, abw * 0.86, int(46 * scale_u)), anchor="mm")
+        if msg:
+            d.rounded_rectangle((abox[0] + abw * 0.10, abox[1] + abh * 0.50, abox[2] - abw * 0.10, abox[1] + abh * 0.84), radius=int(20 * scale_u), fill=TEAL)
+            d.text((cx, abox[1] + abh * 0.67), msg, fill=(255, 255, 255, 255), font=_fit_text(d, msg, abw * 0.74, int(44 * scale_u)), anchor="mm")
+
+    # Optional vector maritime anchor strictly clamped inside (x: 0.08..0.92, y: 0.14..0.66)
+    if eff_cfg.get("show_anchor"):
+        _draw_vector_anchor(d, anchor_safe_bbox(width, height), stroke=max(5, int(9 * scale_u)))
+
+    # Hard clamp inside GRAPHIC_SAFE_BOX so overlap with SUBTITLE_SAFE_ZONE == 0px
+    clipped = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    clipped.paste(out.crop((gx0, gy0, gx1, gy1)), (gx0, gy0))
+    return clipped
 
 
 def render_card_template(

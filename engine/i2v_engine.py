@@ -11,6 +11,9 @@ from i2v_drivers.web_dropin import WebDropinDriver
 def process_project(project_json_path,animate_all=False,scene_id=None,force=False):
     path=Path(project_json_path).resolve()
     project=json.loads(path.read_text(encoding="utf-8-sig"))
+    from shots import is_local
+    if is_local(project):
+        raise ValueError("Chế độ 2D local dùng camera và ảnh trên máy.")
     folder=path.parent
     config=project.get("pipeline",{}).get("i2v",{})
     driver=config.get("driver","web_dropin")

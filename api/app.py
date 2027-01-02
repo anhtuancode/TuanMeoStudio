@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.base import BaseHTTPMiddleware
 
 from api.db import JobDB
 from api.job_manager import JobManager
@@ -17,10 +19,52 @@ from api.routes import library, dashboard, jobs, multichannel, projects, setting
 from api.version import APP_VERSION
 
 
+_HEALTH_PNA_HEADERS = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Headers": "*",
+    "Access-Control-Allow-Private-Network": "true",
+}
+
+
+class _HealthPNAMiddleware(BaseHTTPMiddleware):
+    """Isolated CORS + Chrome PNA/LNA headers strictly for /api/health (never allow credentials)."""
+
+    async def dispatch(self, request: Request, call_next):
+        if request.url.path == "/api/health":
+            if request.method == "OPTIONS":
+                return Response(status_code=204, headers=_HEALTH_PNA_HEADERS)
+            if request.method == "GET":
+                response = await call_next(request)
+                for k, v in _HEALTH_PNA_HEADERS.items():
+                    response.headers[k] = v
+                if "access-control-allow-credentials" in response.headers:
+                    del response.headers["access-control-allow-credentials"]
+                return response
+        return await call_next(request)
+
+
+def _ensure_ffmpeg_in_path() -> str | None:
+    """Resolve FFmpeg once (incl. WinGet install) and prepend its folder to PATH for child processes."""
+    try:
+        from render_short import find_binary
+
+        ff_path = Path(find_binary("ffmpeg"))
+        bin_dir = str(ff_path.parent)
+        cur_path = os.environ.get("PATH", "")
+        parts = [p for p in cur_path.split(os.pathsep) if p]
+        if not any(os.path.normcase(p) == os.path.normcase(bin_dir) for p in parts):
+            os.environ["PATH"] = bin_dir + (os.pathsep + cur_path if cur_path else "")
+        return str(ff_path)
+    except Exception:
+        return None
+
+
 def create_app(
     paths: StudioPaths | None = None,
     job_manager: JobManager | None = None,
 ) -> FastAPI:
+    _ensure_ffmpeg_in_path()
     studio_paths = paths or StudioPaths()
     db = job_manager.db if job_manager is not None else JobDB(studio_paths.db_path)
     manager = job_manager or JobManager(db=db, paths=studio_paths, render_concurrency=1)
@@ -57,7 +101,12 @@ def create_app(
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    app.add_middleware(_HealthPNAMiddleware)
 
+    from api.routes import history
+    from api.routes import voice
+    app.include_router(voice.router)
+    app.include_router(history.router)
     app.include_router(styles.router)
     app.include_router(projects.router)
     from api.routes import director
@@ -72,7 +121,13 @@ def create_app(
 
     @app.get("/api/health")
     def health():
-        return {"ok": True, "version": APP_VERSION, "render_concurrency": manager.render_concurrency, "cafe_3d": True, "stage3d": True}
+        from phase2_common import env
+        active_port = int(os.environ.get("STUDIO_PORT") or 8000)
+        return {"ok": True, "app": "tuanmeostudio", "port": active_port, "version": APP_VERSION,
+                "render_concurrency": manager.render_concurrency,
+                "cafe_3d": True, "stage3d": True, "survival": env("STUDIO_SURVIVAL") != "0",
+                "survival_writer": bool(env("SURVIVAL_FREE_GEMINI_MODEL") and env("GEMINI_API_KEY")),
+                "survival_cloud": env("SURVIVAL_FREE_CLOUDFLARE") == "1"}
 
     @app.get("/api/health/preflight")
     def health_preflight(channel_id: str | None = None, require_youtube: bool = True):

@@ -78,28 +78,40 @@ def inspect_scene_image(
         "shot_type": scene.get("shot_type", ""),
     }
 
-    requirements = json.dumps({k:v for k,v in summary.items() if v}, ensure_ascii=False, separators=(',',':'))
     if str(render_mode or "sprite_overlay").strip().lower() == "sprite_overlay":
+        ctx_desc = str(((scene.get("image_prompt_context") or {}).get("description")) or "").strip()
+        bg_summary = {
+            "id": scene.get("id"),
+            "location": scene.get("location_key") or scene.get("location_id") or "",
+            "scene_mood_light": scene.get("scene_mood_light", ""),
+            "shot_type": scene.get("shot_type", ""),
+            "bg_description": ctx_desc,
+        }
+        requirements = json.dumps({k: v for k, v in bg_summary.items() if v}, ensure_ascii=False, separators=(",", ":"))
         prompt = (
-            "You are a strict Empty-Background QA Inspector for 'Người Que Giải Mã' (2D stickmen will be composited LATER in code!).\n"
-            "Inspect this vertical 9:16 BACKGROUND image against ALL 4 mandatory criteria:\n"
+            "You are a strict Empty-Background QA Inspector for 'Que Xưởng Phim' (2D stickmen, handheld props, and UI/graphic cards are composited LATER in code!).\n"
+            "Inspect this vertical 9:16 EMPTY BACKGROUND image against ALL 4 mandatory criteria:\n"
             "1. ZERO PEOPLE / ZERO STICKMEN (CRITICAL): FAIL IMMEDIATELY if ANY person, human, stickman, cartoon character, face, silhouette, or hands appear anywhere in the image. "
-            "If failed here, set fix_instruction_en = 'Remove ALL people, stickmen, and characters completely; render only the empty 3D background environment and props.'\n"
+            "If failed here, set fix_instruction_en = 'Remove ALL people, stickmen, and characters completely; render only the empty 2D background environment.'\n"
             "2. NO GARBAGE TEXT / HEX CODES: FAIL if ANY letters, numbers, rubber-stamp codes (like '2E10'), '#HEX', truncated English text, signage words, or AI gibberish appear.\n"
-            "3. EXACT PROPS & PHYSICAL STATE: FAIL if a key background prop/damage state required by visual_action/required_props is missing or wrong "
-            "(e.g., empty frying pan without a fried egg when egg is required; glossy intact mirror when melted plastic + smoke is required; convex facade when concave is required; missing louver slats).\n"
-            "4. CLEAR OPEN FLOOR SPACE: FAIL if a table/desk/pan blocks the character placement zone (when props are on the right, left foreground floor must be open and unobstructed).\n\n"
+            "3. ENVIRONMENT & BACKGROUND SETTING (NEVER FAIL FOR OVERLAYS): Characters, handheld character props (smartphone/phone, wallet/ví_tiền, coffee, money, card, bag, box, watch), "
+            "UI mockups (mockup_*), price tags/numbers/strikethroughs (600K, 50%, charts like biểu_đồ_giá), and text boards (bảng_phấn writing) are overlaid LATER in code and text/numbers are FORBIDDEN in AI backgrounds. "
+            "NEVER fail an empty background for missing characters, handheld props, UI mockups, charts, price tags, or text. "
+            "Background set-pieces and thematic storytelling objects (e.g. anchor, desk, bed, sofa, lamp, shelves, spotlight, cafe counter) placed cleanly on one side or in the background are ALLOWED and desirable — do NOT fail them for being present. "
+            "Only FAIL here if the physical room/environment/lighting is completely wrong, blank/solid white, severely corrupted/unusable, or clashes with the bright orange hoodie (e.g. solid orange/red wall or harsh magenta neon).\n"
+            "4. CLEAR OPEN FLOOR SPACE: FAIL if a table/desk/giant prop blocks the foreground character placement zone (when props sit on one side, the foreground floor where the stickman stands must be open and unobstructed).\n\n"
             "Return JSON {passed, score (1-10), defects (short list), fix_instruction_en (concise concrete English fix if failed, else empty)}.\n"
             f"Background scene requirements: {requirements}"
         )
     else:
+        requirements = json.dumps({k: v for k, v in summary.items() if v}, ensure_ascii=False, separators=(",", ":"))
         ref_note = ""
         if mascot_ref_path and Path(mascot_ref_path).is_file():
             parts.append(_encode_image_part(Path(mascot_ref_path), max_side=512))
             ref_note = "The second image is the locked mascot reference (nguoi_que_giai_ma)."
         cast_ids = summary["cast_ids"] or []
         mascot_rule_line = (
-            "3. MASCOT CONSISTENCY: 'nguoi_que_giai_ma' MUST be a 2D flat white stickman with thick black outline, bald smooth round white head (NO hair), visible white neck, round black glasses, plain bright orange pullover hoodie (no text), black pants.\n"
+            "3. MASCOT CONSISTENCY: 'nguoi_que_giai_ma' MUST be a 2D flat white stickman with thick black outline, bald smooth round white head (NO hair), head resting directly on the hoodie with no visible neck, round black glasses, plain bright orange pullover hoodie (no text), black pants.\n"
             if "nguoi_que_giai_ma" in cast_ids
             else "3. MASCOT CONSISTENCY: SKIP (main orange-hoodie mascot is NOT in this scene's cast_ids — do NOT require orange hoodie or bald head on side characters).\n"
         )
@@ -336,3 +348,74 @@ def validate_anti_repeat_backgrounds(
         "max_consecutive_run": best_run,
         "max_usage_ratio": round(worst_ratio, 3),
     }
+
+
+def check_bg_host_contrast(
+    img_or_path: str | Path | Image.Image,
+    *,
+    host_zone: tuple[float, float, float, float] = (0.18, 0.25, 0.82, 0.72),
+    max_orange_ratio: float = 0.20,
+) -> dict[str, Any]:
+    """Validate background behind host_cam is cool/contrasting (NO orange/red walls) and clean at top 3%."""
+    import numpy as np
+
+    img = Image.open(img_or_path) if not isinstance(img_or_path, Image.Image) else img_or_path
+    rgb = np.asarray(img.convert("RGB"), dtype=np.float32) / 255.0
+    h, w, _ = rgb.shape
+    x0, y0, x1, y1 = (
+        int(round(w * host_zone[0])),
+        int(round(h * host_zone[1])),
+        int(round(w * host_zone[2])),
+        int(round(h * host_zone[3])),
+    )
+    zone = rgb[max(0, y0):max(1, y1), max(0, x0):max(1, x1)]
+    r, g, b = zone[..., 0], zone[..., 1], zone[..., 2]
+    cmax = np.maximum(np.maximum(r, g), b)
+    cmin = np.minimum(np.minimum(r, g), b)
+    delta = cmax - cmin
+    sat = np.where(cmax > 1e-4, delta / np.maximum(cmax, 1e-4), 0.0)
+    # Hue in degrees [0, 360)
+    hue = np.zeros_like(cmax)
+    mask_r = (delta > 1e-4) & (cmax == r)
+    hue[mask_r] = (60.0 * ((g[mask_r] - b[mask_r]) / delta[mask_r])) % 360.0
+    is_orange_red = mask_r & ((hue <= 36.0) | (hue >= 332.0)) & (sat >= 0.28) & (cmax >= 0.42)
+    orange_ratio = float(is_orange_red.mean())
+
+    mean_r, mean_g, mean_b = float(r.mean() * 255), float(g.mean() * 255), float(b.mean() * 255)
+    warm_dominant = (mean_r - mean_b > 42.0) and (mean_r - mean_g > 18.0) and (mean_r > 135.0)
+
+    # Check top 3% edge strip for stray coral/orange leak or abrupt cut bar vs row band at 6%..12%
+    top_h = max(4, int(round(h * 0.03)))
+    inner_y0 = max(top_h + 2, int(round(h * 0.06)))
+    inner_y1 = max(inner_y0 + 4, int(round(h * 0.12)))
+    top_strip = rgb[:top_h] * 255.0
+    inner_band = rgb[inner_y0:inner_y1] * 255.0
+    top_mean = top_strip.mean(axis=(0, 1))
+    inner_mean = inner_band.mean(axis=(0, 1))
+    top_delta = float(np.linalg.norm(top_mean - inner_mean))
+    top_warm = (top_mean[0] - top_mean[2] > 50.0) and (top_mean[0] > 140.0)
+    top_strip_anomaly = bool(top_delta > 65.0 and top_warm)
+
+    violations: list[str] = []
+    if orange_ratio > max_orange_ratio or warm_dominant:
+        violations.append(f"orange_red_bg_behind_host(orange_ratio={orange_ratio:.2f},mean_rgb=({mean_r:.0f},{mean_g:.0f},{mean_b:.0f}))")
+    if top_strip_anomaly:
+        violations.append(f"top_3pct_strip_anomaly(delta={top_delta:.1f},top_rgb=({top_mean[0]:.0f},{top_mean[1]:.0f},{top_mean[2]:.0f}))")
+
+    return {
+        "passed": not violations,
+        "orange_ratio": round(orange_ratio, 4),
+        "warm_dominant": bool(warm_dominant),
+        "top_strip_anomaly": top_strip_anomaly,
+        "violations": violations,
+    }
+
+
+def sanitize_bg_top_strip(img: Image.Image, strip_ratio: float = 0.045) -> Image.Image:
+    """Crop away stray orange/cut artifact bars inside top 0..4% and rescale cleanly full-bleed."""
+    report = check_bg_host_contrast(img)
+    if not report.get("top_strip_anomaly"):
+        return img
+    w, h = img.size
+    cut_y = max(4, int(round(h * strip_ratio)))
+    return img.crop((0, cut_y, w, h)).resize((w, h), Image.Resampling.LANCZOS)

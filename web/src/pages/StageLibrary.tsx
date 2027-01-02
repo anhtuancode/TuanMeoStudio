@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
+import { LibraryHeader } from '../components/StudioSkills';
 import DirectorLab from './DirectorLab';
 
 import {catalog,Group,previewScene} from '../../../remotion/src/stage3d/catalog';
@@ -84,21 +85,21 @@ export default function StageLibrary(){
     const next=favorites.includes(key)?favorites.filter(id=>id!==key):[...favorites,key];
     saveSelection(next);
   }
-  return <section className="space-y-4">
-    <h1 className="text-xl font-bold">Kho tài nguyên 3D</h1>
+  return <section className="space-y-5">
+    <LibraryHeader />
     <DirectorLab/>
-    <details className="studio-card p-3 text-sm">
-      <summary className="cursor-pointer">Token Gemini theo dự án</summary>
-      <div className="overflow-auto">
-        {usage.length===0 ? <p>Chưa có số liệu Gemini.</p> : <table className="w-full text-left">
-          <thead><tr>{['Dự án','Bước','Model','Lượt','Vào','Ra','Cache','Suy luận','Tổng'].map(label=><th key={label} className="p-2">{label}</th>)}</tr></thead>
-          <tbody>{usage.map((row,i)=><tr key={i}>{['project','step','model','calls','input','output','cached','thoughts','total'].map(key=><td className="p-2" key={key}>{row[key]||row[key]===0?row[key]:'—'}</td>)}</tr>)}</tbody>
+    <details className="studio-card p-4 text-sm">
+      <summary className="cursor-pointer font-semibold text-[var(--studio-title)]">Token Gemini theo dự án</summary>
+      <div className="overflow-auto mt-3">
+        {usage.length===0 ? <p className="text-[var(--studio-muted)]">Chưa có số liệu Gemini.</p> : <table className="w-full text-left text-xs">
+          <thead><tr className="text-[var(--studio-muted)] border-b border-[var(--studio-border)]">{['Dự án','Bước','Model','Lượt','Vào','Ra','Cache','Suy luận','Tổng'].map(label=><th key={label} className="p-2">{label}</th>)}</tr></thead>
+          <tbody>{usage.map((row,i)=><tr key={i} className="border-b border-[var(--studio-border)]/60">{['project','step','model','calls','input','output','cached','thoughts','total'].map(key=><td className="p-2" key={key}>{row[key]||row[key]===0?row[key]:'—'}</td>)}</tr>)}</tbody>
         </table>}
       </div>
     </details>
-    <div className="flex flex-wrap gap-2">
+    <div className="studio-segmented" role="group" aria-label="Nhóm tài nguyên 3D">
       {(Object.keys(labels) as Group[]).map(g=><button key={g} type="button"
-        className={group===g?'studio-btn-primary rounded-xl px-3 py-2':'studio-card px-3 py-2'}
+        className={`studio-seg-item ${group===g?'studio-seg-active':''}`}
         aria-pressed={group===g} onClick={()=>{setGroup(g);setIndex(0);setQuery('');setPlaying(false);}}>
         {labels[g]} · {catalog[g].length}
       </button>)}

@@ -58,6 +58,12 @@ def run_full_auto(
     clean_slug = safe_name(slug)
     proj_dir = (projects_root or (ROOT / "projects")) / clean_slug
     proj_json = proj_dir / "project.json"
+    if proj_json.is_file():
+        from survival import enabled, produce
+        existing = json.loads(proj_json.read_text(encoding="utf-8-sig"))
+        if enabled(existing):
+            output = produce(proj_json, existing, render=not pause_before_render)
+            return {"slug": clean_slug, "output_video": str(output or ""), "paused": pause_before_render}
     if proj_json.is_file() and is_local(json.loads(proj_json.read_text(encoding="utf-8-sig"))):
         project = json.loads(proj_json.read_text(encoding="utf-8-sig"))
         if project["pipeline"].get("locked_2d") and not any(s.get("shots") for s in project["scenes"]):

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { GlobalJobWidget } from "./components/GlobalJobWidget";
 import { TopProgressBar } from "./components/LoadingUI";
 import { readNavMode, StudioNav, type NavMode } from "./components/StudioNav";
@@ -9,16 +9,19 @@ import AnalyticsDashboardPage from "./pages/AnalyticsDashboardPage";
 import LibraryPage from "./pages/LibraryPage";
 const StageLibrary = lazy(() => import('./pages/StageLibrary'));
 import DashboardPage from "./pages/DashboardPage";
-import StylesPage from "./pages/StylesPage";
+import VoiceStudio from "./components/VoiceStudio";
+const HistoryStudioPage = lazy(()=>import("./pages/HistoryStudioPage"));
+const SkillLibraryPage = lazy(()=>import("./pages/SkillLibraryPage"));
+const SkillStorePage = lazy(()=>import("./pages/SkillStorePage"));
 import ContentStudioPage from "./pages/ContentStudioPage";
 import ThreadsStudioPage from "./pages/ThreadsStudioPage";
 import StoryboardPage from "./pages/StoryboardPage";
-import YouTubePage from "./pages/YouTubePage";
 import QueuePage from "./pages/QueuePage";
 import SettingsPage from "./pages/SettingsPage";
 
 export default function App() {
   const { connected, liveLogs } = useJobEvents();
+  const { search } = useLocation();
   const { theme, toggleTheme } = useTheme();
   const [navMode, setNavMode] = useState<NavMode>(() => readNavMode());
 
@@ -40,14 +43,19 @@ export default function App() {
         <Routes>
           <Route path="/" element={<AnalyticsDashboardPage />} />
           <Route path="/library" element={<LibraryPage />} />
+          <Route path="/library/history" element={<Suspense fallback="Đang tải…"><SkillLibraryPage history key="history"/></Suspense>} />
+          <Route path="/library/survival" element={<Suspense fallback="Đang tải…"><SkillLibraryPage history={false} key="survival"/></Suspense>} />
           <Route path="/library/3d" element={<Suspense fallback={<p>Đang tải kho 3D…</p>}><StageLibrary /></Suspense>} />
           <Route path="/videos" element={<DashboardPage />} />
-          <Route path="/styles" element={<StylesPage />} />
-          <Route path="/new" element={<ContentStudioPage />} />
+          <Route path="/skills" element={<Suspense fallback="Đang tải…"><SkillStorePage /></Suspense>} />
+          <Route path="/styles" element={<Navigate replace to="/settings" />} />
+          <Route path="/voice" element={<VoiceStudio />} />
+          <Route path="/history" element={<Suspense fallback="Đang tải…"><HistoryStudioPage /></Suspense>} />
+          <Route path="/new" element={<ContentStudioPage key={new URLSearchParams(search).get("skill")==="survival"?"survival":"shorts"} />} />
           <Route path="/threads" element={<ThreadsStudioPage />} />
           <Route path="/projects/:slug" element={<StoryboardPage />} />
-          <Route path="/youtube" element={<YouTubePage />} />
-          <Route path="/calendar" element={<Navigate to="/youtube" replace />} />
+          <Route path="/youtube" element={<Navigate to={"/videos" + (search || "?filter=all")} replace />} />
+          <Route path="/calendar" element={<Navigate to={"/videos" + (search || "?filter=scheduled")} replace />} />
           <Route path="/analytics" element={<Navigate to="/" replace />} />
           <Route path="/queue" element={<QueuePage liveLogs={liveLogs} />} />
           <Route path="/settings" element={<SettingsPage liveConnected={connected} />} />

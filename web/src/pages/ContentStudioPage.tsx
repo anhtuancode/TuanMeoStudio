@@ -1,3 +1,4 @@
+import {VoicePanel, type Profile} from "../components/VoiceStudio";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -13,6 +14,8 @@ import {
   ShieldAlert,
   Sparkles,
 } from "lucide-react";
+import { useSkillHelp } from "../components/SkillHelp";
+import { SkillPicker } from "../components/StudioSkills";
 import { api } from "../api";
 import { Accordion } from "../components/Accordion";
 import { LoadingButton } from "../components/LoadingUI";
@@ -90,6 +93,7 @@ export default function ContentStudioPage() {
   const { toasts, showToast, dismiss } = useToast(3500);
 
   const stylesQuery = useQuery({ queryKey: ["styles"], queryFn: api.listStyles });
+  const health = useQuery({queryKey: ['health'], queryFn: api.getHealth}).data;
   const imgStatusQ = useQuery({
     queryKey: ["image-auto-status"],
     queryFn: api.getImageAutoStatus,
@@ -99,16 +103,27 @@ export default function ContentStudioPage() {
   const sequelSeed = navState?.sequelSeed;
   const hookSeed = navState?.hookSeed;
 
-  const [idea, setIdea] = useState("");
+  const survivalMode = new URLSearchParams(location.search).get("skill")==="survival";
+  const skillId = survivalMode?"survival":"shorts";
+  const help=useSkillHelp(skillId);
+  const draftKey = survivalMode?"studio.draft.survival":"studio.draft.shorts";
+  const [idea, setIdea] = useState(()=>sessionStorage.getItem(draftKey)??"");
   const [slug, setSlug] = useState("");
+  useEffect(()=>{sessionStorage.setItem(draftKey,idea)},[draftKey,idea]);
   const [style, setStyle] = useState("");
   const [duration, setDuration] = useState(45);
+  const [longMinutes, setLongMinutes] = useState(survivalMode?10:0);
+  const long = longMinutes > 0;
+  const [reading,setReading] = useState<Profile|null>(()=>JSON.parse(sessionStorage.getItem("voice.survival")||"null"));
   const [local2d, setLocal2d] = useState(false);
   const [locked2d, setLocked2d] = useState(false);
   const [office2d, setOffice2d] = useState(false);
   const [topic2d, setTopic2d] = useState("auto");
   const [autoProduce, setAutoProduce] = useState(false);
-  const [directorSkill, setDirectorSkill] = useState("");
+  const [directorSkill, setDirectorSkill] = useState(() => {
+    const d = new URLSearchParams(location.search).get("director");
+    return d === CAFE || d === MULTI ? d : "";
+  });
   const cafe = directorSkill === CAFE;
   const multi = directorSkill === MULTI;
   const is3d = cafe || multi;
@@ -118,6 +133,17 @@ export default function ContentStudioPage() {
   useEffect(()=>{fetch('/api/director/references').then(r=>r.json()).then(setReferences).catch(()=>setReferences([]));},[]);
   const [skillFilter, setSkillFilter] = useState<SkillCategory>("all");
   const [activeJob, setActiveJob] = useState<JobRecord | null>(null);
+  useEffect(() => {
+    if(!survivalMode)return;
+    const id = sessionStorage.getItem('survivalJob');
+    if (id) api.getJob(id).then(({job}) => {
+      if (['RUNNING','PENDING','QUEUED'].includes(job.status)) {
+        setLongMinutes(Number(job.params.duration)/60);
+        setIdea(String(job.params.idea));
+        setActiveJob(job);
+      }
+    }).catch(() => sessionStorage.removeItem('survivalJob'));
+  }, []);
   const [createdSlug, setCreatedSlug] = useState<string | null>(null);
   const createdSlugRef = useRef<string | null>(null);
   createdSlugRef.current = createdSlug;
@@ -125,7 +151,7 @@ export default function ContentStudioPage() {
 
   useEffect(() => {
     const text = idea.trim();
-    if (text.length < 8) {
+    if (long || text.length < 8) {
       setDupCheck(null);
       return;
     }
@@ -142,7 +168,7 @@ export default function ContentStudioPage() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [idea, sequelSeed?.source_slug]);
+  }, [idea, sequelSeed?.source_slug, long]);
 
   useEffect(() => {
     if (sequelSeed) {
@@ -178,6 +204,7 @@ export default function ContentStudioPage() {
         if (job.status === "QUEUED" || job.status === "RUNNING" || job.status === "PENDING") {
           timer = window.setTimeout(poll, 1200);
         } else {
+          if (job.params?.survival) sessionStorage.removeItem('survivalJob');
           qc.invalidateQueries({ queryKey: ["jobs"] });
           qc.invalidateQueries({ queryKey: ["projects"] });
           if (job.status === "COMPLETED" || job.status === "SUCCEEDED") {
@@ -208,6 +235,7 @@ export default function ContentStudioPage() {
 
   const genMut = useMutation({
     mutationFn: async () => {
+      if (long) return api.generateSurvival({voice_profile:reading,idea: idea.trim(), slug: slug.trim() || undefined, duration: 60 * longMinutes, auto_produce: autoProduce});
       if (is3d && !(await api.getHealth())[multi ? "stage3d" : "cafe_3d"]) {
         throw new Error("Mở lại Studio để nạp bộ dựng 3D mới.");
       }
@@ -233,6 +261,12 @@ export default function ContentStudioPage() {
     onSuccess: (res) => {
       qc.invalidateQueries({ queryKey: ["jobs"] });
       qc.invalidateQueries({ queryKey: ["projects"] });
+      if (long && res.job) {
+        sessionStorage.setItem('survivalJob', res.job.id);
+        setActiveJob(res.job);
+        setCreatedSlug(res.slug || null);
+        return;
+      }
       if (!res.job && res.slug) {
         navigate(`/projects/${encodeURIComponent(res.slug)}?step=${is3d ? "analysis" : "scenes"}`);
         return;
@@ -250,6 +284,7 @@ export default function ContentStudioPage() {
     },
     onError: (err) => {
       setActiveJob(null);
+      help.report((err as Error).message);
       showToast(`Chưa tạo được kịch bản: ${(err as Error).message}`, "error");
     },
   });
@@ -279,7 +314,7 @@ export default function ContentStudioPage() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6 pb-8">
       {/* Subtle alerts if needed */}
-      {!is3d && imgStatusQ.data && !imgStatusQ.data.cloudflare_configured && (
+      {!long && !is3d && imgStatusQ.data && !imgStatusQ.data.cloudflare_configured && (
         <div className="rounded-2xl border border-[var(--studio-warning)]/30 bg-[var(--studio-warning-soft)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[var(--studio-warning)]">
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.85} />
@@ -326,7 +361,7 @@ export default function ContentStudioPage() {
             <div className="flex items-center gap-2.5">
               <Loader2 className="w-4 h-4 text-[var(--studio-accent)] motion-safe:animate-spin shrink-0" strokeWidth={2.2} />
               <span>
-                {activeJob.stage === "full_auto"
+                {activeJob.params?.survival ? activeJob.logs?.split("\n").filter(l => l.startsWith("[PROGRESS]")).at(-1)?.replace(/^\[PROGRESS\] \d+% /, "") || "Chuẩn bị phim dài…" : activeJob.stage === "full_auto"
                   ? activeJob.progress_pct >= 90
                     ? "Đang hoàn thiện tiêu đề & SEO…"
                     : activeJob.progress_pct >= 66
@@ -349,6 +384,7 @@ export default function ContentStudioPage() {
               style={{ width: `${Math.max(10, activeJob.progress_pct)}%` }}
             />
           </div>
+          {Boolean(activeJob.params?.survival) && <button type="button" className="underline" onClick={() => api.cancelJob(activeJob.id)}>Tạm dừng sau cảnh hiện tại</button>}
         </div>
       )}
 
@@ -382,7 +418,7 @@ export default function ContentStudioPage() {
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--studio-danger)]" strokeWidth={2} />
               <div className="space-y-0.5">
                 <div className="font-semibold">
-                  {activeJob.user_message_vi || "Chưa tạo được kịch bản video."}
+                  {activeJob.params?.survival ? activeJob.error : activeJob.user_message_vi || "Chưa tạo được kịch bản video."}
                 </div>
                 {activeJob.suggested_action && (
                   <div className="text-[13px] text-[var(--studio-muted)]">{activeJob.suggested_action}</div>
@@ -398,11 +434,16 @@ export default function ContentStudioPage() {
               onClick={() => {
                 setActiveJob(null);
                 setCreatedSlug(null);
-                genMut.mutate();
+                if (activeJob.params?.survival) api.resumeJob(activeJob.id).then(res => {
+                  sessionStorage.setItem('survivalJob', res.job.id);
+                  setActiveJob(res.job);
+                }).catch(e => showToast(e.message, 'error'));
+                else genMut.mutate();
               }}
             >
-              Thử lại
+              {activeJob.params?.survival ? 'Tiếp tục' : 'Thử lại'}
             </LoadingButton>
+            {Boolean(activeJob.params?.survival) && activeJob.project_slug && <Link to={`/projects/${activeJob.project_slug}`} className="underline">Mở kịch bản</Link>}
           </div>
           {(activeJob.error || activeJob.logs) && (
             <Accordion title="Xem chi tiết kỹ thuật">
@@ -414,18 +455,56 @@ export default function ContentStudioPage() {
         </div>
       )}
 
-      {/* Block 1 — Centered Idea Card */}
-      <section className="studio-card p-6 sm:p-7 space-y-4">
+      {/* 2-Column Layout matching Studio SaaS Design: Left = 3 Steps, Right = Sticky Summary */}
+      <div className="space-y-1">
+        <h1 className="text-[24px] font-bold tracking-tight text-[var(--studio-title)]">
+          Tạo video mới
+        </h1>
+        <p className="text-[13.5px] text-[var(--studio-muted)]">
+          Chọn Skill sản xuất, nhập ý tưởng và cấu hình quy trình tạo video hoàn chỉnh
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
+      <div className="space-y-5 min-w-0">
+
+      {/* Step 1 — Choose Skill + Flow Stepper */}
+      <section className="studio-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-[22px] sm:text-[24px] font-bold tracking-tight text-[var(--studio-title)]">
-            Hôm nay bạn muốn kể câu chuyện gì?
-          </h1>
-          <span className="text-[12.5px] font-medium text-[var(--studio-muted)] px-2.5 py-1 rounded-full bg-[var(--studio-surface-2)] border border-[var(--studio-border)]">
-            Video dọc 9:16
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span className="w-6 h-6 rounded-full bg-[var(--studio-accent)] text-white text-xs font-bold grid place-items-center shrink-0">1</span>
+            <h2 className="text-[15.5px] font-bold text-[var(--studio-title)]">Chọn Skill (Flow sản xuất)</h2>
+          </div>
+          <Link to="/skills" className="text-[12.5px] font-semibold text-[var(--studio-accent)] hover:underline">
+            Cửa hàng Skill →
+          </Link>
         </div>
 
-        {is3d ? (
+        <SkillPicker active={long?"survival":"shorts"} survival={health?.survival} locked={isJobRunning||genMut.isPending}/>
+
+        <div className="flex flex-wrap items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--studio-surface-2)] border border-[var(--studio-border)] text-[12px] text-[var(--studio-muted)]">
+          <span className="font-semibold text-[var(--studio-accent)]">1. Tạo kịch bản &amp; Hook</span>
+          <span>→</span>
+          <span>2. Thu giọng đọc (0đ)</span>
+          <span>→</span>
+          <span>3. Dựng hình 2D/3D</span>
+          <span>→</span>
+          <span>4. Duyệt QA &amp; Xuất bản</span>
+        </div>
+      </section>
+
+      {/* Step 2 — Idea / Script Card */}
+      <section className="studio-card p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="w-6 h-6 rounded-full bg-[var(--studio-accent)] text-white text-xs font-bold grid place-items-center shrink-0">2</span>
+            <h2 className="text-[15.5px] font-bold text-[var(--studio-title)]">Nhập ý tưởng hoặc kịch bản</h2>
+          </div>
+          <span className="studio-badge">
+            {long ? 'Phim ngang 16:9' : 'Video dọc 9:16'}
+          </span>
+        </div>
+        {long ? <p className="text-sm text-[var(--studio-muted)]">VieNeu · Người que áo cam · {health?.survival_cloud ? 'Cloudflare miễn phí' : 'Nền cục bộ'} · 0đ. {health?.survival_writer ? 'Nhập ý tưởng hoặc dán lời kể mỗi dòng một cảnh.' : 'Nhập “Mất điện 30 ngày” để dùng tập mẫu hoặc dán lời kể mỗi dòng một cảnh. Ý tưởng mới cần nguồn viết miễn phí.'}</p> : is3d ? (
           <div className="flex items-center gap-2 text-sm font-semibold text-[var(--studio-accent)]">
             <span>{multi ? "3D đa chủ đề" : "Quán cà phê · Mua 2 tặng 1"} · Dựng trên máy 0đ</span>
             {multi && <select className="studio-input p-2 max-w-52" aria-label="Phong cách đạo diễn" value={reference} onChange={e=>setReference(e.target.value)}>
@@ -444,7 +523,7 @@ export default function ContentStudioPage() {
             Hoạt hình 2D trên máy · 0đ
           </label>
         )}
-        {local2d && !is3d && (
+        {!long && local2d && !is3d && (
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <label className="flex items-center gap-2">
               <input type="checkbox" checked={office2d} onChange={e => setOffice2d(e.target.checked)} />
@@ -470,7 +549,7 @@ export default function ContentStudioPage() {
             )}
           </div>
         )}
-        {!is3d && !local2d && (
+        {!long && !is3d && !local2d && (
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={locked2d && selectedStyle === "stickman_2d_on_3d"} onChange={e => {
               setLocked2d(e.target.checked);
@@ -482,13 +561,14 @@ export default function ContentStudioPage() {
             Giữ nguyên kịch bản 2D · mỗi dòng một cảnh hoặc dán bảng phân cảnh
           </label>
         )}
+        {help.guide&&<div className="text-sm rounded-xl bg-[var(--studio-accent-soft)] p-3">{help.guide} <button type="button" className="underline" onClick={help.reset}>Xóa ghi nhớ lỗi</button></div>}
         <textarea
           id="idea"
           required
           rows={4}
           value={idea}
-          onChange={(e) => setIdea(e.target.value)}
-          placeholder={multi ? "Nhập kịch bản. Ví dụ: Nam quét mã QR tại quầy thanh toán. Anh bất ngờ vì bị trừ tiền." : local2d ? "Nhập lời thoại, mỗi dòng là một cảnh." : "Nhập ý tưởng hoặc dán kịch bản của bạn..."}
+          onChange={(e) => {help.clear();setIdea(e.target.value)}}
+          placeholder={long ? 'Mất điện 30 ngày' : multi ? "Nhập kịch bản. Ví dụ: Nam quét mã QR tại quầy thanh toán. Anh bất ngờ vì bị trừ tiền." : local2d ? "Nhập lời thoại, mỗi dòng là một cảnh." : "Nhập ý tưởng hoặc dán kịch bản của bạn..."}
           className="studio-input w-full px-4 py-3.5 text-[15px] leading-relaxed resize-y"
         />
 
@@ -530,7 +610,7 @@ export default function ContentStudioPage() {
 
         {/* Quick Idea Chips (left) + Duration Selector (right) */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className={is3d ? "hidden" : "flex flex-wrap items-center gap-2"}>
+          <div className={long || is3d ? "hidden" : "flex flex-wrap items-center gap-2"}>
             {QUICK_IDEAS.map((item, idx) => (
               <button
                 key={idx}
@@ -544,7 +624,7 @@ export default function ContentStudioPage() {
             ))}
           </div>
 
-          <div className={local2d ? "hidden" : "flex flex-wrap items-center gap-2"}>
+          <div className={!long && local2d ? "hidden" : "flex flex-wrap items-center gap-2"}>
             <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--studio-input)] border border-[var(--studio-border)]">
               <button
                 type="button"
@@ -570,19 +650,19 @@ export default function ContentStudioPage() {
               </button>
             </div>
 
-            <div className={is3d ? "hidden" : "inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--studio-input)] border border-[var(--studio-border)]"}>
-              {[30, 45, 60].map((sec) => (
+            <div className={!long && is3d ? "hidden" : "inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--studio-input)] border border-[var(--studio-border)]"}>
+              {(long ? [10, 12, 15] : [30, 45, 60]).map((sec) => (
                 <button
                   key={sec}
                   type="button"
-                  onClick={() => setDuration(sec)}
+                  onClick={() => long ? setLongMinutes(sec) : setDuration(sec)}
                   className={`px-3 py-1.5 rounded-lg text-[13px] font-semibold transition-all cursor-pointer ${
-                    duration === sec
+                    (long ? longMinutes : duration) === sec
                       ? "bg-[var(--studio-surface-2)] text-[var(--studio-title)] border border-[var(--studio-border-strong)]"
                       : "text-[var(--studio-muted)] hover:text-[var(--studio-title)]"
                   }`}
                 >
-                  {sec} giây
+                  {sec} {long ? 'phút' : 'giây'}
                 </button>
               ))}
             </div>
@@ -591,10 +671,17 @@ export default function ContentStudioPage() {
       </section>
 
       {/* Block 2 — Visual 9:16 Skill Library */}
-      <section className="space-y-4">
+      {long&&<VoicePanel value={reading} style="Sinh tồn" text={idea.slice(0,1200)} change={p=>{
+        setReading(p);
+        sessionStorage.setItem("voice.survival",JSON.stringify(p));
+      }}/>}
+      <section className={long ? 'hidden' : 'studio-card p-5 sm:p-6 space-y-4'}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-[16px] font-semibold text-[var(--studio-title)]">Chọn kiểu dựng video</h2>
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center gap-2.5">
+            <span className="w-6 h-6 rounded-full bg-[var(--studio-accent)] text-white text-xs font-bold grid place-items-center shrink-0">3</span>
+            <h2 className="text-[15.5px] font-bold text-[var(--studio-title)]">Phong cách hình ảnh &amp; Kiểu dựng</h2>
+          </div>
+          <div className="studio-segmented" role="group" aria-label="Lọc kiểu dựng video">
             {SKILL_FILTERS.map((f) => {
               const active = skillFilter === f.id;
               return (
@@ -602,11 +689,7 @@ export default function ContentStudioPage() {
                   key={f.id}
                   type="button"
                   onClick={() => setSkillFilter(f.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors cursor-pointer ${
-                    active
-                      ? "bg-[var(--studio-title)] text-[var(--studio-bg)] font-semibold"
-                      : "bg-[var(--studio-surface)] border border-[var(--studio-border)] text-[var(--studio-muted)] hover:text-[var(--studio-title)]"
-                  }`}
+                  className={`studio-seg-item cursor-pointer ${active ? "studio-seg-active" : ""}`}
                 >
                   {f.label}
                 </button>
@@ -690,22 +773,73 @@ export default function ContentStudioPage() {
           })}
         </div>
       </section>
+      </div>{/* end left steps column */}
 
-      {/* Bottom Right — Single Vibrant Orange CTA */}
-      <div className="flex items-center justify-end pt-2">
+      {/* Right Sticky Summary Card — Tóm tắt lệnh sản xuất */}
+      <aside className="studio-card p-5 space-y-4 lg:sticky lg:top-6">
+        <h2 className="text-[15px] font-bold text-[var(--studio-title)]">Tóm tắt lệnh sản xuất</h2>
+        <div className="rounded-xl bg-[var(--studio-surface-2)] border border-[var(--studio-border)] p-3 flex justify-center">
+          <div className={`relative overflow-hidden rounded-xl border border-[var(--studio-border)] bg-black ${long ? "w-full aspect-video" : "w-36 aspect-[9/16]"}`}>
+            <img
+              src={
+                long
+                  ? "/style-thumbs/survival.jpg"
+                  : cafe
+                    ? "/style-thumbs/que-cafe.jpg?v=2"
+                    : multi
+                      ? "/style-thumbs/multi-topic.jpg"
+                      : "/style-thumbs/stickman_2d_on_3d.jpg?v=2"
+              }
+              alt="Xem trước phong cách"
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/65 text-white text-[10.5px] font-semibold">
+              {long ? "16:9" : "9:16"}
+            </span>
+          </div>
+        </div>
+
+        <dl className="space-y-2.5 text-[13px] border-t border-[var(--studio-border)] pt-3">
+          <div className="flex items-center justify-between gap-2">
+            <dt className="text-[var(--studio-muted)]">Skill đã chọn</dt>
+            <dd className="font-semibold text-[var(--studio-title)] text-right">
+              {long ? "Người Que Sinh Tồn" : cafe ? "Quán cà phê 3D" : multi ? "3D đa chủ đề" : "Shorts Người Que"}
+            </dd>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <dt className="text-[var(--studio-muted)]">Thời lượng</dt>
+            <dd className="font-semibold text-[var(--studio-title)]">
+              {long ? `${longMinutes} phút` : `${duration} giây`}
+            </dd>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <dt className="text-[var(--studio-muted)]">Chế độ chạy</dt>
+            <dd className="font-semibold text-[var(--studio-title)]">
+              {autoProduce ? "Tự động A — Z" : "Duyệt từng bước"}
+            </dd>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <dt className="text-[var(--studio-muted)]">Chi phí API</dt>
+            <dd className="font-semibold text-[var(--studio-accent)]">
+              0đ · Dựng trên máy
+            </dd>
+          </div>
+        </dl>
+
         <LoadingButton
           type="submit"
           loading={genMut.isPending || isJobRunning}
           loadingText={autoProduce ? "Đang dựng video…" : "Đang viết kịch bản…"}
-          disabled={!selectedStyle && !local2d && !is3d}
-          className="px-6 py-3 text-[15px] rounded-2xl"
+          disabled={!long && !selectedStyle && !local2d && !is3d}
+          className="w-full py-3 text-[14.5px] rounded-xl justify-center"
         >
           <span className="inline-flex items-center gap-2">
-            {is3d ? (autoProduce ? "Dựng video 3D" : "Tạo storyboard 3D") : local2d ? "Tạo cảnh 2D" : autoProduce ? "Chạy tự động A → Z" : "Tạo kịch bản ngay"}
+            {long ? (autoProduce ? 'Dựng phim A → Z' : 'Bắt đầu tạo kịch bản') : is3d ? (autoProduce ? "Dựng video 3D" : "Tạo storyboard 3D") : local2d ? "Tạo cảnh 2D" : autoProduce ? "Chạy tự động A → Z" : "Bắt đầu tạo kịch bản"}
             <ArrowRight className="w-4 h-4" strokeWidth={2.2} />
           </span>
         </LoadingButton>
-      </div>
+      </aside>
+      </div>{/* end 2-col grid */}
 
       <ToastStack toasts={toasts} onDismiss={dismiss} />
     </form>

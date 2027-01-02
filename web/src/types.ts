@@ -7,6 +7,7 @@ export interface LangOutputSummary {
 
 export interface LangStatusEntry {
   enabled: boolean;
+  review?: { blocked: boolean; score?: number | null; issues: number; approved: boolean };
   video_ready: boolean;
   qa_status: string;
   duration_s?: number | null;
@@ -180,6 +181,13 @@ export interface ActionTrack {
 }
 
 export interface SceneItem {
+  chapter?: number;
+  chapter_title?: string;
+  event?: string;
+  detail?: string;
+  action?: string;
+  survival_state?: {day: number; water: number; battery: number};
+  survival_hud?: {day: string; resources: string[]};
   stage3d?: import("../../remotion/src/stage3d/stage").Scene;
   action_tracks?: ActionTrack[];
   voice_file?: string;
@@ -208,6 +216,7 @@ export interface SceneItem {
   sfx?: string;
   sfx_cues?: Array<{ type: string; sfx: string; anchor_word?: string; offset_sec?: number }>;
   pause_after_ms?: number;
+  voice_profile?:import("./components/VoiceStudio").Profile;
   voice_direction?: { emotion: string; emphasis: string; pause_before_ms: number };
   reaction_icon?: string;
   diagram_type?: string;
@@ -283,6 +292,8 @@ export interface QAReport {
 }
 
 export interface ProjectDetail {
+  survival_plan?: {seconds: number; backgrounds: number; reused: number; requests: number; limit: number;
+    shots: {id: string; start: number; duration: number; source: string}[]};
   slug: string;
   commercial_preview_url?: string | null;
   style_name?: string | null;
@@ -298,6 +309,9 @@ export interface ProjectDetail {
     director_skill?: string;
     stickman_cast?: StickmanCastItem[];
     meta?: {
+      voice_profile?:import("./components/VoiceStudio").Profile;
+      preset?: string;
+      version?: number;
       title?: string;
       voice?: string;
       voiceRate?: string;
@@ -504,6 +518,9 @@ export interface PreflightCheckResponse {
 }
 
 export interface HealthResponse {
+  survival?: boolean;
+  survival_writer?: boolean;
+  survival_cloud?: boolean;
   ok: boolean;
   cafe_3d?: boolean;
   stage3d?: boolean;
@@ -567,6 +584,7 @@ export interface YouTubeChannel {
   default_category_id?: string;
   status: "ACTIVE" | "TOKEN_EXPIRED" | "SCOPE_UPGRADE_REQUIRED" | string;
   is_verified_audit: boolean;
+  can_schedule?: boolean;
   quota_date_pt: string;
   quota_used: number;
   quota_limit: number;

@@ -9,6 +9,7 @@ _ACTION_PROP_RULES: tuple[tuple[tuple[str, ...], str], ...] = (
     (("hóa đơn", "invoice", "document", "giấy tờ", "hồ sơ", "tờ giấy"), "invoice"),
     (("đóng mộc", "con dấu", "stamp", "dấu đỏ"), "stamp"),
     (("kính lúp", "magnifier", "soi kỹ"), "magnifier"),
+    (("ví tiền", "ví_tiền", "mở ví", "ôm ví", "giữ ví", "wallet"), "wallet"),
     (("điện thoại", "phone", "smartphone", "nhắn tin"), "phone"),
     (("bóng đèn", "lightbulb", "ý tưởng", "nảy ra"), "bulb"),
     (("cuốn sách", "quyển sách", "book", "đọc sách"), "book"),
@@ -74,18 +75,10 @@ def verify_and_heal_scene_unit(
                         target_actor["prop"] = inferred
                         actions.append(f"auto_prop:{inferred}")
 
-    # 2. Subtitle Safe-Zone Check: prevent lower captions from overlapping hands/props on single-actor medium/close shots
-    if (
-        isinstance(actors, list)
-        and len(actors) == 1
-        and scene.get("subtitle_y_ratio") is None
-        and str(scene.get("layout_type") or "standard") == "standard"
-    ):
-        shot = str(scene.get("shot_type") or "").strip().lower()
-        has_prop = str((actors[0] or {}).get("prop") or "none").strip().lower() not in {"", "none"}
-        if shot == "close_reaction" or (shot == "medium_scene" and has_prop and not is_first):
-            scene["subtitle_y_ratio"] = 0.24
-            actions.append("subtitle_safe_zone:0.24")
+    # 2. Subtitle Safe-Zone Lock: keep SUBTITLE_Y_RATIO fixed at 0.735 (never jump into GRAPHIC_SAFE_BOX at 0.24)
+    if scene.get("subtitle_y_ratio") is None and str(scene.get("layout_type") or "standard") == "standard":
+        from stickman_layout import SUBTITLE_Y_RATIO
+        scene["subtitle_y_ratio"] = SUBTITLE_Y_RATIO
 
     # 3. Audio Unit Check: speech rate & section-transition breathing room
     if isinstance(timing, dict):

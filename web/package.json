@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node -e \"if(require('fs').existsSync('../scripts/sync_shared.mjs'))require('child_process').execFileSync(process.execPath,['../scripts/sync_shared.mjs'],{stdio:'inherit'})\"",
     "dev": "vite --host 127.0.0.1 --port 5173",
+    "prebuild": "node -e \"if(require('fs').existsSync('../scripts/sync_shared.mjs'))require('child_process').execFileSync(process.execPath,['../scripts/sync_shared.mjs'],{stdio:'inherit'})\"",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },

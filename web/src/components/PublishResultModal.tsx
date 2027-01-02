@@ -312,7 +312,7 @@ export function PublishResultModal({
               </button>
               <button type="button" className="text-xs text-[#4F46E5] font-semibold" onClick={() => {
                 onClose();
-                navigate("/youtube" + (state.video ? "?channel=" + encodeURIComponent(state.video.channel_id) : ""));
+                navigate("/videos?filter=all" + (state.video ? "&channel=" + encodeURIComponent(state.video.channel_id) : ""));
               }}>Theo dõi video</button>
               {studioAnalyticsUrl && (
                 <a

@@ -185,6 +185,8 @@ class TestFullAutoPipeline(unittest.TestCase):
         self.assertTrue(out_mp4.is_file())
         qa = json.loads((self.paths.projects_dir / "auto_demo" / ".build_tmp" / "vi" / "qa_report.json").read_text(encoding="utf-8-sig"))
         self.assertEqual(qa["status"], "passed")
+        self.assertEqual(set(qa["production"]["pipeline"]["seconds"]),
+                         {"preflight", "script", "voice", "images", "render", "seo"})
         self.assertTrue((self.paths.projects_dir / "auto_demo" / ".build_tmp" / "vi" / "seo.json").is_file())
 
         # Smart Resume: delete 2 images & mark them incomplete -> only 2 should be regenerated (script skipped!)

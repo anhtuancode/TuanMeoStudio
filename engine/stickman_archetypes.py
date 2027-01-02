@@ -18,6 +18,7 @@ ARCHETYPES = {
     # Core 7 legacy archetypes (unchanged for backward compatibility)
     "host_cam": ArchetypeSpec("hoodie", "#F97316", "glasses", 1.0),
     "friend_blue": ArchetypeSpec("tshirt", "#2563EB", "none", 0.98),
+    "mai_pastel": ArchetypeSpec("tshirt", "#F4A6B8", "ponytail", 0.90),
     "boss_suit": ArchetypeSpec("suit", "#1E3A8A", "none", 1.06),
     "expert_coat": ArchetypeSpec("lab_coat", "#F8FAFC", "glasses", 1.03),
     "villain_dark": ArchetypeSpec("hoodie", "#1F2937", "none", 1.02),

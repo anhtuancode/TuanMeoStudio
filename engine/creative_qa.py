@@ -93,6 +93,12 @@ def sample_media(path: Path, timeline: dict, *, reference=None) -> list[dict]:
                        "defects": defects,
                        "rms_db": round(20 * math.log10(max(rms, 1e-6)), 1),
                        "samples": len(samples)})
+        if timeline.get("survival"):
+            still = longest = 0
+            for delta in changes:
+                still = still+1 if delta < .02 else 0
+                longest = max(longest, still)
+            result[-1]["still_seconds"] = longest/5
         if scene.get("shot_ids"):
             shots = []
             offset = scene["start_frame"]
@@ -195,10 +201,6 @@ def evaluate(project: dict, timeline: dict, technical: dict, samples: list[dict]
                      "Kiểm tra tay, vật thể và điểm tiếp xúc trong video.")
                 if len(actors) == 1 and "cầm" in action and "bản đồ" in action and "map" in " ".join(sc.get("required_props") or []).casefold():
                     changes["stickman_overlay"] = [{**actors[0], "prop": "map"}]
-            if len(actors) == 1 and sc.get("subtitle_y_ratio") is None and sc.get("shot_type") == "medium_scene" and idx > 0:
-                flag("subtitle", 18, "Chữ ở chân khung có thể che tay và đạo cụ của nhân vật.",
-                     "Đưa chữ lên trên để thấy rõ hành động.")
-                changes["subtitle_y_ratio"] = .23
             if sc.get("shot_type") == "macro_object_only" and not sc.get("drop_pin") and not sc.get("infographic_anim") and any(
                     k in action for k in ("rơi ", "cắm ", "bật ", "mọc ", "nổ ")):
                 flag("visual", 35, "Hành động của vật thể chưa có lớp chuyển động riêng.",
@@ -236,9 +238,7 @@ def evaluate(project: dict, timeline: dict, technical: dict, samples: list[dict]
                 continue
             kind = issue["type"]
             if kind == "caption_face_risk":
-                flag("subtitle", 40, "Phụ đề có thể che mặt nhân vật.", "Đưa chữ lên vùng trống phía trên.")
-                if sc.get("subtitle_y_ratio") != .23:
-                    changes["subtitle_y_ratio"] = .23
+                flag("subtitle", 25, "Phụ đề có nguy cơ gần nhân vật — kiểm tra lại ground_level_ratio=0.695.", "Giữ phụ đề cố định ở y=0.735 và nâng chân nhân vật lên 0.695.")
             elif kind == "fast_narration":
                 flag("voice", 28, "Lời đọc vượt 8 tiếng mỗi giây.", "Rút câu hoặc giảm tốc độ đọc.")
             elif kind == "missing_sfx_anchor":

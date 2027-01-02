@@ -66,6 +66,7 @@ const SKILL_LABELS: Record<string, string> = {
   fast_mythbuster: "Hài chia màn hình",
   skill_meme_story: "Hài chia màn hình",
   skill_amber_retro_noir: "Bí ẩn đêm khuya",
+  "que-cafe-2d-on-3d": "Skill 3D (2D-on-3D)",
   skill_paper_thriller: "Kịch tính cắt giấy",
 };
 

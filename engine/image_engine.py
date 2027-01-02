@@ -106,13 +106,41 @@ def _find_reuse_bg_source(
     cur_idx: int,
     scenes_dir: Path,
     project: dict[str, Any],
+    qa_results: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[str, Path] | None:
-    """Return (source_scene_id, source_bg_path) when reusing a background for location continuity."""
+    """Return (source_scene_id, source_bg_path) when reusing a background while enforcing anti-repeat limits."""
+    def _is_fallback_src(cand_id: str) -> bool:
+        return bool((qa_results or {}).get(cand_id, {}).get("fallback"))
+
+    def _within_repeat_budget(cand_id: str) -> bool:
+        # Resolve root source of prior scenes to enforce max_consecutive_bg_run <= 2 and usage ratio <= 0.30
+        def _root_of(idx_p: int) -> str:
+            sc_p = scenes[idx_p]
+            raw_r = str(sc_p.get("reuse_bg_from") or "").strip()
+            if raw_r:
+                return safe_name(raw_r)
+            return ids[idx_p]
+
+        target_root = cand_id
+        consec = 0
+        for j in range(cur_idx - 1, -1, -1):
+            if _root_of(j) == target_root:
+                consec += 1
+            else:
+                break
+        if consec >= 2:
+            return False
+        total = max(1, len(scenes))
+        used = sum(1 for j in range(cur_idx) if _root_of(j) == target_root) + 1
+        if total >= 4 and (used / float(total)) > 0.30:
+            return False
+        return True
+
     cur_name = ids[cur_idx]
     explicit_raw = str(scene.get("reuse_bg_from") or "").strip()
     if explicit_raw:
         src_id = safe_name(explicit_raw)
-        if src_id and src_id != cur_name:
+        if src_id and src_id != cur_name and not _is_fallback_src(src_id):
             for cand in (scenes_dir / f"{src_id}_bg.png", scenes_dir / f"{src_id}.png"):
                 if valid_image(cand) and not _blank_background(cand):
                     return src_id, cand
@@ -132,6 +160,8 @@ def _find_reuse_bg_source(
         prev_loc = str(prev_sc.get("location_id") or prev_sc.get("location_key") or "").strip().lower()
         if prev_loc == loc_id:
             prev_id = ids[prev_idx]
+            if _is_fallback_src(prev_id) or not _within_repeat_budget(prev_id):
+                continue
             cand = scenes_dir / f"{prev_id}_bg.png"
             if valid_image(cand) and not _blank_background(cand):
                 return prev_id, cand
@@ -335,6 +365,10 @@ def process_project(
 ):
     project_path = Path(project_path).resolve()
     project = json.loads(project_path.read_text(encoding="utf-8-sig"))
+    from survival import enabled, produce
+    if enabled(project):
+        produce(project_path, project, render=False)
+        return
     from shots import is_local
     if is_local(project):
         from render_short import scene_media
@@ -471,7 +505,11 @@ def process_project(
                     bg_style_prompt=bg_style_prompt or None,
                 )
 
-            reuse = _find_reuse_bg_source(scene, scenes, ids, idx - 1, scenes_dir, project) if scene_is_stickman else None
+            reuse = (
+                _find_reuse_bg_source(scene, scenes, ids, idx - 1, scenes_dir, project, qa_results=qa_results)
+                if scene_is_stickman
+                else None
+            )
             reuse_src_id = reuse[0] if reuse else ""
             if reuse is not None:
                 from stickman_compositor import composite_scene, fit_cover_rgba, resolve_scene_characters

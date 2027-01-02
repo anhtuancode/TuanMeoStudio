@@ -86,7 +86,7 @@ class AToZPipelineTests(unittest.TestCase):
         )
         self.assertTrue(res["healed"])
         self.assertEqual(sc["stickman_overlay"][0]["prop"], "blueprint")
-        self.assertEqual(sc["subtitle_y_ratio"], 0.24)
+        self.assertEqual(sc["subtitle_y_ratio"], 0.735)
         self.assertGreaterEqual(sc["pause_after_ms"], 180)
         self.assertEqual(infer_required_prop_for_scene({"visual_action": "Cầm kính lúp soi"}), "magnifier")
 

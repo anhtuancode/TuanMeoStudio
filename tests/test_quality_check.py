@@ -4,11 +4,26 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"engine"))
 from quality_check import assess
 from render_short import find_binary
 class QATests(unittest.TestCase):
+    def test_wrong_video_with_correct_format_and_volume(self):
+        scene = {"id": "s", "start_frame": 0, "end_frame": 60, "narration": "Đây là lời thoại."}
+        timeline = {"fps": 30, "total_frames": 60, "scenes": [scene], "target_lufs": -14}
+        with tempfile.TemporaryDirectory() as folder:
+            video = Path(folder) / "wrong.mp4"
+            for source, reason in (("color=white:", "blank_white"), ("testsrc2=", "steady_tone")):
+                subprocess.run([find_binary("ffmpeg"), "-v", "error", "-y", "-f", "lavfi", "-i",
+                                f"{source}s=160x288:r=30", "-f", "lavfi", "-i",
+                                "sine=frequency=420:sample_rate=48000,volume=7dB", "-t", "2",
+                                "-c:v", "libx264", "-c:a", "aac", str(video)], check=True)
+                report = assess(video, timeline, video.with_suffix(".json"), 160, 288, project={"scenes": [scene]})
+                self.assertEqual(report["status"], "passed")
+                self.assertFalse(report["release_gate"]["passed"])
+                self.assertIn("s:" + reason, report["release_gate"]["reasons"])
+
     def test_oversized_subtitle_reports_time_range(self):
         from render_short import generate_ass_subtitles
         with tempfile.TemporaryDirectory() as d:
             scenes = [{"id": "x", "words": [{"text": "X" * 150, "startSec": 0.2, "endSec": 1.0}], "endSec": 2}]
-            self.assertEqual(generate_ass_subtitles(scenes, Path(d) / "demo.ass"), [(0.2, 1.05)])
+            self.assertEqual(generate_ass_subtitles(scenes, Path(d) / "demo.ass"), [(0.0, 1.05)])
 
     def test_black_and_silence(self):
         with tempfile.TemporaryDirectory() as d:

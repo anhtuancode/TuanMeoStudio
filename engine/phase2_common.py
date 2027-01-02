@@ -324,6 +324,16 @@ def record_usage(model, result, step):
         print("[WARN] Không ghi được thống kê token.", flush=True)
 
 
+def read_json_safe(path: Path) -> dict:
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 def studio_db_path(root, *, allow_override=True):
     base = Path(root).resolve()
     override = os.environ.get("STUDIO_DB_PATH", "").strip() if allow_override else ""

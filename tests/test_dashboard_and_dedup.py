@@ -137,49 +137,13 @@ class TestDashboardAPIAndGoals(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_retention_import_tracks_uploaded_scenes_and_preserves_valid_report(self):
-        _seed_project(self.paths.projects_dir, "demo", title="Demo")
-        root = self.paths.projects_dir / "demo"
-        timeline = root / ".build_tmp" / "resolved_timeline.json"
-        timeline.parent.mkdir()
-        timeline.write_text(json.dumps({"fps": 30, "scenes": [
-            {"id": "scene_01", "start_frame": 0, "end_frame": 90},
-            {"id": "scene_02", "start_frame": 90, "end_frame": 300, "narration": "Kết"},
-        ]}), encoding="utf-8")
-        schedule = self.db.create_schedule(project_slug="demo", channel_id="UC_MAIN", title="Demo", status="UPLOADED")
-        url = "/api/dashboard/retention/" + schedule["id"]
-
-        def upload(data):
-            return self.client.post(url, files={"file": ("retention.csv", data.encode(), "text/csv")})
-
-        csv = "Time,Retention\n0,100\n2,70\n4,60\n6,55\n8,53\n10,50"
-        self.assertEqual(upload(csv).status_code, 404)
-        self.db.update_schedule(schedule["id"], youtube_video_id="vid_demo")
-        self.assertIsNone(self.client.get(url).json())
-        result = self.client.post(url, files={"file": ("retention.csv", csv.encode(), "text/csv")},
-                                  data={"chose_to_view": "74", "views": "345", "shares": "12"})
-        self.assertEqual(result.status_code, 200, result.text)
-        report = result.json()
-        self.assertEqual(report["priority_scene_id"], "scene_01")
-        self.assertEqual(report["hook_retention_3s"], 65)
-        self.assertEqual(report["metrics"]["chose_to_view"], 74)
-        self.assertEqual(report["features"]["scene_count"], 2)
-        self.assertEqual(report["quartiles"], [67.5, 57.5, 53.5])
-        self.assertEqual(report["scene_breakdown"][1]["retention_start"], 65)
-        self.assertFalse(report["estimated"])
-        timeline.unlink()
-        for invalid in (csv.replace("70", "NaN"), csv.replace("10,50", "9,50"),
-                        csv.replace("2,70", "0,70"), csv.replace("Retention", "Views")):
-            self.assertEqual(upload(invalid).status_code, 422)
-        self.assertEqual(self.client.get(url).json(), report)
-        updated = upload("Vị trí (%);Giữ chân (%)\n0;110,5\n25;100\n50;90\n75;80\n100;70")
-        self.assertEqual(updated.status_code, 200, updated.text)
-        self.assertEqual(updated.json()["start_pct"], 110.5)
-        self.assertEqual(updated.json()["duration_sec"], 10)
-        summaries = self.client.get("/api/dashboard/retention").json()
-        self.assertEqual(len(summaries), 1)
-        self.assertEqual(summaries[0]["end_pct"], 70)
-        self.assertEqual(summaries[0]["metrics"]["views"], 345)
+    def test_retention_endpoints_removed(self):
+        self.assertEqual(self.client.get("/api/dashboard/retention").status_code, 404)
+        self.assertEqual(self.client.get("/api/dashboard/retention/any_id").status_code, 404)
+        self.assertEqual(
+            self.client.post("/api/dashboard/retention/any_id", files={"file": ("r.csv", b"Time,Retention\n0,100", "text/csv")}).status_code,
+            404,
+        )
 
     def test_channel_goal_defaults_and_clamping(self):
         g = self.db.get_channel_goal("UC_NONE")

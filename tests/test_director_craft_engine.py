@@ -212,7 +212,7 @@ class TestDirectorCraftEngine(unittest.TestCase):
     def test_scene_preview_keeps_caption_position_and_phrase_breaks(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            scene = {"id": "s1", "narration": "Một hai", "subtitle_text": "Một | hai",
+            scene = {"id": "s1", "narration": "Một hai ba bốn năm sáu", "subtitle_text": "Một hai ba | bốn năm sáu",
                      "subtitle_y_ratio": .65, "highlight_words": ["hai"], "shot_type": "medium_scene"}
             project = {"scenes": [scene], "director_skill": "mystery_case"}
             path = root / "project.json"

@@ -1,62 +1,13 @@
 @import "tailwindcss";
+@import "./generated/shared/tokens.css";
 
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --studio-bg: #0F1117;
-  --studio-sidebar: #13161E;
-  --studio-surface: #181B24;
-  --studio-surface-2: #1E222E;
-  --studio-surface-hover: #232837;
-  --studio-input: #11141C;
-  --studio-border: #262B38;
-  --studio-border-strong: #2E3446;
-  --studio-accent: #FF6B35;
-  --studio-accent-hover: #FF7E4F;
-  --studio-accent-soft: rgba(255, 107, 53, 0.14);
-  --studio-accent-border: rgba(255, 107, 53, 0.35);
-  --studio-accent-glow: 0 4px 20px rgba(255, 107, 53, 0.25);
-  --studio-title: #F3F4F6;
-  --studio-text: #E5E7EB;
-  --studio-muted: #9CA3AF;
-  --studio-success: #10B981;
-  --studio-success-soft: rgba(16, 185, 129, 0.14);
-  --studio-warning: #F59E0B;
-  --studio-warning-soft: rgba(245, 158, 11, 0.14);
-  --studio-danger: #F43F5E;
-  --studio-danger-soft: rgba(244, 63, 94, 0.12);
-  --studio-info: #3B82F6;
-  --studio-info-soft: rgba(59, 130, 246, 0.14);
-  --studio-scrollbar: #2E3446;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --studio-bg: #FAF9F6;
-  --studio-sidebar: #FFFFFF;
-  --studio-surface: #FFFFFF;
-  --studio-surface-2: #F5F5F4;
-  --studio-surface-hover: #ECEAE6;
-  --studio-input: #FAF9F6;
-  --studio-border: #E7E5E4;
-  --studio-border-strong: #D6D3D1;
-  --studio-accent: #F97316;
-  --studio-accent-hover: #EA580C;
-  --studio-accent-soft: rgba(249, 115, 22, 0.12);
-  --studio-accent-border: rgba(249, 115, 22, 0.35);
-  --studio-accent-glow: 0 4px 16px rgba(249, 115, 22, 0.22);
-  --studio-title: #1C1917;
-  --studio-text: #44403C;
-  --studio-muted: #78716C;
-  --studio-success: #059669;
-  --studio-success-soft: rgba(16, 185, 129, 0.12);
-  --studio-warning: #D97706;
-  --studio-warning-soft: rgba(245, 158, 11, 0.14);
-  --studio-danger: #E11D48;
-  --studio-danger-soft: rgba(244, 63, 94, 0.1);
-  --studio-info: #2563EB;
-  --studio-info-soft: rgba(59, 130, 246, 0.12);
-  --studio-scrollbar: #D6D3D1;
 }
 
 html,
@@ -126,6 +77,121 @@ body {
 .studio-btn-secondary:hover:not(:disabled) {
   background-color: var(--studio-surface-hover);
   color: var(--studio-title);
+}
+
+/* Unified Studio form, segmented control, badges & alerts */
+.studio-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--studio-muted);
+}
+
+.studio-label > input,
+.studio-label > select,
+.studio-label > textarea {
+  font-weight: 400;
+}
+
+.studio-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--studio-title);
+  letter-spacing: -0.01em;
+}
+
+.studio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background-color: var(--studio-surface-2);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-text);
+  white-space: nowrap;
+}
+
+.studio-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background-color: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+}
+
+.studio-seg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--studio-muted);
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.studio-seg-item:hover {
+  color: var(--studio-title);
+  background-color: var(--studio-surface-2);
+}
+
+.studio-seg-active {
+  background-color: var(--studio-accent-soft);
+  color: var(--studio-accent);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--studio-accent-border);
+}
+
+.studio-alert-error {
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  background-color: var(--studio-danger-soft);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  color: var(--studio-danger);
+}
+
+:root[data-theme="dark"] .studio-alert-error {
+  color: #FDA4AF;
+}
+
+.studio-alert-info {
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  background-color: var(--studio-accent-soft);
+  border: 1px solid var(--studio-accent-border);
+  color: var(--studio-text);
+}
+
+.studio-file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background-color: var(--studio-surface-2);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-text);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.studio-file-chip:hover {
+  border-color: var(--studio-accent-border);
+  color: var(--studio-accent);
+  background-color: var(--studio-accent-soft);
 }
 
 /* Dark-mode safety overrides for secondary legacy modals/panels (PublishResultModal, RetentionPanel, StylesPage, QueuePage, StickmanEditor) */

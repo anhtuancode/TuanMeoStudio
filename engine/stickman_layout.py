@@ -12,6 +12,7 @@ GRAPHIC_SAFE_BOX_RATIO = (0.08, 0.12, 0.92, 0.66)  # x: 8%..92%, y: 12%..66% (ma
 SUBTITLE_SAFE_ZONE_RATIO = (0.09, 0.71, 0.91, 0.77)  # fixed y: 71%..77%, x margin >= 9%
 SUBTITLE_Y_RATIO = 0.735
 SUBTITLE_FIXED_Y_RATIO = SUBTITLE_Y_RATIO
+GROUND_LEVEL_RATIO_FULLBODY = 0.655  # full-body shoes stay >= 115px above SUBTITLE_SAFE_ZONE (1373px)
 REACTION_ICON_SUBTITLE_GAP_PX = 60
 
 
@@ -88,7 +89,10 @@ class Placement:
 
     def top(self, sprite_height: int, frame_height: int, *, waist_cropped: bool = False) -> int:
         if self.close_up:
-            return (frame_height - sprite_height) if waist_cropped else round(frame_height - sprite_height * .87)
+            # Keep waist-cropped close_reaction bust strictly ABOVE SUBTITLE_SAFE_ZONE (y >= 0.71)
+            # with clean soft bottom edge at y = 0.675 (0px overlap on ALL mascot alpha pixels).
+            close_bottom = round(frame_height * 0.675)
+            return close_bottom - sprite_height if waist_cropped else round(close_bottom - sprite_height * .82)
         return self.foot_y - round(sprite_height * .94)
 
 
@@ -127,7 +131,7 @@ def placements(
         if is_landscape:
             y = max(.72, min(.90, y))
         else:
-            y = max(.58, min(SUBTITLE_SAFE_MAX_Y_RATIO, y))
+            y = max(.54, min(GROUND_LEVEL_RATIO_FULLBODY, y))
         if spec.get("crowd"):
             crowd_h = round(height * (.42 if is_landscape else .25))
             yield Placement(round(width * .5), round(height * (y - .09)), crowd_h, False)
@@ -141,7 +145,11 @@ def placements(
             if count == 2:
                 size = round(size * (.92 if not close else .84))
         else:
-            size = round(height * .80) if close else _resolve_char_height(spec, height, shot, count)
+            # Close-reaction bust anchored flush to bottom y=1920:
+            # 0.46 * 1920 = 883px keeps existing scale-band contract (0.40..0.48),
+            # head & shoulders sit cleanly in y~48%..69% (0px overlap with SUBTITLE_SAFE_ZONE y=71%..77%),
+            # lower waist/torso extended smoothly down to y=1920.
+            size = round(height * .46) if close else _resolve_char_height(spec, height, shot, count)
             if angle == "low_angle" and not close:
                 size = round(size * 1.12)
                 y = min(SUBTITLE_SAFE_MAX_Y_RATIO + 0.06, y + 0.05)

@@ -228,6 +228,7 @@ def synthesize_vieneu(
         from audio_pipeline import _proportional_word_timings
         ffprobe_bin = find_binary("ffprobe")
         seg_files: list[Path] = []
+        unpadded: list[Path] = []
         words: list[dict[str, Any]] = []
         cursor = 0.0
         try:
@@ -257,7 +258,7 @@ def synthesize_vieneu(
                          "-ar", "48000", "-ac", "2", "-c:a", "libmp3lame", "-q:a", "2", str(pad_mp3)],
                         desc=f"vieneu pause {ci}",
                     )
-                    seg_mp3.unlink(missing_ok=True)
+                    unpadded.append(seg_mp3)
                     seg_mp3 = pad_mp3
                     cursor += seg_dur + (pause_ms / 1000.0)
                 else:
@@ -265,8 +266,14 @@ def synthesize_vieneu(
                 seg_files.append(seg_mp3)
             concatenate_voice(ffmpeg_bin, seg_files, out_mp3.parent, out_mp3, has_narration=False)
         finally:
-            for sf in seg_files:
-                sf.unlink(missing_ok=True)
+            for sf in seg_files + unpadded:
+                try:
+                    sf.unlink(missing_ok=True)
+                except PermissionError:
+                    # Windows may briefly hold a completed segment after FFmpeg exits.
+                    if not out_mp3.is_file():
+                        raise
+                    print(f'[WARN] Chưa dọn được đoạn âm thanh tạm {sf.name}', flush=True)
         if not out_mp3.is_file() or out_mp3.stat().st_size == 0:
             raise RuntimeError("VieNeu-TTS returned empty storytelling audio")
         return words
@@ -404,6 +411,61 @@ def verify_subtitle_invariant(subtitle_text: str, chunks: list[dict[str, Any]]) 
     return actual == expected
 
 
+def _normalize_for_parity(text: str) -> str:
+    """Normalize Vietnamese numbers <-> digits (e.g. 'không phần trăm' <-> '0%', 'ba triệu' <-> '3tr')."""
+    from quality_check import normalize_vietnamese_numbers_for_subtitle
+
+    t = normalize_vietnamese_numbers_for_subtitle(str(text or ""))
+    t = t.replace("|", " ")
+    t = re.sub(r"\bkhông\s+phần\s+trăm\b", "0%", t, flags=re.IGNORECASE)
+    # Collapse thousand dots repeatedly ("3.000.000" -> "3000000")
+    while re.search(r"(\d+)\.(\d{3})(?!\d)", t):
+        t = re.sub(r"(\d+)\.(\d{3})(?!\d)", lambda m: m.group(1) + m.group(2), t)
+    t = re.sub(r"(\d+)\s*[kK]\b", lambda m: str(int(m.group(1)) * 1000), t)
+    t = re.sub(r"(\d+)\s*(?:tr|triệu)\b", lambda m: str(int(m.group(1)) * 1_000_000), t, flags=re.IGNORECASE)
+    return t
+
+
+def check_subtitle_narration_parity(
+    narration: str,
+    subtitle_text: str,
+    *,
+    max_drop_ratio: float = 0.15,
+) -> dict[str, Any]:
+    """Compare normalized content tokens & key numbers between narration and subtitle_text.
+
+    Fails if subtitle drops > ``max_drop_ratio`` (default 15%) of narration keywords/numbers
+    or drops any key number completely.
+    """
+    nar_norm = _normalize_for_parity(narration)
+    sub_norm = _normalize_for_parity(subtitle_text)
+    nar_nums = set(re.findall(r"\d+%?", nar_norm))
+    sub_nums = set(re.findall(r"\d+%?", sub_norm))
+    # Normalize trailing % for numeric parity comparison
+    nar_digits = {n.rstrip("%") for n in nar_nums}
+    sub_digits = {n.rstrip("%") for n in sub_nums}
+    missing_nums = sorted(nar_digits - sub_digits)
+
+    def _tokens(s: str) -> list[str]:
+        return [tok for tok in re.findall(r"[0-9a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+", s.casefold()) if len(tok) >= 1]
+
+    nar_toks = _tokens(nar_norm)
+    sub_toks = _tokens(sub_norm)
+    if not nar_toks:
+        return {"passed": True, "drop_ratio": 0.0, "missing_nums": [], "missing_tokens": []}
+    nar_set = set(nar_toks)
+    sub_set = set(sub_toks)
+    missing_toks = [t for t in nar_set if t not in sub_set]
+    drop_ratio = len(missing_toks) / float(max(1, len(nar_set)))
+    passed = (not missing_nums) and (drop_ratio <= max_drop_ratio)
+    return {
+        "passed": passed,
+        "drop_ratio": round(drop_ratio, 4),
+        "missing_nums": missing_nums,
+        "missing_tokens": sorted(missing_toks),
+    }
+
+
 def assert_subtitle_invariant(
     subtitle_text: str,
     chunks: list[dict[str, Any]],
@@ -413,20 +475,23 @@ def assert_subtitle_invariant(
     scene_start: float = 0.0,
     scene_end: float | None = None,
     is_loop_ending: bool = False,
+    max_drop_ratio: float = 0.15,
 ) -> None:
-    """Fail-fast invariant checking 100% character preservation, zero '|', numeric parity, and ffprobe timing."""
+    """Fail-fast invariant checking 100% character preservation, zero '|', narration parity, and ffprobe timing."""
     joined_raw = " ".join(str(w.get("text") or "") for c in chunks for w in c.get("words") or [])
     if "|" in joined_raw:
         raise ValueError(f"Subtitle invariant violated: leftover '|' delimiter in chunks: {joined_raw!r}")
     if not verify_subtitle_invariant(subtitle_text, chunks):
         raise ValueError(f"Subtitle invariant violated: chunk text dropped characters vs subtitle_text={subtitle_text!r}")
     if narration:
-        from quality_check import normalize_vietnamese_numbers_for_subtitle
-        nar_nums = set(re.findall(r"\d+", normalize_vietnamese_numbers_for_subtitle(narration)))
-        sub_nums = set(re.findall(r"\d+", normalize_vietnamese_numbers_for_subtitle(subtitle_text)))
-        missing_nums = sorted(nar_nums - sub_nums)
-        if missing_nums:
-            raise ValueError(f"Subtitle invariant violated: dropped key numbers {missing_nums} from narration")
+        parity = check_subtitle_narration_parity(narration, subtitle_text, max_drop_ratio=max_drop_ratio)
+        if parity["missing_nums"]:
+            raise ValueError(f"Subtitle invariant violated: dropped key numbers {parity['missing_nums']} from narration")
+        if not parity["passed"]:
+            raise ValueError(
+                f"Subtitle invariant violated: dropped {parity['drop_ratio'] * 100:.1f}% of narration tokens "
+                f"(max {max_drop_ratio * 100:.0f}%), missing={parity['missing_tokens'][:8]}"
+            )
     if chunks:
         if chunks[0]["start_sec"] < scene_start - 1e-3:
             raise ValueError(f"Subtitle chunk starts before scene_start ({chunks[0]['start_sec']} < {scene_start})")
@@ -499,6 +564,10 @@ def build_scene_clip(
         return
     if media_path is None:
         raise FileNotFoundError("Missing scene media path")
+    if (project or {}).get('meta', {}).get('preset') == 'survival':
+        from survival_motion import render_scene
+        render_scene(ffmpeg_bin, media_path, out_mp4, project, scene, speech_words or [], voice_path, frames, FPS)
+        return
     if media_path.suffix.lower() in {".mp4", ".mov", ".webm"}:
         vis = (scene or {}).get("visual") if isinstance((scene or {}).get("visual"), dict) else {}
         t_start = float(vis.get("clip_trim_start") or 0.0)
@@ -549,16 +618,15 @@ def build_scene_clip(
             render_animated_card_clip(ffmpeg_bin, card_anim, out_mp4, frames, width=width, height=height, fps=FPS)
             return
         card_tpl = str((scene or {}).get("card_template") or "").strip().lower()
-        if card_tpl and card_tpl != "none":
-            from card_animator_2d import render_animated_card_clip
-            labels = (scene or {}).get("overlay_labels") or []
-            tpl_cfg = {
-                "kind": card_tpl,
-                "location": str((scene or {}).get("location_key") or "office_open"),
-                "label": str(labels[0]) if labels else str((scene or {}).get("counter_badge") or "CHÚ Ý"),
-                "header": str(labels[0]) if labels else "THÔNG TIN",
-                "message": str(labels[1]) if len(labels) > 1 else "",
-            }
+        has_stickman_actors = bool((scene or {}).get("stickman_overlay")) or (
+            "stickman_overlay" not in (scene or {}) and bool((scene or {}).get("character_ids"))
+        )
+        bg_cand = media_path if (media_path is not None and media_path.stem.endswith("_bg")) else (media_path.with_name(f"{media_path.stem}_bg.png") if media_path is not None else None)
+        if card_tpl and card_tpl != "none" and not (has_stickman_actors and bg_cand is not None and bg_cand.is_file()):
+            from card_animator_2d import _parse_card_cfg_from_scene, render_animated_card_clip
+            parsed_tpl, tpl_cfg = _parse_card_cfg_from_scene(scene or {})
+            tpl_cfg.setdefault("kind", parsed_tpl or card_tpl)
+            tpl_cfg.setdefault("location", str((scene or {}).get("location_key") or "office_open"))
             render_animated_card_clip(ffmpeg_bin, tpl_cfg, out_mp4, frames, width=width, height=height, fps=FPS)
             return
         info_anim = str((scene or {}).get("infographic_anim") or "").strip().lower()
@@ -574,7 +642,7 @@ def build_scene_clip(
             render_whiteboard_clip(ffmpeg_bin, scene, out_mp4, frames, word_timestamps=word_timestamps, width=width, height=height, fps=FPS)
             return
         is_integrated = str((project or {}).get("render_mode") or "").strip().lower() == "integrated_ai"
-        bg_path = media_path.with_name(f"{media_path.stem}_bg.png")
+        bg_path = bg_cand if bg_cand is not None else media_path.with_name(f"{media_path.stem}_bg.png")
         fg_path = media_path.with_name(f"{media_path.stem}_fg.png")
         if layout_type in {"split_screen", "whiteboard_side"} and scene is not None and project is not None:
             layout_src = bg_path if bg_path.is_file() else media_path
@@ -662,21 +730,12 @@ def build_scene_clip(
                         "arc_dolly_in", "pan_right", "pan_left", "shake", "static",
                     }
                     if motion in _native_motions:
-                        from camera_motion import static_vfx_filter
-
-                        # Apply native 2.5D parallax & static color/vignette grading inline in 1 encode pass.
-                        inline_vfx = static_vfx_filter(
-                            phase=phase,
-                            scene_mood_light=mood_light,
-                            color_filter=color_filter,
-                            vignette_override=vignette_override,
-                            retro_scanlines=retro_scanlines,
-                        )
+                        # Z-order lock: NEVER apply post-composite tint/vignette filter over the vibrant orange mascot!
                         render_animated_stickman_clip(
                             ffmpeg_bin, bg_path, scene, project, out_mp4, frames,
                             motion=motion, phase=phase, word_timestamps=word_timestamps,
                             speech_words=speech_words, voice_path=voice_path, voice_offset=voice_offset,
-                            width=width, height=height, fps=FPS, vf_filter=inline_vfx,
+                            width=width, height=height, fps=FPS, vf_filter="",
                         )
                     else:
                         render_animated_stickman_clip(
@@ -961,6 +1020,35 @@ def _annotate_highlight_words(
     return annotated
 
 
+_LOCKED_VI_COMPOUNDS: frozenset[tuple[str, str]] = frozenset({
+    ("hóa", "đơn"), ("chuyển", "đổi"), ("trả", "thẳng"), ("trả", "góp"),
+    ("ưu", "đãi"), ("gật", "đầu"), ("quẹt", "thẻ"), ("phí", "ẩn"),
+    ("tiền", "oan"), ("túi", "tiền"), ("mồi", "nhử"), ("câu", "hỏi"),
+    ("lớn", "nhất"), ("phần", "trăm"), ("điện", "thoại"), ("cửa", "hàng"),
+    ("so", "sánh"), ("trực", "tiếp"), ("tổng", "tiền"), ("kiểm", "tra"),
+    ("chốt", "ngay"), ("mẹo", "né"), ("né", "bẫy"), ("giảm", "giá"),
+    ("không", "lãi"), ("bởi", "vì"), ("vẫn", "là"), ("trong", "khi"),
+})
+_VI_UNITS_AFTER_NUM: frozenset[str] = frozenset({
+    "triệu", "tr", "k", "nghìn", "ngàn", "đồng", "đ", "tỷ",
+    "giây", "phút", "giờ", "ngày", "tháng", "năm", "lần", "máy", "món",
+})
+
+
+def _is_locked_vi_pair(prev_txt: str, next_txt: str) -> bool:
+    """Return True if two adjacent Vietnamese tokens form a locked compound word or [number + unit]."""
+    def _clean(s: str) -> str:
+        return re.sub(r"[^\w\u00C0-\u024F\u1E00-\u1EFF%]+", "", str(s or "").strip().casefold())
+    a, b = _clean(prev_txt), _clean(next_txt)
+    if not a or not b:
+        return False
+    if (a, b) in _LOCKED_VI_COMPOUNDS:
+        return True
+    if re.fullmatch(r"\d+(?:[.,]\d+)?", a) and b in _VI_UNITS_AFTER_NUM:
+        return True
+    return False
+
+
 def _build_subtitle_chunks(
     scenes_meta: list[dict[str, Any]],
     chunk_size: int = 3,
@@ -1035,8 +1123,10 @@ def _build_subtitle_chunks(
                 continue
 
             word_count = len([x for x in cur if x["text"].strip() not in punct_set])
-            # Before closing a chunk at target size, avoid splitting inside a multi-word highlight phrase
-            if word_count >= eff_chunk_size:
+            # Never split a locked Vietnamese compound word or [number + unit] pair across chunks
+            pair_locked = bool(cur) and _is_locked_vi_pair(cur[-1]["text"], txt)
+            # Before closing a chunk at target size, avoid splitting inside a multi-word highlight phrase or locked pair
+            if word_count >= eff_chunk_size and not (pair_locked and word_count < max_chunk + 1):
                 prev_group = cur[-1].get("phrase_group") if cur else None
                 cur_group = w.get("phrase_group")
                 in_same_phrase = prev_group is not None and prev_group == cur_group
@@ -1129,16 +1219,34 @@ def _build_subtitle_chunks(
                 "subtitle_highlight_scale": sc.get("subtitle_highlight_scale"),
             })
 
-        if not has_explicit_breaks and len(scene_chunks) >= 2:
-            last = scene_chunks[-1]
-            prev = scene_chunks[-2]
-            last_word_cnt = len([x for x in last["words"] if x["text"].strip() not in punct_set])
-            prev_word_cnt = len([x for x in prev["words"] if x["text"].strip() not in punct_set])
-            last_dur = last["end_sec"] - last["start_sec"]
-            if (last_word_cnt == 1 or last_dur < 0.12) and (prev_word_cnt + last_word_cnt <= 5):
-                prev["words"].extend(last["words"])
-                prev["end_sec"] = max(prev["end_sec"], last["end_sec"])
-                scene_chunks.pop()
+        # Post-pass: NEVER leave a 1-word orphan chunk anywhere (even when chunk_break flags exist).
+        if len(scene_chunks) >= 2:
+            i_c = 1
+            while i_c < len(scene_chunks):
+                cur_c = scene_chunks[i_c]
+                prev_c = scene_chunks[i_c - 1]
+                cur_words = [x for x in cur_c["words"] if x["text"].strip() not in punct_set]
+                prev_words = [x for x in prev_c["words"] if x["text"].strip() not in punct_set]
+                if len(cur_words) == 1:
+                    combined_txt = " ".join(x["text"].strip() for x in (prev_c["words"] + cur_c["words"]))
+                    if len(prev_words) >= 3 and len(combined_txt) > 28:
+                        # Pull last word from previous chunk (or 2 if locked pair) to form >= 2-word chunk
+                        pull = 2 if (len(prev_words) >= 4 and _is_locked_vi_pair(prev_c["words"][-2]["text"], prev_c["words"][-1]["text"])) else 1
+                        moved = prev_c["words"][-pull:]
+                        prev_c["words"] = prev_c["words"][:-pull]
+                        cur_c["words"] = moved + cur_c["words"]
+                        cur_c["start_sec"] = max(scene_start, moved[0]["startSec"])
+                        prev_c["end_sec"] = min(prev_c["end_sec"], cur_c["start_sec"])
+                        i_c += 1
+                    else:
+                        prev_c["words"].extend(cur_c["words"])
+                        prev_c["end_sec"] = max(prev_c["end_sec"], cur_c["end_sec"])
+                        scene_chunks.pop(i_c)
+                else:
+                    i_c += 1
+        # Anchor first chunk of every scene to scene_start (prevents blank subtitle gap at scene entry)
+        if scene_chunks and scene_chunks[0]["start_sec"] > scene_start:
+            scene_chunks[0]["start_sec"] = scene_start
 
         # Enforce minimum display duration (min_chunk_ms >= 450ms) on normal-length scenes
         # without dropping words, overlapping chunks, or breaking short synthetic fixtures.
@@ -1244,13 +1352,27 @@ VI_COMPOUND_PHRASES: tuple[str, ...] = (
     "ĐỒNG HỒ", "NĂM PHÚT", "MỘT DÒNG", "ĐẶT LỊCH", "LỊCH HỌP", "CẢ TIẾNG",
     "MƯỜI HAI", "SÁU MƯƠI", "VẬN CHUYỂN", "GIỎ HÀNG", "HÓA ĐƠN", "ĐƠN HÀNG",
     "MUA THÊM", "TIẾT KIỆM", "VÔ DỤNG", "CỬA HÀNG", "NHÂN VIÊN", "KHÁCH HÀNG",
+    "GIÁ TRỊ", "TÂM LÝ", "CHỐT ĐƠN", "MỎ NEO", "GIẢM SỐC", "LỊCH SỬ",
+    "NGÃ NGỬA", "NỬA GIÁ", "PHẦN TRĂM", "VÍ TIỀN", "AN TOÀN", "GIÁ GỐC",
+    "BIỂU ĐỒ", "THỰC CHẤT", "HIỆU ỨNG", "CỰC DỄ", "LÝ TRÍ", "CUỐI CÙNG",
+    "GIẢM GIÁ", "CẢM GIÁC", "THÔNG MINH", "CHIM MỒI", "LY LỚN", "LY NHỎ",
+    "LY VỪA", "SO SÁNH", "CẢNH BÁO", "TIỀN BẠC", "ĐỒ ĂN", "NƯỚC UỐNG",
 )
+_VI_NUMERIC_UNITS = frozenset({
+    "NGHÌN", "NGÀN", "TRĂM", "TRIỆU", "TỶ", "ĐỒNG", "Đ", "K",
+    "PHÚT", "GIỜ", "GIÂY", "NGÀY", "THÁNG", "NĂM", "%", "SHOP", "CẢNH", "NGƯỜI",
+})
 
 
 def _splits_compound_phrase(plain_words: list[str], split_idx: int) -> bool:
     if split_idx <= 0 or split_idx >= len(plain_words):
         return False
-    pair = f"{plain_words[split_idx - 1]} {plain_words[split_idx]}".upper().strip(".,!?;:")
+    prev_tok = plain_words[split_idx - 1].upper().strip(".,!?;:")
+    next_tok = plain_words[split_idx].upper().strip(".,!?;:")
+    # Atomic number + unit guard (e.g. "300 NGHÌN", "50 %", "2 SHOP")
+    if re.fullmatch(r"[\d.,]+", prev_tok) and next_tok in _VI_NUMERIC_UNITS:
+        return True
+    pair = f"{prev_tok} {next_tok}"
     if pair in VI_COMPOUND_PHRASES:
         return True
     tri_left = f"{plain_words[split_idx - 2]} {pair}".upper().strip(".,!?;:") if split_idx >= 2 else ""
@@ -1320,9 +1442,10 @@ def fit_subtitle_lines(
             eff_fsz = max(42, int(target_font_size * (max_width_px / float(full_w))))
         return " ".join(styled_parts), eff_fsz
 
-    # Find balanced 2-line split keeping each line within max_width_px and <= max_line_chars where possible
+    # Find balanced 2-line split keeping each line within max_width_px, no orphan single word, no dangling conjunction
+    conj_tokens = {"KẺO", "NHƯNG", "VÌ", "NAY", "HOẶC", "MÀ", "NÊN", "HAY"}
     best_split = max(1, len(styled_parts) // 2)
-    best_key = (1, 10**9, 10**9)
+    best_key = (1, 1, 1, 1, 1, 1, 10**9)
     best_w = 10**9
     for k in range(1, len(styled_parts)):
         wl = _line_px(range(0, k), target_font_size)
@@ -1331,8 +1454,19 @@ def fit_subtitle_lines(
         cl = len(" ".join(plain_words[:k]))
         cr = len(" ".join(plain_words[k:]))
         cand_c = max(cl, cr)
+        imbalance = abs(cl - cr)
         breaks_compound = 1 if _splits_compound_phrase(plain_words, k) else 0
-        cand_key = (1 if cand_w > max_width_px else 0, breaks_compound, cand_c, cand_w)
+        # Penalize stranding a single word/value alone on line 1 ("ĐI / NHANH CHÓNG?") OR line 2 ("... / 50%")
+        orphan_trailing = 1 if (len(plain_words) >= 3 and len(plain_words) - k == 1) else 0
+        orphan_any = 1 if (len(plain_words) >= 3 and (k == 1 or len(plain_words) - k == 1)) else 0
+        prev_raw = plain_words[k - 1].upper()
+        prev_clean = prev_raw.strip(".,!?;:")
+        next_clean = plain_words[k].upper().strip(".,!?;:")
+        # Penalize leaving conjunction at END of line 1 ("..., NAY / KÊ...", "...KẺO / LẠI...")
+        dangling_conj = 1 if prev_clean in conj_tokens else 0
+        # Reward natural breaks right after comma/colon OR right before a conjunction
+        natural_break = 0 if (prev_raw.endswith((",", ":", ";")) or next_clean in conj_tokens) else 1
+        cand_key = (1 if cand_w > max_width_px else 0, orphan_trailing, breaks_compound, orphan_any, dangling_conj, natural_break, imbalance * 10 + cand_c)
         if cand_key < best_key:
             best_key = cand_key
             best_w = cand_w
@@ -1680,7 +1814,7 @@ def validate_project(project: dict, project_dir: Path, ffprobe_bin: str, engine:
                         raise FileNotFoundError(f"Thiếu hình · góc {position + 1} · {path.name}")
                     if not path.is_file():
                         raise FileNotFoundError(f"Missing media: {path}")
-                    if project.get("pipeline", {}).get("local_2d") and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+                    if (project.get('pipeline', {}).get('local_2d') or project.get('meta', {}).get('preset') == 'survival') and path.suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp'}:
                         from image_engine import validate_local_image
                         validate_local_image(path)
                     else:
@@ -1755,6 +1889,7 @@ def _trim_silence_and_adjust_words(
     if is_last:
         af_trim = (
             "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
+            "areverse,silenceremove=start_periods=1:start_duration=0.06:start_threshold=-55dB,areverse,"
             "adelay=130|130,"
             "apad=pad_dur=0.140"
         )
@@ -1863,19 +1998,26 @@ def is_loop_ending_scene(sc: dict[str, Any]) -> bool:
         return True
     if str(sc.get("phase") or "").strip().lower() == "loop_ending":
         return True
+    if str(sc.get("beat") or "").strip().lower() == "loop_ending":
+        return True
     return str(sc.get("role") or "").strip().lower() == "loop"
 
 
 def resolve_ending_pause_ms(sc: dict[str, Any], is_last: bool = False) -> int:
-    """Preserve explicit pause_after_ms; auto-set 380ms (loop) or 450ms (non-loop) on narrated final scene."""
+    """Preserve explicit pause_after_ms; clamp loop_ending final tail strictly to 350-400ms (default 380ms)."""
+    is_loop = is_loop_ending_scene(sc)
     if sc.get("pause_after_ms") is not None:
-        return max(0, min(800, int(sc.get("pause_after_ms") or 0)))
+        maximum = 2200 if sc.get("_survival") else 800
+        val = max(0, min(maximum, int(sc.get("pause_after_ms") or 0)))
+        if is_last and is_loop:
+            return max(350, min(400, val))
+        return val
     if not is_last:
         return 0
     has_speech = bool(str(sc.get("narration") or "").strip() or str(sc.get("voice_file") or "").strip())
     if not has_speech:
         return 0
-    return 380 if is_loop_ending_scene(sc) else 450
+    return 380 if is_loop else 450
 
 
 def resolve_scene_pause_ms(
@@ -1940,6 +2082,11 @@ def prepare_scene_voice(
     if plan and (len(plan) > 1 or plan[0]["emotion"] != "neutral" or sc.get("highlight_words") or sc.get("voice_direction")):
         key_tag = [key_tag, "direction-v1", plan, sc.get("voice_direction"), sc.get("highlight_words")]
     voice_key = fingerprint([key_tag, narration, voice, voice_rate, sc.get("durationSec", 2), override_sig])
+    if sc.get('_survival'):
+        voice_dir = work_dir / 'survival_voice'
+        voice_dir.mkdir(exist_ok=True)
+        trimmed_mp3 = voice_dir / f'{voice_key}.mp3'
+        voice_manifest = trimmed_mp3.with_suffix('.json')
     voice_cache = cached_json(voice_manifest)
     words: list[dict[str, Any]] = []
     if voice_cache.get("key") == voice_key and trimmed_mp3.is_file() and voice_cache.get("sha256") == media_signature(trimmed_mp3):
@@ -2030,6 +2177,7 @@ def concatenate_voice(
     has_narration: bool,
     *,
     batch_size: int = 20,
+    durations: list[float] | None = None,
 ) -> None:
     """Concatenate voice files safely across 15-20+ min projects (batched in groups of 20 to avoid Win32 CLI overflow)."""
     if not voice_files:
@@ -2040,7 +2188,8 @@ def concatenate_voice(
             for bi in range(0, len(voice_files), batch_size):
                 chunk = voice_files[bi : bi + batch_size]
                 chunk_out = work_dir / f"_vbatch_{bi // batch_size:02d}.mp3"
-                concatenate_voice(ffmpeg_bin, chunk, work_dir, chunk_out, False, batch_size=batch_size)
+                concatenate_voice(ffmpeg_bin, chunk, work_dir, chunk_out, False, batch_size=batch_size,
+                                  durations=durations[bi:bi+batch_size] if durations else None)
                 intermediates.append(chunk_out)
             concatenate_voice(ffmpeg_bin, intermediates, work_dir, output, has_narration, batch_size=batch_size)
         finally:
@@ -2051,7 +2200,8 @@ def concatenate_voice(
     parts: list[str] = []
     for i, path in enumerate(voice_files):
         inputs += ["-i", str(path)]
-        parts.append(f"[{i}:a]aresample=48000,aformat=sample_rates=48000:channel_layouts=stereo[a{i}]")
+        padding = f",apad,atrim=duration={durations[i]:.9f}" if durations else ""
+        parts.append(f"[{i}:a]aresample=48000,aformat=sample_rates=48000:channel_layouts=stereo{padding}[a{i}]")
     cat_in = "".join(f"[a{i}]" for i in range(len(voice_files)))
     tail = ",acompressor=threshold=-18dB:ratio=3:attack=5:release=50,loudnorm=I=-14:TP=-1.5:LRA=7" if has_narration else ""
     parts.append(f"{cat_in}concat=n={len(voice_files)}:v=0:a=1{tail}[aout]")
@@ -2073,6 +2223,8 @@ def export_youtube_chapters(scenes: list[dict[str, Any]], timeline: dict[str, An
     lines: list[str] = []
     for sc in scenes:
         card = sc.get("chapter_card")
+        if not card and sc.get('chapter') == 1 and not lines:
+            card = {'title': sc.get('chapter_title'), 'eyebrow': 'CHƯƠNG 1'}
         if not isinstance(card, dict):
             continue
         sid = str(sc.get("id") or "")
@@ -2239,7 +2391,7 @@ def build_sfx_filter(
         raw_v = float(sfx_vol)
     except (TypeError, ValueError):
         raw_v = 0.70
-    gain = max(0.126, min(0.200, raw_v * 0.25))
+    gain = max(0.22, min(0.42, raw_v * 0.42))
     fades: list[str] = []
     if sfx_dur is not None and math.isfinite(sfx_dur) and sfx_dur > 0.0:
         if sfx_dur > 0.06:
@@ -2354,7 +2506,7 @@ def subtitle_filter(ass_path):
     return f"ass='{escaped_ass}'"
 
 
-def render_project(project_json_path: Path, validated_media: list[list[Path]] | None = None, scene_id=None, force=False, subtitle="ass", lang: str | None = None, _qa_retry: int = 0, *, preview_scene=None, preview_hook: str | None = None, _repair=None, review_only=False) -> Path:
+def render_project(project_json_path: Path, validated_media: list[list[Path]] | None = None, scene_id=None, force=False, subtitle="ass", lang: str | None = None, _qa_retry: int = 0, *, preview_scene=None, preview_hook: str | None = None, preview_count=1, _repair=None, review_only=False) -> Path:
     from localization import output_paths, resolve_localized_project
     from phase2_common import atomic_json
 
@@ -2451,6 +2603,8 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         start, stop = index, index + 1
         media = []
         neighbors = range(1) if preview_hook is not None else range(max(0, index - 1), min(len(all_scenes), index + 2))
+        if project.get("meta", {}).get("preset") == "survival":
+            neighbors = range(index, min(index+preview_count,len(all_scenes)))
         for i in neighbors:
             scene = {"id": f"scene_{i+1:02d}", **all_scenes[i]}
             try:
@@ -2482,7 +2636,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     for _typo in check_infographic_spelling(card_texts):
         print(f"[WARN] [SPELLCHECK] Infographic typo '{_typo['found']}' -> gợi ý '{_typo['suggestion']}'", flush=True)
     _sc_all = project.get("scenes", [])
-    if len(_sc_all) >= 2:
+    if len(_sc_all) >= 2 and project.get('meta', {}).get('preset') != 'survival':
         for _li in check_loop_word_repeat(_sc_all[0].get("narration"), _sc_all[-1].get("narration")):
             print(f"[WARN] [LOOP_CHECK] {_li}", flush=True)
 
@@ -2504,9 +2658,14 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     if not _repair:
         timeline, voice_files = resolve_timeline(project, voice_dir, ffmpeg_bin, ffprobe_bin, FPS,
                                                  preview_range=preview_range, save_timeline=not is_local(project))
+        if project.get("meta",{}).get("preset") == "survival" and preview_range is None:
+            from survival import fit_duration
+            fit_duration(project,timeline,voice_files,ffmpeg_bin)
+            timeline["survival"] = True
         from shots import plan_actions
         for scene, timing in zip(project["scenes"][start:stop] if preview_range else project["scenes"], timeline["scenes"]):
-            plan_actions(scene, timing)
+            if project.get("meta", {}).get("preset") != "survival":
+                plan_actions(scene, timing)
         if preview_range is None:
             from copy import deepcopy
             from scene_unit_qa import verify_and_heal_scene_unit
@@ -2515,6 +2674,8 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             t_scenes = timeline.get("scenes") or []
             for _idx, (_sc, _tm) in enumerate(zip(p_scenes, t_scenes)):
                 _nxt = p_scenes[_idx + 1] if _idx + 1 < len(p_scenes) else None
+                if project.get('meta', {}).get('preset') == 'survival':
+                    continue
                 _res = verify_and_heal_scene_unit(_sc, _tm, is_first=(_idx == 0), next_scene=_nxt)
                 if _res["healed"]:
                     print(f"[SCENE_QA] {_sc.get('id', f'scene_{_idx+1:02d}')}: auto-healed {', '.join(_res['actions'])}", flush=True)
@@ -2572,6 +2733,13 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     for idx, sc in enumerate(project.get("scenes", [])):
         timing = timeline["scenes"][idx]
         scene_id = timing["id"]
+        if project.get('meta', {}).get('preset') == 'survival':
+            from survival import check_pause
+            check_pause(project_dir)
+            print(f"[PROGRESS] {50+idx*40//len(timeline['scenes'])}% Dựng chương {sc['chapter']} · {scene_id}", flush=True)
+        if str(project.get("style_ref") or "").strip().lower() == "stickman_2d_on_3d":
+            from card_animator_2d import validate_scene_card_binding
+            validate_scene_card_binding(sc, strict=False)
         current_sec = timing["start_frame"] / FPS
         if project.get("pipeline", {}).get("locked_2d"):
             count = len(timeline["scenes"])
@@ -2685,7 +2853,9 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             sc.get("diagram_items") or [],
             sc.get("counter_badge") or {},
             bool(sc.get("flash_in")),
-            sc.get("subtitle_y_ratio"),
+            resolve_subtitle_y_ratio(sc),
+            sc.get("card_template") or "",
+            sc.get("overlay_labels") or [],
             sc.get("chapter_card") or {},
             sc.get("survival_hud") or {},
             width,
@@ -2694,8 +2864,10 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             vis_cfg.get("clip_trim_end"),
             vis_cfg.get("motion") or "",
             bool(vis_cfg.get("apply_motion")),
-            [(round(w.get("startSec", 0), 2), w.get("text", "")) for w in (global_words or [])[:12]],
+            [(round(w.get("startSec", 0) - (current_sec if sc.get("survival_state") else 0), 2), w.get("text", "")) for w in (global_words or [])[:12]],
         ]
+        if project.get('meta', {}).get('preset') == 'survival':
+            craft_sig.extend(["survival-v5", sc.get('event'), sc.get('action'), sc.get('active_speaker_id')])
         if sc.get("drop_pin") or sc.get("speech_highlights"):
             craft_sig.extend([sc.get("drop_pin"), sc.get("speech_highlights")])
         if sc.get("stickman_overlay") or "active_speaker_id" in sc or (layer_sigs and sc.get("character_ids")):
@@ -2842,11 +3014,18 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         sfx_events.extend(events)
         timing["sfx_events"] = [{"file": path.name, "startSec": at} for path, at, _ in events]
 
-        # True comedy_silence wiring: dip BGM to -60 dB for exact 0.40s vacuum on punchline anchor
+        # Hook dynamic entry SFX (shock_hit at 00:00.0) if not already scheduled
+        if idx == 0 and (str(sc.get("beat") or sc.get("phase") or "").strip().lower() == "hook"):
+            if not any(at <= 0.10 and ("shock" in p.name.lower() or "impact" in p.name.lower() or "hit" in p.name.lower()) for p, at, _ in events):
+                entry_sfx_name = str(sc.get("entry_sfx") or "shock_hit").strip().lower()
+                entry_file = resolve_audio_file(project_dir, f"sfx_cc0/{entry_sfx_name}.wav") or resolve_audio_file(project_dir, "sfx_cc0/shock_hit.wav")
+                if entry_file:
+                    events.append((entry_file, 0.0, 0.85))
+        # True comedy_silence wiring: dip BGM to -60 dB for exact 0.40s vacuum on punchline anchor + comic_cut SFX
         sc_pause_ms = int(sc.get("pause_after_ms") or 0)
         if str(sc.get("bgm_mode") or "").strip().lower() == "comedy_silence" or raw_sfx_val.lower() == "comic_cut":
             raw_cs_off = sc.get("comedy_silence_offset_sec")
-            cs_anchor_word = str(sc.get("comedy_silence_anchor_word") or "").strip()
+            cs_anchor_word = str(sc.get("comedy_silence_anchor_word") or sc.get("twist_anchor_word") or "").strip()
             word_cs_off = _speech_anchor(timing["speech_words"], cs_anchor_word) if cs_anchor_word else None
             if raw_cs_off is not None and raw_cs_off != "":
                 cs = max(current_sec, current_sec + float(raw_cs_off))
@@ -2857,6 +3036,10 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             else:
                 cs = max(current_sec, current_sec + actual_dur - 0.40)
             comedy_silence_windows.append((cs, cs + 0.40))
+            if not any("comic_cut" in p.name.lower() for p, _, _ in events):
+                cc_file = resolve_audio_file(project_dir, "sfx_cc0/comic_cut.wav")
+                if cc_file:
+                    events.append((cc_file, max(0.0, cs - 0.02), 0.85))
 
         # By default Google Flow / Veo clip audio is stripped (-an in duration_matcher).
         # Only mix it back at low volume if explicitly opted in via keep_clip_audio: true.
@@ -2915,7 +3098,11 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     total_dur = timeline["total_frames"] / FPS
     # 1. Concatenate voiceovers + normalize speech.
     voice_full = work_dir / "voice_full.mp3"
-    concatenate_voice(ffmpeg_bin, voice_files, work_dir, voice_full, any(sc.get("narration", "").strip() for sc in project["scenes"]))
+    durations = None
+    if project.get("meta", {}).get("preset") == "survival":
+        durations = [(s["end_frame"]-s["start_frame"])/FPS for s in timeline["scenes"]]
+    concatenate_voice(ffmpeg_bin, voice_files, work_dir, voice_full,
+                      any(sc.get("narration", "").strip() for sc in project["scenes"]), durations=durations)
 
     # 2. Join scene video clips (lossless concat demuxer for all hard-cut clips, filter_complex otherwise)
     video_no_subs = work_dir / "video_concat.mp4"
@@ -3094,7 +3281,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             if is_loop_ending_scene(last_scene_cfg) and total_dur > 0.35:
                 tail_whoosh = resolve_audio_file(project_dir, "sfx_cc0/whoosh_fast.wav")
                 if tail_whoosh and not any(p.name == tail_whoosh.name and abs(at - (total_dur - 0.15)) < 0.25 for p, at, _ in sfx_events):
-                    sfx_events.append((tail_whoosh, max(0.0, total_dur - 0.15), 0.38))
+                    sfx_events.append((tail_whoosh, max(0.0, total_dur - 0.15), 0.70))
         for sc, timing in zip(project["scenes"], timeline["scenes"]):
             if sc.get("bgm_mode") == "build_tension":
                 start, end = timing["startSec"], timing["endSec"]
@@ -3109,6 +3296,9 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     else:
         filter_parts.append("[vo_sc]anullsink")
 
+    if project.get("meta", {}).get("preset") == "survival":
+        from survival_sound import mix
+        mix_inputs.extend(mix(work_dir, project["scenes"], timeline["scenes"], audio_inputs, filter_parts))
     sfx_dur_cache: dict[Path, float | None] = {}
     for sfx_path, offset_sec, sfx_vol in sfx_events:
         delay_ms = int(round(offset_sec * 1000))
@@ -3166,6 +3356,8 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
     output_duration = total_dur
     if preview_range is not None:
         selected = timeline["scenes"][index - start]
+        if preview_count > 1:
+            selected = {**selected, "end_frame":timeline["total_frames"]}
         first = max(0, selected["start_frame"] - FPS)
         last = min(timeline["total_frames"], selected["end_frame"] + FPS)
         subtitle_inputs.extend(["-ss", f"{first / FPS:.9f}"])
@@ -3183,7 +3375,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
         return output_mp4
 
     finish_stage("encode")
-    if project.get("pipeline", {}).get("locked_2d"):
+    if project.get('pipeline', {}).get('locked_2d') or project.get('meta', {}).get('preset') == 'survival':
         print("[PROGRESS] 90% Kiểm tra MP4 và đối chiếu từng cảnh.", flush=True)
     report = assess(pending_output, timeline, paths_map["qa_report"], width=width, height=height, fps=FPS,
                     project=project, reference=(video_no_subs, voice_full, ass_filter if subtitle == "ass" else ""))
@@ -3197,7 +3389,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             if isinstance(i, dict) and i.get("severity") == "failed"
         }
         has_video_issue = bool(failed_types - {"silence", "quiet_audio", "peak_clipping"})
-        if _qa_retry < 1 and has_video_issue:
+        if _qa_retry < 1 and has_video_issue and project.get('meta', {}).get('preset') != 'survival':
             # Clear stale merged intermediates and retry render once cleanly before failing.
             for tmp_name in ("video_concat.mp4", "audio_mix.mp3", "audio_mix.wav", "voice_full.mp3", "output.pending.mp4"):
                 (work_dir / tmp_name).unlink(missing_ok=True)
@@ -3229,7 +3421,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
 
     az = report.get("az_review") or {}
     can_repair = not any(sc.get("shots") for sc in project["scenes"]) or az.get("ai", {}).get("status") == "review"
-    if report.get("creative") and not _qa_retry and can_repair:
+    if report.get("creative") and not _qa_retry and can_repair and project.get('meta', {}).get('preset') != 'survival':
         from localization import render_inputs
 
         if previous_repair:

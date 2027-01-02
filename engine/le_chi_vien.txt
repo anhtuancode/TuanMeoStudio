@@ -1,0 +1,178 @@
+# Một đêm ở vườn vải
+garden night king sad A|Một nhà vua còn rất trẻ dừng chân ở vườn vải. Khi đoàn người trở về kinh, ông đã qua đời.
+road night guard run A|Trên đường về, tin dữ vẫn được giữ kín. Nếu chỉ được nhìn đoàn người từ phía xa, anh em có nhận ra điều gì vừa xảy ra không?
+desk candle insert=book note=Cái_chết_của_vua~Bản_án move=cut look A|Mình mở cuốn sử ra. Ở một dòng là cái chết của nhà vua. Cách đó chẳng bao xa đã là bản án dành cho hai người và cả ba họ.
+court night trai lo shock A|Người đàn ông ấy là Nguyễn Trãi. Người phụ nữ đứng cạnh ông là Nguyễn Thị Lộ. Còn nhà vua vừa mất là Lê Thái Tông.
+paper day insert=links note=Vua_qua_đời~?~Bản_án move=cut look Q|Giữa cái chết và bản án, hẳn phải có một câu chuyện. Thế nhưng, càng đọc kỹ, mình càng băn khoăn về một khoảng trống.
+paper day host detective Q|Làm thế nào mà từ chỗ biết ai ở bên nhà vua trong đêm ấy, người ta lại đi đến chỗ biết ai đã gây ra cái chết của ông?
+library day host explain Q|Chào anh em, mình là Miêu tiên sinh. Hôm nay, mời anh em ghé Miêu Sử Quán, cùng mở lại hồ sơ Lệ Chi Viên.
+study candle insert=files note=Sự_kiện~Lời_kể~Còn_trống move=cut look Q|Trên bàn mình có ba mảnh giấy. Một mảnh ghi việc đã xảy ra, một mảnh ghi lời người ta kể, mảnh còn lại mình tạm thời để trắng.
+paper day insert=map note=Lam_Sơn~Vườn_vải~Kinh_thành move=cut look A|Chúng ta sẽ đi từ một doanh trại của nghĩa quân Lam Sơn đến một khu vườn bên sông, rồi trở về kinh thành.
+garden day host suspicious Q|Đến cuối câu chuyện, mình sẽ quay lại mảnh giấy trắng. Anh em thử nghĩ xem, liệu chúng ta có đủ căn cứ để viết một cái tên lên đó?
+# Bức thư từ doanh trại
+camp day trai write B|Muốn hiểu vì sao bản án ấy làm nhiều thế hệ day dứt, hãy gặp Nguyễn Trãi ở một nơi khác trước đã. Một doanh trại giữa những năm chiến tranh.
+desk day trai write Q|Mình hình dung trên chiếc bàn kê tạm có một nghiên mực, một cây bút và bức thư còn dang dở. Ngoài kia, hai bên vẫn đang cầm vũ khí.
+gate day guard look Q|Giả sử anh em đang giữ một tòa thành. Một buổi sáng, quân bên ngoài gửi vào một bức thư, khuyên anh em mở cổng.
+wall day guard think Q|Đọc xong, điều đầu tiên anh em muốn biết là gì? Có lẽ là nếu mình mở cổng thì những người ở trong thành sẽ ra sao.
+camp candle trai think Q|Người cầm bút bên ngoài thành cũng phải nghĩ đến chính câu hỏi ấy. Muốn người khác chịu nghe, trước hết phải hiểu điều khiến họ sợ.
+camp day trai guard talk B|Trong khởi nghĩa Lam Sơn, Nguyễn Trãi là một mưu sĩ của Lê Lợi. Ông còn thay mặt chủ tướng soạn nhiều thư từ gửi đến phía quân Minh.
+desk day insert=scroll note=Quân_trung_từ_mệnh_tập~Văn_thư_thời_Lam_Sơn move=cut look B|Nhiều văn thư thời ấy được tập hợp trong Quân trung từ mệnh tập. Cái tên nghe có vẻ xa lạ, nhưng thử nhìn chúng như những lá thư đang đi qua một chiến tuyến.
+road day guard run Q|Một người mang thư đi từ trại quân đến cổng thành. Anh ta phải đến đúng nơi, gặp đúng người và chuyển được nguyên vẹn những lời đã viết.
+wall night guard book Q|Ở đầu bên kia, người đọc có thể nổi giận, có thể nghi ngờ. Cũng có thể ông ta gấp thư lại, gọi người vào bàn bạc đến tận khuya.
+desk candle host explain Q|Cảnh vừa rồi là cách mình hình dung công việc ấy. Mình muốn anh em nhớ đến sức nặng của một câu chữ khi số phận nhiều người đang phụ thuộc vào nó.
+study day trai book B|Trước những năm tháng ở Lam Sơn, Nguyễn Trãi từng đi thi. Năm một nghìn bốn trăm, ông đỗ Thái học sinh và có thời gian làm quan dưới triều Hồ.
+forest day trai walk B|Cuộc đời ông đi qua nhiều lần thay đổi. Từ một người bước vào chốn quan trường, ông trở thành người góp sức cho cuộc khởi nghĩa chống quân Minh.
+paper day insert=scroll note=Bình_Ngô_đại_cáo~Nguyễn_Trãi move=cut look B|Có một tác phẩm mà có lẽ nhiều anh em đã gặp từ hồi đi học. Bình Ngô đại cáo. Hãy thử nhớ lại cảm giác lần đầu nghe đọc tên tác phẩm ấy.
+hall day trai scroll Q|Ta dễ hình dung một người mặc áo quan, cầm cuộn văn bản, đứng trước cả triều đình. Hình ảnh ấy trang trọng đến mức đôi khi che khuất những điều rất bình thường về ông.
+forest day trai look B|Chẳng hạn, cũng con người ấy đã viết về Côn Sơn. Trong thơ ông có tiếng suối, có đá, có bóng cây. Một không gian rất khác với doanh trại và thành lũy.
+river day trai sad Q|Nếu chỉ được chọn một hình ảnh để nhớ về Nguyễn Trãi, mình sẽ chọn một người ngồi bên dòng nước. Vì sao ư? Bởi lát nữa chúng ta sẽ gặp lại một dòng sông.
+forest day trai book B|Một người vừa có thể nghĩ đến việc nước, vừa có thể dành thời giờ cho tiếng suối. Khi nhắc đến vụ án, mình thường tự hỏi còn bao nhiêu phần đời như thế đã bị khuất đi.
+library candle insert=book note=Thơ_văn~Trang_thất_lạc move=cut look B|Ngay cả những gì ông viết, chúng ta cũng không còn giữ được đầy đủ. Bảo tàng Lịch sử Quốc gia cho biết nhiều trước tác đã thất lạc trong biến cố này.
+river dusk insert=landscape note=Tiếng_nói move=push look Q|Chuyện mất đi những trang giấy nghe nhỏ bé bên cạnh chuyện mất người. Nhưng chính những trang giấy ấy có thể cho chúng ta nghe một tiếng nói từ bên trong câu chuyện.
+room day lo book A|Và nếu có thể tìm lại một tiếng nói, mình đặc biệt muốn nghe người phụ nữ thường chỉ được nhắc đến ở mấy dòng cuối. Nguyễn Thị Lộ.
+# Người phụ nữ trước trang cuối
+study day lo write A|Thử đặt tên Nguyễn Thị Lộ ở đầu trang, rồi tạm gấp đoạn kết lại. Những dòng sử mà mình đang có cho chúng ta biết gì về bà?
+library day lo book A|Đọc phần được trích từ Đại Việt sử ký toàn thư, mình thấy người chép sử có nhắc đến tài văn chương của bà. Một chi tiết ngắn, rất dễ đọc lướt qua.
+hall day lo king bow A|Vua cho gọi bà vào cung, giao chức Lễ nghi học sĩ. Cứ mỗi lần kể chuyện này, mình đều muốn dừng ở đây lâu thêm một chút.
+paper day insert=files note=Vợ_Nguyễn_Trãi~Người_giỏi_văn move=cut look Q|Anh em thử đọc hai cách giới thiệu nhé. Cách thứ nhất, đây là vợ của Nguyễn Trãi. Cách thứ hai, đây là một người giỏi văn chương được mời vào cung.
+room day lo think Q|Cùng một con người, nhưng chỉ thay đổi thứ tự kể thôi, ta đã bắt đầu hỏi những câu khác hẳn. Bà học ở đâu? Ai là người dạy bà?
+room day lo book Q|Bà thích đọc gì? Khi gặp một câu văn khó, bà có dừng bút thật lâu, hay đọc thành tiếng để nghe xem chỗ nào còn vướng?
+desk candle lo write Q|Mình không tìm thấy câu trả lời cho những câu hỏi ấy trong đoạn sử đang đọc. Cảnh bà ngồi viết trên màn hình là một hình dung của người kể hôm nay.
+room day insert=landscape note=Căn_phòng move=push look Q|Đây cũng là lúc ta gặp cái khó đầu tiên của việc dựng phim lịch sử. Một đoạn văn chỉ cần vài chữ, còn người vẽ phải quyết định cả căn phòng.
+room candle lo look Q|Cửa sổ mở hay đóng? Trời đã sáng hay còn tối? Nhân vật cúi đầu vì đang suy nghĩ, hay vì vừa nghe được một tin chẳng lành?
+garden night insert=landscape note=Vườn_vải move=push look Q|Mỗi lựa chọn ấy đều có thể vô tình dẫn anh em tới một kết luận. Đặc biệt khi câu chuyện sắp đi vào một đêm mà chúng ta biết rất ít.
+garden night lo look Q|Chẳng hạn, mình chỉ cần vẽ thêm một chiếc chén dưới gốc cây. Dù chẳng nói lời nào, nhiều người sẽ tự hỏi trong chén đựng thứ gì.
+garden night insert=cup note=Ví_dụ move=push look Q|Rồi nếu máy quay cứ chậm rãi tiến gần chiếc chén, hẳn có người sẽ nghĩ nó là vật chứng. Vậy mà cái chén ấy là do mình vừa nghĩ ra.
+paper day host explain Q|Thế nên trong hồ sơ hôm nay, anh em sẽ thấy những tờ giấy ghi nguồn. Chỗ nào mình đang thử đặt giả thiết, mình sẽ nói rõ.
+hall day king lo look A|Trở lại triều đình. Điều ta có thể ghi lúc này là Nguyễn Thị Lộ có mặt trong đời sống cung đình trước chuyến đi cuối cùng của vua.
+study day trai lo book A|Bà là người nối hai không gian của câu chuyện. Một bên là gia đình Nguyễn Trãi, một bên là nơi nhà vua và những người hầu cận làm việc.
+paper day insert=links note=Gia_đình~Bà_Lộ~Triều_đình move=cut look Q|Trên sơ đồ, nối hai điểm với nhau chỉ mất một nét bút. Nhưng từ một mối quan hệ đi đến một lời buộc tội là một quãng đường khác hẳn.
+gate day king guard walk A|Bây giờ, cổng thành mở ra. Đoàn xa giá của vua Lê Thái Tông chuẩn bị đi về phía đông. Chúng ta bước vào mùa hè năm Nhâm Tuất.
+# Con thuyền dừng lại
+paper day insert=scroll note=Nhâm_Tuất~1442_·_Âm_lịch move=cut look A|Năm Nhâm Tuất ấy là năm một nghìn bốn trăm bốn mươi hai. Các ngày tháng trong hành trình sau đây được kể theo lịch âm trong đoạn sử.
+camp day king guard walk A|Ngày hai mươi bảy tháng bảy, vua đi về miền đông, đến Chí Linh duyệt quân. Hãy đánh một dấu nhỏ ở Chí Linh trên sơ đồ.
+forest day trai king bow A|Nguyễn Trãi mời vua ghé chùa ở Côn Sơn. Đây chính là cái tên đã xuất hiện lúc chúng ta nói về những vần thơ bên suối.
+temple day trai king look Q|Nếu câu chuyện dừng ở đây, có lẽ chúng ta sẽ hình dung một cuộc gặp giữa nhà vua trẻ tuổi và người từng góp sức cho cha ông gây dựng cơ nghiệp.
+river day insert=map note=Bến_Đông~Sông_Thiên_Đức move=cut look A|Nhưng hành trình vẫn tiếp tục. Theo đoạn sử do nhà nghiên cứu Nguyễn Khắc Thuần dẫn lại, đoàn thuyền đi từ bến Đông vào sông Thiên Đức.
+pier day guard look A|Giữa đường, có một chuyện lạ. Thuyền của vua bỗng dừng lại ở gần một khu mộ ven sông. Những người đi theo ra sức kéo mà thuyền vẫn không nhúc nhích.
+river day guard guard2 pull Q|Mình mời anh em tưởng tượng một lát. Từ trên bờ nhìn xuống chỉ thấy một chiếc thuyền đứng im. Còn những người đang kéo dây thì biết rõ họ vừa gắng sức đến đâu.
+pier day guard think Q|Nếu là người phụ trách chuyến đi, anh em sẽ cho người kiểm tra đáy thuyền, xem dòng nước, hay chạy lên bờ hỏi người địa phương?
+forest day guard elder talk A|Trong câu chuyện được chép lại, vua sai người đi tìm các cụ già quanh vùng. Câu hỏi đặt ra là nơi này có vị thần nào hay không.
+temple day elder guard talk G|Theo lời kể của các bô lão trong đoạn sử, ở đây xưa có một người tên Bạch Sư, giỏi pháp thuật. Khi mất, ông được chôn bên sông.
+river dusk elder look G|Người dân quanh vùng tin ông linh thiêng. Họ còn kể về lễ vật thường dùng khi cúng. Nhà vua nghe lời tâu lại rồi cho làm lễ.
+pier dusk guard look G|Câu chuyện khép lại bằng một hình ảnh rất dễ nhớ. Sau buổi lễ, chiếc thuyền lại có thể rời đi, tiếp tục hành trình trên sông.
+paper day host think Q|Đến đây có tới hai điều khiến mình tò mò. Vì sao chiếc thuyền dừng lại? Và vì sao chuyện chiếc thuyền lại được kể ngay trước chuyện nhà vua qua đời?
+pier day guard guard2 look Q|Với câu đầu tiên, mình thiếu thông tin về dòng nước, lòng sông và cả chiếc thuyền. Đoạn sử kể lại cách người đương thời giải thích sự việc.
+desk candle host detective Q|Còn câu thứ hai, thử làm một thí nghiệm. Mình sẽ kể lại đúng trình tự ấy, nhưng thay đổi điều mà anh em biết trước khi nghe.
+river day insert=landscape note=Trên_sông move=push look Q|Một chiếc thuyền mắc lại giữa đường. Đoàn người dừng chân, hỏi thăm dân địa phương, làm lễ rồi đi tiếp. Nghe như một chuyện dọc đường phải không?
+river night insert=landscape note=Chuyến_đi_cuối move=push look Q|Bây giờ hãy thêm vào đầu câu chuyện rằng đây là chuyến đi cuối cùng của một ông vua. Bỗng nhiên, con thuyền đứng yên nghe giống như một lời cảnh báo.
+paper candle host think Q|Chiếc thuyền vẫn thế. Thứ thay đổi là chúng ta đã biết đoạn kết. Mỗi chi tiết xảy ra trước đó dường như đều mang theo một ý nghĩa mới.
+road dusk guard walk Q|Với những người còn đang trên đường, ngày mai vẫn chưa xảy ra. Họ còn phải lo chỗ nghỉ, đường về, và bao nhiêu việc lặt vặt của một đoàn người đông đúc.
+garden dusk king walk A|Rồi đến ngày mồng bốn tháng tám. Đoàn xa giá về đến một nơi có tên nôm nghe rất đỗi bình thường. Trại Vải.
+garden night king look A|Đó là Lệ Chi Viên, ở vùng Đại Lại, bên dòng Thiên Đức. Từ đây, câu chuyện con thuyền nhường chỗ cho mấy dòng ngắn ngủi về một cơn bệnh.
+# Đêm mồng bốn
+garden night insert=landscape note=Đêm_mồng_bốn move=push look Q|Đến vườn vải rồi, mình xin phép tắt bớt những hiệu ứng trên màn hình. Có những chỗ, càng thêm tiếng bước chân, tiếng cửa hay bóng người, ta càng dễ kể sai.
+room night king sad A|Trong đoạn trích từ Đại Việt sử ký toàn thư, khi nhà vua về đến đây, ông bất ngờ lâm bệnh nặng rồi qua đời.
+study candle lo write A|Cũng ở đoạn ấy, người chép sử quay lại giới thiệu Nguyễn Thị Lộ, nhắc đến tài của bà và việc bà từng được gọi vào cung.
+room candle lo look A|Tiếp đó, sử viết về việc vua thức suốt đêm với bà. Nếu chỉ lướt qua mấy dòng này, rất dễ ghép mọi việc thành một câu chuyện liền mạch.
+library candle insert=book note=Toàn_thư~Cương_mục move=cut look A|Bây giờ mình đặt bên cạnh một cuốn sử khác. Đó là Khâm định Việt sử thông giám cương mục. Anh em cứ gọi ngắn gọn là Cương mục cho dễ nhớ.
+paper day insert=scroll note=Cương_mục~Cách_gọi_trong_sử~Sốt_rét move=cut look A|Cương mục kể nhà vua mắc chứng sốt rét. Nguyễn Thị Lộ vào hầu trong đêm. Rồi nhà vua qua đời. Thứ tự và cách dùng chữ đã thay đổi.
+street day guard elder talk Q|Hãy thử hình dung có hai người bước ra khỏi thư viện. Người thứ nhất chỉ đọc đoạn đầu. Người thứ hai chỉ đọc đoạn sau. Họ sẽ kể lại thế nào?
+room candle lo king look Q|Người đầu có thể sẽ mở chuyện bằng sự hiện diện của một phụ nữ. Người sau có thể mở chuyện bằng việc một người đang ốm cần người bên cạnh.
+paper day host suspicious Q|Một sự thay đổi rất nhỏ ở đầu câu có thể khiến người nghe chờ đợi hai kết cục hoàn toàn khác nhau. Trong khi kết cục mà cả hai biết vẫn chỉ có một.
+room night king sad Q|Nếu anh em hỏi liệu đã có thể xác nhận chính xác nhà vua mắc bệnh gì chưa, mình sẽ giữ nguyên cách ghi của từng nguồn ở hai cột riêng.
+library night insert=book note=Tên_chứng_bệnh~Chẩn_đoán? move=cut look Q|Tên một chứng bệnh được ghi trong sử giúp chúng ta biết người viết đã gọi nó thế nào. Muốn kiểm tra lại chẩn đoán ấy, ta còn cần những thông tin khác.
+paper day insert=files note=Thời_điểm~Biểu_hiện~Ghi_chép move=cut look Q|Ví dụ, cơn bệnh bắt đầu từ lúc nào? Trước đó nhà vua có biểu hiện gì? Người nào khám cho vua, và họ đã ghi lại được những gì?
+desk candle insert=scroll note=Nguyên_nhân~Chưa_đủ_căn_cứ move=cut look Q|Trong hai đoạn đang đọc, mình chưa thấy một bản ghi như vậy. Vì thế trên màn hình, mục nguyên nhân cụ thể vẫn để một dấu hỏi.
+garden night lo sad Q|Còn bà Lộ thì sao? Có bao nhiêu người khác đã đi qua khu vườn? Ai vào trước, ai ra sau? Có người nào nghe chính bà kể lại chuyện đã xảy ra?
+gate night guard look Q|Người đứng ngoài một cánh cửa có thể kể về người mình nhìn thấy đi vào. Muốn biết chuyện phía bên kia, người ấy phải nói rõ mình biết bằng cách nào.
+study night host suspicious Q|Nghe thì đơn giản. Nhưng khi một câu chuyện đã được kể lại hàng trăm lần, ta thường quên hỏi người kể đầu tiên đứng ở phía nào của cánh cửa.
+road night guard guard2 walk A|Cuốn sử cho ta một diễn biến tiếp theo rất cụ thể. Sau khi vua mất, những người đi cùng giữ kín tin này và đưa linh cữu trở về kinh.
+road night guard guard2 walk Q|Từ lúc ấy, cùng một đoàn người lại mang theo hai câu chuyện. Đối với người ngoài, đó là đoàn xa giá trở về. Đối với người biết chuyện, nhà vua đã không còn.
+gate night guard walk A|Mồng sáu tháng tám, đoàn về đến kinh. Theo bản trích, khi vào đến cung đã là nửa đêm. Lúc ấy tin tang mới được công bố.
+hall night guard guard2 sad Q|Anh em thử đặt mình vào vị trí một người vừa được báo tin. Lần cuối anh nghe nói về nhà vua, ông còn đang trên đường đi duyệt quân.
+street night elder guard talk Q|Bây giờ anh biết ông đã qua đời từ hai hôm trước. Câu hỏi đầu tiên hẳn là chuyện gì đã xảy ra trong khoảng thời gian mà anh không hề hay biết.
+hall night lo sad A|Và rồi, trong đoạn sử, xuất hiện một lời buộc tội nhắm vào Nguyễn Thị Lộ. Điều khiến mình dừng lại là cách người chép giới thiệu lời ấy.
+# Một lời đồn đi được bao xa
+paper day insert=book note=Ai_cũng…~Người_ta… move=cut look A|Trong bản trích Toàn thư, có hai chữ rất đáng để ý. Ai cũng. Còn ở bản trích Cương mục, câu ấy lại bắt đầu bằng hai chữ người ta.
+paper day host suspicious Q|Ai cũng nói. Người ta nói. Anh em thử lấy bút chì gạch nhẹ dưới những chữ ấy. Nếu xóa chúng đi, điều gì sẽ xảy ra?
+store day guard elder talk Q|Mình lấy một ví dụ khác cho dễ thấy. Người ta nói trong kho đã mất một bao gạo. Và, trong kho đã mất một bao gạo.
+store day guard shock Q|Nghe câu đầu, người coi kho có thể chạy đi tìm người vừa báo tin. Nghe câu sau, ông ấy có thể vội mở sổ, kiểm lại hàng hóa.
+market day elder guard talk Q|Giờ giả sử ngoài chợ có mười người cùng kể chuyện bao gạo. Người bán hàng nghe từ khách, khách nghe từ người chèo đò, người chèo đò lại nghe từ một người khác.
+pier day guard elder talk Q|Lần ngược từng lời kể, rất có thể cả mười người đều nghe từ cùng một người ban đầu. Và người ấy chỉ nhìn thấy một cánh cửa kho bỏ ngỏ.
+store dusk guard think Q|Đến khi kiểm kho, hóa ra số bao vẫn đủ. Câu chuyện tưởng tượng của mình kết thúc ở đó. Người thủ kho thở phào, đóng cửa, đi về nhà.
+store night guard think Q|Nhưng trong một vụ án, nếu người ta dừng lại trước bước kiểm kho thì sao? Khi ấy, độ phổ biến của lời đồn rất dễ bị nhầm với độ chắc chắn của nó.
+court day lo sad A|Trở lại với Nguyễn Thị Lộ. Cương mục kể đến việc bà bị bắt. Trong mấy dòng đang đọc, chúng ta đi từ lời người ta nói đến việc bắt người nhanh đến lạnh gáy.
+prison night lo look Q|Ta muốn nghe bà trả lời. Muốn được biết người ta đã hỏi bà những gì. Muốn xem có một lời khai nào được đối chiếu với lời khai của người khác hay không.
+prison candle lo think Q|Nhưng mấy dòng sử ấy không cho mình đọc một cuộc đối chất. Đây là giới hạn của những trang đang mở trước mặt chúng ta.
+desk candle host explain Q|Có một điều cũng phải cẩn thận theo chiều ngược lại. Không thấy một thủ tục được kể trong đoạn sử ngắn chưa đủ để nói rằng thủ tục ấy chưa từng diễn ra.
+desk candle insert=scroll note=Lời_khai~Chưa_thấy_trong_đoạn_trích move=cut look Q|Bởi thế, nếu làm một bảng hồ sơ, ở dòng lời khai mình sẽ ghi chưa thấy trong nguồn đang xét. Chỉ thêm vài chữ nhưng ý nghĩa khác đi rất nhiều.
+study dusk trai look A|Rồi tên Nguyễn Trãi xuất hiện trở lại. Lần này ông bước vào câu chuyện với tư cách người cùng chịu tội. Mình mời anh em xem đường đi của lời buộc tội.
+temple day trai king bow A|Trước đó có cuộc ghé thăm trong chuyến đi của nhà vua. Sau đó vua phát bệnh và mất. Đoạn trích Toàn thư đặt những việc ấy cạnh lời giải thích vì sao ông bị khép tội.
+paper day insert=timeline note=Đến_thăm~Rời_đi~Lâm_bệnh move=cut look Q|Hãy vẽ ba điểm trên giấy. Nhà vua đến thăm. Nhà vua rời đi. Nhà vua lâm bệnh. Ba điểm ấy cho biết thứ tự thời gian.
+desk day host think Q|Bây giờ thử thay nét nối bằng một mũi tên mang nghĩa gây ra. Để vẽ được mũi tên đó, anh em cần thêm điều gì mà ba điểm kia chưa nói?
+paper day insert=files note=Hành_động~Người_làm~Kiểm_chứng move=cut look Q|Ta phải tìm được một hành động cụ thể, người thực hiện hành động ấy, rồi một cách kiểm chứng xem nó có liên quan đến cái chết hay không.
+court dusk trai lo sad A|Trong lúc chúng ta còn đang đặt câu hỏi, ngày tháng trên trang sử đã tiến đến một mốc khác. Ngày mười sáu tháng tám, cũng năm Nhâm Tuất ấy.
+paper candle insert=scroll note=Ngày_16_tháng_8~Nguyễn_Trãi_·_Nguyễn_Thị_Lộ move=cut look A|Nguyễn Trãi và Nguyễn Thị Lộ bị xử tử. Hình phạt lan đến cả ba họ. Từ đêm ở vườn vải đến ngày ghi bản án, chỉ cách nhau mười hai ngày.
+garden night insert=timeline note=Mồng_4~12_ngày~Ngày_16 move=cut look Q|Mười hai ngày. Mình muốn để con số ấy ở lại trên màn hình một chút. Nó ngắn hơn cả thời gian nhiều người trong chúng ta chờ một lá thư đi xa rồi trở về.
+# Những người ở ngoài trang giấy
+room dusk elder sad Q|Khi nghe ba chữ tru di tộc, hoặc cụm từ quen thuộc hơn là tru di tam tộc, điều đầu tiên hiện ra trong đầu anh em là gì?
+house day elder look Q|Mình nghĩ đến một căn nhà ở cách kinh thành rất xa. Có người đang sửa lại mái hiên. Có người đang ngồi chờ bữa cơm chiều.
+road dusk guard walk Q|Một người khác đi từ đầu đường đến. Chỉ cần người ấy mang theo một mệnh lệnh, tất cả những dự định rất bình thường trong căn nhà kia có thể chấm dứt.
+paper day host sad Q|Đó là một cảnh hình dung. Mình không có danh sách đầy đủ từng người để đặt tên cho họ, càng không muốn bịa ra một con số cho vừa một khung hình.
+house dusk elder guard sad Q|Sử có thể thu gọn hậu quả vào mấy chữ. Nhưng mỗi người ở trong mấy chữ ấy có một cuộc đời riêng, và một mối liên hệ rất khác với đêm ở vườn vải.
+library day insert=book note=Văn_thư~Thơ_chữ_Nôm move=cut look B|Ngoài những con người, còn có cả những tác phẩm bị thất lạc. Ta biết Nguyễn Trãi từng viết nhiều thể loại, từ văn thư, thơ chữ Hán đến thơ chữ Nôm.
+study day trai write B|Có những bài thơ của ông được lưu trong Quốc âm thi tập. Có những văn bản cho thấy ông nhìn việc trị nước và cuộc sống của dân chúng như thế nào.
+desk candle insert=book note=Bản_chép~Trang_rời move=cut look Q|Thử tưởng tượng một cuốn sách mà anh em yêu thích bị tháo từng trang, rồi phân tán đi khắp nơi. Nhiều năm sau, một người bắt đầu đi tìm lại.
+street day elder guard talk Q|Đến một nhà, người ấy tìm thấy mấy tờ chép tay. Sang nhà khác, lại thấy một bản gần giống, nhưng có vài chữ khác đi.
+library day host suspicious Q|Cả hai bản đều cũ, cả hai đều được nâng niu. Làm thế nào để biết bản nào gần với lời tác giả từng viết hơn? Rồi những trang còn thiếu thì sao?
+paper day insert=scroll note=Năm_1868~Ức_Trai_thi_tập~Dương_Bá_Cung move=cut look B|Ở đây có một mốc thời gian rất xa vụ án. Theo Bảo tàng Lịch sử Quốc gia, bộ Ức Trai thi tập do Dương Bá Cung tập hợp được khắc in vào năm một nghìn tám trăm sáu mươi tám.
+desk day insert=timeline note=1442~426_năm~1868 move=cut look Q|Anh em thử trừ đi năm xảy ra vụ án. Hơn bốn thế kỷ. Chỉ một phép trừ ấy cũng đủ cho thấy câu chuyện về những gì còn lại dài hơn đêm ở vườn vải biết bao.
+forest dusk trai look Q|Lần đầu đi qua Côn Sơn, chúng ta nhớ đến một người ngồi bên dòng nước. Lần này, hãy thử nghĩ đến biết bao người đã giữ cho tiếng nói của ông còn đến được hôm nay.
+temple day trai lo look B|Bài giới thiệu của bảo tàng còn nhắc đến những nơi thờ Nguyễn Trãi và Nguyễn Thị Lộ. Trong ký ức của người đời sau, hai cái tên ấy vẫn được đặt cạnh nhau.
+paper day host think Q|Nhưng ký ức cũng có một cách khác để giữ lại bi kịch. Đó là kể thêm một câu chuyện, đặt vào chỗ mà những trang sử bỏ ngỏ một lời giải thích thật lạ lùng.
+# Bên lề · Giấc mơ và khu vườn
+library candle host whisper C|Đến đây mình xin đóng dấu giai thoại. Trong một bản kể được đăng trên trang Bảo tàng Lịch sử Quốc gia, đầu mối câu chuyện lại nằm ở đời cha của Nguyễn Trãi.
+garden day elder look C|Tương truyền, khi Nguyễn Phi Khanh còn dạy học, ông có giao cho học trò việc dọn cỏ. Một công việc nhỏ, tưởng như chỉ cần đợi sáng mai là xong.
+room night elder sleep C|Đêm xuống, trong giấc mơ của người thầy xuất hiện một người phụ nữ. Bà đến để xin thêm ít ngày trước khi mọi người bắt đầu dọn dẹp.
+house night elder think C|Lý do bà đưa ra rất đời thường. Người chồng đang đi vắng, các con còn nhỏ, một mình bà chưa kịp đưa cả nhà đi nơi khác.
+garden day guard look C|Theo dị bản này, công việc vẫn diễn ra. Dưới đám cỏ, những người học trò gặp một ổ rắn. Mấy con rắn nhỏ chết, con mẹ bị thương rồi thoát đi.
+study dusk elder shock C|Khi nghe chuyện, người thầy mới liên tưởng đến người phụ nữ đã đến xin khất trong giấc ngủ. Phải chăng đó là rắn mẹ tìm cách cứu đàn con?
+paper candle insert=scroll note=Giai_thoại~Chuyện_báo_oán move=cut look C|Từ chuyện ấy, lời kể dân gian nối sang chuyện báo oán. Có bản còn gắn hình tượng con rắn với chính Nguyễn Thị Lộ ở cuối đời bà.
+desk day host suspicious Q|Anh em có nhận ra cách câu chuyện vừa đi ngược thời gian không? Để giải thích một tai họa năm ấy, người kể dẫn ta về tận một khu vườn từ đời trước.
+garden dusk insert=landscape note=Khu_vườn move=push look Q|Trong câu chuyện đầu tiên có một người mẹ tìm cách bảo vệ những đứa con. Trong câu chuyện sau có một gia đình phải chịu chung bản án.
+library day host explain Q|Hai nỗi đau được xếp đối diện nhau. Cách kể ấy rất dễ nhớ. Nhưng nếu chấp nhận nó làm lời giải cho vụ án, ta sẽ gặp một chuyện vô cùng bất công.
+room dusk lo sad Q|Nguyễn Thị Lộ, người phụ nữ được nhắc tới với tài văn chương, bỗng bị biến thành một nhân vật mang sẵn nhiệm vụ trả thù từ trước khi bà ra đời.
+room night lo sad Q|Khi đã tin như vậy, người ta còn cần hỏi bà đã làm gì trong đêm đó nữa không? Hay bất cứ điều gì bà làm cũng sẽ bị nhìn như một phần của kế hoạch?
+study day host book Q|Mình vẫn muốn giữ câu chuyện giấc mơ trong tập hôm nay. Nó giúp ta hiểu cách con người tìm một nguyên do cho điều khiến họ đau lòng.
+desk day insert=files note=Truyền_kể~Chứng_cứ? move=cut look Q|Nhưng mình sẽ cất nó ở ngăn dành cho những lời truyền kể. Trên tờ giấy ghi các sự kiện của tháng tám năm ấy, chúng ta vẫn chưa có thêm chứng cứ nào.
+# Hai mươi hai năm sau
+gate day guard walk B|Bây giờ, ta đi qua hai mươi hai năm, từ năm một nghìn bốn trăm bốn mươi hai đến năm một nghìn bốn trăm sáu mươi tư.
+hall day thanh scroll B|Trên ngai vàng lúc này là Lê Thánh Tông. Theo bài giới thiệu về Nguyễn Trãi của Bảo tàng Lịch sử Quốc gia, nhà vua đã xuống chiếu giải oan cho ông.
+paper day insert=book note=Lê_Thái_Tông~Lê_Thánh_Tông move=cut look B|Hai vị vua có tên rất dễ đọc lẫn. Lê Thái Tông là người qua đời ở vườn vải. Lê Thánh Tông là người được nhắc đến trong câu chuyện giải oan về sau.
+house day elder look Q|Để anh em hình dung khoảng thời gian này, một đứa trẻ vừa chào đời khi vụ án xảy ra, đến ngày ấy đã là một người trưởng thành.
+house day elder look Q|Trong hai mươi hai năm đó, biết bao gia đình đã trải qua những ngày giỗ, những lần chuyển nhà, những dịp người lớn kể cho con trẻ nghe chuyện ngày xưa.
+hall day thanh book Q|Một quyết định của triều đình có thể thay đổi cách một cái tên được ghi nhớ. Nhưng ngày tháng mà người đã khuất đáng lẽ được sống thì chẳng thể trả lại.
+library day host book Q|Còn một câu hỏi rất dễ bị bỏ quên. Khi đọc tin Nguyễn Trãi được giải oan, anh em có tự động hiểu rằng cùng văn bản ấy đã nói rõ về Nguyễn Thị Lộ không?
+hall day thanh book B|Trong bài giới thiệu mình đang dùng, người được nêu đích danh ở đoạn giải oan là Nguyễn Trãi. Muốn biết đầy đủ từng chữ của chiếu, ta phải tìm thêm văn bản.
+paper day insert=scroll note=Chiếu_giải_oan~Cần_đối_chiếu_toàn_văn move=cut look Q|Vì vậy, mình sẽ không tự điền tên một người khác vào phần còn thiếu. Ngay cả khi điều mình muốn viết xuất phát từ sự cảm thông với người ấy.
+room day lo book Q|Mình muốn trả lại cho bà một điều giản dị hơn, ngay trong cách kể của chúng ta. Khi nhắc tên bà, hãy nhớ cả phần cuộc đời trước khi đoàn thuyền dừng ở vườn vải.
+study day lo write A|Nhớ rằng sử từng ghi nhận một người phụ nữ có tài văn chương. Nhớ chức Lễ nghi học sĩ. Và nhớ rằng có những điều về bà ta vẫn chưa biết.
+forest day trai look B|Với Nguyễn Trãi cũng vậy. Sau khi gấp lại hồ sơ, ta vẫn có thể tìm đọc thơ ông, những bức thư và những trang ông viết về đất nước.
+temple dusk insert=landscape note=Chiều_muộn move=push look Q|Có lẽ đó là một cách để những con người này bước ra khỏi ngày cuối cùng của họ. Bây giờ, xin mời anh em quay lại bàn làm việc ban đầu.
+# Mảnh giấy còn để trắng
+desk candle insert=files note=Sự_kiện~Lời_kể~Câu_hỏi move=cut look Q|Lúc mở đầu, mình đã đặt lên bàn ba mảnh giấy. Đã đến lúc xem suốt chuyến đi vừa rồi, chúng ta đem được những gì trở về.
+paper day insert=timeline note=Duyệt_quân~Mồng_4~Vườn_vải move=cut look A|Trên mảnh thứ nhất, mình ghi những mốc trong hành trình. Cuối tháng bảy đi duyệt quân. Mồng bốn tháng tám, vua qua đời ở Lệ Chi Viên.
+gate night guard walk A|Mồng sáu, đoàn về kinh và tin tang được công bố khi đã vào cung. Ngày mười sáu, Nguyễn Trãi và Nguyễn Thị Lộ bị xử, gia đình chịu họa.
+hall day thanh scroll B|Ở cuối dòng thời gian, mình đánh dấu năm giải oan cho Nguyễn Trãi. Từ một dấu mực sang dấu tiếp theo, có lúc chỉ hai ngày, có lúc tới hai mươi hai năm.
+library day insert=files note=Khúc_sông~Giấc_mơ~Cơn_bệnh move=cut look Q|Mảnh thứ hai dày chữ hơn. Có lời người địa phương về khúc sông, có chuyện giấc mơ, có những cách giải thích khác nhau về cơn bệnh.
+desk candle host suspicious Q|Và có cả lời người ta truyền nhau khi tin vua mất được công bố. Mỗi lời kể cần được đặt cạnh tên nguồn và hoàn cảnh mà nó xuất hiện.
+desk candle insert=scroll note=Ai_đã_gây_ra?~Chưa_đủ_dữ_kiện move=cut look Q|Mảnh thứ ba dành cho câu hỏi ai đã gây ra cái chết của nhà vua. Đến đây, anh em có muốn mình viết một cái tên lên đó không?
+garden dusk host look Q|Mình sẽ để trống. Thậm chí, trước khi hỏi ai đã gây ra chuyện này, còn phải chứng minh rằng đã có một hành động của con người gây ra cái chết ấy.
+room night king sad Q|Có một vị vua qua đời đột ngột. Có một người ở bên ông trong đêm. Có một bản án. Ba điều ấy không tự lấp được khoảng cách giữa chúng.
+desk day host scroll Q|Nếu ngày mai xuất hiện một tài liệu mới, mình sẽ hỏi ai viết, viết vào lúc nào, người ấy trực tiếp nhìn thấy gì, và có nguồn nào khác để đối chiếu.
+library day host explain Q|Còn hôm nay, chỉ cần mang theo một thói quen nhỏ. Mỗi khi nghe câu ai cũng biết, hãy thử hỏi người đầu tiên biết chuyện ấy bằng cách nào.
+river dusk insert=landscape note=Bến_cũ move=push look Q|Mình cứ nhớ mãi con thuyền từng dừng lại bên sông. Khi đã biết đoạn kết, ta dễ nhìn bất cứ chuyện dọc đường nào như một điềm báo.
+garden day lo book Q|Nhưng thử kể lại từ đầu, khi chưa ai biết ngày mai sẽ ra sao. Lúc ấy, ta có cơ hội nhìn mỗi người như một con người với cả cuộc đời phía trước.
+paper day insert=files note=Chăm_bệnh~Lời_bà_Lộ~Hồ_sơ_án move=cut look Q|Nếu được tìm lại đúng một trang giấy thất lạc, anh em sẽ chọn ghi chép của người chăm sóc nhà vua, lời kể của bà Lộ, hay hồ sơ xét án?
+library day host cta Q|Hãy kể cho mình nghe lý do anh em chọn trang ấy. Mình là Miêu tiên sinh. Hẹn gặp lại ở Miêu Sử Quán, tám giờ tối thứ sáu. Cảm ơn anh em đã cùng mình đọc sử.

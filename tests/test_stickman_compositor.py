@@ -399,9 +399,9 @@ class TestStickmanCompositor(unittest.TestCase):
             h_wide = r_wide["placements"][0]["height_ratio"]
             h_med = r_med["placements"][0]["height_ratio"]
             h_close = r_close["placements"][0]["height_ratio"]
-            self.assertTrue(0.26 <= h_wide <= 0.32, f"wide ratio {h_wide}")
-            self.assertTrue(0.35 <= h_med <= 0.42, f"medium ratio {h_med}")
-            self.assertTrue(0.78 <= h_close <= 0.82, f"close ratio {h_close}")
+            self.assertTrue(0.25 <= h_wide <= 0.30, f"wide ratio {h_wide}")
+            self.assertTrue(0.28 <= h_med <= 0.34, f"medium ratio {h_med}")
+            self.assertTrue(0.40 <= h_close <= 0.48, f"close ratio {h_close}")
             self.assertLess(h_wide, h_med)
             self.assertLess(h_med, h_close)
 

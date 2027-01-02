@@ -61,6 +61,7 @@ class JobManager:
         self._lock = threading.Lock()
         self._project_locks: dict[str, threading.Lock] = {}
         self._active_procs: dict[str, subprocess.Popen] = {}
+        self._external_procs: dict[str, tuple[subprocess.Popen, dict[str, Any]]] = {}
         self._cancelled_ids: set[str] = set()
         self._subscribers: set[queue.Queue[dict[str, Any]]] = set()
         self._shutdown = False
@@ -77,12 +78,99 @@ class JobManager:
         with self._lock:
             workers = list(self._workers)
             items = list(self._active_procs.items())
+            ext_items = list(self._external_procs.items())
             self._active_procs.clear()
+            self._external_procs.clear()
         for job_id, proc in items:
             terminate_process_tree(proc.pid, proc)
             self.db.update_job(job_id, status="INTERRUPTED", pid=None, finished_at=utc_now())
+        for _key, (proc, _meta) in ext_items:
+            terminate_process_tree(getattr(proc, "pid", None), proc)
         for worker in workers:
             worker.join(timeout=3)
+
+    def acquire_render_slot(self, timeout: float = 0.0) -> bool:
+        """Acquire a shared render_concurrency slot (used by external workers like history_worker)."""
+        if timeout <= 0:
+            return self._render_sem.acquire(blocking=False)
+        return self._render_sem.acquire(timeout=timeout)
+
+    def release_render_slot(self) -> None:
+        self._render_sem.release()
+
+    def track_external_render(
+        self,
+        key: str,
+        proc: subprocess.Popen,
+        *,
+        title: str = "Miêu Sử Quán",
+        stage: str = "history_render",
+        holds_slot: bool = True,
+    ) -> None:
+        """Register an external render subprocess for shutdown cleanup, SSE updates, and /api/jobs visibility."""
+        now = utc_now()
+        meta: dict[str, Any] = {
+            "id": f"ext_{key}",
+            "kind": "history",
+            "project_slug": title,
+            "stage": stage,
+            "params": {"history": True, "title": title},
+            "status": "RUNNING",
+            "progress_pct": 10,
+            "pid": getattr(proc, "pid", None),
+            "error": None,
+            "error_code": "",
+            "user_message_vi": "",
+            "suggested_action": "",
+            "recoverable": 1,
+            "retry_count": 0,
+            "director_skill": "mieu-su-quan",
+            "hook_type": "",
+            "logs": f"Đang dựng Miêu Sử Quán: {title}",
+            "created_at": now,
+            "started_at": now,
+            "finished_at": None,
+        }
+        with self._lock:
+            self._external_procs[key] = (proc, meta)
+        self._emit(meta, f"Đang dựng Miêu Sử Quán: {title}")
+
+        def _watch() -> None:
+            rc: int | None = None
+            try:
+                if hasattr(proc, "wait"):
+                    rc = proc.wait()
+            except Exception:
+                rc = 1
+            finally:
+                with self._lock:
+                    self._external_procs.pop(key, None)
+                if holds_slot:
+                    try:
+                        self._render_sem.release()
+                    except ValueError:
+                        pass
+                done_meta = {
+                    **meta,
+                    "status": "DONE" if rc == 0 else "FAILED",
+                    "progress_pct": 100 if rc == 0 else meta["progress_pct"],
+                    "finished_at": utc_now(),
+                }
+                self._emit(done_meta, "Hoàn tất dựng Miêu Sử Quán" if rc == 0 else "Dựng Miêu Sử Quán bị gián đoạn")
+
+        t = threading.Thread(target=_watch, daemon=True)
+        with self._lock:
+            self._workers = {w for w in self._workers if w.is_alive()}
+            self._workers.add(t)
+        t.start()
+
+    def list_external_jobs(self) -> list[dict[str, Any]]:
+        with self._lock:
+            return [
+                dict(meta)
+                for proc, meta in self._external_procs.values()
+                if proc.poll() is None
+            ]
 
     def _start_worker(self, job_id: str) -> None:
         worker = threading.Thread(target=self._run_worker, args=(job_id,), daemon=True)
@@ -164,6 +252,20 @@ class JobManager:
         self._start_worker(job["id"])
         return job
 
+    def enqueue_survival(self, slug, params, auto, *, resume=False):
+        kind = "full_auto" if auto else "project_generate"
+        with self._lock:
+            previous = self.db.list_jobs(project_slug=slug, limit=1)
+            if previous and previous[0]["params"] == params and previous[0]["kind"] == kind:
+                if not resume or self.db.has_active_jobs_for_project(slug):
+                    return previous[0]
+            if self.db.has_active_jobs_for_project(slug) or (not resume and (self.paths.projects_dir / slug).exists()):
+                raise ValueError("Tên dự án đã có. Chọn tên khác hoặc tiếp tục dự án cũ.")
+            job = self.db.create_job(kind=kind, project_slug=slug, stage="full_auto" if auto else "generate", params=params)
+        self._emit(job, "Đã xếp hàng phim dài.")
+        self._start_worker(job["id"])
+        return job
+
     def cancel(self, job_id: str) -> dict[str, Any] | None:
         job = self.db.get_job(job_id)
         if not job:
@@ -194,6 +296,8 @@ class JobManager:
         old = self.db.get_job(job_id)
         if not old:
             return None
+        if old.get('params', {}).get('survival') or old.get('params', {}).get('survival_resume'):
+            return self.enqueue_survival(old['project_slug'], old['params'], old['kind'] == 'full_auto', resume=True)
         if self._is_upload_job(old) and not old["recoverable"]:
             raise ScheduleConflict("Kiểm tra YouTube Studio trước khi thử lại.")
         return self.enqueue(
@@ -208,6 +312,11 @@ class JobManager:
         if params:
             # Keep long scripts out of the Windows command line and process listings.
             env["STUDIO_LOCKED_SCENES"] = json.dumps(params.get("locked_scenes"))
+            if params.get('survival'):
+                env['STUDIO_SURVIVAL_IDEA'] = params['idea']
+                if params.get("voice_profile"):
+                    env["STUDIO_VOICE_PROFILE"] = json.dumps(params["voice_profile"])
+                env['HF_HUB_OFFLINE'] = '1'
             if params.get("max_project_cost") is not None:
                 env["STUDIO_MAX_PROJECT_COST"] = str(params["max_project_cost"])
         return env
@@ -224,6 +333,12 @@ class JobManager:
         params = job.get("params") or {}
         if kind == "style_analyze":
             raise ValueError("Phân tích style từ video mẫu đã được tắt để cố định thương hiệu Người Que và tránh tốn token AI.")
+        if params.get("survival"):
+            cmd = [sys.executable, main_py, "--survival", "--slug", job["project_slug"],
+                   "--duration", str(params["duration"])]
+            if kind == "full_auto":
+                cmd.append("--auto")
+            return cmd
         if kind == "full_auto":
             cmd = [
                 sys.executable,
@@ -342,7 +457,7 @@ class JobManager:
                                          [(key,job["project_slug"],"1") for key in usage(project)])
                         conn.commit()
             return
-        if job["kind"] != "project_generate":
+        if job["kind"] != "project_generate" or job.get('params', {}).get('survival'):
             return
         slug = params.get("slug") or job.get("project_slug")
         if not slug:
@@ -572,6 +687,7 @@ class JobManager:
 
             line_count = 0
             last_pct = 10
+            is_survival = bool((params or {}).get('survival') or (params or {}).get('survival_resume'))
             has_explicit_progress = False
             assert proc.stdout is not None
             for raw_line in proc.stdout:
@@ -584,7 +700,7 @@ class JobManager:
                     token = line.split()[1].rstrip("%") if len(line.split()) > 1 else ""
                     if token.isdigit():
                         has_explicit_progress = True
-                        last_pct = max(0, min(99, int(token)))
+                        last_pct = max(last_pct if is_survival else 0, min(99, int(token)))
                 elif not has_explicit_progress:
                     last_pct = min(95, 10 + line_count * 5)
                 current = self.db.update_job(job_id, progress_pct=last_pct)
@@ -618,6 +734,11 @@ class JobManager:
                     (ln for ln in reversed(lines) if ln.startswith(("ERROR:", "RuntimeError:", "ValueError:", "FileNotFoundError:")) or "Error:" in ln),
                     lines[-1] if lines else "",
                 )
+                if is_survival and 'Đã tạm dừng ở ranh giới cảnh' in detail:
+                    paused = self.db.update_job(job_id, status='INTERRUPTED', pid=None, error=detail, finished_at=utc_now())
+                    if paused:
+                        self._emit(paused, detail)
+                    return
                 err_msg = f"exit {rc}: {detail[:240]}" if detail else f"Process exited with code {rc}"
                 self._mark_stuck_schedule_failed(job, err_msg)
                 tr = translate_error(err_msg, latest_logs)

@@ -10,6 +10,8 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from phase2_common import read_json_safe as _read_json_safe
+
 SUPPORTED_LANGS: tuple[str, ...] = ("vi",)
 DEFAULT_VOICE_RATE = "+12%"
 
@@ -401,16 +403,6 @@ def output_paths(project_dir: Path, lang: str | None = None) -> dict[str, Path]:
     }
 
 
-def _read_json_safe(path: Path) -> dict[str, Any]:
-    if not path.is_file():
-        return {}
-    try:
-        data = json.loads(path.read_text(encoding="utf-8-sig"))
-        return data if isinstance(data, dict) else {}
-    except (OSError, json.JSONDecodeError):
-        return {}
-
-
 def _detect_output_staleness(
     project_dir: Path,
     project_data: dict[str, Any],
@@ -521,6 +513,20 @@ def summarize_project_localizations(
 
     legacy_mp4 = project_dir / "output.mp4"
     legacy_qa = _read_json_safe(project_dir / ".build_tmp" / "qa_report.json")
+    current_qa = qa if vi_ready else legacy_qa
+    az = current_qa.get("az_review") or {}
+    ai = az.get("ai") or {}
+    blocked = bool(project_data.get("pipeline", {}).get("locked_2d") and not az.get("passed"))
+    lang_status["vi"]["review"] = {
+        "blocked": blocked,
+        "score": ai.get("score"),
+        "issues": sum(bool(s.get("critical") or s.get("score", 0) < 9)
+                      for s in ai.get("scenes", [])),
+        "approved": bool(project_data.get("review_status") == "approved"
+                         and project_data.get("approved_video_sha256")
+                         and project_data["approved_video_sha256"] == current_qa.get("video_sha256")
+                         and not needs_rerender and not blocked),
+    }
     legacy_qa_status = str(legacy_qa.get("status") or ("pending" if not legacy_qa else "unknown"))
 
     if has_locs or vi_ready:

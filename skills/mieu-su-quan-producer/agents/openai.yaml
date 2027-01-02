@@ -1,0 +1,4 @@
+interface:
+  display_name: "Miêu Sử Quán"
+  short_description: "Lên kịch bản và dựng phim lịch sử chibi cho Miêu Sử Quán"
+  default_prompt: "Dùng $mieu-su-quan-producer để lập dàn ý một tập lịch sử có nguồn."

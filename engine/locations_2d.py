@@ -87,6 +87,23 @@ LOCATIONS_30: tuple[LocationSpec, ...] = (
 LOCATIONS_BY_ID: dict[str, LocationSpec] = {loc.id: loc for loc in LOCATIONS_30}
 assert len(LOCATIONS_30) == 30, f"Expected 30 locations, got {len(LOCATIONS_30)}"
 
+_MEDICAL_LOCATIONS = frozenset({"clinic", "hospital_hall"})
+_MEDICAL_KEYWORDS = (
+    "bác sĩ", "bac si", "bệnh viện", "benh vien", "thuốc", "thuoc",
+    "sức khỏe", "suc khoe", "y tế", "y te", "phòng khám", "phong kham",
+    "cấp cứu", "cap cuu", "khám bệnh", "bệnh nhân", "viện phí", "doctor", "hospital", "clinic",
+)
+
+
+def sanitize_location_for_script(location_id: str, script_text: str) -> str:
+    """Ban hospital/clinic cross backgrounds from non-medical scripts (remap to clean cool 'library')."""
+    lid = str(location_id or "").strip().lower()
+    if lid in _MEDICAL_LOCATIONS:
+        txt = str(script_text or "").casefold()
+        if not any(kw in txt for kw in _MEDICAL_KEYWORDS):
+            return "library"
+    return lid
+
 TOTAL_COMBINATIONS = len(LOCATIONS_30) * len(VIEWS_6) * len(LIGHTINGS_3)
 assert TOTAL_COMBINATIONS == 540
 
@@ -454,8 +471,8 @@ def _draw_motif(draw: ImageDraw.ImageDraw, spec: LocationSpec, view: str, pal: d
             draw.line((lxp, int(h * 0.24), lxp, horizon), fill=ink, width=8)
             draw.ellipse((lxp - 26, int(h * 0.21), lxp + 26, int(h * 0.27)), fill=(254, 240, 138), outline=ink, width=3)
             if glow_draw:
-                glow_draw.ellipse((lxp - 110, int(h * 0.16), lxp + 110, int(h * 0.34)), fill=(254, 240, 138, 52))
-                _draw_light_cone(glow_draw, lxp, h * 0.26, w * 0.42, horizon, warm, 30)
+                glow_draw.ellipse((lxp - 96, int(h * 0.16), lxp + 96, int(h * 0.33)), fill=(254, 240, 138, 44))
+                _draw_light_cone(glow_draw, lxp, h * 0.25, w * 0.32, h * 0.74, warm, 24)
     elif lid == "car_interior":
         draw.polygon([(int(w * 0.08), int(h * 0.44)), (int(w * 0.20), int(h * 0.15)), (int(w * 0.80), int(h * 0.15)), (int(w * 0.92), int(h * 0.44))], fill=win, outline=ink)
         draw.rounded_rectangle((int(w * 0.04), int(h * 0.44), int(w * 0.96), int(h * 0.66)), radius=28, fill=(24, 34, 48), outline=ink, width=6)
@@ -467,6 +484,9 @@ def _draw_motif(draw: ImageDraw.ImageDraw, spec: LocationSpec, view: str, pal: d
             draw.ellipse((int(w * hx) - 12, int(h * 0.23), int(w * hx) + 12, int(h * 0.27)), outline=(250, 204, 21), width=4)
         for wx in (0.06, 0.37, 0.68):
             draw.rounded_rectangle((int(w * wx), int(h * 0.29), int(w * (wx + 0.26)), int(h * 0.54)), radius=14, fill=win, outline=ink, width=5)
+        # Continuous horizontal metal trim & backrest rail across full width (no dark side letterbox bars)
+        draw.rectangle((0, int(h * 0.56), w, int(h * 0.60)), fill=_mix(pal["accent"], (100, 116, 139), 0.45))
+        draw.line((0, int(h * 0.66), w, int(h * 0.66)), fill=(148, 163, 184), width=5)
     elif lid == "airport":
         draw.arc((int(-w * 0.05), int(h * 0.11), int(w * 1.05), int(h * 0.34)), 180, 360, fill=_mix(pal["top"], (148, 163, 184), 0.45), width=8)
         draw.rounded_rectangle((int(w * 0.14), int(h * 0.22), int(w * 0.86), int(h * 0.42)), radius=14, fill=(15, 23, 42), outline=acc, width=5)
@@ -596,12 +616,8 @@ def render_location_bg(
             c = _mix(pal["floor"], (8, 14, 24), 0.34 * t)
             draw.line((0, horizon + 2 + step_i, width, horizon + 2 + step_i), fill=c, width=1)
         if spec.id == "city_street":
-            # Crisp dashed center road line & crosswalk accents
-            for cx_f in (0.18, 0.34, 0.50, 0.66, 0.82):
-                x0 = int(width * (cx_f - 0.045))
-                x1 = int(width * (cx_f + 0.045))
-                draw.polygon([(x0 + 8, horizon + int(height * 0.06)), (x1 - 8, horizon + int(height * 0.06)),
-                              (x1, horizon + int(height * 0.14)), (x0, horizon + int(height * 0.14))], fill=(203, 213, 225))
+            # Soft calm night asphalt with subtle center lane dash (no distracting bright crosswalk bars)
+            draw.line((0, horizon + int(height * 0.08), width, horizon + int(height * 0.08)), fill=_mix(pal["floor"], (148, 163, 184), 0.16), width=3)
         else:
             line_c = _mix(pal["floor"], (15, 23, 42), 0.28)
             for i in range(-2, 10):
@@ -610,11 +626,13 @@ def render_location_bg(
                 draw.line((tx, horizon + 4, bx, height), fill=line_c, width=2)
 
     acc = pal["accent"]
-    gd.ellipse((int(-width * 0.2), int(height * 0.05), int(width * 0.6), int(height * 0.52)),
-               fill=(acc[0], acc[1], acc[2], 22))
-    gd.ellipse((int(width * 0.48), int(height * 0.28), int(width * 1.15), int(height * 0.70)),
-               fill=(acc[0], acc[1], acc[2], 16))
-    glow = glow.filter(ImageFilter.GaussianBlur(radius=max(14, int(min(width, height) * 0.04))))
+    # Keep soft ambient glow ellipses safely inside frame edges (prevents clipped square glow at corners)
+    gd.ellipse((int(width * 0.04), int(height * 0.08), int(width * 0.62), int(height * 0.48)),
+               fill=(acc[0], acc[1], acc[2], 18))
+    if spec.id != "city_street":
+        gd.ellipse((int(width * 0.38), int(height * 0.24), int(width * 0.94), int(height * 0.62)),
+                   fill=(acc[0], acc[1], acc[2], 14))
+    glow = glow.filter(ImageFilter.GaussianBlur(radius=max(18, int(min(width, height) * 0.045))))
     return Image.alpha_composite(bg_layer.convert("RGBA"), glow).convert("RGB")
 
 

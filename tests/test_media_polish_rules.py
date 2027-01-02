@@ -43,9 +43,13 @@ class MediaPolishRulesTests(unittest.TestCase):
             render_short.resolve_ending_pause_ms({"narration": "Cảm ơn bạn đã xem hết video."}, is_last=True),
             450,
         )
-        # Explicit override is always preserved
+        # Loop ending explicit override clamps into 350-400ms; non-loop preserves explicit value
         self.assertEqual(
             render_short.resolve_ending_pause_ms({"narration": "Tự hỏi...", "pause_after_ms": 80}, is_last=True),
+            350,
+        )
+        self.assertEqual(
+            render_short.resolve_ending_pause_ms({"narration": "Cảm ơn bạn đã xem.", "pause_after_ms": 80}, is_last=True),
             80,
         )
         # Non-final scene & silent fixture keep 0ms

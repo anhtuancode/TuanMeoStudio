@@ -1,13 +1,14 @@
 """Zero-cost ($0) local duplicate content & hook similarity detector."""
 from __future__ import annotations
 
-import json
 import math
 import re
 import unicodedata
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+from phase2_common import read_json_safe as _read_json_safe
 
 VI_EN_STOPWORDS = frozenset(
     {
@@ -112,16 +113,6 @@ def text_similarity(a: str, b: str) -> float:
     jaccard = (len(ta & tb) / len(union)) if union else 0.0
     score = 0.60 * jaccard + 0.40 * trigram_cos
     return round(min(1.0, max(0.0, score)), 4)
-
-
-def _read_json_safe(path: Path) -> dict[str, Any]:
-    if not path.is_file():
-        return {}
-    try:
-        data = json.loads(path.read_text(encoding="utf-8-sig"))
-        return data if isinstance(data, dict) else {}
-    except (OSError, json.JSONDecodeError):
-        return {}
 
 
 def extract_project_fingerprint(slug: str, proj_dir: Path) -> dict[str, Any]:

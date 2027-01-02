@@ -239,14 +239,14 @@ class TechLeadBugfixTests(unittest.TestCase):
             self.assertEqual(normalize_sfx_for_skill("comic_cut", sk), "soft_pop")
         self.assertEqual(normalize_sfx_for_skill("success_chime", "retro_8bit"), "success_chime")
 
-        # build_sfx_filter enforces -18dB..-14dB gain and afade before adelay
+        # build_sfx_filter enforces clean audible gain [0.22..0.42] and afade before adelay
         flt = render_short.build_sfx_filter(2, 1500, 0.70, 0.40, "[sfx_2]")
         self.assertIn("afade=t=in:st=0:d=0.020", flt)
         self.assertIn("afade=t=out:st=0.370:d=0.030", flt)
         self.assertLess(flt.index("afade=t=out"), flt.index("adelay=1500|1500"))
-        self.assertIn("volume=0.175[sfx_2]", flt)
+        self.assertIn("volume=0.294[sfx_2]", flt)
         flt_short = render_short.build_sfx_filter(3, 500, 1.0, 0.04, "[sfx_3]")
-        self.assertIn("volume=0.200[sfx_3]", flt_short)
+        self.assertIn("volume=0.420[sfx_3]", flt_short)
         self.assertIn("afade=t=out:st=0.024:d=0.016", flt_short)
 
         # Shock burst must have zero visible pixels in the lower shoulder cone directly below center

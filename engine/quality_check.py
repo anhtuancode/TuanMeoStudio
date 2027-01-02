@@ -263,6 +263,7 @@ def normalize_vietnamese_numbers_for_subtitle(text: str) -> str:
         i += 1
 
     result = " ".join(out_parts)
+    result = re.sub(r"\bkhông\s+phần\s+trăm\b", "0%", result, flags=re.IGNORECASE)
     # Collapse accidental extra spaces around pipe separators
     result = re.sub(r"\s*\|\s*", " | ", result)
     return result.strip()
@@ -398,6 +399,8 @@ def validate_script_quality(project: dict[str, Any]) -> list[dict[str, Any]]:
             "shared_keywords": red["shared_keywords"],
             "message": f"{red['scene_id']}: trùng {int(red['overlap_ratio'] * 100)}% từ khóa với Hook ({', '.join(red['shared_keywords'][:5])}).",
         })
+    if project.get('meta', {}).get('preset') == 'survival':
+        return findings
     for rep in check_background_diversity(scenes, max_per_location=2):
         findings.append({
             "type": "background_repetition",
@@ -650,6 +653,9 @@ def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, projec
 
         try:
             samples = sample_media(path, timeline, reference=reference)
+            if project.get("meta",{}).get("preset") == "survival":
+                from survival import review
+                review(project, samples, result, issue)
             creative_res = evaluate(project, timeline, result, samples)
             result["content_check"] = "compared" if reference else "samples_only"
             result["creative"] = creative_res
@@ -660,8 +666,8 @@ def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, projec
             gate_reasons: list[str] = []
             for scene, metrics in zip(scenes, samples):
                 gate_reasons.extend(f"{scene['id']}:{defect}" for defect in metrics["defects"])
-            if status != "passed":
-                gate_reasons.append(f"technical_status:{status}")
+            if result["status"] != "passed":
+                gate_reasons.append(f"technical_status:{result['status']}")
             if c_score < 85:
                 gate_reasons.append(f"creative_score:{c_score}<85")
             if weakest_sc < 75:

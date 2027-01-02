@@ -65,20 +65,12 @@ export function ContentAnalysisPanel({
   const scenes = detail.project.scenes || [];
   const [params] = useSearchParams();
   const target = params.get("scene");
-  const reports = useQuery({ queryKey: ["retention-list"], queryFn: api.listRetention });
-  const reportId = params.get("retention") || reports.data?.find((r) => r.project_slug === slug)?.id;
-  const retention = useQuery({
-    queryKey: ["retention", reportId],
-    queryFn: () => api.getRetention(reportId!),
-    enabled: !!reportId,
-  });
-  const report = retention.data?.project_slug === slug ? retention.data : null;
 
   useEffect(() => {
-    if (target && report) {
+    if (target) {
       document.getElementById("script-" + target)?.scrollIntoView({ block: "center" });
     }
-  }, [target, report]);
+  }, [target]);
 
   const durationSec = Number(detail.project.meta?.targetDurationSec || detail.project.meta?.durationSec || 45);
   const [hookText, setHookText] = useState(scenes[0]?.narration || "");
@@ -373,7 +365,6 @@ export function ContentAnalysisPanel({
                 sc.scene_style === "stickman_2d_on_3d" ||
                 Boolean(sc.stickman_overlay?.length));
             const phaseLabel = formatPhaseLabel(sc.phase, sc.beat);
-            const feedback = report?.scene_breakdown.find((scene) => scene.scene_id === sc.id);
 
             return (
               <div
@@ -397,16 +388,6 @@ export function ContentAnalysisPanel({
                     Nhấn Enter để xuống dòng chữ đẹp hơn
                   </span>
                 </div>
-
-                {feedback && (
-                  <div className="rounded-xl bg-[var(--studio-accent-soft)] border border-[var(--studio-accent-border)] p-3 text-[13px] text-[var(--studio-title)]">
-                    <strong>
-                      {report?.priority_scene_id === sc.id ? "Ưu tiên chỉnh · " : ""}
-                      Giữ chân: {feedback.retention_start}% → {feedback.retention_end}%
-                    </strong>
-                    <p className="text-[var(--studio-muted)] mt-0.5">{feedback.suggestion}</p>
-                  </div>
-                )}
 
                 {/* Unified clean Voiceover & On-screen Caption */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

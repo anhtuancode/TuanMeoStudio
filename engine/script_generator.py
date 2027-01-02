@@ -334,15 +334,15 @@ EMPTY_SCENE_NO_CHARS_TAIL = (
 
 LOCKED_MASCOT_DESC = (
     "2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head "
-    "with strictly zero hair strands, clearly visible white neck inside the collar (strictly no black stick neck "
-    "or T-shape), simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric "
+    "with strictly zero hair strands, head resting directly on the hoodie with no visible neck, "
+    "simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric "
     "(zero text or codes), black pants."
 )
 
 INTEGRATED_MASCOT_DESC = (
     "2D flat hand-drawn white stickman with thick crisp black outlines, completely bald smooth round white head "
-    "with strictly zero hair strands, clearly visible white neck inside the hoodie collar (strictly no black stick neck "
-    "or T-shape), simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric and front pocket "
+    "with strictly zero hair strands, head resting directly on the hoodie with no visible neck, "
+    "simple black round-framed glasses, solid bright orange pullover hoodie with plain fabric and front pocket "
     "(zero text or codes), black pants, interacting naturally with the 3D environment with matching directional rim lighting "
     "and grounded floor shadow."
 )
@@ -1732,7 +1732,7 @@ def _direct_storyboard_from_script(
             "Keep the listener facing the speaker. Use shrug for uncertainty, pointing for a visible clue, "
             "a close reaction for a reveal and a wide shot to establish a new setting. "
             "position in [left, center, right]; facing in [left, right, front]; "
-            "prop in [none, magnifier, bulb, phone, pointer_stick, book, coffee, stamp, invoice, remote] — NEVER default to magnifier, security_cap, or pointer_stick when the script does not explicitly call for them; prefer prop='none' with expressive poses (hands_on_head, panicking, pointing_side), and never combine prop='bulb' with reaction_icon='bulb'). "
+            "prop in [none, magnifier, bulb, phone, book, coffee, stamp, invoice, remote, wallet, money, receipt, card] — NEVER default to magnifier, security_cap, or pointer_stick when the script does not explicitly call for them; prefer prop='none' with expressive poses (hands_on_head, panicking, pointing_side), and never combine prop='bulb' with reaction_icon='bulb'). "
             f"Shot rules: {camera_list}. Always prefer 'cut' (hard_cut, 0s) transitions — never crossfade infographic scenes."
         )
 
@@ -2150,6 +2150,21 @@ def create_project(
     if project is None:
         raise ValueError(f"Invalid storyboard after 2 attempts: {last_error}")
 
+    # Hard locked-script guard: prevent LLM Step B from ever inserting filler scenes or rewriting locked lines
+    if locked_scenes:
+        orig_scenes = list(step_a_data.get("scenes") or [])
+        if len(project.get("scenes") or []) != len(orig_scenes):
+            raise ValueError(
+                f"locked_scenes count mismatch after Step B: expected {len(orig_scenes)}, got {len(project.get('scenes') or [])}"
+            )
+        for out_sc, src_sc in zip(project["scenes"], orig_scenes):
+            for lock_key in (
+                "narration", "subtitle_text", "highlight_words", "beat",
+                "bgm_mode", "pause_after_ms", "overlay_labels", "card_template", "card_config",
+            ):
+                if lock_key in src_sc and src_sc[lock_key] is not None:
+                    out_sc[lock_key] = src_sc[lock_key]
+
     if not scored_candidates and project.get("scenes"):
         cur_text = str(project["scenes"][0].get("narration") or "").strip()
         if cur_text:
@@ -2229,15 +2244,21 @@ def build_longform_chapter_prompt(
     chapter_spec: dict,
     prev_summary: str = "",
     words_per_chapter: int = 260,
+    *, survival: bool = False,
 ) -> str:
     """Tier-2 Chapter Writer prompt producing calm, richly detailed scenes for one chapter."""
-    return (
+    opening = (
         "Bạn là Biên kịch Kể Chuyện dài 16:9 (giọng trầm, chậm, nhấn nhá bằng '...' và '—', KHÔNG viết kiểu tóm tắt Shorts).\n"
         f"Dàn nhân vật cố định: {json.dumps(story_bible.get('stickman_cast') or [], ensure_ascii=False)}\n"
         f"Bối cảnh khả dụng: {json.dumps(story_bible.get('location_bible') or [], ensure_ascii=False)}\n"
         f"Tóm tắt chương trước: {prev_summary or '(Mở đầu câu chuyện)'}\n"
         f"Chương cần viết: {json.dumps(chapter_spec, ensure_ascii=False)}\n"
-        f"Ngân sách từ: ~{words_per_chapter} từ chia đều cho 1 cảnh mở chương + 3-5 cảnh minh họa (mỗi cảnh 50-80 từ giàu chi tiết).\n"
+        f"Ngân sách từ: ~{words_per_chapter} từ.\n"
+    )
+    if survival:
+        return opening
+    return opening + (
+        "Chia đều cho 1 cảnh mở chương + 3-5 cảnh minh họa (mỗi cảnh 50-80 từ giàu chi tiết).\n"
         "Trả về JSON {summary_after, scenes: [{narration, subtitle_text, location_id, shot_type, scene_mood_light, "
         "motion ('static' hoặc 'slow_zoom_in'), layout_type ('standard' hoặc 'whiteboard_side'), board_title, diagram_steps, "
         "active_speaker_id, stickman_overlay, sfx, pause_after_ms (400-650)}]}."

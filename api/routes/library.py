@@ -8,7 +8,7 @@ import subprocess
 import unicodedata
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, Request, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from PIL import Image, ImageOps
 from pydantic import BaseModel, Field
 
@@ -39,6 +39,16 @@ def _verified(request, row):
     if not path.is_file() or media_signature(path) != row["sha256"]:
         raise HTTPException(409, "File trong kho bị thiếu hoặc hỏng.")
     return path
+
+
+@router.get("/survival/background/{code}")
+def survival_background(code:str):
+    from survival_art import PLACES,background
+    if code not in PLACES:
+        raise HTTPException(404)
+    buf=io.BytesIO()
+    background(code,(480,270)).save(buf,"JPEG",quality=90)
+    return Response(buf.getvalue(),media_type="image/jpeg",headers={"Cache-Control":"private, max-age=300"})
 
 
 @router.get("")

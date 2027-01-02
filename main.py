@@ -32,7 +32,18 @@ def production_options(parser):
 
 def main():
     flags = {argument.split("=", 1)[0] for argument in sys.argv[1:]}
-    if "--analyze-style" in flags:
+    if "--survival" in flags:
+        from survival import run
+        from phase2_common import safe_name, ROOT
+        parser = argparse.ArgumentParser()
+        parser.add_argument("--survival", action="store_true")
+        parser.add_argument("--slug", required=True)
+        parser.add_argument("--duration", type=int, required=True)
+        parser.add_argument("--auto", action="store_true")
+        args = parser.parse_args()
+        root = Path(os.environ['STUDIO_PROJECTS_ROOT']) if os.getenv('STUDIO_PROJECTS_ROOT') else ROOT / 'projects'
+        run(root / safe_name(args.slug), os.environ["STUDIO_SURVIVAL_IDEA"], args.duration, args.auto)
+    elif "--analyze-style" in flags:
         raise ValueError("Chức năng phân tích style từ video mẫu đã được tắt để cố định thương hiệu Người Que và tránh tốn token AI.")
     elif "--create-project" in flags:
         from script_generator import create_project

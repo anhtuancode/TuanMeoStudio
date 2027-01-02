@@ -9,8 +9,6 @@ import type {
   CreateThreadsPayload,
   CreateThreadsResponse,
   DashboardOverview,
-  RetentionSummary,
-  RetentionReport,
   DuplicateCheckResponse,
   GameplayClip,
   MultichannelProjectResponse,
@@ -65,17 +63,6 @@ async function apiFetch<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  listRetention: () => apiFetch<RetentionSummary[]>("/api/dashboard/retention"),
-  getRetention: (id: string) =>
-    apiFetch<RetentionReport | null>(`/api/dashboard/retention/${encodeURIComponent(id)}`),
-  importRetention: (id: string, file: File, metrics: Record<string, string> = {}) => {
-    const body = new FormData();
-    body.append("file", file);
-    for (const [key, value] of Object.entries(metrics)) if (value !== "") body.append(key, value);
-    return apiFetch<RetentionReport>(`/api/dashboard/retention/${encodeURIComponent(id)}`, {
-      method: "POST", body,
-    });
-  },
   getHealth: () => apiFetch<HealthResponse>("/api/health"),
   getPreflightCheck: (channelId?: string, requireYoutube = true) => {
     const qs = new URLSearchParams();
@@ -120,6 +107,10 @@ export const api = {
   generateProjectSeoNow: (slug: string) =>
     apiFetch<ProjectDetail>(`/api/projects/${encodeURIComponent(slug)}/generate-seo`, {
       method: "POST",
+    }),
+  generateSurvival: (payload: {idea: string; slug?: string; duration: number; auto_produce: boolean; voice_profile?:import("./components/VoiceStudio").Profile|null}) =>
+    apiFetch<{ job: JobRecord; slug: string; auto_produce: boolean }>("/api/projects/generate-longform", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
     }),
   generateProject: (payload: {
     local_2d?: boolean;
@@ -298,6 +289,9 @@ export const api = {
     slug: string,
     sceneId: string,
     payload: {
+      voice_profile?:import("./components/VoiceStudio").Profile|null;
+      survival_action?: string;
+      survival_detail?: string;
       stage3d?: SceneItem["stage3d"];
       narration?: string;
       subtitle_text?: string;
@@ -384,9 +378,11 @@ export const api = {
       code: string; message: string; severity: "warning" | "error" }[] }>(
       `/api/projects/${encodeURIComponent(slug)}/preflight`, { method: "POST" }
     ),
-  previewScene: (slug: string, sceneId: string, subtitle: "ass" | "remotion" = "ass") =>
+  upgradeSurvival: (slug: string) =>
+    apiFetch<ProjectDetail>(`/api/projects/${encodeURIComponent(slug)}/survival/upgrade`, {method:"POST"}),
+  previewScene: (slug: string, sceneId: string, subtitle: "ass" | "remotion" = "ass", span = "scene") =>
     apiFetch<{ ok: boolean; scene_id: string; preview_url: string; shot_frames: number[]; missing_phrases: string[]; short_shots: string[] }>(
-      `/api/projects/${encodeURIComponent(slug)}/scenes/${encodeURIComponent(sceneId)}/preview?subtitle=${subtitle}`,
+      `/api/projects/${encodeURIComponent(slug)}/scenes/${encodeURIComponent(sceneId)}/preview?subtitle=${subtitle}&span=${span}`,
       { method: "POST" }
     ),
   recompositeScene: (

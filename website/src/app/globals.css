@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "../generated/shared/tokens.css";
+
+@theme inline {
+  --font-headline: var(--font-jakarta), var(--font-vietnam), var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-vietnam), var(--font-inter), system-ui, sans-serif;
+
+  /* Soft Dark Studio v2 (lc-* tokens synced with Landing Page) */
+  --color-lc-canvas: #0B0E14;
+  --color-lc-surface: #141925;
+  --color-lc-elevated: #1C2333;
+  --color-lc-input: #0E121B;
+  --color-lc-border: #232C3F;
+  --color-lc-border-video: #263044;
+  --color-lc-border-strong: #33415C;
+  --color-lc-text: #F8FAFC;
+  --color-lc-body: #CBD5E1;
+  --color-lc-muted: #94A3B8;
+  --color-lc-placeholder: #64748B;
+  --color-lc-cta: #FF6B2C;
+  --color-lc-cta-hover: #FF8049;
+  --color-lc-cta-soft: rgba(255, 107, 44, 0.14);
+  --color-lc-emerald: #10B981;
+  --color-lc-emerald-light: #34D399;
+  --color-lc-emerald-soft: rgba(16, 185, 129, 0.14);
+  --color-lc-gold: #FACC15;
+  --color-lc-gold-soft: rgba(250, 204, 21, 0.14);
+  --color-lc-danger: #EF4444;
+  --color-lc-danger-soft: rgba(239, 68, 68, 0.12);
+  --color-lc-indigo: #6366F1;
+  --color-lc-indigo-soft: rgba(99, 102, 241, 0.14);
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0B0E14;
+  --bg-card: #141925;
+  --bg-input: #0E121B;
+  --border-card: #232C3F;
+  --border-video: #263044;
+  --accent: #FF6B2C;
+  --accent-hover: #FF8049;
+  --accent-glow: 0 6px 24px rgba(255, 107, 44, 0.28);
+  --success: #10B981;
+  --danger: #EF4444;
+  --gold: #FACC15;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --placeholder: #64748B;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-vietnam), var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Canonical visually-hidden utility (keeps element in accessibility tree) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible form controls: >=16px prevents iOS zoom, >=48px tap target */
+.auth-input {
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  line-height: 1.4;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-card);
+  color: var(--text-primary);
+  border-radius: 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.auth-input::placeholder {
+  color: var(--placeholder);
+}
+
+.auth-input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 107, 44, 0.2);
+}
+
+/* Show error state only after interaction (or fallback class on submit/blur) */
+:is(.auth-input:user-invalid, .auth-input.user-invalid-fallback, .auth-input[aria-invalid="true"]) {
+  border-color: var(--danger);
+  background-color: rgba(239, 68, 68, 0.06);
+}
+
+:is(.auth-input:user-invalid, .auth-input.user-invalid-fallback, .auth-input[aria-invalid="true"]):focus-visible {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.auth-input-error-msg {
+  color: #FCA5A5;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.auth-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 1rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+}
+
+/* Flat solid #FF6B2C button with crisp white bold text (matches Landing Page) */
+.auth-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 0.75rem;
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: var(--accent-glow);
+  transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+}
+
+.auth-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  box-shadow: 0 8px 28px rgba(255, 107, 44, 0.36);
+}
+
+.auth-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.auth-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Native modal dialog backdrop for demo preview */
+dialog.demo-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-card);
+  border-radius: 1rem;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  max-width: min(92vw, 480px);
+  width: 100%;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+}
+
+dialog.demo-dialog::backdrop {
+  background: rgba(5, 7, 11, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+/* Ambient radial Studio backdrops */
+.ambient-left-warm {
+  background:
+    radial-gradient(620px circle at 50% 42%, rgba(255, 107, 44, 0.16), transparent 62%),
+    radial-gradient(460px circle at 18% 84%, rgba(255, 107, 44, 0.08), transparent 60%),
+    linear-gradient(155deg, #1B1210 0%, #100E13 52%, #0B0E14 100%);
+}
+
+.ambient-left-emerald {
+  background:
+    radial-gradient(640px circle at 48% 38%, rgba(16, 185, 129, 0.14), transparent 62%),
+    radial-gradient(460px circle at 18% 84%, rgba(16, 185, 129, 0.07), transparent 60%),
+    linear-gradient(155deg, #091B18 0%, #0A1315 52%, #0B0E14 100%);
+}
+
+/* Subtle top-right ambient glow balancing the right Auth form half */
+.ambient-right-subtle {
+  background:
+    radial-gradient(520px circle at 92% 6%, rgba(255, 107, 44, 0.07), transparent 60%),
+    radial-gradient(420px circle at 14% 92%, rgba(99, 102, 241, 0.045), transparent 60%),
+    #0B0E14;
+}
+
+.ambient-forgot-center {
+  background:
+    radial-gradient(560px circle at 50% 44%, rgba(255, 107, 44, 0.11), transparent 60%),
+    radial-gradient(760px circle at 50% 35%, rgba(20, 25, 37, 0.85), transparent 70%),
+    #0B0E14;
+}
+
+.ambient-lp-hero {
+  background:
+    radial-gradient(720px circle at 76% 32%, rgba(255, 107, 44, 0.13), transparent 62%),
+    radial-gradient(620px circle at 18% 18%, rgba(99, 102, 241, 0.09), transparent 62%),
+    #0B0E14;
+}

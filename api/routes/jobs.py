@@ -20,6 +20,11 @@ def list_jobs(
     status: str | None = None,
 ) -> dict[str, Any]:
     jobs = request.app.state.db.list_jobs(limit=limit, project_slug=project_slug, status=status)
+    manager = getattr(request.app.state, "job_manager", None)
+    if manager is not None and not project_slug and (status is None or status.upper() == "RUNNING"):
+        ext = manager.list_external_jobs()
+        if ext:
+            jobs = (ext + jobs)[:limit]
     return {"jobs": jobs}
 
 
@@ -43,7 +48,14 @@ def get_job(job_id: str, request: Request) -> dict[str, Any]:
 
 @router.post("/api/jobs/{job_id}/cancel")
 def cancel_job(job_id: str, request: Request) -> dict[str, Any]:
-    job = request.app.state.job_manager.cancel(job_id)
+    manager = request.app.state.job_manager
+    job = manager.db.get_job(job_id)
+    if job and job["status"] == "RUNNING" and (job.get('params', {}).get('survival') or job.get('params', {}).get('survival_resume')):
+        work = manager.paths.projects_dir / job["project_slug"] / ".build_tmp"
+        work.mkdir(parents=True, exist_ok=True)
+        (work / "survival.pause").touch()
+        return {"job": job}
+    job = manager.cancel(job_id)
     if not job:
         raise HTTPException(status_code=404, detail="Job not found")
     return {"job": job}
@@ -53,7 +65,7 @@ def cancel_job(job_id: str, request: Request) -> dict[str, Any]:
 def resume_job(job_id: str, request: Request) -> dict[str, Any]:
     try:
         job = request.app.state.job_manager.resume(job_id)
-    except ScheduleConflict as exc:
+    except (ScheduleConflict, ValueError) as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     if not job:
         raise HTTPException(status_code=404, detail="Job not found")

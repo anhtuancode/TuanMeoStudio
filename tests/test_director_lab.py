@@ -33,11 +33,17 @@ class DirectorLab(unittest.TestCase):
             path = Path(d)/"sample.png"
             Image.new("RGB",(40,60),"red").save(path)
             for text in ("Ví","Ví","Điện thoại"):
-                self.assertTrue(vision_qa.inspect_scene_image(path,{"narration":text},cache_dir=Path(d))["passed"])
+                self.assertTrue(vision_qa.inspect_scene_image(path,{"narration":text},render_mode="integrated_ai",cache_dir=Path(d))["passed"])
             self.assertEqual(model.call_count,2)
-            Image.new("RGB",(40,60),"blue").save(path)
-            vision_qa.inspect_scene_image(path,{"narration":"Ví"},cache_dir=Path(d))
+            # In sprite_overlay mode, changing only narration reuses the empty-background cache; changing location misses.
+            self.assertTrue(vision_qa.inspect_scene_image(path,{"narration":"Ví","location_key":"cafe"},render_mode="sprite_overlay",cache_dir=Path(d))["passed"])
+            self.assertTrue(vision_qa.inspect_scene_image(path,{"narration":"Khác","location_key":"cafe"},render_mode="sprite_overlay",cache_dir=Path(d))["passed"])
             self.assertEqual(model.call_count,3)
+            self.assertTrue(vision_qa.inspect_scene_image(path,{"narration":"Khác","location_key":"office"},render_mode="sprite_overlay",cache_dir=Path(d))["passed"])
+            self.assertEqual(model.call_count,4)
+            Image.new("RGB",(40,60),"blue").save(path)
+            vision_qa.inspect_scene_image(path,{"narration":"Ví"},render_mode="integrated_ai",cache_dir=Path(d))
+            self.assertEqual(model.call_count,5)
 
     def test_director(self):
         style = profile({"shots":[{"start":0,"end":1.5,"camera":"wide"},{"start":1.5,"end":3,"camera":"reaction"}]})

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { LibraryHeader } from "../components/StudioSkills";
 import { api } from "../api";
 import type { LibraryAsset } from "../types";
 
@@ -117,8 +118,8 @@ export default function LibraryPage({ choose, saveSource }: {
 
   return (
     <section className="space-y-4">
+      {!choose && <LibraryHeader/>}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        {!choose && <h1 className="text-xl font-bold">Kho tài nguyên 2D</h1>}
         {cat && (
           <span className="text-xs px-3 py-1.5 rounded-full bg-[var(--studio-surface-2)] border border-[var(--studio-border)]">
             {cat.total_locations} địa điểm · {cat.total_bg_combinations} tổ hợp nền · {cat.expressions.length} biểu cảm · {cat.actions.length} hành động · {cat.cast.length} vai

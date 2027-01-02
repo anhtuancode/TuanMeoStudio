@@ -1,0 +1,42 @@
+# Phòng đọc · Hai cuốn sử và một lời bàn
+library day host peek Q|Trước khi rời phòng đọc, mình có một thử thách nhỏ. Anh em có thể chơi cùng mình mà chẳng cần phải thuộc lấy một dòng trong sách sử.
+desk day insert=files note=Giấy_thứ_nhất~Giấy_thứ_hai~Giấy_thứ_ba move=cut look Q|Giả sử trước mặt anh em có ba tờ giấy. Cả ba đều nói về đêm ở vườn vải, nhưng mỗi tờ chỉ còn lại đúng một đoạn ngắn.
+paper day insert=book note=Hành_trình~Cơn_bệnh move=cut look Q|Trên tờ thứ nhất, người viết ghi lại chuyến đi của vua, ngày tháng và địa điểm. Tờ thứ hai kể về một chứng bệnh và người vào hầu.
+road dusk king guard walk Q|Còn tờ cuối cùng viết rằng sau nhiều ngày đi đường, nhà vua hẳn phải rất mệt. Có lẽ vì thế mà sức khỏe ông suy giảm.
+library day host think Q|Nếu chỉ được chọn một tờ để tìm hiểu cách người đời sau đánh giá sự việc, mình sẽ chọn tờ cuối cùng. Anh em có thấy lựa chọn ấy hơi lạ không?
+library day insert=scroll note=Việt_sử_giai_thoại~Nguyễn_Khắc_Thuần move=cut look A|Để mình mở bài Việt sử giai thoại của Nguyễn Khắc Thuần cho anh em xem cách sắp xếp. Đầu tiên là đoạn giới thiệu, rồi đến phần dẫn sử.
+paper day insert=book note=Quyển_11~Quyển_17 move=cut look A|Phần dẫn thứ nhất cho biết cả quyển và số tờ của bộ Toàn thư. Phần thứ hai cũng chỉ đến một vị trí cụ thể trong bộ Cương mục.
+study day Người_đọc:7:2 write A|Sau đó mới đến lời bàn của tác giả. Chính ở phần này người viết đưa ra suy nghĩ của mình về chuyến đi và sức khỏe nhà vua.
+paper day insert=scroll note=Lời_bàn~Góc_nhìn_của_tác_giả move=cut look Q|Nếu vô tình cắt mất hai chữ lời bàn khi chụp lại trang báo, người đọc bức ảnh có thể tưởng mình vừa đọc thêm một đoạn sử cổ.
+library day host think Q|Khi ấy, một cách giải thích từ thời hiện đại đã đi ngược về quá khứ chỉ vì một lần cắt ảnh. Chuyện nhỏ thế mà hậu quả lại khá lớn.
+desk day Người_đọc:7:2 book Q|Có một cách để tự bảo vệ mình khi gặp những bức ảnh như thế. Hãy tìm đoạn liền trước và đoạn liền sau câu mà người ta muốn anh em đọc.
+paper day insert=files note=Đoạn_trước~Lời_trích~Đoạn_sau move=cut look Q|Một đoạn trước có thể cho biết ai đang nói. Một đoạn sau có thể cho biết chính tác giả cũng nghi ngờ điều mình vừa thuật lại.
+library day Người_đọc:7:2 think Q|Đôi khi, cả câu chuyện đổi nghĩa vì một lời chú thích ngắn nằm giữa hai dấu ngoặc. Mình lấy ví dụ ngay trên hành trình mà chúng ta vừa đi qua.
+temple day trai look A|Trong bài dẫn, bên cạnh địa danh Côn Sơn còn có thông tin về ngôi chùa. Một số lời giải thích kèm theo được đánh dấu để người đọc phân biệt.
+temple dusk insert=landscape note=Chùa move=push look Q|Nếu bỏ hết dấu ngoặc và đọc một mạch, ta sẽ quên mất có người đang giúp ta hiểu một địa danh. Giọng người giải thích bỗng hòa vào giọng người chép sử.
+desk day host think Q|Việc này giống như lúc mình đứng trước tấm bản đồ. Mình có thể chỉ cho anh em thấy một nơi trên sơ đồ, rồi giải thích vì sao mình chọn đường đi ấy.
+road day insert=landscape note=Hành_trình move=push look Q|Nhưng khi cất tấm bản đồ, lời giải thích của mình vẫn là lời của một người đang đứng ở hiện tại. Nó không tự biến thành nhật ký của người từng đi đường.
+library day host suspicious Q|Bây giờ đến câu khó hơn. Nếu gặp hai bài báo cùng kể lại một chi tiết gần như giống hệt nhau, ta đã có hai lời xác nhận độc lập chưa?
+street day Người_đọc:7:2 Người_kể:15:4 talk Q|Thử tưởng tượng hai người ở hai đầu phố cùng đọc một bản tin dán trên tường. Người thứ nhất kể cho mình nghe vào buổi sáng.
+road dusk Người_kể:15:4 walk Q|Đến chiều, mình đi tới cuối phố và được nghe người thứ hai kể lại. Họ chẳng hề gặp nhau cả ngày, nhưng câu chuyện vẫn chung một điểm xuất phát.
+wall day Người_đọc:7:2 point Q|Muốn hiểu điều gì đã xảy ra, mình phải quay lại bức tường, đọc bản tin gốc, rồi tìm xem người viết bản tin ấy lấy thông tin từ đâu.
+paper day insert=book note=Toàn_thư~Cương_mục move=cut look Q|Với hai cuốn sử cũng vậy. Ta có thể đặt câu chữ bên cạnh nhau để nhận ra chỗ khác biệt. Còn quan hệ giữa các nguồn thì cần khảo sát riêng.
+study day host book Q|Vì thế, khi nhắc đến một chi tiết ở cả hai đoạn, mình sẽ nói cả hai đoạn có ghi. Mình sẽ không gọi đó là lời của hai nhân chứng có mặt tại chỗ.
+desk day insert=scroll note=Tờ_thứ_ba~Lời_bàn move=cut look Q|Anh em còn nhớ tờ giấy thứ ba lúc đầu trò chơi không? Chính vì biết nó thuộc phần lời bàn, ta mới có thể dùng nó để hiểu góc nhìn của người bình luận.
+library day host explain Q|Nếu bỏ đi chỉ vì đó là ý kiến, mình lại đánh mất cơ hội nhìn xem câu chuyện đã được giải thích như thế nào ở một thời điểm khác.
+paper day insert=files note=Ai_viết?~Thuật_lại_gì?~Suy_xét_gì? move=cut look Q|Tới đây, chúng ta có thể ghi ba dòng bên cạnh mỗi tài liệu. Ai là người viết? Họ đang thuật lại điều gì? Đâu là phần họ tự suy xét?
+desk candle Người_đọc:7:2 write Q|Một lần ghi như thế hơi mất công. Nhưng đến khi gặp một lời kể hấp dẫn, anh em sẽ biết nên mở lại trang nào để kiểm tra trước khi kể tiếp.
+# Bên lề · Thử đổi người kể
+garden day host look Q|Giờ mình muốn thử một trò khác. Vẫn là khu vườn ấy, vẫn một đoạn đường về kinh, nhưng lần này chúng ta thử thay đổi vị trí quan sát.
+pier dusk Người_chèo_đò:12:15 look Q|Ở bờ sông, một người chèo đò giả định nhìn thấy đoàn thuyền đi qua. Người ấy có thể nhớ màu trời, hướng con thuyền và những gì diễn ra sát mép nước.
+room night Người_chăm:11:6 look Q|Trong một căn phòng gần đó, người đang chăm bệnh lại bận theo dõi từng thay đổi nhỏ của người nằm trước mặt. Có thể họ chẳng để ý bên ngoài trời đã tối từ lúc nào.
+gate night guard walk Q|Còn tại cổng thành, người trực đêm có thể nhớ giờ đoàn người đi qua cổng. Từ nơi ấy, anh ta không nhìn được căn phòng ở vườn vải.
+paper day insert=links note=Bờ_sông~Trong_phòng~Cổng_thành move=cut look Q|Cả ba nhân vật trong bài tập này đều do mình đặt ra. Mỗi người có một khoảng nhìn rất hẹp, cho dù ai cũng cố kể thật chính xác.
+gate night guard look Q|Nếu muốn hỏi đoàn người đã về kinh lúc nào, mình sẽ bắt đầu từ cổng thành. Nếu muốn biết diễn biến của cơn bệnh, mình phải trở về căn phòng.
+pier dusk Người_chèo_đò:12:15 talk Q|Còn muốn biết có chuyện gì xảy ra lúc thuyền ghé bến, người chèo đò có thể là người đáng hỏi nhất. Cùng một nhân vật, giá trị lời kể thay đổi theo câu hỏi.
+library day host book Q|Đây là lý do mình hơi dè dặt khi nghe một người kể trọn vẹn mọi chuyện, từ lời nói kín đáo trong phòng đến suy nghĩ của một người cách đó rất xa.
+room night Người_đọc:7:2 sleep Q|Trong một cuốn truyện, người kể có thể theo chân tất cả nhân vật. Họ còn có thể đưa anh em đi thẳng vào giấc mơ của từng người.
+paper day host suspicious Q|Khi chuyển một câu chuyện như thế sang phim, mình phải nhớ đánh dấu những đoạn được hình dung thêm. Hình ảnh càng rõ, người xem càng dễ tin rằng nó từng xảy ra.
+garden night insert=landscape note=Trại_Vải move=push look Q|Bây giờ, hãy thử nhìn lại khu vườn lần nữa. Ta có thể vẽ từng chùm quả trên cây, nhưng vẫn không biết ai đã đứng chính xác ở gốc cây nào.
+desk day Người_đọc:7:2 book Q|Có một niềm vui rất riêng trong việc đọc sử như thế này. Đôi khi ta chưa tìm được câu trả lời, nhưng đã biết phải đi tìm loại tài liệu nào tiếp theo.
+library day host cta Q|Mình xin khép phần thử đổi người kể ở đây. Cảm ơn anh em đã kiên nhẫn đi một vòng từ bến sông về tới cổng thành cùng mình.

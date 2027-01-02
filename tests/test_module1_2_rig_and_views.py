@@ -21,8 +21,8 @@ from stickman_compositor import (
 
 
 class TestModule1And2RigAndViews(unittest.TestCase):
-    def test_all_14_archetypes_have_white_neck_and_long_sleeves(self):
-        self.assertEqual(len(ARCHETYPES), 14)
+    def test_all_14_archetypes_have_attached_heads_and_long_sleeves(self):
+        self.assertGreaterEqual(len(ARCHETYPES), 14)
         for outfit in ("hoodie", "suit", "lab_coat", "open_jacket", "uniform", "tshirt", "vest", "apron", "fancy_vest"):
             self.assertIn(outfit, SLEEVED_OUTFITS)
 
@@ -45,16 +45,9 @@ class TestModule1And2RigAndViews(unittest.TestCase):
                 continue
 
             arr = np.asarray(sp)
-            # White/light neck pixels between chin and collar (y ~ 48%..56%, x ~ 42%..58%)
-            neck_band = arr[
-                int(arr.shape[0] * 0.48) : int(arr.shape[0] * 0.56),
-                int(arr.shape[1] * 0.42) : int(arr.shape[1] * 0.58),
-            ]
-            if cid == "brain_staff":
-                neck_ok = (neck_band[:, :, 3] > 200) & (neck_band[:, :, 0] > 220) & (neck_band[:, :, 1] > 180)
-            else:
-                neck_ok = (neck_band[:, :, 3] > 200) & (neck_band[:, :, 0] > 230) & (neck_band[:, :, 1] > 230) & (neck_band[:, :, 2] > 230)
-            self.assertGreater(int(neck_ok.sum()), 25, f"{cid} missing visible white neck")
+            x, y, radius = sp.info["face"]
+            seam = arr[round(y + radius * 0.8):round(y + radius * 1.1), round(x), 3]
+            self.assertGreater(int(seam.min()), 200, f"{cid} head detached from outfit")
 
             # Sleeves extend outward beyond torso waist on shoulder band (y ~ 54%..72%)
             arm_band = arr[int(arr.shape[0] * 0.54) : int(arr.shape[0] * 0.72), :, 3] > 200

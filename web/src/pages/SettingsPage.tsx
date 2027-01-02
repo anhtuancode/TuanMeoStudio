@@ -272,6 +272,26 @@ export default function SettingsPage({ liveConnected = true }: { liveConnected?:
     onError: (err) => notify(`Chưa mở được đăng nhập YouTube: ${(err as Error).message}`, true),
   });
 
+  const syncVideos = useMutation({
+    mutationFn: async (ids: string[]) => {
+      let updated = 0;
+      for (const id of ids) {
+        try {
+          updated += (await api.syncYouTubeChannelVideos(id)).updated;
+        } catch (err) {
+          notify((err as Error).message, true);
+        }
+      }
+      return updated;
+    },
+    onSuccess: (count) => {
+      for (const key of ["schedules", "youtube-channels", "dashboard-overview"]) {
+        qc.invalidateQueries({ queryKey: [key] });
+      }
+      if (count) notify(`Đã cập nhật ${count} video.`);
+    },
+  });
+
   const toggleAuditMut = useMutation({
     mutationFn: ({ id, verified }: { id: string; verified: boolean }) =>
       api.patchYouTubeChannel(id, { is_verified_audit: verified }),
@@ -291,6 +311,7 @@ export default function SettingsPage({ liveConnected = true }: { liveConnected?:
 
   const diag = data?.diagnostics;
   const channels = ytQ.data?.channels ?? [];
+  const activeIds = channels.filter(ch => ch.status === "ACTIVE").map(ch => ch.id);
   const globalWarnings = ytQ.data?.config_warnings ?? [];
 
   return (
@@ -387,6 +408,11 @@ export default function SettingsPage({ liveConnected = true }: { liveConnected?:
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <LoadingButton size="sm" variant="secondary" loading={syncVideos.isPending}
+              disabled={!activeIds.length} icon={<RefreshCw size={14} />}
+              onClick={() => syncVideos.mutate(activeIds)}>
+              Đồng bộ tất cả
+            </LoadingButton>
             <LoadingButton
               size="sm"
               variant="secondary"
@@ -440,7 +466,8 @@ export default function SettingsPage({ liveConnected = true }: { liveConnected?:
                       <span className="font-bold text-sm text-[#0F172A] truncate">{ch.title}</span>
                       <StatusBadge
                         tone={ch.status === "ACTIVE" ? "success" : "danger"}
-                        label={ch.status === "ACTIVE" ? "Đã kết nối" : "Cần kết nối lại"}
+                        label={ch.status !== "ACTIVE" ? "Cần kết nối lại" :
+                          (ch.can_schedule ?? ch.is_verified_audit) ? "Đã kết nối" : "Chỉ tải riêng tư"}
                         dot
                       />
                     </div>
@@ -451,6 +478,10 @@ export default function SettingsPage({ liveConnected = true }: { liveConnected?:
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
+                  <button type="button" disabled={syncVideos.isPending || ch.status !== "ACTIVE"}
+                    onClick={() => syncVideos.mutate([ch.id])} className="text-xs font-semibold text-[#4F46E5] disabled:opacity-50">
+                    Đồng bộ kênh
+                  </button>
                   <select
                     value={ch.default_language || "vi"}
                     onChange={(e) =>

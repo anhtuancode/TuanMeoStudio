@@ -56,6 +56,8 @@ class CloudflareAdapter(BaseImageAdapter):
         last_exc: Exception | None = None
         for idx, (account, token) in enumerate(accounts):
             try:
+                if getattr(self, 'before_send', None):
+                    self.before_send(account)
                 response = post_json(
                     f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{self.model}",
                     payload,

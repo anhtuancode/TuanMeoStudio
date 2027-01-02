@@ -55,6 +55,10 @@ EXPRESSION_ALIASES: dict[str, str] = {
     "idea": "eureka",
     "blank": "frozen",
     "surprised": "startled",
+    "confident": "smug",
+    "explaining": "focused",
+    "smart": "eureka",
+    "friendly": "bliss_smile",
 }
 
 EXPRESSION_FACE_TINTS: dict[str, dict] = {
@@ -132,11 +136,11 @@ BEAT_EXPRESSION_WHITELIST: dict[str, frozenset[str]] = {
     "setup": frozenset({"neutral", "hopeful", "pleading", "thinking", "skeptical", "calculating", "focused"}),
     "question": frozenset({"neutral", "hopeful", "pleading", "thinking", "skeptical", "calculating", "focused"}),
     "rising_tension": frozenset({"thinking", "skeptical", "worried", "pointing_out", "suspicious", "confused", "hesitant"}),
-    "tip": frozenset({"explaining", "confident", "smart", "pointing_up", "smug", "bliss_smile", "eureka", "happy"}),
+    "tip": frozenset({"explaining", "confident", "smart", "eureka", "bliss_smile"}),
     "twist": frozenset({"shocked", "sweat", "sweating", "angry_purple", "jaw_drop", "grit_teeth"}),
-    "payoff": frozenset({"friendly", "wink", "smirk", "smug", "slumped", "confident", "angry_purple", "bliss_smile"}),
-    "outro": frozenset({"friendly", "wink", "smirk", "smug", "slumped", "confident", "bliss_smile"}),
-    "loop_ending": frozenset({"friendly", "wink", "smirk", "smug", "slumped", "confident", "angry_purple", "bliss_smile"}),
+    "payoff": frozenset({"friendly", "wink", "smirk", "smug", "confident", "bliss_smile"}),
+    "outro": frozenset({"friendly", "wink", "confident", "bliss_smile"}),
+    "loop_ending": frozenset({"friendly", "wink", "confident", "bliss_smile"}),
 }
 
 BEAT_ICON_WHITELIST: dict[str, frozenset[str]] = {
@@ -156,8 +160,8 @@ _BEAT_EXPR_FALLBACK = {
     "setup": "neutral",
     "question": "hopeful",
     "rising_tension": "suspicious",
-    "tip": "eureka",
-    "twist": "shocked",
+    "tip": "confident",
+    "twist": "angry_purple",
     "payoff": "wink",
     "outro": "wink",
     "loop_ending": "wink",
@@ -393,11 +397,12 @@ def draw_extended_expression(
         draw.ellipse((px - hr * 0.13, py - hr * 0.09, px + hr * 0.13, py + hr * 0.09), fill=steam_white, outline=ink, width=max(2, stroke - 3))
         draw.ellipse((px + hr * 0.12, py - hr * 0.14, px + hr * 0.30, py + hr * 0.02), fill=steam_white, outline=ink, width=max(2, stroke - 3))
     elif spec.accent == "sparkle":
-        sx, sy = hcx + hr * 0.72, hcy - hr * 0.58
-        sr = hr * 0.14
-        draw.polygon([(sx, sy - sr), (sx + sr * 0.32, sy - sr * 0.32), (sx + sr, sy), (sx + sr * 0.32, sy + sr * 0.32),
-                      (sx, sy + sr), (sx - sr * 0.32, sy + sr * 0.32), (sx - sr, sy), (sx - sr * 0.32, sy - sr * 0.32)],
-                     fill=(250, 204, 21, 255), outline=ink, width=max(2, stroke - 3))
+        # Push sparkle cleanly outside head rim so it never looks like a stray dark hair/notch
+        sx, sy = hcx + hr * 0.98, hcy - hr * 0.72
+        sr = hr * 0.16
+        draw.polygon([(sx, sy - sr), (sx + sr * 0.34, sy - sr * 0.34), (sx + sr, sy), (sx + sr * 0.34, sy + sr * 0.34),
+                      (sx, sy + sr), (sx - sr * 0.34, sy + sr * 0.34), (sx - sr, sy), (sx - sr * 0.34, sy - sr * 0.34)],
+                     fill=(250, 204, 21, 255), outline=(217, 119, 6, 255), width=max(1, stroke // 3))
     elif spec.accent == "question":
         qx, qy = hcx + hr * 0.96, hcy - hr * 0.72
         qr = hr * 0.18

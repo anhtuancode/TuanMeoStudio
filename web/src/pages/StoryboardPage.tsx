@@ -1,4 +1,6 @@
+import {VoicePanel, type Profile} from "../components/VoiceStudio";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import SurvivalReview from "../components/storyboard/SurvivalReview";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 const StageEditor = lazy(() => import('../components/storyboard/StageEditor'));
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -129,6 +131,8 @@ function SceneCard({
   const [sfxCue, setSfxCue] = useState(scene.sfx ?? "");
   const [anchors, setAnchors] = useState<Record<number, string>>({});
   const [pauseMs, setPauseMs] = useState<number>(scene.pause_after_ms ?? 0);
+  const [reading,setReading]=useState<Profile|null>(scene.voice_profile??null);
+  const readingChanged=JSON.stringify(reading)!==JSON.stringify(scene.voice_profile??null);
   const [delivery, setDelivery] = useState(scene.voice_direction ?? { emotion: "auto", emphasis: "", pause_before_ms: 0 });
   const deliveryChanged = delivery.emotion !== (scene.voice_direction?.emotion ?? "auto") ||
     delivery.emphasis !== (scene.voice_direction?.emphasis ?? "") ||
@@ -141,7 +145,7 @@ function SceneCard({
     motion !== (scene.motion ?? "zoom_in") || mode !== scene.visual.mode ||
     motionPrompt !== scene.visual.motion_prompt || sceneStyle !== (scene.scene_style ?? "") ||
     sfxCue !== (scene.sfx ?? "") || Object.keys(anchors).length > 0 || pauseMs !== (scene.pause_after_ms ?? 0) ||
-    reactionIcon !== (scene.reaction_icon ?? "none") || deliveryChanged;
+    reactionIcon !== (scene.reaction_icon ?? "none") || deliveryChanged || readingChanged;
   useEffect(() => {
     onDirty(scene.id, hasChanges);
     return () => onDirty(scene.id, false);
@@ -220,6 +224,7 @@ function SceneCard({
         sfx: sfxCue,
         sfx_anchors: anchors,
         ...(pauseMs !== (scene.pause_after_ms ?? 0) ? { pause_after_ms: pauseMs } : {}),
+        ...(readingChanged ? {voice_profile:reading} : {}),
         ...(deliveryChanged ? { voice_direction: delivery } : {}),
         reaction_icon: reactionIcon,
         ...(actorsChanged ? actors : {}),
@@ -534,6 +539,7 @@ function SceneCard({
                     />
                   </label>
                 ))}
+                <VoicePanel value={reading} scene={scene.id} text={narration} change={setReading}/>
                 <label className="block text-xs font-semibold text-[#334155]">Cách đọc
                   <select className="mt-1 w-full px-3 py-1.5 rounded-lg border bg-white"
                     value={delivery.emotion} onChange={e => setDelivery({ ...delivery, emotion: e.target.value })}>
@@ -894,7 +900,11 @@ export default function StoryboardPage() {
     if (!pendingJob?.finished_at || lastTransition.current === pendingJob.id) return;
     lastTransition.current = pendingJob.id;
     setPendingJobId(undefined);
-    if (pendingJob.project_slug === slug && pendingJob.status === "COMPLETED" && ["render", "threads_render", "full_auto"].includes(pendingJob.stage || "")) {
+    if (
+      pendingJob.project_slug === slug &&
+      ["COMPLETED", "SUCCEEDED"].includes(pendingJob.status) &&
+      (["render", "threads_render", "full_auto"].includes(pendingJob.stage || "") || pendingJob.kind === "full_auto")
+    ) {
       setWorkflowStep("review");
       setSearchParams({ step: "review" }, { replace: true });
       window.scrollTo({ top: 0 });
@@ -1057,6 +1067,9 @@ export default function StoryboardPage() {
     );
   }
 
+  if (data.project.meta?.preset === "survival") {
+    return <SurvivalReview detail={data} job={jobsQ.data?.jobs.find(j => j.project_slug === slug)} />;
+  }
   const viLoc: LocalizationBlock | undefined = data.localizations?.vi;
   const voicePresets: VoicePreset[] = data.voice_presets?.vi ?? [
     { id: "vieneu:Hải Đăng", label: "Hải Đăng · Tự nhiên, rõ ràng" },
@@ -1139,7 +1152,7 @@ export default function StoryboardPage() {
               className="studio-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[13px] font-semibold shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.85} />
-              Kho video
+              Dự án
             </Link>
 
             <input
@@ -1791,7 +1804,8 @@ function YouTubePublishPanel({
   const previousAttempt = schedules.data?.schedules.find(s => s.channel_id === selectedChannel?.id &&
     s.status === "FAILED" && !s.idempotency_key && s.approved_video_sha256 === (videoHash ?? ""));
   const sameVideo = Boolean(videoHash && published?.approved_video_sha256 === videoHash);
-  const scheduling = selectedChannel?.is_verified_audit && mode === "scheduled";
+  const canSchedule = Boolean(selectedChannel?.can_schedule ?? selectedChannel?.is_verified_audit);
+  const scheduling = canSchedule && mode === "scheduled";
   const scheduledAt = scheduling ? youtubeSchedule(date, hour, minute) : "";
   const past = Boolean(scheduledAt && Date.parse(scheduledAt + "+07:00") <= Date.now());
   const today = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
@@ -1816,12 +1830,12 @@ function YouTubePublishPanel({
     title,
     description: seo?.description ?? metadata?.description ?? "",
     tags: seo?.tags ?? metadata?.tags ?? [],
-    mode: selectedChannel?.is_verified_audit ? mode : "private_draft",
+    mode: canSchedule ? mode : "private_draft",
     scheduled_at: scheduledAt || null,
     timezone: "Asia/Ho_Chi_Minh",
     allow_qa_override: Boolean(detail.approved_qa_warning),
     first_comment_text: detail.first_comment_text ?? seo?.pinned_comment ?? "",
-    auto_sync_multichannel: selection ? Boolean(selectedChannel?.is_verified_audit && mode !== "private_draft" && selection.targets.length) : undefined,
+    auto_sync_multichannel: selection ? Boolean(canSchedule && mode !== "private_draft" && selection.targets.length) : undefined,
     sync_targets: selection?.targets,
     tiktok_caption: selection?.tiktok_caption,
     facebook_caption: selection?.facebook_caption,
@@ -1929,14 +1943,14 @@ function YouTubePublishPanel({
                 )}
                 <span className="text-xs font-bold text-[var(--studio-title)] truncate">{c.title}</span>
                 <span className="ml-auto text-[11px] text-[var(--studio-muted)]">{c.status !== "ACTIVE" ? "Cần kết nối lại" :
-                  c.is_verified_audit ? "Còn " + c.quota_remaining + " điểm API" : "Chỉ riêng tư"}</span>
+                  (c.can_schedule ?? c.is_verified_audit) ? "Còn " + c.quota_remaining + " điểm API" : "Chỉ riêng tư"}</span>
               </button>
             );
           })}
         </div>
       ) : (
         <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[var(--studio-surface-2)] p-3 text-xs text-[var(--studio-muted)]">
-          Chưa kết nối kênh YouTube. <Link to="/youtube" className="font-semibold text-[var(--studio-accent)]">Kết nối kênh</Link>
+          Chưa kết nối kênh YouTube. <Link to="/settings" className="font-semibold text-[var(--studio-accent)]">Kết nối kênh</Link>
         </div>
       )}
 
@@ -1946,12 +1960,12 @@ function YouTubePublishPanel({
           <label className="block text-sm font-semibold text-[var(--studio-text)]">
             Chế độ đăng
             <select
-              value={selectedChannel.is_verified_audit ? mode : "private_draft"}
+              value={canSchedule ? mode : "private_draft"}
               onChange={e => setMode(e.target.value as typeof mode)}
               className="studio-input mt-1.5 w-full px-3 py-2.5 font-normal"
             >
               <option value="private_draft">Riêng tư trên YouTube</option>
-              {selectedChannel.is_verified_audit && <>
+              {canSchedule && <>
                 <option value="public">Công khai ngay</option>
                 <option value="unlisted">Không công khai</option>
                 <option value="scheduled">Hẹn giờ trên YouTube</option>
@@ -2027,7 +2041,7 @@ function YouTubePublishPanel({
           {sameVideo ? "Bản này đã tải lên" : scheduling
             ? "Tải lên và hẹn giờ" : "Tải lên YouTube"}
         </LoadingButton>
-        <Link to={`/youtube?channel=${encodeURIComponent(selectedChannel?.id ?? "")}`}
+        <Link to={`/videos?filter=all&channel=${encodeURIComponent(selectedChannel?.id ?? "")}`}
           className="text-xs font-semibold text-[var(--studio-accent)]">Theo dõi video</Link>
       </div>
 
@@ -2037,7 +2051,7 @@ function YouTubePublishPanel({
           selection={selection}
           onChange={setSelection}
           videoHash={videoHash}
-          canSchedule={Boolean(selectedChannel?.is_verified_audit && mode !== "private_draft")}
+          canSchedule={canSchedule && mode !== "private_draft"}
           published={sameVideo ? published : undefined}
           onNotify={onNotify}
         />

@@ -119,6 +119,8 @@ def _speaker_voice(project, scene, default):
     from localization import VOICE_PRESETS
 
     speaker = scene.get("active_speaker_id")
+    if project.get("meta", {}).get("preset") == "survival":
+        return next((actor["voice"] for actor in project["stickman_cast"] if actor["id"] == speaker), default)
     if speaker == "":
         return default
     actors = scene.get("stickman_overlay") or []
@@ -324,7 +326,16 @@ def align_words_to_speech_envelope(
 
 def resolve_timeline(project, work_dir, ffmpeg, ffprobe, fps=30, *, preview_index=None,
                      preview_range=None, save_timeline=True):
-    from render_short import prepare_scene_voice, get_duration, resolve_project_dimensions, resolve_scene_pause_ms, write_json
+    from render_short import (
+        cached_json,
+        fingerprint,
+        get_duration,
+        media_signature,
+        prepare_scene_voice,
+        resolve_project_dimensions,
+        resolve_scene_pause_ms,
+        write_json,
+    )
 
     out_w, out_h = resolve_project_dimensions(project)
     meta = project.get("meta", {})
@@ -342,6 +353,14 @@ def resolve_timeline(project, work_dir, ffmpeg, ffprobe, fps=30, *, preview_inde
         try:
             total_scenes = len(project["scenes"])
             for index, scene in enumerate(project["scenes"]):
+                if meta.get('preset') == 'survival':
+                    if preview_range is not None and index not in preview_range:
+                        continue
+                    from survival import check_pause
+                    check_pause(Path(work_dir).parent.parent if Path(work_dir).parent.name == '.build_tmp' else Path(work_dir).parent)
+                    scene['_local_2d'] = True
+                    scene['_survival'] = True
+                    print(f"[PROGRESS] {20+index*15//total_scenes}% Đọc chương {scene['chapter']} · {index+1}/{total_scenes}", flush=True)
                 if preview_index is not None and index != preview_index:
                     continue
                 if preview_range is not None and index not in preview_range:
@@ -351,35 +370,75 @@ def resolve_timeline(project, work_dir, ffmpeg, ffprobe, fps=30, *, preview_inde
                 voice_kwargs: dict[str, Any] = {"is_last": is_last, "next_scene": next_scene}
                 if is_storytelling:
                     voice_kwargs["storytelling"] = True
-                voice, words = prepare_scene_voice(
-                    scene,
-                    index,
-                    work_dir,
-                    ffmpeg,
-                    _speaker_voice(project, scene, active_voice),
-                    voice_rate,
-                    **voice_kwargs,
-                )
-                duration = round(get_duration(ffprobe, voice) * 1000)
+                settings = scene.get("voice_profile")
+                if "voice_profile" not in scene and meta.get("preset") == "survival" and scene.get("active_speaker_id") != "mai":
+                    settings = meta.get("voice_profile")
+                if settings and scene.get("narration") and not scene.get("voice_file") and meta.get("language","vi") == "vi":
+                    from voice_director import Profile, plan, render, HZ, voice_key
+                    import soundfile as sf
+                    profile = Profile.model_validate(settings)
+                    cues = plan(scene["narration"], profile, scene["id"])
+                    scene = {**scene, "pause_after_ms": cues[-1]["pause"]}
+                    voice = Path(work_dir) / ("directed-"+fingerprint([voice_key(profile),profile.names,cues])+".wav")
+                    if not voice.exists():
+                        samples = render(Path(work_dir)/"voice",cues,profile)
+                        tmp = voice.with_suffix(".pending.wav")
+                        sf.write(tmp,samples,HZ)
+                        tmp.replace(voice)
+                    words = []
+                else:
+                    voice, words = prepare_scene_voice(
+                        scene, index, work_dir, ffmpeg,
+                        _speaker_voice(project, scene, active_voice),
+                        "-8%" if scene.get("event") == "letter" else voice_rate,
+                        **voice_kwargs,
+                    )
+                voice_path = Path(voice)
+                narration = scene.get("narration", "").strip()
+                custom_subtitle = str(scene.get("subtitle_text") or "").strip()
+                pause_ms = resolve_scene_pause_ms(scene, is_last=is_last, next_sc=next_scene)
+                has_tts_words = bool(words and not any(w.get("estimated") for w in words))
+
+                cache_path = Path(work_dir) / f"{voice_path.stem}.timeline_cache.json"
+                if voice_path.is_file():
+                    voice_sig = media_signature(voice_path)
+                    cache_key = fingerprint([voice_sig, narration, pause_ms, has_tts_words])
+                    cached_entry = cached_json(cache_path)
+                else:
+                    cache_key = ""
+                    cached_entry = {}
+                if cache_key and cached_entry.get("key") == cache_key and isinstance(cached_entry.get("duration_ms"), int):
+                    duration = cached_entry["duration_ms"]
+                    duration_sec = duration / 1000.0
+                    speech_duration = max(0.0, duration_sec - pause_ms / 1000)
+                    aligned_words = cached_entry.get("aligned_words")
+                else:
+                    duration = round(get_duration(ffprobe, voice) * 1000)
+                    duration_sec = duration / 1000.0
+                    speech_duration = max(0.0, duration_sec - pause_ms / 1000)
+                    aligned_words = None
+                    if not has_tts_words and narration:
+                        aligned_words = align_words_to_speech_envelope(voice, ffmpeg, narration, speech_duration)
+                    if cache_key:
+                        write_json(
+                            cache_path,
+                            {
+                                "key": cache_key,
+                                "duration_ms": duration,
+                                "aligned_words": aligned_words,
+                            },
+                        )
+
                 start, end = round(elapsed * fps / 1000), round((elapsed + duration) * fps / 1000)
                 if end <= start:
                     raise ValueError("Scene audio shorter than one frame")
 
-                duration_sec = duration / 1000.0
-                narration = scene.get("narration", "").strip()
-                custom_subtitle = str(scene.get("subtitle_text") or "").strip()
-
-                pause_ms = resolve_scene_pause_ms(scene, is_last=is_last, next_sc=next_scene)
-                speech_duration = max(0.0, duration_sec - pause_ms / 1000)
-                aligned_words = None
-                if (not words or any(w.get("estimated") for w in words)) and narration:
-                    aligned_words = align_words_to_speech_envelope(voice, ffmpeg, narration, speech_duration)
-                speech = words if (words and not any(w.get("estimated") for w in words)) else (
+                speech = words if has_tts_words else (
                     aligned_words or words or _proportional_word_timings(narration, speech_duration)
                 )
                 speech_timing_mode = (
                     "tts"
-                    if (words and not any(w.get("estimated") for w in words))
+                    if has_tts_words
                     else ("envelope_aligned" if aligned_words else "estimated")
                 )
                 display_words = _display_words(custom_subtitle, narration, speech, speech_duration)

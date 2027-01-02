@@ -15,6 +15,7 @@ from stickman_compositor import (
     SHOT_LAYOUT_RULES,
     WHITE,
     actor_placements,
+    crop_close_reaction_sprite,
     scene_lighting,
     _sample_ground_shadow_color,
     avoid_subtitle_overlap,
@@ -32,10 +33,10 @@ FOREGROUND_LAYERS = ("none", "desk_fg", "peeking_frame_fg", "crime_tape_fg", "go
 
 _OPENING_EXPR_MAP = {
     "shocked": "neutral",
-    "angry_purple": "suspicious",
+    "angry_purple": "thinking",
     "happy": "neutral",
     "smug": "neutral",
-    "sweating": "suspicious",
+    "sweating": "thinking",
     "wink": "happy",
 }
 
@@ -441,7 +442,10 @@ def _speech_levels(ffmpeg: str, voice: Path | None, frames: int, fps: int, words
                 levels.append(math.sqrt(sum(s * s for s in chunk) / samples_per_frame))
             peak = max(levels, default=0)
             if peak:
-                return [min(1.0, max(0.0, (v / peak - .06) * 2.6)) for v in levels]
+                # Adaptive RMS threshold via compute_rms_mouth_levels-style 80th percentile so lip-sync stays lively
+                nz = sorted(v for v in levels if v > peak * 0.04)
+                ref = nz[int(len(nz) * 0.80)] if nz else peak
+                return [min(1.0, max(0.0, (v / max(1.0, ref) - 0.14) * 1.45)) for v in levels]
             return levels
         except (OSError, subprocess.CalledProcessError, ValueError):
             pass
@@ -534,6 +538,9 @@ def compute_rms_mouth_states(
     arr = np.asarray(samples, dtype=np.float32).reshape(-1)
     if arr.size == 0 or sample_rate <= 0 or fps <= 0:
         return []
+    # Auto-normalize PCM int16 samples ([-32768, 32767]) to [-1.0, 1.0]
+    if float(np.max(np.abs(arr))) > 2.0:
+        arr = arr / 32768.0
     win = max(1, int(round(sample_rate * max(80, min(100, window_ms)) / 1000.0)))
     total_frames = max(1, int(round(arr.size / float(sample_rate) * fps)))
     states: list[bool] = []
@@ -545,6 +552,39 @@ def compute_rms_mouth_states(
         rms = float(np.sqrt(np.mean(seg * seg))) if seg.size else 0.0
         states.append(rms >= threshold)
     return states
+
+
+def compute_rms_mouth_levels(
+    samples,
+    *,
+    sample_rate: int = 16000,
+    fps: int = 24,
+    window_ms: int = 80,
+) -> list[int]:
+    """Compute 3-state mouth levels (0=closed, 1=mid, 2=open) from adaptive audio RMS (80ms windows)."""
+    import numpy as np
+
+    arr = np.asarray(samples, dtype=np.float32).reshape(-1)
+    if arr.size == 0 or sample_rate <= 0 or fps <= 0:
+        return []
+    if float(np.max(np.abs(arr))) > 2.0:
+        arr = arr / 32768.0
+    win = max(1, int(round(sample_rate * max(80, min(100, window_ms)) / 1000.0)))
+    total_frames = max(1, int(round(arr.size / float(sample_rate) * fps)))
+    rms_vals: list[float] = []
+    for fi in range(total_frames):
+        center = int(round((fi + 0.5) * sample_rate / float(fps)))
+        lo = max(0, center - win // 2)
+        hi = min(arr.size, lo + win)
+        seg = arr[lo:hi]
+        rms_vals.append(float(np.sqrt(np.mean(seg * seg))) if seg.size else 0.0)
+    nz = [v for v in rms_vals if v > 0.005]
+    if not nz:
+        return [0] * len(rms_vals)
+    hi_ref = float(np.percentile(nz, 80))
+    th_mid = max(0.014, hi_ref * 0.28)
+    th_open = max(th_mid * 1.45, hi_ref * 0.62)
+    return [2 if v >= th_open else (1 if v >= th_mid else 0) for v in rms_vals]
 
 
 def _resolve_auto_reaction_icon(scene: dict[str, Any], chars: list[dict[str, Any]]) -> str:
@@ -902,9 +942,11 @@ def render_animated_stickman_clip(
     ground_ratio = scene.get("ground_level_ratio")
 
     base_bg = fit_cover_rgba(Image.open(bg_path), width, height)
+    from vision_qa import sanitize_bg_top_strip
+    base_bg = sanitize_bg_top_strip(base_bg)
     overscan_w = int(round(width * 1.24))
     overscan_h = int(round(height * 1.24))
-    overscan_bg = fit_cover_rgba(Image.open(bg_path), overscan_w, overscan_h)
+    overscan_bg = fit_cover_rgba(base_bg, overscan_w, overscan_h)
     if eff_angle == "dutch_tilt":
         overscan_bg = overscan_bg.rotate(4.0, resample=Image.Resampling.BILINEAR, expand=False)
     # Ricks Clips bokeh depth-of-field separation on close-up reactions
@@ -919,6 +961,9 @@ def render_animated_stickman_clip(
     stage_bg = base_bg.convert("RGB") if use_stage else None
     lighting = scene_lighting(base_bg, chars)
     is_hook = _is_hook_scene(scene, project, phase)
+    raw_loc = str(scene.get("location_key") or scene.get("location_id") or "").strip().lower()
+    skip_ground_shadow = any(tok in raw_loc for tok in ("ocean", "underwater", "sea", "water", "void", "sky", "space"))
+
     from director_skill_router import direct_scene
 
     words = speech_words if speech_words is not None else word_timestamps or []
@@ -929,6 +974,14 @@ def render_animated_stickman_clip(
     kind = direction["kind"]
     marks = direction["marks"]
     reaction_frame = marks[0] if marks else _find_reaction_frame(frames, fps, [], None)
+    # Anchor twist / comedy_silence reaction strictly to explicit anchor_word when provided
+    explicit_anchor = str(scene.get("comedy_silence_anchor_word") or scene.get("twist_anchor_word") or "").strip()
+    if explicit_anchor and local_words:
+        from edit_styles import speech_anchors
+        found_anc = speech_anchors(local_words, [explicit_anchor])
+        if found_anc:
+            reaction_frame = max(0, min(frames - 1, round(found_anc[0] * fps)))
+            marks = [reaction_frame] + [m for m in marks if m != reaction_frame]
     meta_pacing = str((project.get("meta") or {}).get("pacing") or "").strip().lower()
     explicit_calm = scene.get("calm_story")
     calm_story = bool(explicit_calm) if explicit_calm is not None else (meta_pacing == "storytelling" or width > height)
@@ -948,6 +1001,13 @@ def render_animated_stickman_clip(
             if char["expression"] == "neutral" and kind == "reveal" and marks:
                 char["expression"] = "shocked"
     actors: list[dict[str, Any]] = []
+    beat_for_expr = str(scene.get("beat") or scene.get("phase") or "").strip().lower()
+    if beat_for_expr:
+        from expressions_2d import enforce_beat_expression_and_icon
+        for _c in chars:
+            if not _c.get("crowd"):
+                _new_e, _ = enforce_beat_expression_and_icon(beat_for_expr, _c.get("expression"), "none", _c.get("pose"))
+                _c["expression"] = _new_e
     for spec, placement in zip(chars, actor_placements(chars, eff_shot, ground_ratio, width, height, camera_angle=eff_angle)):
         char_h = placement.height
         foot_cx, foot_y = position_actor(scene, spec, placement, width, height) if use_stage else (placement.x, placement.foot_y)
@@ -962,8 +1022,12 @@ def render_animated_stickman_clip(
 
         def variants(state):
             def sprite(**options):
-                return render_stickman_rgba(state, target_height=char_h, supersample=3,
-                                            mood_light=actor_mood, lighting=lighting, **options)
+                # Z-order lock: NEVER apply ambient mood tint/lighting directly to mascot sprite
+                sp_raw = render_stickman_rgba(state, target_height=char_h, supersample=3,
+                                              mood_light=None, lighting=None, **options)
+                if placement.close_up:
+                    sp_raw = crop_close_reaction_sprite(sp_raw, waist_ratio=0.68, soft_bottom_fade=True)
+                return sp_raw
             normal = sprite()
             blink = sprite(blink=True) if not spec["crowd"] else normal
             talk = sprite(talk_open=True) if spec["is_speaking"] else normal
@@ -1017,7 +1081,10 @@ def render_animated_stickman_clip(
         )
 
     burst_start = 0 if is_hook and not marks else reaction_frame
-    badge_start = burst_start
+    if is_hook:
+        badge_start = max(1, int(round(fps * 0.15)))
+    else:
+        badge_start = burst_start
     subshots = _plan_virtual_subshots(
         frames,
         fps,
@@ -1046,9 +1113,42 @@ def render_animated_stickman_clip(
     if eff_angle == "over_shoulder":
         fg_side = "left" if str(chars[lead_index].get("facing") or "right") == "left" else "right"
         fg_layer_img: Image.Image | None = _render_over_shoulder_fg(width, height, side=fg_side)
+        fg_behind_mascot = False
     else:
         fg_type = _resolve_foreground_layer(scene, eff_angle, eff_mood)
         fg_layer_img = _render_foreground_layer(fg_type, width, height)
+        # Keep light beams / god rays / dust strictly BEHIND cards & mascot sprite (Z-order lock!)
+        fg_behind_mascot = fg_type == "god_rays_dust_fg"
+
+    from card_animator_2d import infer_card_template_from_scene, render_card_overlay_rgba, validate_scene_card_binding
+    card_tpl = infer_card_template_from_scene(scene)
+    if card_tpl and not scene.get("card_template"):
+        scene = {**scene, "card_template": card_tpl}
+    validate_scene_card_binding(scene, strict=False)
+    has_card_overlay = card_tpl not in {"", "none"}
+    if has_card_overlay and height > width:
+        from stickman_layout import graphic_safe_box
+        gx0, gy0, gx1, gy1 = graphic_safe_box(width, height)
+        # Guarantee overlap(card_bbox, cast_bbox) == 0px for ALL actors (host + secondary cast!)
+        cast_head_tops: list[int] = []
+        for _a in actors:
+            _sp = _a["peak_open"]
+            _bb = _sp.getbbox()
+            _py = _a["placement"].top(_sp.height, height, waist_cropped=_a["placement"].close_up)
+            _top_y = _py + (_bb[1] if _bb else int(round(_sp.height * 0.16)))
+            cast_head_tops.append(_top_y)
+        min_head_top = min(cast_head_tops) if cast_head_tops else int(round(height * 0.45))
+        safe_card_bottom = max(gy0 + int(round(height * 0.14)), min(int(round(height * 0.42)), min_head_top - 35))
+        if eff_shot == "close_reaction":
+            # Strictly ABOVE close_reaction bust head
+            card_target_box = (gx0, gy0, gx1, safe_card_bottom)
+        elif len(actors) >= 2:
+            # Dual-cast scenes: center card cleanly ABOVE both characters (never over seller's head!)
+            card_target_box = (gx0, gy0, gx1, safe_card_bottom)
+        else:
+            card_target_box = (gx0, gy0, gx1, min(safe_card_bottom, int(round(height * 0.36))))
+    else:
+        card_target_box = None
     levels = _speech_levels(ffmpeg_bin, voice_path, frames, fps, words, offset, voice_offset)
     for actor in actors:
         listener = not actor["is_speaking"] and not actor["crowd"] and chars[lead_index]["is_speaking"]
@@ -1056,6 +1156,8 @@ def render_animated_stickman_clip(
         actor["reaction"] = _reaction_timing(reaction_frame, frames, fps, listener)
         if scene.get("acting"):
             actor["reaction"] = round(frames * scene["acting"]["at"])
+        elif is_hook and not explicit_anchor:
+            actor["reaction"] = 0
 
     dialogue = any(a["listener"] for a in actors)
     auto_icon = "none" if quiet or lead["crowd"] or (dialogue and not scene.get("reaction_icon")) else _resolve_auto_reaction_icon(scene, [lead])
@@ -1094,6 +1196,13 @@ def render_animated_stickman_clip(
         )
     )
 
+    hud_layer = None
+    if hud_cfg and project.get("meta", {}).get("preset") == "survival":
+        hud_layer = draw_survival_hud(Image.new("RGBA", (width, height)), hud_cfg, width, height,
+                                      day_font=hud_day_font, res_font=hud_res_font)
+        hud_layer = [(box, hud_layer.crop(box)) for box in (
+            (0, 0, width//2, height//6), (width//2, 0, width, height//6))]
+
     def _encode_frames(force_cpu: bool = False) -> tuple[int, bytes]:
         if force_cpu:
             vf_args = ["-vf", vf_filter] if vf_filter else []
@@ -1118,6 +1227,9 @@ def render_animated_stickman_clip(
                 u = i / denom
                 e = ease_in_out_cubic(u)
                 t_rel = i / float(fps)
+                if hud_layer and motion != 'static' and i % 2:
+                    proc.stdin.write(raw_bytes)
+                    continue
 
                 if use_static_cache:
                     level = levels[i]
@@ -1164,9 +1276,11 @@ def render_animated_stickman_clip(
                 elif motion == "slow_zoom_in":
                     actor_zoom = 1.0 + 0.08 * e
                 elif motion == "punch_in":
-                    pf = max(2, round(fps * .267))
-                    start = min(max(0, frames - pf), reaction_frame if marks else 0)
-                    actor_zoom = 1.0 + .12 * (1 - (1 - clamp01((i - start) / pf)) ** 3)
+                    # Dynamic hook punch-in starts IMMEDIATELY at frame 0.0 (7% over 0.40s)
+                    pf = max(2, round(fps * (0.40 if is_hook else 0.267)))
+                    start = 0 if is_hook else min(max(0, frames - pf), reaction_frame if marks else 0)
+                    gain = 0.07 if is_hook else 0.12
+                    actor_zoom = 1.0 + gain * (1 - (1 - clamp01((i - start) / pf)) ** 3)
                 elif motion == "zoom_out":
                     actor_zoom = 1.13 - 0.13 * e
                 elif motion == "arc_dolly_in":
@@ -1189,11 +1303,19 @@ def render_animated_stickman_clip(
                         amp = (1.0 - dist / 16.0) * 14.0
                         cam_x = math.sin(i * 1.9) * amp
                         cam_y = math.cos(i * 2.3) * amp * 0.7
-                else:  # static breathing drift
-                    actor_zoom = 1.0 + 0.025 * e
+                else:  # continuous gentle zoompan drift (3.5%) so no frame stays static > 1.2s
+                    actor_zoom = 1.0 + 0.035 * e
 
-                if is_hook and not quiet and motion not in ("punch_in", "static"):
-                    actor_zoom += 0.05 * ease_out_back(clamp01((i + 1) / 6.0), s=1.1)
+                # Trigger subtle twist camera shake right at reaction_frame on angry_purple / shake twists
+                if (not quiet) and lead_expr_str == "angry_purple" and motion != "shake":
+                    dist_tw = i - reaction_frame
+                    if 0 <= dist_tw < 14:
+                        amp_tw = (1.0 - dist_tw / 14.0) * 11.0
+                        cam_x += math.sin(i * 2.1) * amp_tw
+                        cam_y += math.cos(i * 2.5) * amp_tw * 0.65
+
+                if is_hook and not quiet and motion != "punch_in":
+                    actor_zoom += 0.07 * (1.0 - (1.0 - clamp01(i / max(1.0, fps * 0.40))) ** 3)
 
                 if eff_angle == "low_angle":
                     cam_y -= 48.0
@@ -1226,6 +1348,29 @@ def render_animated_stickman_clip(
                     frame, stage_front = layers(stage_bg, scene, t_rel + scene.get("_shot_offset", 0) / fps)
                 if dim_black is not None and bg_dim > 0.005:
                     frame = Image.blend(frame, dim_black, bg_dim)
+                # Z-order stage 2: atmospheric light beams/dust BEHIND cards and mascot sprite
+                if fg_layer_img is not None and fg_behind_mascot:
+                    fw, fh = fg_layer_img.size
+                    fg_dx = int(round(-cam_x * 1.45))
+                    x0 = max(0, min(fw - width, (fw - width) // 2 + fg_dx))
+                    y0 = max(0, min(fh - height, (fh - height) // 2))
+                    fg_crop = fg_layer_img.crop((x0, y0, x0 + width, y0 + height))
+                    frame.paste(fg_crop, (0, 0), fg_crop)
+                # Z-order stage 3: animated UI/infographic card inside GRAPHIC_SAFE_BOX BEHIND mascot sprite
+                if has_card_overlay:
+                    # Punch-in scales card slightly on hook scenes too (0.0s..0.40s)
+                    card_fi = i
+                    card_rgba = render_card_overlay_rgba(
+                        scene, None, width, height, card_fi, frames, fps=fps, target_box=card_target_box,
+                    )
+                    if card_rgba is not None:
+                        if is_hook and i <= round(fps * 0.40):
+                            c_zoom = 1.0 + 0.07 * (1.0 - (1.0 - clamp01(i / max(1.0, fps * 0.40))) ** 3)
+                            cw_z, ch_z = max(width, round(width * c_zoom)), max(height, round(height * c_zoom))
+                            card_rgba = card_rgba.resize((cw_z, ch_z), Image.Resampling.BILINEAR).crop(
+                                ((cw_z - width) // 2, (ch_z - height) // 2, (cw_z - width) // 2 + width, (ch_z - height) // 2 + height)
+                            )
+                        frame.paste(card_rgba, (0, 0), card_rgba)
                 level = levels[i]
 
                 for idx_a, a in enumerate(actors):
@@ -1259,8 +1404,12 @@ def render_animated_stickman_clip(
                     if not quiet and not a["crowd"] and -6 <= elapsed < 0:
                         # Anticipation with feet planted before the change of pose.
                         sq_y -= .035 * math.sin((elapsed + 6) / 6 * math.pi)
-                    total_scale_x = pz * pop_scale * sq_x
-                    total_scale_y = pz * pop_scale * sq_y
+                    # Subtle organic breathing sway so body/hands never look frozen solid
+                    breath_phase = t_rel * 2.9 + idx_a * 1.1
+                    breath_scale = 1.0 if a["crowd"] else (1.0 + 0.008 * math.sin(breath_phase))
+                    breath_y = 0.0 if a["crowd"] else (2.5 * math.sin(breath_phase))
+                    total_scale_x = pz * pop_scale * sq_x * breath_scale
+                    total_scale_y = pz * pop_scale * sq_y * (1.0 + (breath_scale - 1.0) * 1.2)
                     if abs(total_scale_x - 1.0) > 0.008 or abs(total_scale_y - 1.0) > 0.008:
                         nw = max(16, int(round(sp.width * total_scale_x)))
                         nh = max(16, int(round(sp.height * total_scale_y)))
@@ -1277,15 +1426,23 @@ def render_animated_stickman_clip(
                         sh_draw = sh_img.resize((sh_w, sh_h), Image.Resampling.BILINEAR)
                     else:
                         sh_draw = sh_img
-                    if not a["placement"].close_up and not a["crowd"] and not (use_stage and a["pose"] == "sitting"):
+                    if not a["placement"].close_up and not a["crowd"] and not skip_ground_shadow and not (use_stage and a["pose"] == "sitting"):
                         frame.paste(sh_draw, (int(round(sx - sh_draw.width / 2)), int(round(sy - sh_draw.height / 2))), sh_draw)
 
-                    bounce = ((level * 1.0 if calm_story else level * 3.5) if a["is_speaking"] else 0.0)
+                    bounce = (((level * 1.0 if calm_story else level * 3.5) if a["is_speaking"] else 0.0) + breath_y)
                     if not quiet and a["listener"] and 0 <= elapsed < 10:
                         bounce -= 4.0 * math.sin(elapsed / 9 * math.pi)
                     paste_x = int(round(sx - sp_draw.width / 2))
                     if a["placement"].close_up:
-                        paste_y = round(a["placement"].top(sp_draw.height, height) - bounce)
+                        # Clean waist-cropped bust resting strictly above SUBTITLE_SAFE_ZONE (0px alpha overlap)
+                        from stickman_layout import subtitle_safe_box
+                        _sub_top = subtitle_safe_box(width, height)[1] if height > width else height
+                        _target_top = a["placement"].top(sp_draw.height, height, waist_cropped=True)
+                        _bb_sp = sp_draw.getbbox()
+                        _bot_alpha = _target_top + (_bb_sp[3] if _bb_sp else sp_draw.height)
+                        if height > width and _bot_alpha > _sub_top - 12:
+                            _target_top -= (_bot_alpha - (_sub_top - 12))
+                        paste_y = max(0, round(_target_top - min(2.0, max(-2.0, bounce))))
                     else:
                         paste_y = round(sy - sp_draw.height * .94 - bounce)
                     if burst_img is not None and idx_a == lead_index and burst_start <= i < burst_start + 18:
@@ -1315,28 +1472,34 @@ def render_animated_stickman_clip(
                     bh = max(10, int(round(badge_img.height * b_scale)))
                     b_draw = badge_img.resize((bw, bh), Image.Resampling.BILINEAR)
                     side = -1 if lead["facing"] == "left" else 1
-                    has_raised_prop = lead["prop"] != "none" and lead["pose"] == "pointing_up"
-                    # Shift badge above/opposite raised hand prop so they never overlap
-                    b_x_off = -0.34 if has_raised_prop else 0.30
-                    b_y_off = 0.96 if has_raised_prop else 0.88
+                    has_raised_prop = lead["prop"] != "none" and lead["pose"] in ("pointing_up", "panicking")
+                    # Shift badge above/opposite raised hand prop (phone, etc.) so they never overlap
+                    b_x_off = -0.38 if has_raised_prop else 0.34
+                    b_y_off = 0.68 if lead["placement"].close_up else (0.94 if has_raised_prop else 0.88)
                     bx = int(round(sx + side * lead["char_h"] * b_x_off * pz - bw / 2))
                     by = int(round(sy - lead["char_h"] * b_y_off * pz - bh / 2))
-                    # Icon & Badge Collision Guard: clamp >= 60px (at 1920h) away from active subtitle safe zone.
+                    # Icon & Badge Collision Guard: clamp below UI card & >= 60px above SUBTITLE_SAFE_ZONE
                     from stickman_layout import REACTION_ICON_SUBTITLE_GAP_PX, subtitle_safe_box
                     if height > width:
-                        explicit_yr = scene.get("subtitle_y_ratio")
-                        if explicit_yr is not None and float(explicit_yr) < 0.40:
-                            sub_box = (int(round(width * 0.09)), int(round(height * 0.14)), int(round(width * 0.91)), int(round(height * 0.27)))
-                        else:
-                            sub_box = subtitle_safe_box(width, height)
+                        sub_box = subtitle_safe_box(width, height)
                         min_gap = max(24, round(REACTION_ICON_SUBTITLE_GAP_PX * height / 1920.0))
+                        if lead["placement"].close_up:
+                            bx = max(int(width * 0.06), min(int(width * 0.94) - bw, int(round(sx + (-0.36 if has_raised_prop else 0.30) * lead["char_h"] - bw / 2))))
+                            min_top = (card_target_box[3] + 12) if card_target_box else int(height * 0.14)
+                            max_bot = sub_box[1] - min_gap
+                            if max_bot - bh >= min_top:
+                                by = max(min_top, min(max_bot - bh, int(round(height * 0.45))))
+                            else:
+                                by = max(int(height * 0.14), min(max_bot - bh, by))
+                        else:
+                            bx, by = avoid_subtitle_overlap(bx, by, bw, bh, sub_box, width, height, min_gap_px=min_gap)
                     else:
                         sub_box = None
                         min_gap = 24
-                    bx, by = avoid_subtitle_overlap(bx, by, bw, bh, sub_box, width, height, min_gap_px=min_gap)
+                        bx, by = avoid_subtitle_overlap(bx, by, bw, bh, sub_box, width, height, min_gap_px=min_gap)
                     frame.paste(b_draw, (bx, by), b_draw)
 
-                if fg_layer_img is not None:
+                if fg_layer_img is not None and not fg_behind_mascot:
                     fw, fh = fg_layer_img.size
                     fg_dx = int(round(-cam_x * 1.45))
                     x0 = max(0, min(fw - width, (fw - width) // 2 + fg_dx))
@@ -1351,7 +1514,10 @@ def render_animated_stickman_clip(
                         frame, counter_cfg, progress=prog, width=width, height=height,
                         counter_font=counter_font, counter_label_font=counter_label_font,
                     )
-                if hud_cfg:
+                if hud_layer:
+                    for box, layer in hud_layer:
+                        frame.paste(layer, box, layer)
+                elif hud_cfg:
                     frame = draw_survival_hud(
                         frame, hud_cfg, width=width, height=height,
                         day_font=hud_day_font, res_font=hud_res_font,

@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "three": "0.175.0",
+    "@remotion/cli": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "react-dom": "19.3.1",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/three": "4.0.550",
+    "esbuild": "0.28.1",
+    "typescript": "5.9.3",
+    "remotion": "4.0.550",
+    "@types/react": "19.3.4",
+    "@types/three": "0.175.0",
+    "react": "19.3.1",
+    "@types/react-dom": "19.3.0"
+  },
+  "private": true
+}

@@ -97,6 +97,35 @@ class GenerateProjectRequest(BaseModel):
     languages: list[str] | None = None
 
 
+from voice_director import Profile
+
+class SurvivalRequest(BaseModel):
+    voice_profile: Profile | None = None
+    idea: str = Field(min_length=3, max_length=40000)
+    duration: int
+    slug: str | None = None
+    auto_produce: bool = False
+    max_project_cost: float = Field(default=0, ge=0, le=0)
+
+
+@router.post("/generate-longform")
+def generate_survival(body: SurvivalRequest, request: Request):
+    from survival import TARGETS
+    from phase2_common import env
+    if env("STUDIO_SURVIVAL") == "0" or body.duration not in TARGETS or not body.idea.strip():
+        raise HTTPException(422, "Chọn phim sinh tồn 10, 12 hoặc 15 phút và nhập ý tưởng.")
+    slug = body.slug or slugify_vi(body.idea[:100])
+    _project_dir(_paths(request), slug)
+    params = {"idea": body.idea, "duration": body.duration, "survival": True, "slug": slug}
+    if body.voice_profile:
+        params["voice_profile"] = body.voice_profile.model_dump()
+    try:
+        job = request.app.state.job_manager.enqueue_survival(slug, params, body.auto_produce)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    return {"job": job, "slug": slug, "auto_produce": body.auto_produce}
+
+
 class ProjectMetaPatchRequest(BaseModel):
     title: str | None = Field(default=None, max_length=120)
     style_name: str | None = None
@@ -135,6 +164,7 @@ class VoiceDirection(BaseModel):
 
 
 class ScenePatchRequest(BaseModel):
+    voice_profile: Profile | None = None
     stage3d: dict | None = None
     shots: list[dict] | None = None
     action_tracks: list[dict] | None = None
@@ -142,6 +172,8 @@ class ScenePatchRequest(BaseModel):
     location_id: str | None = Field(None, max_length=80)
     voice_direction: VoiceDirection | None = None
     active_speaker_id: str | None = Field(default=None, max_length=100)
+    survival_action: str | None = None
+    survival_detail: str | None = None
     subtitle_y_ratio: float | None = Field(default=None, ge=.12, le=.88)
     shot_type: str | None = None
     camera_angle: str | None = Field(default=None, pattern="^(wide|medium|close_up|low_angle|over_shoulder|window_frame|dutch_tilt)?$")
@@ -348,14 +380,125 @@ def _summarize_project(slug: str, proj_dir: Path) -> dict[str, Any]:
     }
 
 
+_PROJECT_SUMMARY_CACHE: dict[str, tuple[tuple, dict[str, Any]]] = {}
+_EXPORT_SUMMARY_CACHE: dict[str, tuple[tuple, dict[str, Any]]] = {}
+
+
+def _stat_sig(path: Path) -> tuple[int, int] | None:
+    try:
+        st = path.stat()
+        return (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+
+
+def _project_ntfs_fingerprint(proj_dir: Path) -> tuple:
+    """O(1) NTFS-safe fingerprint covering project.json, outputs, scenes/, .build_tmp/, .build_tmp/vi/, qa_report."""
+    return (
+        _stat_sig(proj_dir / "project.json"),
+        _stat_sig(proj_dir / "output_vi.mp4"),
+        _stat_sig(proj_dir / "output.mp4"),
+        _stat_sig(proj_dir / "scenes"),
+        _stat_sig(proj_dir / ".build_tmp"),
+        _stat_sig(proj_dir / ".build_tmp" / "vi"),
+        _stat_sig(proj_dir / ".build_tmp" / "qa_report.json"),
+    )
+
+
+def _cached_project_summary(slug: str, folder: Path) -> dict[str, Any]:
+    cache_key = str(folder)
+    fp = _project_ntfs_fingerprint(folder)
+    hit = _PROJECT_SUMMARY_CACHE.get(cache_key)
+    if hit is not None and hit[0] == fp:
+        return dict(hit[1])
+    summary = _summarize_project(slug, folder)
+    summary["kind"] = "survival" if summary.get("preset") == "survival" else "shorts"
+    _PROJECT_SUMMARY_CACHE[cache_key] = (fp, summary)
+    return dict(summary)
+
+
+def _cached_history_exports(root: Path) -> list[dict[str, Any]]:
+    from api.routes.history import _summarize_export
+
+    exports_dir = root / "exports"
+    items: list[dict[str, Any]] = []
+    if not exports_dir.is_dir():
+        return items
+
+    def _load(sub: Path, variant: str, url_prefix: str, state_path: Path | None) -> None:
+        key = str(sub)
+        fp = (_stat_sig(state_path) if state_path else None, _stat_sig(sub / "film.mp4"), _stat_sig(sub / "qa.json"))
+        hit = _EXPORT_SUMMARY_CACHE.get(key)
+        if hit is not None and hit[0] == fp:
+            items.append(dict(hit[1]))
+            return
+        raw = _summarize_export(sub, variant, url_prefix)
+        if not raw:
+            return
+        unified = {
+            "slug": raw["id"],
+            "title": raw["title"],
+            "engine": "history",
+            "kind": "history",
+            "style_ref": "mieu-su-quan",
+            "style_name": "Miêu Sử Quán",
+            "scene_count": 0,
+            "images_ready": 0,
+            "clips_ready": 0,
+            "has_output": True,
+            "has_vi_output": True,
+            "ready_outputs_count": 1,
+            "output_url": raw["video_url"],
+            "thumbnail_url": raw["thumb_url"],
+            "qa_status": raw["qa_status"],
+            "overall_qa_status": raw["qa_status"],
+            "updated_at": raw["updated_at"],
+            "archived": False,
+            "needs_rerender": False,
+            "variant": raw["variant"],
+            "duration_s": raw["duration_s"],
+            "size_mb": raw["size_mb"],
+        }
+        _EXPORT_SUMMARY_CACHE[key] = (fp, unified)
+        items.append(dict(unified))
+
+    for d in sorted(exports_dir.iterdir()):
+        if not d.is_dir():
+            continue
+        if d.name == "history":
+            for job_dir in sorted(d.iterdir()):
+                if not job_dir.is_dir() or not re.fullmatch("[a-f0-9]{20}", job_dir.name):
+                    continue
+                st_path = job_dir / "state.json"
+                if not st_path.is_file():
+                    continue
+                try:
+                    st = json.loads(st_path.read_text(encoding="utf8"))
+                    if st.get("state") == "done" and st.get("folder"):
+                        sub = safe_resolve(job_dir, st["folder"])
+                        _load(sub, st["folder"], f"/api/history/{job_dir.name}/file", st_path)
+                except Exception:
+                    continue
+        else:
+            for sub in sorted(d.iterdir()):
+                if sub.is_dir() and sub.name.startswith("film") and (sub / "film.mp4").is_file():
+                    _load(sub, sub.name, f"/api/history/export/{d.name}/{sub.name}", None)
+    return items
+
+
 @router.get("")
-def list_projects(request: Request) -> dict[str, Any]:
+def list_projects(
+    request: Request,
+    kind: str | None = Query(default=None, pattern="^(all|shorts|history)$"),
+) -> dict[str, Any]:
     paths = _paths(request)
     items: list[dict[str, Any]] = []
-    if paths.projects_dir.is_dir():
+    if kind in (None, "all", "shorts") and paths.projects_dir.is_dir():
         for folder in sorted(paths.projects_dir.iterdir()):
             if folder.is_dir() and (folder / "project.json").is_file():
-                items.append(_summarize_project(folder.name, folder))
+                items.append(_cached_project_summary(folder.name, folder))
+    if kind in ("all", "history"):
+        items.extend(_cached_history_exports(paths.root))
     items.sort(key=lambda x: x["updated_at"], reverse=True)
     return {
         "projects": items,
@@ -919,6 +1062,7 @@ def get_project(slug: str, request: Request) -> dict[str, Any]:
     return {
         "slug": slug,
         "project": {**data, "scenes": normalized_scenes},
+        **({'survival_plan': _read_json(work_dir / 'survival' / 'plan.json')} if meta.get('preset') == 'survival' else {}),
         "review_status": review_status,
         "approved_qa_warning": review_status == "approved" and bool(data.get("approved_qa_warning")),
         "image_review": _read_json(proj_dir / "qa_report.json").get("scenes", {}),
@@ -2020,6 +2164,44 @@ def _patch_scene(slug: str, scene_id: str, body: ScenePatchRequest, request: Req
     if target_scene is None:
         raise HTTPException(status_code=404, detail=f"Scene '{scene_id}' not found")
 
+    if "voice_profile" in body.model_fields_set:
+        if body.voice_profile:
+            target_scene["voice_profile"] = body.voice_profile.model_dump()
+        elif data.get("meta", {}).get("voice_profile"):
+            target_scene["voice_profile"] = None
+        else:
+            target_scene.pop("voice_profile", None)
+    if data.get("meta", {}).get("preset") == "survival":
+        from survival import validate
+        if body.narration is not None:
+            if body.narration.strip() != target_scene['narration'] and target_scene.get('event'):
+                target_scene["event"] = ""
+            target_scene["narration"] = target_scene["subtitle_text"] = body.narration.strip()
+            entry = data.get('localizations', {}).get('vi', {}).get('scenes_text', {}).get(scene_id)
+            if entry is not None:
+                entry.update(narration=body.narration.strip(), subtitle_text=body.narration.strip())
+        if body.active_speaker_id is not None:
+            target_scene["active_speaker_id"] = body.active_speaker_id
+        if body.motion is not None:
+            target_scene["motion"] = body.motion
+        if body.survival_action is not None:
+            target_scene["action"] = body.survival_action
+        if body.survival_detail is not None:
+            target_scene["detail"] = body.survival_detail
+            target_scene["shot_type"] = "macro_object_only" if body.survival_detail else "medium_scene"
+        if body.stickman_overlay is not None:
+            target_scene["stickman_overlay"] = body.stickman_overlay
+        if body.location_id is not None:
+            target_scene["location_id"] = body.location_id
+            target_scene['survival_state']['location'] = body.location_id
+        try:
+            validate(data)
+        except (ValueError, KeyError, TypeError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        data.pop("approved_video_sha256", None)
+        data["review_status"] = "draft_script"
+        atomic_json(proj_path, data)
+        return get_project(slug, request)
     if body.stage3d is not None:
         if not data.get("pipeline", {}).get("stage3d"):
             raise HTTPException(422, "Cần dự án 3D đa chủ đề.")
@@ -2312,6 +2494,19 @@ def check_before_export(slug: str, request: Request) -> dict[str, Any]:
         raise HTTPException(409, str(exc)) from exc
 
 
+@router.post("/{slug}/survival/upgrade")
+def upgrade_survival(slug: str, request: Request):
+    from survival import upgrade
+    from render_short import render_lock
+    folder = _project_dir(_paths(request),slug)
+    try:
+        with render_lock(folder):
+            upgrade(folder / "project.json")
+    except (ValueError, KeyError, RuntimeError) as error:
+        raise HTTPException(422,str(error)) from error
+    return get_project(slug,request)
+
+
 @router.post("/{slug}/scenes/{scene_id}/preview")
 def preview_scene_endpoint(slug: str, scene_id: str, request: Request,
                            subtitle: str = Query(default="ass", pattern="^(ass|remotion)$")) -> dict[str, Any]:
@@ -2330,7 +2525,15 @@ def preview_scene_endpoint(slug: str, scene_id: str, request: Request,
 
     try:
         with render_lock(proj_dir):
-            out_mp4 = render_single_scene_preview(proj_path, clean_scene, subtitle=subtitle, lang="vi")
+            data = _read_json(proj_path)
+            if data.get("meta",{}).get("preset") == "survival":
+                from survival import preview
+                span = request.query_params.get("span","scene")
+                if span not in ("scene","chapter","hook","ending"):
+                    raise ValueError("Phạm vi xem thử không hợp lệ.")
+                out_mp4 = preview(proj_path,data,clean_scene,span)
+            else:
+                out_mp4 = render_single_scene_preview(proj_path, clean_scene, subtitle=subtitle, lang="vi")
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except FileNotFoundError as exc:
@@ -2485,6 +2688,12 @@ def trigger_full_auto_action(
     if provider not in {"auto", "cloudflare", "pollinations", "aihorde", "gemini"}:
         provider = "auto"
     subtitle = (body.subtitle_renderer if body and body.subtitle_renderer else "ass")
+    if _read_json(proj_dir / "project.json").get("meta", {}).get("preset") == "survival":
+        try:
+            job = request.app.state.job_manager.enqueue_survival(slug, {'slug': slug, 'survival_resume': True}, True, resume=True)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return {"job": job, "job_id": job["id"], "slug": slug}
     job = request.app.state.job_manager.enqueue(
         kind="full_auto",
         project_slug=slug,
@@ -2524,6 +2733,8 @@ def trigger_stage_action(
         raise HTTPException(status_code=404, detail="Project not found")
 
     proj_data = _read_json(proj_dir / "project.json")
+    if proj_data.get('meta', {}).get('preset') == 'survival' and stage in {'i2v', 'threads_render'}:
+        raise HTTPException(422, 'Phim sinh tồn dùng hoạt cảnh 2D trên máy.')
     effective_stage = (
         "threads_render"
         if stage == "render" and proj_data.get("engine") == "threads_gameplay"

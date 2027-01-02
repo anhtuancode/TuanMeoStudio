@@ -134,6 +134,128 @@ class TestStudioAPI(unittest.TestCase):
             r_bad = client.get("/api/styles/..%2F.env")
             self.assertIn(r_bad.status_code, (400, 404))
 
+    def test_2d_library(self):
+        from test_2d import draw_views
+        from concurrent.futures import ThreadPoolExecutor
+        from render_short import scene_media
+        draw_views(self.proj_dir / "scenes")
+        with self._make_client()[0] as client:
+            base = "/api/library/assets"
+            data = (self.proj_dir / "scenes/view_0.png").read_bytes()
+            def upload(_):
+                return client.post(base, data={"name":"Toa tàu", "group":"train", "view":"front"},
+                                   files={"file": ("view.png", data, "image/png")}).json()
+            with ThreadPoolExecutor(2) as pool:
+                first, second = pool.map(upload, range(2))
+            self.assertEqual(first["id"], second["id"])
+            asset = first["id"]
+            self.assertEqual(client.get(base).json()["items"][0]["state"], "pending")
+            self.assertEqual(len(client.get(base, params={"q":"TOA TÀU"}).json()["items"]), 1)
+            self.assertEqual(client.post(base, data={"name":"bad","group":"train","view":"front"},
+                                         files={"file":("bad.png",b"invalid","image/png")}).status_code, 422)
+            self.assertEqual(client.get(base+"/"+asset+"/thumbnail").status_code, 200)
+            self.assertEqual(client.patch(base+"/"+asset, json={"state":"approved"}).status_code, 200)
+            new = client.post("/api/projects/generate", json={"local_2d": True, "idea":"Hành khách",
+                              "style":"local", "slug":"second"}).json()
+            url = "/api/projects/" + new["slug"] + "/scenes/scene_01"
+            shot = {"id":"s1", "asset_id":asset}
+            self.assertEqual(client.patch(url, json={"shots":[shot]}).status_code, 200)
+            self.assertEqual(client.patch(url, json={"shots":[shot]}).status_code, 200)
+            self.assertEqual(client.get(base).json()["items"][0]["uses"], 1)
+            self.assertEqual(client.patch(base+"/"+asset, json={"state":"hidden"}).status_code, 200)
+            self.assertEqual(client.get(base).json()["items"], [])
+            self.assertEqual(client.patch(url, json={"shots":[{"id":"s2","asset_id":asset}]}).status_code, 409)
+            self.assertEqual(client.post(base, data={"project":"../a","scene":"scene_01","name":"bad",
+                                                     "group":"train","view":"wide"}).status_code, 422)
+            self.proj_dir.rename(self.root / "removed_source")
+            self.paths.library_dir.rename(self.root / "offline_library")
+            folder = self.paths.projects_dir / "second"
+            scene = json.loads((folder/"project.json").read_text(encoding="utf8"))["scenes"][0]
+            self.assertEqual(scene_media(folder/"scenes", scene, 0)[0].read_bytes(), data)
+
+    def test_cafe_skill_queues_local_render(self):
+        from cafe_studio import plan, caption_groups
+        payload = {"style": "local", "cafe_3d": True, "slug": "cafe_test",
+                   "idea": "\n".join(["Lời thoại cảnh " + str(i) for i in range(8)]), "unit_price": 25000}
+        client, _, manager = self._make_client()
+        with client:
+            from unittest.mock import patch
+            with patch.object(manager, "enqueue", return_value={"id":"test"}) as queue:
+                for bad in [{"max_project_cost": 1}, {"unit_price": 25001}, {"idea":"Thiếu cảnh"}]:
+                    self.assertEqual(client.post("/api/projects/generate",json={**payload,**bad}).status_code,422)
+                self.assertFalse(queue.called)
+                response=client.post("/api/projects/generate", json=payload)
+                self.assertEqual(response.status_code,200,response.text)
+                self.assertEqual(queue.call_args.kwargs["stage"],"render")
+                data=client.get("/api/projects/cafe_test").json()["project"]
+                self.assertEqual(data["pipeline"]["cafe"]["unit_price"],25000)
+                self.assertEqual(data["pipeline"]["budget"]["max_project_cost"],0)
+                shots, events, cues, timeline = plan(data["scenes"],[1.5]*8)
+                self.assertEqual(sum(shot["frames"] for shot in shots)+5,timeline["total_frames"])
+                self.assertEqual(len(events),7)
+                self.assertTrue(all(0<end-start and len(words.split())<=4 for start,end,words in cues))
+                self.assertEqual(caption_groups("có cần mua thêm không".split())[-1],["thêm","không"])
+
+    def test_unified_3d_skill_accepts_short_idea_and_step_by_step_mode(self):
+        client, _, manager = self._make_client()
+        payload = {
+            "style": "que-cafe-2d-on-3d",
+            "cafe_3d": True,
+            "slug": "cafe_unified",
+            "idea": "Vì sao càng lớn tuổi ta lại dễ mua đồ giảm giá không cần thiết?",
+            "duration": 45,
+            "auto_produce": False,
+        }
+        with client:
+            from unittest.mock import patch
+            with patch.object(manager, "enqueue", return_value={"id": "job_3d"}) as queue:
+                res = client.post("/api/projects/generate", json=payload)
+                self.assertEqual(res.status_code, 200, res.text)
+                body = res.json()
+                self.assertFalse(body["auto_produce"])
+                self.assertFalse(queue.called)
+                project = client.get("/api/projects/cafe_unified").json()["project"]
+                self.assertEqual(project["review_status"], "draft")
+                self.assertEqual(len(project["scenes"]), 8)
+                self.assertEqual(project["pipeline"]["budget"]["max_project_cost"], 0)
+                self.assertTrue(all(1 <= len(sc["narration"]) <= 180 for sc in project["scenes"]))
+
+                auto_res = client.post("/api/projects/generate", json={**payload, "slug": "cafe_unified_auto", "auto_produce": True})
+                self.assertEqual(auto_res.status_code, 200, auto_res.text)
+                self.assertTrue(auto_res.json()["auto_produce"])
+                self.assertEqual(queue.call_args.kwargs["stage"], "render")
+
+    def test_local_2d_roundtrip(self):
+        from test_2d import draw_views
+        with self._make_client()[0] as client:
+            result = client.post("/api/projects/generate", json={
+                "local_2d": True, "idea": "Cảnh đầu\nCảnh sau", "style": "local", "slug": "local_test"
+            })
+            self.assertEqual(result.status_code, 200, result.text)
+            root = self.paths.projects_dir / "local_test"
+            draw_views(root / "scenes")
+            url = "/api/projects/local_test"
+            shots = [{"id": f"s{i}", "image": f"view_{i}.png"} for i in range(3)]
+            patch = url + "/scenes/scene_01"
+            response = client.patch(patch, json={"shots": shots})
+            self.assertEqual(response.status_code, 200, response.text)
+            scene = client.get(url).json()["project"]["scenes"][0]
+            self.assertEqual(scene["shots"], shots)
+            self.assertEqual(len(scene["shot_urls"]), 3)
+            import io
+            import wave
+            stream = io.BytesIO()
+            with wave.open(stream, "wb") as wav:
+                wav.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+                wav.writeframes(bytes(32000))
+            voice = client.post(patch + "/voice", files={"file": ("voice.wav", stream.getvalue(), "audio/wav")})
+            self.assertEqual(voice.status_code, 200, voice.text)
+            self.assertEqual(client.get(url).json()["project"]["scenes"][0]["voice_file"], voice.json()["voice_file"])
+            self.assertEqual(client.patch(patch, json={"shots": shots, "shot_revision": "old"}).status_code, 409)
+            self.assertEqual(client.patch(patch, json={"shots": shots * 2}).status_code, 422)
+            self.assertEqual(client.patch(patch, json={"narration": "Đổi lời"}).status_code, 200)
+            self.assertEqual(client.get(url).json()["project"]["scenes"][0]["shots"], shots)
+
     def test_scene_source_switch_keeps_clip_and_other_scene_cache(self):
         from render_short import scene_media
 

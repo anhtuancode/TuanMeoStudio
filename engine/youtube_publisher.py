@@ -143,6 +143,15 @@ def check_qa_gate(project_dir: Path, allow_qa_override: bool = False, lang: str 
         )
 
 
+def force_private_unverified_enabled() -> bool:
+    return env("FORCE_PRIVATE_UNVERIFIED", "false").lower() in {"1", "true", "yes", "on"}
+
+
+def can_schedule(channel: dict[str, Any]) -> bool:
+    """Public/unlisted/scheduled allowed unless an unaudited channel is locked by FORCE_PRIVATE_UNVERIFIED."""
+    return bool(channel.get("is_verified_audit")) or not force_private_unverified_enabled()
+
+
 def resolve_privacy_payload(
     mode: str,
     scheduled_at: str | None,
@@ -151,9 +160,7 @@ def resolve_privacy_payload(
 ) -> tuple[dict[str, Any], str | None]:
     """Resolve YouTube privacyStatus; only force private when FORCE_PRIVATE_UNVERIFIED is true."""
     if force_private_unverified is None:
-        force_private_unverified = env("FORCE_PRIVATE_UNVERIFIED", "false").lower() in {
-            "1", "true", "yes", "on"
-        }
+        force_private_unverified = force_private_unverified_enabled()
     if not is_verified_audit and force_private_unverified:
         notice = (
             "Channel OAuth app is not audit-verified: forced privacyStatus='private' without publishAt. "
@@ -1020,7 +1027,7 @@ def publish_from_cli(
         elif (sched["status"] not in {"DRAFT", "QUEUED", "FAILED"} or sched.get("idempotency_key")
               or not db.update_schedule(schedule_id, expected_status=sched["status"], status="UPLOADING", error=None)):
             raise PublishError("Lịch đang xử lý, đã đăng hoặc cần đối soát.")
-        if not channel.get("is_verified_audit"):
+        if not can_schedule(channel):
             effective_mode, scheduled_at = "private_draft", None
             db.update_schedule(schedule_id, mode=effective_mode, scheduled_at=None)
 

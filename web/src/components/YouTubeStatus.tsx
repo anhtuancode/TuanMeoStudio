@@ -4,7 +4,7 @@ import { StatusBadge, type BadgeTone } from "./StatusBadge";
 export function vnTime(value?: string | null) {
   if (!value) return "";
   return new Date(value).toLocaleString("vi-VN", {
-    timeZone: "Asia/Ho_Chi_Minh", dateStyle: "short", timeStyle: "short",
+    timeZone: "Asia/Ho_Chi_Minh", dateStyle: "short", timeStyle: "short", hourCycle: "h23",
   });
 }
 

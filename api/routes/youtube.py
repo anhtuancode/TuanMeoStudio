@@ -24,6 +24,7 @@ from youtube_publisher import (
     DAILY_UPLOAD_BUCKET_LIMIT,
     PublishError,
     build_auth_url,
+    can_schedule,
     encrypt_token,
     exchange_code_for_channel,
     fetch_channel_snippet,
@@ -145,6 +146,7 @@ def _enrich_channel(ch: dict[str, Any], pt_day: str) -> dict[str, Any]:
             "read_units_limit": DAILY_READ_QUOTA_LIMIT,
         },
         "config_warnings": _channel_config_warnings(ch),
+        "can_schedule": can_schedule(ch),
     }
 
 
@@ -391,7 +393,7 @@ def _create_single_schedule(
 
     if effective_mode != "scheduled":
         effective_scheduled_at = None
-    if not ch["is_verified_audit"]:
+    if not can_schedule(ch):
         effective_mode = "private_draft"
         effective_scheduled_at = None
 
@@ -459,7 +461,7 @@ def upload_to_youtube(body: ScheduleCreateRequest, request: Request) -> dict[str
     channel = db.get_channel(body.channel_id, include_token=False)
     if not channel or channel["status"] != "ACTIVE":
         raise HTTPException(status_code=409, detail="Kết nối lại kênh YouTube trước khi tải lên.")
-    if not channel["is_verified_audit"] and body.mode != "private_draft":
+    if not can_schedule(channel) and body.mode != "private_draft":
         raise HTTPException(status_code=409, detail="Kênh này chỉ cho phép tải lên ở chế độ riêng tư.")
     sched, warning = _create_single_schedule(body, request)
     try:
@@ -572,7 +574,7 @@ def patch_publish_schedule(schedule_id: str, body: SchedulePatchRequest, request
     channel = db.get_channel(updates.get("channel_id", existing["channel_id"]), include_token=False)
     if not channel:
         raise HTTPException(status_code=404, detail="YouTube channel not found")
-    if not channel["is_verified_audit"]:
+    if not can_schedule(channel):
         updates.update(mode="private_draft", scheduled_at=None, status="DRAFT")
     elif updates.get("mode", existing["mode"]) == "scheduled":
         when = updates.get("scheduled_at", existing["scheduled_at"])

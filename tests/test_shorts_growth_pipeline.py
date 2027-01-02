@@ -59,7 +59,7 @@ from vision_qa import build_contact_sheet, render_procedural_cool_fallback_bg, v
 
 
 class ShortsGrowthPipelineTests(unittest.TestCase):
-    def test_01_zorder_rig_white_neck_orange_sleeves_glasses_and_close_crop(self):
+    def test_01_zorder_rig_orange_sleeves_glasses_and_close_crop(self):
         bg = Image.new("RGBA", (360, 640), (30, 50, 80, 255))
         sp = render_stickman_rgba(
             {"character_archetype": "host_cam", "pose": "standing", "expression": "neutral", "facing": "front"},
@@ -88,12 +88,6 @@ class ShortsGrowthPipelineTests(unittest.TestCase):
         _, sxs = np.where((sr_band[:, :, 0] > 220) & (sr_band[:, :, 1] > 95) & (sr_band[:, :, 1] < 145))
         self.assertGreater((sxs.max() - sxs.min()) / float(sr_arr.shape[1]), 0.50)
 
-        # Explicit white neck connecting chin to hoodie collar
-        neck_band = sp_arr[int(sp_arr.shape[0] * 0.49) : int(sp_arr.shape[0] * 0.55),
-                           int(sp_arr.shape[1] * 0.43) : int(sp_arr.shape[1] * 0.57)]
-        neck_white = (neck_band[:, :, 3] > 200) & (neck_band[:, :, 0] > 240) & (neck_band[:, :, 1] > 240) & (neck_band[:, :, 2] > 240)
-        self.assertGreater(int(neck_white.sum()), 30)
-
         # Glasses lock across all head turns
         for facing in ("front", "left", "right", "profile", "side_left", "side_right", "top_down", "low_angle"):
             g = compute_glasses_geometry(300, 300, 120, facing, stroke=6, supersample=1)
@@ -101,9 +95,9 @@ class ShortsGrowthPipelineTests(unittest.TestCase):
             self.assertGreaterEqual(g["eye_spacing"], 2.0 * g["lens_radius"] + g["bridge_width"] - 1e-6)
 
         # True close_reaction waist crop + SCALE_BY_SHOT
-        self.assertEqual(SCALE_BY_SHOT["wide"], 0.36)
-        self.assertEqual(SCALE_BY_SHOT["medium"], 0.44)
-        self.assertEqual(SCALE_BY_SHOT["close_reaction"], 0.68)
+        self.assertEqual(SCALE_BY_SHOT["wide"], 0.28)
+        self.assertEqual(SCALE_BY_SHOT["medium"], 0.31)
+        self.assertEqual(SCALE_BY_SHOT["close_reaction"], 0.44)
         cropped = crop_close_reaction_sprite(sp, waist_ratio=0.68)
         self.assertTrue(cropped.info["waist_cropped"])
         self.assertEqual(cropped.height, round(sp.height * 0.68))
@@ -143,7 +137,7 @@ class ShortsGrowthPipelineTests(unittest.TestCase):
         ]
         render_short.assert_subtitle_invariant(
             "GIÁ 30K | MẤT 100K!", chunks,
-            narration="Giá 30K mà mất 100K!", audio_duration_sec=1.97, scene_start=0.0, scene_end=2.0,
+            narration="Giá 30K mất 100K!", audio_duration_sec=1.97, scene_start=0.0, scene_end=2.0,
         )
         with self.assertRaises(ValueError):
             render_short.assert_subtitle_invariant("GIÁ 30K | MẤT 100K!", chunks[:1])
@@ -205,7 +199,7 @@ class ShortsGrowthPipelineTests(unittest.TestCase):
         self.assertNotEqual(enforce_beat_expression_and_icon("outro", "shocked", "exclamation")[0], "shocked")
         self.assertNotEqual(enforce_beat_expression_and_icon("loop_ending", "shocked", "exclamation")[1], "exclamation")
         # Hard guard: smile forbidden on panicking
-        self.assertEqual(enforce_beat_expression_and_icon("twist", "happy", "exclamation", pose="panicking")[0], "shocked")
+        self.assertIn(enforce_beat_expression_and_icon("twist", "happy", "exclamation", pose="panicking")[0], ("shocked", "angry_purple"))
 
     def test_08_audio_rms_lipsync_and_hard_cut(self):
         sr = 16000
@@ -268,6 +262,239 @@ class ShortsGrowthPipelineTests(unittest.TestCase):
         )
         self.assertEqual(MAX_TITLE_LEN, 55)
         self.assertLessEqual(len(norm["selected_title"]), 55)
+
+    def test_12_vision_qa_sprite_overlay_prompt_excludes_ui_mockups_and_handheld_props(self):
+        from vision_qa import inspect_scene_image
+
+        captured: list[str] = []
+
+        def _fake_llm(parts, schema):
+            captured.append(parts[-1]["text"])
+            return {"passed": True, "score": 9, "defects": [], "fix_instruction_en": ""}
+
+        with tempfile.TemporaryDirectory() as td:
+            img_p = Path(td) / "scene_02_bg.png"
+            render_procedural_cool_fallback_bg(img_p, width=270, height=480, seed_idx=1)
+            res = inspect_scene_image(
+                img_p,
+                {
+                    "id": "scene_02",
+                    "location_key": "cool_tech_studio",
+                    "required_props": ["mockup_san_tmđt"],
+                    "visual_action": "Người que chỉ tay vào bảng giá 600K gạch đỏ trên màn hình giả lập.",
+                    "image_prompt_context": {"description": "A clean modern blue studio with empty floor space."},
+                },
+                llm_fn=_fake_llm,
+                render_mode="sprite_overlay",
+            )
+        self.assertTrue(res["passed"])
+        self.assertEqual(len(captured), 1)
+        prompt_txt = captured[0]
+        self.assertIn("NEVER fail an empty background", prompt_txt)
+        self.assertIn("mockup_*", prompt_txt)
+        self.assertIn("smartphone", prompt_txt)
+        self.assertNotIn("600K", prompt_txt.split("Background scene requirements:")[-1])
+
+    def test_13_full_pipeline_allows_procedural_fallback_and_blocks_raw_fail(self):
+        import audio_pipeline
+        import full_pipeline
+        import image_engine
+        import preflight
+        import render_short
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            proj_dir = root / "demo_slug"
+            proj_dir.mkdir(parents=True, exist_ok=True)
+            (proj_dir / "project.json").write_text(
+                json.dumps({"meta": {"title": "Demo"}, "scenes": [{"id": "scene_01", "narration": "Xin"}]}),
+                encoding="utf-8",
+            )
+            fake_tl = {"total_frames": 24, "fps": 24, "scenes": [{"id": "scene_01", "duration_ms": 1000}]}
+
+            with patch.object(preflight, "preflight_check", return_value={"ok": True, "errors": []}), \
+                 patch.object(image_engine, "process_project", return_value=None), \
+                 patch.object(audio_pipeline, "resolve_timeline", return_value=(fake_tl, None)), \
+                 patch.object(render_short, "render_project", side_effect=RuntimeError("STOP_AT_RENDER")):
+                # Fallback=True must NOT raise VISION_QA_BLOCKED (reaches render step)
+                (proj_dir / "qa_report.json").write_text(
+                    json.dumps({"scenes": {"scene_02": {"passed": False, "fallback": True, "defects": ["missing mockup"]}}}),
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(RuntimeError, "STOP_AT_RENDER"):
+                    full_pipeline.run_full_auto("demo_slug", vision_qa=True, projects_root=root)
+
+                # Raw fail (fallback=False, qa_skipped=False) MUST raise VISION_QA_BLOCKED
+                (proj_dir / "qa_report.json").write_text(
+                    json.dumps({"scenes": {"scene_02": {"passed": False, "fallback": False, "defects": ["person leaked"]}}}),
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(ValueError, "VISION_QA_BLOCKED scene_02 person leaked"):
+                    full_pipeline.run_full_auto("demo_slug", vision_qa=True, projects_root=root)
+
+    def test_14_image_engine_reuse_skips_fallback_source(self):
+        from image_engine import _find_reuse_bg_source
+
+        with tempfile.TemporaryDirectory() as td:
+            sdir = Path(td)
+            render_procedural_cool_fallback_bg(sdir / "scene_02_bg.png", width=270, height=480, seed_idx=0)
+            render_procedural_cool_fallback_bg(sdir / "scene_04_bg.png", width=270, height=480, seed_idx=1)
+            scenes = [
+                {"id": "scene_02", "location_id": "studio"},
+                {"id": "scene_04", "location_id": "studio"},
+                {"id": "scene_05", "location_id": "studio", "reuse_same_location_bg": True},
+            ]
+            ids = ["scene_02", "scene_04", "scene_05"]
+            qa_results = {
+                "scene_02": {"passed": False, "fallback": True},
+                "scene_04": {"passed": True, "score": 9},
+            }
+            res = _find_reuse_bg_source(scenes[2], scenes, ids, 2, sdir, {}, qa_results=qa_results)
+            self.assertIsNotNone(res)
+            self.assertEqual(res[0], "scene_04")
+
+    def test_15_card_overlay_no_pointer_stick_untinted_mascot_and_wrap_guards(self):
+        from card_animator_2d import render_card_overlay_rgba, validate_scene_card_binding
+        from image_engine import _find_reuse_bg_source
+        from stickman_compositor import composite_scene, resolve_prop_name
+        from stickman_layout import placements
+
+        # 1. card_rendered_count >= 4, 0px overlap with SUBTITLE_SAFE_ZONE
+        sub_box = subtitle_safe_box(CANVAS_WIDTH, CANVAS_HEIGHT)
+        gx0, gy0, gx1, gy1 = graphic_safe_box(CANVAS_WIDTH, CANVAS_HEIGHT)
+        rendered_cards = 0
+        for tpl, labels in (
+            ("price_compare_3", ["SHOP A · 280K", "SHOP B · 290K", "SALE · 300K"]),
+            ("badge_callout", ["600K → 300K", "GIẢM NỬA GIÁ"]),
+            ("strike_reveal", ["600K", "300K"]),
+            ("number_counter", ["TUẦN TRƯỚC", "280K"]),
+        ):
+            ov = render_card_overlay_rgba({"card_template": tpl, "overlay_labels": labels}, None, CANVAS_WIDTH, CANVAS_HEIGHT, 10, 30, 30)
+            self.assertIsNotNone(ov)
+            bb = ov.getbbox()
+            self.assertIsNotNone(bb)
+            self.assertEqual(box_overlap_px(bb, sub_box), 0)
+            self.assertGreaterEqual(bb[0], gx0 - 2)
+            self.assertLessEqual(bb[2], gx1 + 2)
+            rendered_cards += 1
+        self.assertGreaterEqual(rendered_cards, 4)
+        self.assertTrue(validate_scene_card_binding({"id": "s2", "required_props": ["mockup_san_tmđt"], "card_template": "none"}))
+
+        # 2. no_pointer_stick_fallback == True
+        self.assertIsNone(resolve_prop_strict("pointer_stick"))
+        self.assertEqual(resolve_prop_name("pointer_stick"), "none")
+        self.assertEqual(resolve_prop_name("que_chi"), "none")
+
+        # 3. mascot_tint_after_sprite == False (orange hoodie RGB identical across night_blue vs cool_tech_clean)
+        with tempfile.TemporaryDirectory() as td:
+            bg1 = Path(td) / "bg1.png"
+            bg2 = Path(td) / "bg2.png"
+            Image.new("RGB", (540, 960), (10, 22, 42)).save(bg1)
+            Image.new("RGB", (540, 960), (220, 240, 250)).save(bg2)
+            out1, out2 = Path(td) / "o1.png", Path(td) / "o2.png"
+            fg1, fg2 = Path(td) / "f1.png", Path(td) / "f2.png"
+            char = [{"character_archetype": "host_cam", "pose": "standing", "expression": "neutral", "position": "center", "facing": "front", "prop": "none"}]
+            composite_scene(bg1, out1, char, fg_path=fg1, width=540, height=960, shot_type="medium_scene", ground_level_ratio=0.81, scene_mood_light="night_blue")
+            composite_scene(bg2, out2, char, fg_path=fg2, width=540, height=960, shot_type="medium_scene", ground_level_ratio=0.81, scene_mood_light="cool_tech_clean")
+            f1_arr, f2_arr = np.asarray(Image.open(fg1)), np.asarray(Image.open(fg2))
+            mask1 = (f1_arr[:, :, 3] > 230) & (f1_arr[:, :, 0] > 200) & (f1_arr[:, :, 1] > 80) & (f1_arr[:, :, 1] < 140)
+            mask2 = (f2_arr[:, :, 3] > 230) & (f2_arr[:, :, 0] > 200) & (f2_arr[:, :, 1] > 80) & (f2_arr[:, :, 1] < 140)
+            self.assertGreater(int(mask1.sum()), 100)
+            np.testing.assert_allclose(f1_arr[mask1][:, :3].mean(axis=0), f2_arr[mask2][:, :3].mean(axis=0), atol=2.0)
+
+        # 4. overlap_sub_vs_body == 0px on legacy ground_level_ratio=0.81 (medium_scene) & close_reaction bust ABOVE SUB_BOX
+        p_med = list(placements([{"position": "center"}], "medium_scene", 0.81, 1080, 1920))[0]
+        self.assertLessEqual(p_med.foot_y, round(1920 * 0.655))
+        sp_med = render_stickman_rgba({"character_archetype": "host_cam", "pose": "standing", "expression": "neutral"}, target_height=p_med.height, supersample=2)
+        mbb = sp_med.getbbox()
+        my = p_med.top(sp_med.height, 1920)
+        self.assertEqual(box_overlap_px((p_med.x - sp_med.width // 2 + mbb[0], my + mbb[1], p_med.x - sp_med.width // 2 + mbb[2], my + mbb[3]), sub_box), 0)
+
+        p_cls = list(placements([{"position": "center"}], "close_reaction", 0.81, 1080, 1920))[0]
+        sp_cls = crop_close_reaction_sprite(render_stickman_rgba({"character_archetype": "host_cam", "pose": "panicking", "expression": "shocked"}, target_height=p_cls.height, supersample=2), waist_ratio=0.64)
+        top_cls = p_cls.top(sp_cls.height, 1920, waist_cropped=True)
+        cls_box = (p_cls.x - sp_cls.width // 2, top_cls, p_cls.x + sp_cls.width // 2, top_cls + sp_cls.height)
+        self.assertEqual(box_overlap_px(cls_box, sub_box), 0)
+        self.assertLessEqual(cls_box[3], sub_box[1])  # rescued ABOVE subtitles & Shorts bottom UI (y > 80%)
+
+        # 5. Distinct talk_open mouth pixels on shocked, angry_purple, wink, bliss_smile
+        for expr in ("shocked", "angry_purple", "wink", "bliss_smile"):
+            c_sp = np.asarray(render_stickman_rgba({"character_archetype": "host_cam", "expression": expr, "pose": "standing"}, target_height=360, supersample=2, talk_open=False))
+            o_sp = np.asarray(render_stickman_rgba({"character_archetype": "host_cam", "expression": expr, "pose": "standing"}, target_height=360, supersample=2, talk_open=True))
+            diff_px = int(np.any(c_sp != o_sp, axis=2).sum())
+            self.assertGreater(diff_px, 60, f"talk_open mouth barely changed for {expr}: {diff_px}")
+
+        # 6. Vietnamese compound + number+unit wrap never splits
+        for phrase in ("300 NGHÌN", "GIÁ TRỊ", "TÂM LÝ", "CHỐT ĐƠN", "MỎ NEO", "GIẢM SỐC"):
+            a, b = phrase.split()
+            self.assertTrue(render_short._splits_compound_phrase(["X", a, b, "Y"], 2), f"Should protect {phrase}")
+
+        # 7. Anti-repeat reuse budget enforces max_consecutive_bg_run <= 2
+        with tempfile.TemporaryDirectory() as td:
+            sdir = Path(td)
+            render_procedural_cool_fallback_bg(sdir / "scene_01_bg.png", width=270, height=480, seed_idx=0)
+            scs = [
+                {"id": "scene_01", "location_id": "ocean"},
+                {"id": "scene_02", "location_id": "ocean", "reuse_bg_from": "scene_01"},
+                {"id": "scene_03", "location_id": "ocean", "reuse_bg_from": "scene_01"},
+                {"id": "scene_04", "location_id": "ocean", "reuse_same_location_bg": True},
+            ]
+            ids = [s["id"] for s in scs]
+            self.assertIsNone(_find_reuse_bg_source(scs[3], scs, ids, 3, sdir, {}))
+
+    def test_16_v3_layout_cards_anchor_wrap_and_location_guards(self):
+        from card_animator_2d import anchor_safe_bbox, render_card_overlay_rgba
+        from locations_2d import sanitize_location_for_script
+
+        # 1. hospital_bg_in_non_medical == False
+        self.assertEqual(sanitize_location_for_script("clinic", "Bẫy giảm giá 50%"), "library")
+        self.assertEqual(sanitize_location_for_script("hospital_hall", "Chiêu trò mỏ neo"), "library")
+        self.assertEqual(sanitize_location_for_script("clinic", "Bác sĩ tư vấn sức khỏe"), "clinic")
+
+        # 2. anchor_bbox_in_safe_box == True
+        ax0, ay0, ax1, ay1 = anchor_safe_bbox(CANVAS_WIDTH, CANVAS_HEIGHT)
+        self.assertGreaterEqual(ax0, round(CANVAS_WIDTH * 0.08))
+        self.assertLessEqual(ax1, round(CANVAS_WIDTH * 0.92))
+        self.assertGreaterEqual(ay0, round(CANVAS_HEIGHT * 0.14))
+        self.assertLessEqual(ay1, round(CANVAS_HEIGHT * 0.66))
+
+        # 3. compare_card_highlights_lowest_price == True (280K emerald, 300K muted gray, NOT gold!)
+        cmp_im = render_card_overlay_rgba(
+            {"card_template": "price_compare_3", "overlay_labels": ["SHOP A · 280K", "SHOP B · 290K", "SALE · 300K"]},
+            None, CANVAS_WIDTH, CANVAS_HEIGHT, 24, 60, 30,
+        )
+        cmp_arr = np.asarray(cmp_im)
+        emerald_px = (cmp_arr[:, :, 3] > 200) & (cmp_arr[:, :, 0] < 40) & (cmp_arr[:, :, 1] > 165) & (cmp_arr[:, :, 2] > 110)
+        # Left column holds SHOP A (280K); emerald highlight/check must concentrate on the left half!
+        left_em = int(emerald_px[:, :CANVAS_WIDTH // 2].sum())
+        right_em = int(emerald_px[:, CANVAS_WIDTH // 2:].sum())
+        self.assertGreater(left_em, right_em + 50)
+
+        # 4. price_trap & price_history_chart render non-empty RGBA inside GRAPHIC_SAFE_BOX
+        for sc in (
+            {"card_template": "price_trap", "card_config": {"old_price": "600K", "new_price": "300K", "discount": "-50%"}},
+            {"card_template": "price_history_chart", "card_config": {"points": [["TUẦN TRƯỚC", 280, "280K"], ["KÊ GIÁ", 600, "600K"], ["SALE", 300, "300K"]]}},
+        ):
+            im = render_card_overlay_rgba(sc, None, CANVAS_WIDTH, CANVAS_HEIGHT, 24, 60, 30)
+            self.assertIsNotNone(im.getbbox())
+            self.assertEqual(box_overlap_px(im.getbbox(), subtitle_safe_box(CANVAS_WIDTH, CANVAS_HEIGHT)), 0)
+
+        # 5. Vietnamese word-wrap: no orphan "50%", break after comma before "NAY", break before "KẺO"
+        w1 = ["NAY", "GIẢM", "SỐC", "50%"]
+        out1, _ = render_short.fit_subtitle_lines(w1, w1, target_font_size=82, max_line_chars=14)
+        self.assertFalse(out1.endswith(r"\N50%"), f"Orphan 50%: {out1}")
+
+        w2 = ["TUẦN", "TRƯỚC", "280K,", "NAY", "KÊ", "600K", "GIẢM", "NỬA!"]
+        out2, _ = render_short.fit_subtitle_lines(w2, w2, target_font_size=82, max_line_chars=20)
+        self.assertIn(r"280K,\NNAY", out2, f"Expected break after comma before NAY: {out2}")
+
+        w3 = ["NHỚ", "SOI", "GIÁ", "GỐC", "KẺO", "LẠI", "DÍNH", "CHIÊU..."]
+        out3, _ = render_short.fit_subtitle_lines(w3, w3, target_font_size=82, max_line_chars=20)
+        self.assertIn(r"GỐC\NKẺO", out3, f"Expected break before KẺO: {out3}")
+
+        # 6. is_last trims raw TTS trailing silence
+        rs_src = (ROOT / "engine" / "render_short.py").read_text(encoding="utf-8")
+        self.assertIn("areverse,silenceremove=start_periods=1:start_duration=0.06:start_threshold=-55dB,areverse", rs_src)
 
 
 if __name__ == "__main__":

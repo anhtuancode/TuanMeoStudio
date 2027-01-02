@@ -100,6 +100,49 @@ class ImageTests(unittest.TestCase):
             self.assertFalse(path.exists())
             self.assertFalse(list(Path(directory).glob("*.part")))
 
+    def test_install_and_validate_image_use_pillow_without_subprocess(self):
+        data = _sample_png_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "clean.png"
+            with patch.object(images.subprocess, "run", side_effect=AssertionError("subprocess should not run")):
+                images.install_image(data, path)
+                self.assertTrue(images.valid_image(path))
+                # Truncated PNG must be rejected cleanly
+                corrupt = Path(directory) / "corrupt.png"
+                corrupt.write_bytes(data[:24])
+                self.assertFalse(images.valid_image(corrupt))
+            self.assertFalse(list(Path(directory).glob("*.part")))
+
+    def test_static_vfx_filter_and_timeline_cache_reuse(self):
+        from camera_motion import static_vfx_filter
+        import audio_pipeline
+        import render_short
+
+        self.assertEqual(static_vfx_filter(), "")
+        graded = static_vfx_filter(phase="hook_horror", scene_mood_light="dramatic_dusk", color_filter="eq=contrast=1.05")
+        self.assertTrue(graded.startswith("setsar=1"))
+        self.assertIn("vignette=", graded)
+
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            voice = work / "s0.mp3"
+            voice.write_bytes(b"fake-audio-bytes")
+            proj = {
+                "meta": {"title": "Cache", "voice": "vieneu:Hải Đăng", "voiceRate": "+12%"},
+                "scenes": [{"id": "scene_01", "narration": "Xin chào mọi người"}],
+            }
+            fake_words = [{"text": "Xin", "startSec": 0.0, "endSec": 0.3}]
+            with (
+                patch.object(render_short, "prepare_scene_voice", return_value=(voice, fake_words)),
+                patch.object(render_short, "get_duration", return_value=1.2) as mock_dur,
+                patch.object(audio_pipeline, "align_words_to_speech_envelope", return_value=fake_words),
+            ):
+                t1, _ = audio_pipeline.resolve_timeline(proj, work, "ffmpeg", "ffprobe", save_timeline=False)
+                t2, _ = audio_pipeline.resolve_timeline(proj, work, "ffmpeg", "ffprobe", save_timeline=False)
+            self.assertEqual(t1["scenes"][0]["duration_ms"], 1200)
+            self.assertEqual(t2["scenes"][0]["duration_ms"], 1200)
+            self.assertEqual(mock_dur.call_count, 1)
+
     def test_changed_profile_regenerates_with_updated_prompt(self):
         from test_script_generator import storyboard
         from test_style_analyzer import style_fixture

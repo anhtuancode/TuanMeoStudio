@@ -25,6 +25,31 @@ def needs_vignette(phase: str = "tension", scene_mood_light: str = "") -> bool:
     return phase == "hook_horror" or str(scene_mood_light or "").strip().lower() in _VIGNETTE_MOODS
 
 
+def static_vfx_filter(
+    phase: str = "tension",
+    scene_mood_light: str = "",
+    color_filter: str = "",
+    vignette_override=None,
+    retro_scanlines: bool = False,
+) -> str:
+    """Return an inline FFmpeg -vf string for static color/vignette/scanline grading, or '' if none."""
+    _z, _x, _y, grade, vignette = _zoompan_expr(
+        1080,
+        1920,
+        30,
+        1,
+        "static",
+        phase,
+        scene_mood_light,
+        color_filter=color_filter,
+        vignette_override=vignette_override,
+        retro_scanlines=retro_scanlines,
+    )
+    if not grade and not vignette:
+        return ""
+    return f"setsar=1{grade}{vignette}"
+
+
 def _zoompan_expr(
     width,
     height,

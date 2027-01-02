@@ -1,72 +1,31 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Archive,
   ArchiveRestore,
-  ArrowRight,
   CheckSquare,
-  CopyPlus,
   Download,
-  Film,
   Image as ImageIcon,
   Layers,
   LayoutGrid,
   List,
-  MoreHorizontal,
   Plus,
   Search,
-  Square,
   Trash2,
   X,
 } from "lucide-react";
 import { api } from "../api";
 import { ProjectTableView } from "../components/dashboard/ProjectTableView";
 import { LoadingButton, PageSkeleton } from "../components/LoadingUI";
-import { StatusBadge, type BadgeTone } from "../components/StatusBadge";
 import { ToastStack, useToast } from "../components/Toast";
 import { getStyleDisplayMeta } from "../lib/styleMeta";
-import { formatDurationClock } from "../lib/viLabels";
-import type { ProjectPublishInfo, ProjectSummary } from "../types";
+import { projectActivity, projectHistory, type ProjectFilter } from "../lib/projectActivity";
 
-type FilterKey = "all" | "in_progress" | "ready" | "published" | "archived";
-
-function isProjectPublished(pub?: ProjectPublishInfo): boolean {
-  return Boolean(
-    pub &&
-      (pub.state === "public" ||
-        pub.state === "scheduled" ||
-        pub.state === "unlisted" ||
-        pub.state === "private_draft" ||
-        pub.state === "uploading")
-  );
-}
-
-function getSingleCardBadge(
-  p: ProjectSummary,
-  pub?: ProjectPublishInfo,
-  pct = 0
-): { tone: BadgeTone; label: string } {
-  if (pub?.state === "public") return { tone: "success", label: "Đã đăng" };
-  if (pub?.state === "scheduled") return { tone: "info", label: "Đã hẹn giờ" };
-  if (pub?.state === "uploading") return { tone: "info", label: "Đang tải lên" };
-  if (pub?.state === "private_draft") return { tone: "warning", label: "Bản nháp" };
-  if (pub?.state === "unlisted") return { tone: "info", label: "Không công khai" };
-  if (pub?.state === "failed") return { tone: "danger", label: "Cần xem lại" };
-  const qa = p.overall_qa_status || p.qa_status;
-  if (qa === "failed") return { tone: "danger", label: "Cần sửa" };
-  if (p.needs_rerender) return { tone: "warning", label: "Cần dựng lại" };
-  if (p.engine === "threads_gameplay") return p.has_vi_output
-    ? { tone: "info", label: "Đã dựng" } : { tone: "info", label: "Bàn dựng Threads" };
-  if (p.has_vi_output || p.has_output) return { tone: "success", label: "Sẵn sàng đăng" };
-  return { tone: "warning", label: `Đang làm · ${pct}%` };
-}
-
-function getSortTier(p: ProjectSummary): number {
-  if (p.has_vi_output || p.has_output) return 0;
-  if (p.images_ready > 0) return 1;
-  return 2;
-}
+const tabs = [
+  ["needs", "Cần xử lý"], ["in_progress", "Đang làm"], ["scheduled", "Đã hẹn giờ"],
+  ["published", "Đã đăng"], ["all", "Tất cả"],
+] as const;
 
 export default function DashboardPage() {
   const navigate = useNavigate();
@@ -77,62 +36,66 @@ export default function DashboardPage() {
     queryKey: ["projects"],
     queryFn: api.listProjects,
   });
-  const overviewQ = useQuery({
-    queryKey: ["dashboard-overview"],
-    queryFn: () => api.getDashboardOverview(),
+  type HistoryExport = {
+    id: string; folder: string; variant: string; title: string;
+    duration_s: number; size_mb: number; qa_status: string; updated_at: number;
+    video_url: string; thumb_url?: string | null; captions_url?: string | null;
+    srt_url?: string | null; chapters_url?: string | null; youtube_url?: string | null;
+  };
+  const historyExportsQ = useQuery<{ exports: HistoryExport[] }>({
+    queryKey: ["history-exports"],
+    queryFn: async () => {
+      const r = await fetch("/api/history/exports");
+      if (!r.ok) return { exports: [] };
+      return r.json();
+    },
+    staleTime: 15_000,
   });
+  const [previewHistory, setPreviewHistory] = useState<HistoryExport | null>(null);
+  const [params, setParams] = useSearchParams();
+  const channel = params.get("channel") || "";
+  const requested = params.get("filter");
+  const filter: ProjectFilter = requested === "archived" ? requested :
+    tabs.find(([key]) => key === requested)?.[0] ?? (channel ? "all" : "needs");
+  const schedulesQ = useQuery({
+    queryKey: ["schedules", "projects", channel],
+    queryFn: () => api.listSchedules(undefined, true, channel),
+    refetchInterval: query => query.state.data?.schedules.some(s =>
+      s.status === "UPLOADING" || s.youtube_upload_status === "uploaded") ? 5000 : 60000,
+  });
+  const channelsQ = useQuery({ queryKey: ["youtube-channels"], queryFn: api.listYouTubeChannels });
+  const channels = new Map(channelsQ.data?.channels.map(c => [c.id, c.title]));
+  const history = useMemo(() => projectHistory(schedulesQ.data?.schedules ?? []), [schedulesQ.data]);
+  const setFilter = (key: ProjectFilter) => {
+    setParams(prev => {
+      const next = new URLSearchParams(prev);
+      next.set("filter", key);
+      return next;
+    });
+    setSelectedSlugs([]);
+  };
 
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<FilterKey>("all");
   const [styleFilter, setStyleFilter] = useState<string>("all");
-  const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
+  const [viewMode, setViewMode] = useState<"grid" | "table">("table");
   const [batchMode, setBatchMode] = useState(false);
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
   const [busySlug, setBusySlug] = useState<string | null>(null);
-  const [openMenuSlug, setOpenMenuSlug] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<{ slugs: string[]; titles: string[] } | null>(null);
   const [forceDelete, setForceDelete] = useState(false);
   const [deleteErr, setDeleteErr] = useState<string | null>(null);
-  const menuRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (!openMenuSlug) return;
-    const onDocClick = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setOpenMenuSlug(null);
-      }
-    };
-    document.addEventListener("mousedown", onDocClick);
-    return () => document.removeEventListener("mousedown", onDocClick);
-  }, [openMenuSlug]);
-
-  const allProjects = data?.projects ?? [];
-  const activeProjects = useMemo(() => allProjects.filter((p) => !p.archived), [allProjects]);
-  const archivedCount = useMemo(
-    () => allProjects.filter((p) => Boolean(p.archived)).length,
-    [allProjects]
-  );
-
-  const publishMap = overviewQ.data?.project_publish_map ?? {};
-  const duplicatesBySlug = overviewQ.data?.duplicates?.by_slug ?? {};
-
-  const counts = useMemo(() => {
-    let inProg = 0;
-    let ready = 0;
-    let pub = 0;
-    for (const p of activeProjects) {
-      const info = publishMap[p.slug];
-      if (isProjectPublished(info)) {
-        pub += 1;
-      } else if (p.has_vi_output || p.has_output) {
-        ready += 1;
-      } else {
-        inProg += 1;
-      }
-    }
-    return { all: activeProjects.length, in_progress: inProg, ready, published: pub };
-  }, [activeProjects, publishMap]);
+  const allProjects = useMemo(() => (data?.projects ?? []).filter(p => !channel || history.has(p.slug)),
+    [data, channel, history]);
+  const archivedCount = allProjects.filter(p => p.archived).length;
+  const activities = useMemo(() => new Map(allProjects.map(p =>
+    [p.slug, projectActivity(p, history.get(p.slug) ?? [])])), [allProjects, history]);
+  const counts = { needs: 0, in_progress: 0, scheduled: 0, published: 0, all: 0 };
+  for (const p of allProjects) {
+    if (p.archived) continue;
+    counts.all++;
+    counts[activities.get(p.slug)!.filter]++;
+  }
 
   const styleOptions = useMemo(() => {
     const set = new Set<string>();
@@ -145,30 +108,25 @@ export default function DashboardPage() {
   const projects = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = allProjects.filter((p) => {
-      const matchText = !q || p.title.toLowerCase().includes(q);
-      if (!matchText) return false;
-      if (styleFilter !== "all" && (p.style_ref || "unknown") !== styleFilter) return false;
-      const isArchived = Boolean(p.archived);
-      if (filter === "archived") return isArchived;
-      if (isArchived) return false;
-      const pub = publishMap[p.slug];
-      const published = isProjectPublished(pub);
-      const ready = Boolean(p.has_vi_output || p.has_output);
-      if (filter === "published") return published;
-      if (filter === "ready") return ready && !published;
-      if (filter === "in_progress") return !ready && !published;
-      return true;
+      if (q && ![p.title, p.slug, ...(history.get(p.slug) ?? []).flatMap(s =>
+        [s.title, s.youtube_video_id ?? ""])].some(value => value.toLowerCase().includes(q))) return false;
+      if (styleFilter !== "all" && p.style_ref !== styleFilter) return false;
+      if (filter === "archived") return Boolean(p.archived);
+      return !p.archived && (filter === "all" || activities.get(p.slug)?.filter === filter);
     });
-    return [...list].sort((a, b) => {
-      const tierDiff = getSortTier(a) - getSortTier(b);
-      if (tierDiff !== 0) return tierDiff;
-      return (b.updated_at || 0) - (a.updated_at || 0);
+    return list.sort((a, b) => {
+      const left = activities.get(a.slug)?.main;
+      const right = activities.get(b.slug)?.main;
+      if (filter === "scheduled") return (left?.youtube_publish_at ?? "").localeCompare(right?.youtube_publish_at ?? "");
+      const date = (entry: typeof left, timestamp: number) => entry ? Date.parse(entry.updated_at) : timestamp * 1000;
+      return date(right, b.updated_at) - date(left, a.updated_at);
     });
-  }, [allProjects, query, filter, styleFilter, publishMap]);
+  }, [allProjects, query, styleFilter, filter, history, activities]);
 
   const invalidateDashboard = () => {
     qc.invalidateQueries({ queryKey: ["projects"] });
     qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+    qc.invalidateQueries({ queryKey: ["schedules"] });
   };
 
   const sequelMut = useMutation({
@@ -235,6 +193,15 @@ export default function DashboardPage() {
     onError: (err) => setDeleteErr((err as Error).message),
   });
 
+  const checkQa = useMutation({
+    mutationFn: (slug: string) => api.triggerStage(slug, "qa", { lang: "vi" }),
+    onSuccess: (_, slug) => {
+      qc.invalidateQueries({ queryKey: ["jobs"] });
+      navigate(`/projects/${encodeURIComponent(slug)}?step=review`);
+    },
+    onError: (err) => showToast(err.message, "error"),
+  });
+
   const batchImagesMut = useMutation({
     mutationFn: () => api.batchImages({ slugs: selectedSlugs }),
     onSuccess: (res) => {
@@ -273,51 +240,45 @@ export default function DashboardPage() {
     }
   };
 
-  const MAIN_TABS: Array<{ key: FilterKey; label: string; count: number }> = [
-    { key: "all", label: "Tất cả", count: counts.all },
-    { key: "in_progress", label: "Đang làm", count: counts.in_progress },
-    { key: "ready", label: "Đã dựng", count: counts.ready },
-    { key: "published", label: "Đã đăng", count: counts.published },
-  ];
-
   const isViewingArchived = filter === "archived";
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-[24px] font-bold tracking-tight text-[var(--studio-title)]">Kho video</h1>
-          <p className="text-[14px] text-[var(--studio-muted)] mt-1">
-            Quản lý, chỉnh sửa và đăng tải các video ngắn của bạn
-          </p>
+        <h1 className="text-[24px] font-bold tracking-tight text-[var(--studio-title)]">Dự án</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="relative">
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--studio-muted)]" />
+            <input type="search" placeholder="Tìm dự án hoặc mã video" aria-label="Tìm dự án"
+              className="studio-input pl-9 pr-3 py-2 text-[13px] w-56 sm:w-64" value={query}
+              onChange={e => { setQuery(e.target.value); setSelectedSlugs([]); }} />
+          </label>
+          <Link
+            to="/new"
+            className="studio-btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13.5px] font-semibold"
+          >
+            <Plus className="w-4 h-4" strokeWidth={2.2} />
+            Tạo video mới
+          </Link>
         </div>
-        <Link
-          to="/new"
-          className="studio-btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13.5px] font-semibold"
-        >
-          <Plus className="w-4 h-4" strokeWidth={2.2} />
-          Tạo video mới
-        </Link>
       </div>
-
-      {/* 4 Clean Filter Tabs + Search + Style + Grid/Table */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          {MAIN_TABS.map((t) => {
-            const active = filter === t.key;
+          {tabs.map(([key, label]) => {
+            const active = filter === key;
             return (
               <button
-                key={t.key}
+                key={key} aria-pressed={active}
                 type="button"
-                onClick={() => setFilter(t.key)}
+                onClick={() => setFilter(key)}
                 className={`px-3.5 py-2 rounded-full text-[13px] font-semibold transition-colors cursor-pointer ${
                   active
                     ? "bg-[var(--studio-title)] text-[var(--studio-bg)]"
                     : "bg-[var(--studio-surface)] border border-[var(--studio-border)] text-[var(--studio-muted)] hover:text-[var(--studio-title)]"
                 }`}
               >
-                {t.label} ({t.count})
+                {label} ({counts[key]})
               </button>
             );
           })}
@@ -337,25 +298,20 @@ export default function DashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="relative">
-            <Search
-              className="w-4 h-4 text-[var(--studio-muted)] absolute left-3 top-1/2 -translate-y-1/2"
-              strokeWidth={1.75}
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Tìm video..."
-              aria-label="Tìm theo tên video"
-              className="studio-input pl-9 pr-3 py-2 text-[13px] w-48 sm:w-56"
-            />
-          </div>
-
+          {(channels.size > 1 || channel) && <select aria-label="Lọc theo kênh" value={channel}
+            className="studio-input px-3 py-2 text-[13px] max-w-48"
+            onChange={e => {
+              setSelectedSlugs([]);
+              setParams(e.target.value ? { channel: e.target.value, filter: "all" } : { filter: "all" });
+            }}>
+            <option value="">Tất cả kênh</option>
+            {channel && !channels.has(channel) && <option value={channel}>{channel}</option>}
+            {[...channels].map(([id, title]) => <option key={id} value={id}>{title}</option>)}
+          </select>}
           {styleOptions.length > 0 && (
             <select
               value={styleFilter}
-              onChange={(e) => setStyleFilter(e.target.value)}
+              onChange={e => { setStyleFilter(e.target.value); setSelectedSlugs([]); }}
               aria-label="Lọc theo phong cách"
               className="studio-input px-3 py-2 text-[13px] font-medium"
             >
@@ -372,7 +328,7 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={() => setViewMode("grid")}
-              aria-label="Xem dạng lưới"
+              aria-label="Xem dạng lưới" aria-pressed={viewMode === "grid"}
               className={`p-2 rounded-lg transition-colors cursor-pointer ${
                 viewMode === "grid"
                   ? "bg-[var(--studio-surface-2)] text-[var(--studio-title)]"
@@ -384,7 +340,7 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={() => setViewMode("table")}
-              aria-label="Xem dạng bảng"
+              aria-label="Xem danh sách" aria-pressed={viewMode === "table"}
               className={`p-2 rounded-lg transition-colors cursor-pointer ${
                 viewMode === "table"
                   ? "bg-[var(--studio-surface-2)] text-[var(--studio-title)]"
@@ -508,227 +464,184 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* Grid / Table */}
-      {isLoading ? (
-        <PageSkeleton variant="grid" count={6} />
-      ) : viewMode === "table" && projects.length > 0 ? (
-        <ProjectTableView
-          projects={projects}
-          publishMap={publishMap}
-          duplicatesBySlug={duplicatesBySlug}
-          batchMode={batchMode}
-          selectedSlugs={selectedSlugs}
-          busySlug={busySlug}
-          onToggleSelect={toggleSelect}
-          onToggleArchive={(p) => archiveOneMut.mutate({ slug: p.slug, archived: !p.archived })}
-          onRequestDelete={(p) => {
-            setForceDelete(false);
-            setDeleteErr(null);
-            setDeleteTarget({ slugs: [p.slug], titles: [p.title] });
-          }}
-          onCreateSequel={(slug) => sequelMut.mutate(slug)}
-          sequelBusySlug={sequelMut.isPending ? (sequelMut.variables ?? null) : null}
-        />
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {projects.map((p) => {
-            const pub = publishMap[p.slug];
-            const pct =
-              p.scene_count > 0 ? Math.min(100, Math.round((p.images_ready / p.scene_count) * 100)) : 0;
-            const badge = getSingleCardBadge(p, pub, pct);
-            const thumbSrc =
-              p.thumbnail_url ||
-              (pub?.youtube_video_id
-                ? `https://i.ytimg.com/vi/${pub.youtube_video_id}/hqdefault.jpg`
-                : null);
-            const styleMeta = getStyleDisplayMeta(p.style_ref);
-            const isReady = Boolean(p.has_vi_output || p.has_output);
-            const isSelected = selectedSlugs.includes(p.slug);
-            const durText = formatDurationClock(pub?.duration_s);
-            const isMenuOpen = openMenuSlug === p.slug;
+      {schedulesQ.isError && <p role="alert" className="text-sm text-[var(--studio-danger)]">
+        Chưa tải được trạng thái YouTube. <button type="button" onClick={() => schedulesQ.refetch()}>Thử lại</button>
+      </p>}
+      {isLoading || schedulesQ.isLoading ? <PageSkeleton variant="grid" count={3} /> :
+        !error && !schedulesQ.isError && (projects.length ? (
+          <div className={viewMode === "grid"
+            ? "grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+            : "studio-card divide-y divide-[var(--studio-border)]"}>
+            {projects.map(p => <ProjectTableView key={p.slug} project={p} activity={activities.get(p.slug)!}
+              channels={channels} grid={viewMode === "grid"} batch={batchMode}
+              selected={selectedSlugs.includes(p.slug)} busy={busySlug === p.slug || sequelMut.isPending || checkQa.isPending}
+              onCheckQa={() => checkQa.mutate(p.slug)}
+              onSelect={() => toggleSelect(p.slug)}
+              onArchive={() => archiveOneMut.mutate({ slug: p.slug, archived: !p.archived })}
+              onDelete={() => {
+                setForceDelete(false);
+                setDeleteErr(null);
+                setDeleteTarget({ slugs: [p.slug], titles: [p.title] });
+              }}
+              onSequel={() => sequelMut.mutate(p.slug)} />)}
+          </div>
+        ) : (
+          <div className="studio-card p-8 text-center text-sm text-[var(--studio-muted)]">
+            {filter === "needs" && !query && styleFilter === "all" ? "Không có dự án cần xử lý." : "Không tìm thấy dự án."}
+            {filter !== "all" && <button className="ml-2 text-[var(--studio-accent)] font-semibold"
+              type="button" onClick={() => setFilter("all")}>Xem tất cả</button>}
+          </div>
+        ))}
 
-            return (
-              <article
-                key={p.slug}
-                onClick={batchMode ? () => toggleSelect(p.slug) : undefined}
-                className={`group studio-card overflow-hidden transition-all flex flex-col ${
-                  batchMode ? "cursor-pointer" : ""
-                } ${
-                  isSelected
-                    ? "border-[var(--studio-accent)] ring-2 ring-[var(--studio-accent-soft)]"
-                    : "hover:border-[var(--studio-border-strong)]"
-                }`}
-              >
-                {/* Clean Thumbnail: max 1 status badge (top-right) + duration (bottom-right) */}
-                <Link
-                  to={batchMode ? "#" : `/projects/${encodeURIComponent(p.slug)}`}
-                  onClick={(e) => {
-                    if (batchMode) e.preventDefault();
-                  }}
-                  className="aspect-[16/10] bg-[var(--studio-surface-2)] relative flex items-center justify-center overflow-hidden"
-                >
-                  {thumbSrc ? (
-                    <img
-                      src={thumbSrc}
-                      alt={p.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="flex flex-col items-center gap-1.5 text-[var(--studio-muted)]">
-                      <Film className="w-8 h-8" strokeWidth={1.6} />
-                      <span className="text-[12.5px]">Chưa có ảnh bìa</span>
+      {/* Miêu Sử Quán (History) Exports */}
+      {(() => {
+        const q = query.trim().toLowerCase();
+        const showHistory = (styleFilter === "all" || styleFilter === "history") && !channel && filter !== "archived" && filter !== "scheduled" && filter !== "published";
+        const hList = showHistory ? (historyExportsQ.data?.exports ?? []).filter(h => !q || h.title.toLowerCase().includes(q) || h.folder.toLowerCase().includes(q) || h.variant.toLowerCase().includes(q)) : [];
+        if (!hList.length) return null;
+        return (
+          <section className="space-y-3 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <h2 className="studio-section-title">Miêu Sử Quán · Video lịch sử</h2>
+                <span className="studio-badge">{hList.length} bản</span>
+              </div>
+              <Link to="/history" className="text-xs font-semibold text-[var(--studio-accent)] hover:underline">
+                Mở trình dựng Miêu Sử Quán →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {hList.map(h => {
+                const mins = Math.floor(h.duration_s / 60);
+                const secs = Math.round(h.duration_s % 60);
+                return (
+                  <article key={h.id} className="studio-card overflow-hidden flex flex-col">
+                    <div className="relative aspect-video bg-[var(--studio-surface-2)] overflow-hidden">
+                      {h.thumb_url ? (
+                        <img src={h.thumb_url} alt={h.title} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full grid place-items-center text-[var(--studio-muted)] text-xs">16:9</div>
+                      )}
+                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white text-[11px] font-semibold">
+                        {h.variant === "film" ? "20 phút" : h.variant === "film-25" ? "25 phút" : h.variant === "film-30" ? "30 phút" : h.variant}
+                      </span>
+                      {h.qa_status === "passed" && (
+                        <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[var(--studio-success)] text-white text-[10.5px] font-semibold">
+                          QA đạt
+                        </span>
+                      )}
                     </div>
-                  )}
-
-                  {batchMode && (
-                    <span
-                      className={`absolute top-3 left-3 w-7 h-7 rounded-lg flex items-center justify-center border shadow ${
-                        isSelected
-                          ? "bg-[var(--studio-accent)] border-[var(--studio-accent)] text-white"
-                          : "bg-black/60 border-white/25 text-white"
-                      }`}
-                    >
-                      {isSelected ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}
-                    </span>
-                  )}
-
-                  <StatusBadge
-                    tone={badge.tone}
-                    label={badge.label}
-                    className="absolute top-3 right-3 backdrop-blur-md shadow"
-                  />
-
-                  {durText && (
-                    <span className="absolute bottom-2.5 right-3 px-2 py-0.5 rounded-md bg-black/75 text-white text-[11.5px] font-semibold tabular-nums">
-                      {durText}
-                    </span>
-                  )}
-                </Link>
-
-                {/* Body */}
-                <div className="p-4 flex-1 flex flex-col">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--studio-muted)]">
-                    {styleMeta.title}
-                  </div>
-
-                  <Link
-                    to={batchMode ? "#" : `/projects/${encodeURIComponent(p.slug)}`}
-                    onClick={(e) => {
-                      if (batchMode) e.preventDefault();
-                    }}
-                    className="mt-1.5 font-semibold text-[15.5px] leading-snug text-[var(--studio-title)] hover:text-[var(--studio-accent)] transition-colors line-clamp-2 min-h-[44px]"
-                  >
-                    {p.title}
-                  </Link>
-
-                  {!isReady && p.engine !== "threads_gameplay" && (
-                    <div className="mt-3 w-full h-1.5 rounded-full bg-[var(--studio-surface-2)] overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-[var(--studio-accent)] transition-all"
-                        style={{ width: `${Math.max(6, pct)}%` }}
-                      />
-                    </div>
-                  )}
-
-                  {/* Footer: 1 Primary Action Link (left) + 1 Overflow Menu ••• (right) */}
-                  <div className="mt-auto pt-4 flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (batchMode) {
-                          toggleSelect(p.slug);
-                          return;
-                        }
-                        navigate(
-                          isReady
-                            ? `/projects/${encodeURIComponent(p.slug)}?step=review`
-                            : `/projects/${encodeURIComponent(p.slug)}`
-                        );
-                      }}
-                      className={`inline-flex items-center gap-1 text-[13.5px] font-semibold transition-colors cursor-pointer ${
-                        isReady
-                          ? "text-[var(--studio-accent)] hover:text-[var(--studio-accent-hover)]"
-                          : "text-[var(--studio-text)] hover:text-[var(--studio-title)]"
-                      }`}
-                    >
-                      <span>{batchMode ? (isSelected ? "Đã chọn" : "Chọn video") : isReady ? "Duyệt & đăng" : "Tiếp tục sửa"}</span>
-                      {!batchMode && <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />}
-                    </button>
-
-                    {!batchMode && (
-                      <div className="relative" ref={isMenuOpen ? menuRef : null}>
-                        <button
-                          type="button"
-                          aria-label={`Tùy chọn cho ${p.title}`}
-                          aria-expanded={isMenuOpen}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setOpenMenuSlug(isMenuOpen ? null : p.slug);
-                          }}
-                          className="w-8 h-8 rounded-lg grid place-items-center text-[var(--studio-muted)] hover:bg-[var(--studio-surface-2)] hover:text-[var(--studio-title)] transition-colors cursor-pointer"
-                        >
-                          <MoreHorizontal className="w-4 h-4" />
+                    <div className="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 className="font-semibold text-[14px] text-[var(--studio-title)] line-clamp-2">{h.title}</h3>
+                        <p className="text-xs text-[var(--studio-muted)] mt-1">
+                          {mins}:{String(secs).padStart(2, "0")} · {h.size_mb} MB · {h.folder}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" onClick={() => setPreviewHistory(h)} className="studio-btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                          Xem video
                         </button>
-
-                        {isMenuOpen && (
-                          <div className="absolute right-0 bottom-10 z-30 w-44 rounded-xl bg-[var(--studio-surface)] border border-[var(--studio-border-strong)] shadow-2xl p-1.5 space-y-0.5 text-[13px]">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setOpenMenuSlug(null);
-                                sequelMut.mutate(p.slug);
-                              }}
-                              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[var(--studio-text)] hover:bg-[var(--studio-surface-2)] hover:text-[var(--studio-title)] cursor-pointer"
-                            >
-                              <CopyPlus className="w-3.5 h-3.5 text-[var(--studio-success)]" />
-                              <span>Làm phần 2</span>
-                            </button>
-                            <button
-                              type="button"
-                              disabled={busySlug === p.slug}
-                              onClick={() => {
-                                setOpenMenuSlug(null);
-                                archiveOneMut.mutate({ slug: p.slug, archived: !p.archived });
-                              }}
-                              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[var(--studio-text)] hover:bg-[var(--studio-surface-2)] hover:text-[var(--studio-title)] cursor-pointer"
-                            >
-                              {p.archived ? (
-                                <ArchiveRestore className="w-3.5 h-3.5 text-[var(--studio-muted)]" />
-                              ) : (
-                                <Archive className="w-3.5 h-3.5 text-[var(--studio-muted)]" />
-                              )}
-                              <span>{p.archived ? "Khôi phục" : "Tạm cất"}</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setOpenMenuSlug(null);
-                                setForceDelete(false);
-                                setDeleteErr(null);
-                                setDeleteTarget({ slugs: [p.slug], titles: [p.title] });
-                              }}
-                              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[var(--studio-danger)] hover:bg-[var(--studio-danger-soft)] cursor-pointer"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                              <span>Xóa vĩnh viễn</span>
-                            </button>
-                          </div>
+                        <a href={h.video_url} download className="studio-btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1">
+                          <Download className="w-3.5 h-3.5" /> MP4
+                        </a>
+                        {h.srt_url && (
+                          <a href={h.srt_url} download className="studio-file-chip !py-1.5 !px-2.5 !text-xs">SRT</a>
                         )}
                       </div>
-                    )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
-      {!isLoading && projects.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-[var(--studio-border-strong)] bg-[var(--studio-surface)] p-10 text-center text-[14px] text-[var(--studio-muted)]">
-          Không tìm thấy video nào khớp bộ lọc hiện tại.
+      {previewHistory && (
+        <div
+          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex justify-end"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setPreviewHistory(null)}
+        >
+          <aside
+            className="w-full max-w-[460px] h-full bg-[var(--studio-surface)] border-l border-[var(--studio-border)] shadow-2xl flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-4 sm:p-5 border-b border-[var(--studio-border)] flex items-start justify-between gap-3">
+              <div className="min-w-0 space-y-1">
+                <div className="flex items-center gap-2 text-[11.5px] font-semibold">
+                  <span className="text-[var(--studio-muted)]">#{previewHistory.variant}</span>
+                  <span className="px-2 py-0.5 rounded-full bg-[var(--studio-success-soft)] text-[var(--studio-success)]">
+                    {previewHistory.qa_status === "passed" ? "QA đạt" : "Đã xuất"}
+                  </span>
+                </div>
+                <h2 className="font-bold text-[15.5px] text-[var(--studio-title)] leading-snug">
+                  {previewHistory.title}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewHistory(null)}
+                aria-label="Đóng"
+                className="p-1.5 rounded-lg text-[var(--studio-muted)] hover:bg-[var(--studio-surface-2)]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
+              <video
+                src={previewHistory.video_url}
+                controls
+                autoPlay
+                className="w-full rounded-xl bg-black aspect-video border border-[var(--studio-border)]"
+              >
+                {previewHistory.captions_url && (
+                  <track kind="subtitles" srcLang="vi" label="Tiếng Việt" src={previewHistory.captions_url} default />
+                )}
+              </video>
+
+              <div className="space-y-2">
+                <h3 className="text-[13px] font-bold text-[var(--studio-title)]">
+                  Kết quả kiểm tra tự động (Auto-QA)
+                </h3>
+                <div className="rounded-xl p-3 bg-[var(--studio-success-soft)] text-[var(--studio-success)] text-[12.5px] font-medium">
+                  ✓ Trạng thái QA: {previewHistory.qa_status === "passed" ? "Đạt chuẩn xuất bản (1920×1080 · 30fps)" : previewHistory.qa_status}
+                </div>
+                <div className="rounded-xl p-3 bg-[var(--studio-surface-2)] border border-[var(--studio-border)] text-[12.5px] text-[var(--studio-text)]">
+                  Thời lượng: {Math.floor(previewHistory.duration_s / 60)}:{String(Math.round(previewHistory.duration_s % 60)).padStart(2, "0")} · Dung lượng: {previewHistory.size_mb} MB
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="text-[13px] font-bold text-[var(--studio-title)]">Tệp đóng gói</h3>
+                <div className="flex flex-wrap gap-2">
+                  <a href={previewHistory.video_url} download className="studio-file-chip">film.mp4</a>
+                  {previewHistory.srt_url && <a href={previewHistory.srt_url} download className="studio-file-chip">subtitles.srt</a>}
+                  {previewHistory.chapters_url && <a href={previewHistory.chapters_url} download className="studio-file-chip">chapters.txt</a>}
+                  {previewHistory.youtube_url && <a href={previewHistory.youtube_url} download className="studio-file-chip">youtube.txt</a>}
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 border-t border-[var(--studio-border)] flex items-center gap-2.5">
+              <Link
+                to="/history"
+                className="studio-btn-secondary flex-1 text-center py-2.5 rounded-xl text-[13px] font-semibold"
+              >
+                Mở trình dựng
+              </Link>
+              <a
+                href={previewHistory.video_url}
+                download
+                className="studio-btn-primary flex-1 text-center py-2.5 rounded-xl text-[13px] font-semibold"
+              >
+                Tải video MP4
+              </a>
+            </div>
+          </aside>
         </div>
       )}
 

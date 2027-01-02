@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -25,6 +26,10 @@ from youtube_publisher import encrypt_token, get_or_create_secret_key
 
 class TestYouTubeAPI(unittest.TestCase):
     def setUp(self):
+        # Existing tests cover the explicit private lock; the unlocked default is tested separately.
+        env_patch = patch.dict("os.environ", {"FORCE_PRIVATE_UNVERIFIED": "true"})
+        env_patch.start()
+        self.addCleanup(env_patch.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         self.paths = StudioPaths(root=self.root)
@@ -257,6 +262,19 @@ class TestYouTubeAPI(unittest.TestCase):
             self.assertEqual(client.post("/api/youtube/uploads", json=body).status_code, 409)
             self.assertEqual(len(self.db.list_schedules()), 1)
             self.assertEqual(manager.db.list_jobs()[0]["params"]["schedule_id"], data["schedule"]["id"])
+
+    def test_unverified_channel_can_schedule_when_lock_off(self):
+        client, _ = self._make_client()
+        body = {"project_slug": "demo_yt", "channel_id": "UC_API_1", "title": "Short",
+                "mode": "scheduled", "scheduled_at": "2030-01-01T20:00"}
+        with patch.dict("os.environ", {"FORCE_PRIVATE_UNVERIFIED": "false"}), client:
+            ch = client.get("/api/youtube/channels").json()["channels"][0]
+            self.assertFalse(ch["is_verified_audit"])
+            self.assertTrue(ch["can_schedule"])
+            result = client.post("/api/youtube/uploads", json=body)
+            self.assertEqual(result.status_code, 200, result.text)
+            self.assertEqual(result.json()["schedule"]["mode"], "scheduled")
+            self.assertEqual(result.json()["schedule"]["scheduled_at"], "2030-01-01T13:00:00+00:00")
 
     def test_seo_and_publish_schedule_lifecycle_and_scheduler_tick(self):
         client, manager = self._make_client()
