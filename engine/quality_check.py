@@ -457,10 +457,17 @@ def check_background_anti_repeat(
     scenes: list[dict[str, Any]],
     max_per_location: int = 2,
     max_consecutive: int = 2,
+    *,
+    max_duration_ratio: float | None = None,
+    recent_history_bgs: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Flag reused background locations (> max_per_location total or >= max_consecutive in a row)."""
+    """Flag reused background locations (> max_per_location, consecutive run, deprecated cream, duration ratio, cross-video)."""
+    from locations_2d import DEPRECATED_CREAM_BG_KEYS
+
     issues: list[dict[str, Any]] = []
     counts: dict[str, list[str]] = {}
+    dur_by_loc: dict[str, float] = {}
+    total_dur = 0.0
     prev_loc = ""
     run_len = 0
     for idx, sc in enumerate(scenes or [], 1):
@@ -469,7 +476,15 @@ def check_background_anti_repeat(
         if not loc:
             prev_loc, run_len = "", 0
             continue
+        if loc in DEPRECATED_CREAM_BG_KEYS or any(d in loc for d in ("pinboard", "kraft", "paper_")):
+            issues.append({"type": "deprecated_cream_bg", "location_id": loc, "scene_id": sid})
         counts.setdefault(loc, []).append(sid)
+        sc_dur = float((sc or {}).get("duration_sec") or 0.0)
+        if sc_dur <= 0 and (sc or {}).get("endSec") is not None and (sc or {}).get("startSec") is not None:
+            sc_dur = max(0.0, float(sc["endSec"]) - float(sc["startSec"]))
+        if sc_dur > 0:
+            dur_by_loc[loc] = dur_by_loc.get(loc, 0.0) + sc_dur
+            total_dur += sc_dur
         if loc == prev_loc:
             run_len += 1
             if run_len >= max_consecutive:
@@ -479,23 +494,81 @@ def check_background_anti_repeat(
     for loc, sids in counts.items():
         if len(sids) > max_per_location:
             issues.append({"type": "total_bg_repeat", "location_id": loc, "scene_ids": sids, "count": len(sids)})
+    if max_duration_ratio is not None:
+        if total_dur > 0:
+            for loc, d in dur_by_loc.items():
+                ratio = d / total_dur
+                if ratio > max_duration_ratio:
+                    issues.append({"type": "bg_duration_ratio_exceeded", "location_id": loc, "ratio": round(ratio, 3)})
+        elif counts:
+            n_total = sum(len(v) for v in counts.values())
+            for loc, sids in counts.items():
+                ratio = len(sids) / max(1, n_total)
+                if ratio > max_duration_ratio:
+                    issues.append({"type": "bg_usage_ratio_exceeded", "location_id": loc, "ratio": round(ratio, 3)})
+    if recent_history_bgs:
+        hist = {str(x).strip().lower() for x in recent_history_bgs}
+        for loc in sorted(counts):
+            if loc in hist:
+                issues.append({"type": "cross_video_bg_repeat", "location_id": loc, "scene_ids": counts[loc]})
     return issues
 
 
 def validate_expression_rig(scenes: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Flag happy/smiling expressions paired with panicking poses."""
+    """Flag happy/smiling expressions paired with panicking poses or twist beats."""
     bad_exprs = {"happy", "bliss_smile", "wink", "smug"}
     issues: list[dict[str, Any]] = []
     for idx, sc in enumerate(scenes or [], 1):
         sid = str((sc or {}).get("id") or f"scene_{idx:02d}")
+        sc_beat = str((sc or {}).get("beat") or "").strip().lower()
+        entries: list[tuple[str, dict[str, Any]]] = []
         for ch in (sc or {}).get("stickman_overlay") or []:
-            if not isinstance(ch, dict):
+            if isinstance(ch, dict):
+                entries.append((sc_beat, ch))
+        for sh in (sc or {}).get("shots") or []:
+            if not isinstance(sh, dict):
                 continue
+            sh_beat = str(sh.get("beat") or sc_beat).strip().lower()
+            for ch in sh.get("stickman_overlay") or []:
+                if isinstance(ch, dict):
+                    entries.append((sh_beat, ch))
+        for beat, ch in entries:
             pose = str(ch.get("pose") or "").strip().lower()
             expr = str(ch.get("expression") or "").strip().lower()
-            if pose in {"panicking", "hands_on_head", "om_dau"} and expr in bad_exprs:
-                issues.append({"scene_id": sid, "pose": pose, "expression": expr})
+            if (pose in {"panicking", "hands_on_head", "om_dau"} or beat == "twist") and expr in bad_exprs:
+                issues.append({"scene_id": sid, "beat": beat, "pose": pose, "expression": expr})
     return issues
+
+def check_duplicate_frame_ratio(path: Path | str, fps: int = 30, diff_threshold: float = 0.08) -> float | None:
+    """Measure ratio of near-identical consecutive frames at native fps (flags 12fps stutter/freezes)."""
+    try:
+        from render_short import find_binary
+        ff = find_binary("ffmpeg")
+        w, h = 90, 160
+        proc = subprocess.run(
+            [ff, "-v", "error", "-i", str(path), "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "pipe:1"],
+            capture_output=True, timeout=30, check=False,
+        )
+        if proc.returncode != 0 or not proc.stdout:
+            return None
+        frame_bytes = w * h
+        total = len(proc.stdout) // frame_bytes
+        if total < 4:
+            return None
+        buf = memoryview(proc.stdout)
+        # Subsample every 4th pixel for ~0.05s pure-stdlib check without requiring numpy
+        dups = 0
+        pairs = total - 1
+        for i in range(pairs):
+            a = buf[i * frame_bytes : (i + 1) * frame_bytes : 4]
+            b = buf[(i + 1) * frame_bytes : (i + 2) * frame_bytes : 4]
+            mean_diff = sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+            if mean_diff < diff_threshold:
+                dups += 1
+        return dups / pairs
+    except Exception:
+        return None
+
 
 def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, project=None, reference=None):
     from render_short import find_binary, write_json
@@ -615,6 +688,10 @@ def assess(path, timeline, report_path, width=1080,height=1920,fps=30, *, projec
             issue("hook_body_redundancy", st, en, "warning")
             issues[-1]["overlap_ratio"] = red["overlap_ratio"]
             issues[-1]["shared_keywords"] = red["shared_keywords"]
+    dup_ratio = check_duplicate_frame_ratio(path, fps=fps)
+    if dup_ratio is not None and not is_storytelling and dup_ratio > 0.40:
+        issue("stuttering_or_frozen_frames", severity="warning")
+        issues[-1]["duplicate_frame_ratio"] = round(dup_ratio, 3)
     if not is_storytelling:
         for rep in check_background_diversity(scenes, max_per_location=2):
             issues.append({

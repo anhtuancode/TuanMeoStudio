@@ -293,6 +293,21 @@ def _find_scene_clip(scenes_dir: Path, scene: dict[str, Any], scene_id: str) -> 
     return None
 
 
+def _resolve_latest_output_mp4(proj_dir: Path) -> Path | None:
+    """Return canonical rendered MP4, falling back to latest versioned video_*_vN.mp4 on fresh clones."""
+    for name in ("output.mp4", "output_vi.mp4"):
+        p = proj_dir / name
+        if p.is_file():
+            return p
+    cands = [p for p in proj_dir.glob("video_*.mp4") if p.is_file()]
+    if not cands:
+        return None
+    def _ver_key(path: Path) -> tuple[int, str]:
+        m = re.search(r"_v(\d+)\.mp4$", path.name, re.IGNORECASE)
+        return (int(m.group(1)) if m else 0, path.name)
+    return max(cands, key=_ver_key)
+
+
 def _summarize_project(slug: str, proj_dir: Path) -> dict[str, Any]:
     proj_path = proj_dir / "project.json"
     data = _read_json(proj_path)
@@ -324,6 +339,7 @@ def _summarize_project(slug: str, proj_dir: Path) -> dict[str, Any]:
             clips_ready += 1
 
     output_mp4 = proj_dir / "output.mp4"
+    versioned_mp4 = _resolve_latest_output_mp4(proj_dir)
     meta = data.get("meta", {}) if isinstance(data.get("meta"), dict) else {}
     locs = data.get("localizations") if isinstance(data.get("localizations"), dict) else {}
     bilingual_enabled = False
@@ -342,10 +358,14 @@ def _summarize_project(slug: str, proj_dir: Path) -> dict[str, Any]:
         }
     }
 
-    # Backward-compatible has_output, output_url, qa_status aggregated across VI + legacy
+    # Backward-compatible has_output, output_url, qa_status aggregated across VI + legacy + versioned final MP4s
     first_ready_url = lang_status["vi"]["output_url"] if has_vi_output else None
-    effective_has_output = output_mp4.is_file() or ready_outputs_count > 0
-    effective_output_url = f"/api/projects/{slug}/media/output.mp4" if output_mp4.is_file() else first_ready_url
+    effective_has_output = output_mp4.is_file() or ready_outputs_count > 0 or versioned_mp4 is not None
+    effective_output_url = (
+        f"/api/projects/{slug}/media/output.mp4"
+        if output_mp4.is_file()
+        else (first_ready_url or (f"/api/projects/{slug}/media/{versioned_mp4.name}" if versioned_mp4 is not None else None))
+    )
     effective_qa_status = (
         qa.get("status")
         if qa.get("status")
@@ -1008,7 +1028,8 @@ def get_project(slug: str, request: Request) -> dict[str, Any]:
     meta = data.get("meta", {}) if isinstance(data.get("meta"), dict) else {}
     style_name = str(data.get("style_ref") or meta.get("style") or "") or None
     output_mp4 = proj_dir / "output.mp4"
-    has_output = output_mp4.is_file() or loc_summary["ready_outputs_count"] > 0
+    versioned_mp4 = _resolve_latest_output_mp4(proj_dir)
+    has_output = output_mp4.is_file() or loc_summary["ready_outputs_count"] > 0 or versioned_mp4 is not None
 
     # Infer review_status gracefully for legacy projects without modifying disk on GET
     raw_status = str(data.get("review_status") or "").strip()
@@ -1084,9 +1105,9 @@ def get_project(slug: str, request: Request) -> dict[str, Any]:
         "qa_report": effective_qa,
         "commercial_preview_url": commercial_preview(proj_dir, slug),
         "has_output": has_output,
-        "output_url": f"/api/projects/{slug}/media/output.mp4" if output_mp4.is_file() else next(
-            (loc_summary["lang_status"][lg]["output_url"] for lg in SUPPORTED_LANGS if loc_summary["lang_status"][lg]["video_ready"]),
-            None,
+        "output_url": f"/api/projects/{slug}/media/output.mp4" if output_mp4.is_file() else (
+            next((loc_summary["lang_status"][lg]["output_url"] for lg in SUPPORTED_LANGS if loc_summary["lang_status"][lg]["video_ready"]), None)
+            or (f"/api/projects/{slug}/media/{versioned_mp4.name}" if versioned_mp4 is not None else None)
         ),
         "total_cost": _compute_total_cost(state),
         "archived": bool(meta.get("archived", False)),

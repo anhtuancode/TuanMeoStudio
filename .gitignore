@@ -18,6 +18,7 @@ website/node_modules/
 website/.next/
 website/src/generated/
 website/.env.local
+*.tsbuildinfo
 
 # Python caches
 **/__pycache__/

@@ -465,6 +465,16 @@ def render_animated_infographic_clip(
     return True
 
 
+def has_center_glow_ring_overlay(template: str | None = None) -> bool:
+    """Return whether any infographic/macro renderer draws a center yellow/orange glow ring overlay."""
+    return False
+
+
+def has_center_yellow_ring_overlay(template: str | None = None) -> bool:
+    """Return whether any infographic template draws a concentric yellow ring overlay."""
+    return has_center_glow_ring_overlay(template)
+
+
 def render_macro_spotlight_clip(
     ffmpeg_bin: str,
     bg_path: Path,
@@ -477,8 +487,7 @@ def render_macro_spotlight_clip(
     fps: int = 30,
     pin_frame: int | None = None,
 ) -> Path:
-    """Render macro_object_only cutaway with soft spotlight dimming + pulsing focus ring ($0 Pillow + FFmpeg)."""
-    from PIL import ImageFilter
+    """Render clean macro_object_only zoom cutaway with NO center glow ring or dark vignette mask ($0 Pillow + FFmpeg)."""
     from camera_motion import nvenc_available
     from stickman_animator import draw_counter_badge_pill
     from stickman_compositor import fit_cover_rgba
@@ -487,14 +496,6 @@ def render_macro_spotlight_clip(
     sw, sh = bg_src.size
     fx = int(round(width * max(0.18, min(0.82, float(focal_xy_ratio[0])))))
     fy = int(round(height * max(0.18, min(0.76, float(focal_xy_ratio[1])))))
-    base_rad = int(round(min(width, height) * 0.24))
-
-    # Soft dark-navy dimming mask keeping overall brightness high (safe from QA black-frame checks)
-    dim_mask = Image.new("RGBA", (width, height), (15, 23, 42, 105))
-    clear_alpha = Image.new("L", (width, height), 105)
-    ImageDraw.Draw(clear_alpha).ellipse((fx - base_rad, fy - base_rad, fx + base_rad, fy + base_rad), fill=0)
-    clear_alpha = clear_alpha.filter(ImageFilter.GaussianBlur(radius=38))
-    dim_mask.putalpha(clear_alpha)
 
     use_nvenc = nvenc_available(ffmpeg_bin)
     codec_args = (
@@ -523,9 +524,8 @@ def render_macro_spotlight_clip(
             assert proc.stdin is not None
             for i in range(frames):
                 u = i / float(denom)
-                t_sec = i / float(fps)
                 ease = u * u * (3.0 - 2.0 * u)
-                zoom = 1.0 + 0.09 * ease
+                zoom = 1.0 + 0.06 * ease
                 vw = min(float(sw), (sw / 1.08) / zoom)
                 vh = vw * (height / float(width))
                 if vh > sh:
@@ -539,21 +539,6 @@ def render_macro_spotlight_clip(
                     (vw / width, 0.0, x0, 0.0, vh / height, y0),
                     Image.Resampling.BILINEAR,
                 )
-                frame.alpha_composite(dim_mask)
-
-                ring = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-                rd = ImageDraw.Draw(ring)
-                pulse = 1.0 + 0.07 * math.sin(2.0 * math.pi * t_sec * 1.6)
-                rr = int(round(base_rad * 0.86 * pulse))
-                outer_rr = rr + 14
-                rd.ellipse((fx - outer_rr, fy - outer_rr, fx + outer_rr, fy + outer_rr), outline=(249, 115, 22, 165), width=5)
-                rd.ellipse((fx - rr, fy - rr, fx + rr, fy + rr), outline=(250, 204, 21, 230), width=7)
-                tick = 26
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    p0 = (fx + dx * (rr + 8), fy + dy * (rr + 8))
-                    p1 = (fx + dx * (rr + 8 + tick), fy + dy * (rr + 8 + tick))
-                    rd.line((p0, p1), fill=(250, 204, 21, 235), width=6)
-                frame.alpha_composite(ring)
                 if pin_frame is not None and i >= pin_frame - round(.32 * fps):
                     # The pin lands at the spoken cue and stays attached to the focus point.
                     u = _clamp01(1 + (i - pin_frame) / max(1, .32 * fps))

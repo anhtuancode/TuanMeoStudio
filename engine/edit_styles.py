@@ -30,7 +30,7 @@ EDIT_STYLES: dict[str, dict[str, Any]] = {
         "default_transition": "cut",
         "xfade_duration": 0.0,
         "allowed_motions": ["slow_zoom_in", "arc_dolly_in", "shake", "zoom_out"],
-        "subtitle_highlight_bgr": "&H003C4CE7&",  # Warning crimson (#E74C3C)
+        "subtitle_highlight_bgr": "&H003BD4FF&",  # Vivid yellow (#FFD43B) for dark mobile contrast
         "subtitle_pop_ms": 180,
         "subtitle_highlight_scale": 120,
         "bgm_mood": "dark_suspense",
@@ -60,7 +60,7 @@ EDIT_STYLES: dict[str, dict[str, Any]] = {
         "default_transition": "cut",
         "xfade_duration": 0.15,
         "allowed_motions": ["punch_shake", "punch_in", "zoom_out", "arc_dolly_in"],
-        "subtitle_highlight_bgr": "&H003C4CE7&",  # Vivid red-orange (#E74C3C)
+        "subtitle_highlight_bgr": "&H003BD4FF&",  # Vivid yellow (#FFD43B) for dark mobile contrast
         "subtitle_pop_ms": 120,
         "subtitle_highlight_scale": 125,
         "bgm_mood": "dark_suspense",

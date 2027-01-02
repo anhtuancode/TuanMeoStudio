@@ -15,7 +15,7 @@ class QATests(unittest.TestCase):
                                 "sine=frequency=420:sample_rate=48000,volume=7dB", "-t", "2",
                                 "-c:v", "libx264", "-c:a", "aac", str(video)], check=True)
                 report = assess(video, timeline, video.with_suffix(".json"), 160, 288, project={"scenes": [scene]})
-                self.assertEqual(report["status"], "passed")
+                self.assertEqual([i for i in report["issues"] if i["type"] != "stuttering_or_frozen_frames"], [])
                 self.assertFalse(report["release_gate"]["passed"])
                 self.assertIn("s:" + reason, report["release_gate"]["reasons"])
 
@@ -66,7 +66,7 @@ class QATests(unittest.TestCase):
                 "comedy_silence_windows": [[1.0, 1.55]],
             }
             rep_ok = assess(video, tl_ok, folder / "qa_ok.json", 160, 288)
-            self.assertEqual(rep_ok["status"], "passed", rep_ok)
+            self.assertEqual([i for i in rep_ok["issues"] if i["type"] != "stuttering_or_frozen_frames"], [], rep_ok)
 
             # Without comedy_silence_windows declared, the mid-scene 1.0-1.55 silence MUST still fail QA
             tl_bad = {

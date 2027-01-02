@@ -498,9 +498,9 @@ def assert_subtitle_invariant(
         if audio_duration_sec is not None and audio_duration_sec > 0.15:
             expected_end = scene_start + audio_duration_sec
             if scene_end is not None and not is_loop_ending:
-                max_allowed = scene_end - 0.03
+                max_allowed = scene_end - 0.02
                 if chunks[-1]["end_sec"] > max_allowed + 1e-3:
-                    raise ValueError(f"Subtitle chunk exceeds scene_end - 0.03 ({chunks[-1]['end_sec']} > {max_allowed})")
+                    raise ValueError(f"Subtitle chunk exceeds scene_end - 0.02 ({chunks[-1]['end_sec']} > {max_allowed})")
             elif is_loop_ending and chunks[-1]["end_sec"] < expected_end - 0.55:
                 raise ValueError(f"Loop ending subtitle turns off too early ({chunks[-1]['end_sec']} vs {expected_end})")
 
@@ -1081,7 +1081,7 @@ def _build_subtitle_chunks(
         elif scene_end < float("inf"):
             hard_scene_end = max(scene_start + 0.04, scene_end - 0.03)
             if audio_dur is not None:
-                hard_scene_end = round(min(hard_scene_end, max(scene_start + 0.04, scene_start + float(audio_dur) - 0.02)), 3)
+                hard_scene_end = round(min(scene_end - 0.02, max(scene_start + 0.04, scene_start + float(audio_dur))), 3)
         else:
             hard_scene_end = scene_end
 
@@ -1168,17 +1168,33 @@ def _build_subtitle_chunks(
         if cur:
             grouped_words.append(cur)
 
-        # Split any single chunk that exceeds 38 chars and has >= 5 words so captions never wrap > 2 lines.
+        # Split any single chunk that exceeds 38 chars and has >= 5 words so captions never wrap > 2 lines,
+        # nudging split points off VI_COMPOUND_PHRASES and avoiding 1-word trailing orphans.
         split_groups: list[list[dict[str, Any]]] = []
         for g_words in grouped_words:
             content_words = [x for x in g_words if x["text"].strip() not in punct_set]
             joined_len = len(" ".join(x["text"].strip() for x in g_words))
             if joined_len > 38 and len(content_words) >= 5:
+                plain_g = [str(x["text"] or "").strip() for x in g_words]
                 step = 4 if len(content_words) >= 7 else max(2, (len(g_words) + 1) // 2)
-                for k in range(0, len(g_words), step):
-                    sub_g = g_words[k : k + step]
-                    if sub_g:
-                        split_groups.append(sub_g)
+                pos = 0
+                while pos < len(g_words):
+                    rem = len(g_words) - pos
+                    if rem <= step + 1 and rem <= 5:
+                        split_groups.append(g_words[pos:])
+                        break
+                    cut = pos + step
+                    # Avoid splitting inside a Vietnamese compound phrase
+                    if cut < len(g_words) and _splits_compound_phrase(plain_g, cut):
+                        if cut - 1 >= pos + 2 and not _splits_compound_phrase(plain_g, cut - 1):
+                            cut -= 1
+                        elif cut + 1 <= len(g_words) - 2 and not _splits_compound_phrase(plain_g, cut + 1):
+                            cut += 1
+                    # Never leave a 1-word orphan tail
+                    if len(g_words) - cut == 1:
+                        cut = max(pos + 2, cut - 1)
+                    split_groups.append(g_words[pos:cut])
+                    pos = cut
             else:
                 split_groups.append(g_words)
         grouped_words = split_groups
@@ -1202,6 +1218,7 @@ def _build_subtitle_chunks(
                 "y_ratio": sc.get("subtitle_y_ratio"),
                 "subtitle_y_ratio": sc.get("subtitle_y_ratio"),
                 "is_infographic": bool(sc.get("is_infographic")),
+                "scene_start_sec": scene_start,
                 "scene_end_sec": scene_end if scene_end < float("inf") else None,
                 "is_last_scene": bool(sc.get("is_last_scene")),
                 "subtitle_force_caps": sc.get("subtitle_force_caps"),
@@ -1357,6 +1374,8 @@ VI_COMPOUND_PHRASES: tuple[str, ...] = (
     "BIỂU ĐỒ", "THỰC CHẤT", "HIỆU ỨNG", "CỰC DỄ", "LÝ TRÍ", "CUỐI CÙNG",
     "GIẢM GIÁ", "CẢM GIÁC", "THÔNG MINH", "CHIM MỒI", "LY LỚN", "LY NHỎ",
     "LY VỪA", "SO SÁNH", "CẢNH BÁO", "TIỀN BẠC", "ĐỒ ĂN", "NƯỚC UỐNG",
+    "ĐÔNG NGƯỜI", "ĐÓNG CỬA", "CỐ TÌNH", "ĐỘNG CƠ", "BÊN TRONG",
+    "HOÀN TOÀN", "GÕ PHÍM", "PHÍM ẢO", "GIẬT MÌNH",
 )
 _VI_NUMERIC_UNITS = frozenset({
     "NGHÌN", "NGÀN", "TRĂM", "TRIỆU", "TỶ", "ĐỒNG", "Đ", "K",
@@ -1513,12 +1532,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     chunks = _build_subtitle_chunks(scenes_meta, chunk_size=10 if is_landscape else 3)
     original_ranges = [(chunk["start_sec"], chunk["end_sec"]) for chunk in chunks]
-    # Subtitle Timing Clamp: keep non-loop chunks strictly <= scene_end - 0.03s;
-    # keep loop_ending / is_last_scene displaying cleanly to the end of narration.
+    # Subtitle Timing Clamp: keep chunks strictly within [scene_start, scene_end - 0.03s]
+    # for non-loop scenes; keep loop_ending / is_last_scene displaying cleanly to the end.
     if not is_landscape and chunks:
         max_scene_end = max((float(s.get("endSec") or 0.0) for s in scenes_meta), default=0.0)
         for ci, ch in enumerate(chunks):
+            sc_start = ch.get("scene_start_sec")
             sc_end = ch.get("scene_end_sec")
+            if sc_start is not None and float(ch["start_sec"]) < float(sc_start):
+                ch["start_sec"] = round(float(sc_start), 3)
             is_tail_hold = bool(ch.get("is_last_scene")) or str(ch.get("phase") or "").strip().lower() == "loop_ending"
             clamp_end = float(sc_end) if (sc_end is not None and is_tail_hold) else (float(sc_end) - 0.03 if sc_end is not None else None)
             if ci + 1 < len(chunks):
@@ -1527,10 +1549,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 if same_scene and float(ch["end_sec"]) < nxt_start - 0.03:
                     ch["end_sec"] = min(nxt_start, clamp_end) if clamp_end is not None else nxt_start
                 elif not same_scene and clamp_end is not None:
-                    ch["end_sec"] = round(min(nxt_start, clamp_end), 3)
+                    # Keep last chunk of scene visible cleanly until just before hard cut (0 bleed, 0 dead flash)
+                    ch["end_sec"] = round(min(nxt_start - 0.01, clamp_end), 3)
+                elif clamp_end is not None and float(ch["end_sec"]) > clamp_end:
+                    ch["end_sec"] = round(clamp_end, 3)
             elif sc_end is not None:
-                target_end = max(float(ch["end_sec"]), clamp_end, max_scene_end) if is_tail_hold else clamp_end
+                target_end = max(float(ch["end_sec"]), clamp_end, max_scene_end) if is_tail_hold else min(float(ch["end_sec"]), clamp_end)
                 ch["end_sec"] = round(target_end, 3)
+            if float(ch["end_sec"]) < float(ch["start_sec"]):
+                ch["end_sec"] = float(ch["start_sec"])
     hook_gaps = [] if is_landscape else check_hook_subtitle_gaps(chunks, hook_end_sec=3.5, max_gap_sec=0.30)
     if hook_gaps:
         print(f"[WARN] [HOOK_SUB_GUARD] Detected Hook subtitle gap > 0.3s: {hook_gaps}", flush=True)
@@ -1873,6 +1900,45 @@ def validate_project(project: dict, project_dir: Path, ffprobe_bin: str, engine:
     return media
 
 
+TTS_PRE_PAD_MS = 120
+TTS_POST_PAD_MS = 150
+
+
+def detect_last_speech_end_sec(
+    ffmpeg_bin: str,
+    audio_path: Path,
+    *,
+    db_threshold: float = -42.0,
+    window_ms: int = 20,
+) -> float | None:
+    """Measure true last non-silent speech timestamp (seconds) via mono 16kHz PCM RMS windows."""
+    import numpy as np
+
+    try:
+        proc = subprocess.run(
+            [ffmpeg_bin, "-v", "error", "-i", str(audio_path), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+            capture_output=True,
+            check=True,
+        )
+    except Exception:
+        return None
+    if not proc.stdout:
+        return None
+    pcm = np.frombuffer(proc.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+    sr = 16000
+    win = max(1, int(sr * window_ms / 1000.0))
+    n_win = len(pcm) // win
+    if n_win <= 0:
+        return None
+    frames = pcm[: n_win * win].reshape(n_win, win)
+    rms = np.sqrt(np.mean(frames * frames, axis=1) + 1e-12)
+    thresh = 10.0 ** (db_threshold / 20.0)
+    active = np.where(rms >= thresh)[0]
+    if len(active) == 0:
+        return None
+    return round((int(active[-1]) + 1) * (window_ms / 1000.0), 3)
+
+
 def _trim_silence_and_adjust_words(
     ffmpeg_bin: str,
     ffprobe_bin: str,
@@ -1882,28 +1948,32 @@ def _trim_silence_and_adjust_words(
     scene_id: str,
     is_last: bool = False,
 ) -> list[dict[str, Any]]:
-    """Trim excess trailing silence while strictly keeping >=130ms lead + >=140ms tail safety padding.
-
-    Uses start_duration=0.0 at -65dB so soft Vietnamese opening consonants (e.g. 'Tôi') are never clipped.
-    """
-    if is_last:
-        af_trim = (
-            "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
-            "areverse,silenceremove=start_periods=1:start_duration=0.06:start_threshold=-55dB,areverse,"
-            "adelay=130|130,"
-            "apad=pad_dur=0.140"
-        )
-    else:
-        af_trim = (
-            "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
-            "areverse,silenceremove=start_periods=1:start_duration=0.08:start_threshold=-58dB,areverse,"
-            "adelay=130|130,"
-            "apad=pad_dur=0.140"
-        )
+    """Trim excess silence while strictly keeping >=120ms pre-pad + >=150ms post-pad and intact final consonants."""
+    pre_sec = TTS_PRE_PAD_MS / 1000.0
+    post_sec = TTS_POST_PAD_MS / 1000.0
     try:
         raw_dur = get_duration(ffprobe_bin, raw_mp3)
     except Exception:
         raw_dur = 0.0
+
+    if is_last:
+        # True RMS/VAD loop tail guard: trim dead trailing silence right after last speech energy + 20ms
+        # (paired with 150ms post-pad + MP3 frame padding gives ~320-380ms clean loop wrap!)
+        last_sp = detect_last_speech_end_sec(ffmpeg_bin, raw_mp3)
+        trim_filter = f"atrim=0:{min(raw_dur, last_sp + 0.020):.3f},asetpts=PTS-STARTPTS," if (last_sp and raw_dur > 0.3) else ""
+        af_trim = (
+            f"{trim_filter}"
+            "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
+            f"adelay={TTS_PRE_PAD_MS}|{TTS_PRE_PAD_MS},"
+            f"apad=pad_dur={post_sec:.3f}"
+        )
+    else:
+        af_trim = (
+            "silenceremove=start_periods=1:start_duration=0.0:start_threshold=-65dB,"
+            "areverse,silenceremove=start_periods=1:start_duration=0.14:start_threshold=-64dB,areverse,"
+            f"adelay={TTS_PRE_PAD_MS}|{TTS_PRE_PAD_MS},"
+            f"apad=pad_dur={post_sec:.3f}"
+        )
 
     trimmed_ok = False
     try:
@@ -1962,7 +2032,7 @@ def _trim_silence_and_adjust_words(
         return words
 
     if words and trimmed_dur > 0:
-        lead_pad = 0.130
+        lead_pad = pre_sec
         shift = 0.0
         if raw_dur > (trimmed_dur - lead_pad) and words[0]["startSec"] > 0.05:
             shift = max(0.0, min(words[0]["startSec"] - 0.02, raw_dur - max(0.0, trimmed_dur - lead_pad)))
@@ -2888,7 +2958,7 @@ def render_project(project_json_path: Path, validated_media: list[list[Path]] | 
             craft_sig.extend([sc["highlight_words"], timing["speech_words"]])
         clip_key = None
         if preview_range is None:
-            clip_key = fingerprint(["clip-v16", [media_signature(path) for path in paths], layer_sigs, craft_sig, clip_dur, motion, phase, width, height, FPS, warning_seconds])
+            clip_key = fingerprint(["clip-v17", [media_signature(path) for path in paths], layer_sigs, craft_sig, clip_dur, motion, phase, width, height, FPS, warning_seconds])
         if _repair and scene_id not in changes:
             clip_mp4 = original_work_dir / clip_mp4.name
             clip_manifest = original_work_dir / clip_manifest.name

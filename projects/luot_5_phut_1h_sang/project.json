@@ -1,0 +1,1612 @@
+{
+  "engine": "media",
+  "render_mode": "sprite_overlay",
+  "style_ref": "stickman_2d_on_3d",
+  "director_skill": "skill_amber_retro_noir",
+  "meta": {
+    "title": "Lướt 5 phút trước khi ngủ, sao tỉnh ra đã là 1 giờ sáng?",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+10%",
+    "language": "vi",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "bgm_intro": "bgm/dark_suspense.mp3",
+    "bgm_volume_db": -22.5
+  },
+  "review_status": "rendered_review",
+  "first_comment_text": "Tối qua bạn định ngủ lúc mấy giờ, và thực tế ngủ lúc mấy giờ?",
+  "stickman_cast": [
+    {
+      "id": "host",
+      "character_archetype": "host_cam"
+    },
+    {
+      "id": "boss",
+      "character_archetype": "boss_suit"
+    },
+    {
+      "id": "brain",
+      "character_archetype": "brain_staff"
+    }
+  ],
+  "pipeline": {
+    "local_2d": true,
+    "image": {
+      "provider": "manual"
+    },
+    "budget": {
+      "max_project_cost": 0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "localizations": {
+    "vi": {
+      "metadata": {
+        "title": "Lướt 5 phút trước khi ngủ, sao tỉnh ra đã là 1 giờ sáng? | Người Que Giải Mã",
+        "description": "Não bạn đang lừa bạn mỗi ngày — và Người Que sẽ bóc trần tất cả chỉ trong 45 giây! 🧠💡\n\nBạn không hề nghiện điện thoại vào ban đêm — não bạn chỉ đang đòi lại khoảng thời gian tự do bị mất cả ngày.\nCơ chế tâm lý: trì hoãn giấc ngủ kiểu trả thù (Revenge Bedtime Procrastination).\n\n#TamLyHoc #ThucKhuya #NguoiQueGiaiMa #QueXuongPhim #Shorts",
+        "pinned_comment": "Tối qua bạn định ngủ lúc mấy giờ, và thực tế ngủ lúc mấy giờ?",
+        "title_options": [],
+        "tags": [],
+        "default_language": "vi",
+        "publish_at": null,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "enabled": true,
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+10%",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Bạn tự hứa chỉ lướt điện thoại năm phút. Chớp mắt nhìn đồng hồ, đã qua nửa đêm rồi.",
+          "subtitle_text": "Hứa lướt 5 PHÚT. | Nhìn lại đã NỬA ĐÊM.",
+          "highlight_words": {
+            "5": "numbers",
+            "PHÚT": "numbers",
+            "NỬA": "twist",
+            "ĐÊM": "twist"
+          },
+          "voice_file": "scene_01.mp3"
+        },
+        "scene_02": {
+          "narration": "Mười giờ tối, mắt bạn đã díp lại. Nhưng tay vẫn vuốt thêm một clip, rồi thêm một clip nữa.",
+          "subtitle_text": "10 GIỜ TỐI đã buồn ngủ. | Tay vẫn VUỐT MÃI.",
+          "highlight_words": {
+            "10": "numbers",
+            "GIỜ": "numbers",
+            "VUỐT": "emotion",
+            "MÃI": "emotion"
+          },
+          "voice_file": "scene_02.mp3"
+        },
+        "scene_03": {
+          "narration": "Không ai ép bạn thức. Sáng mai vẫn phải dậy sớm. Vậy tại sao bạn cứ tự hành hạ mình?",
+          "subtitle_text": "Không ai ép thức. | Sao cứ TỰ HÀNH HẠ?",
+          "highlight_words": {
+            "TỰ": "emotion",
+            "HÀNH": "emotion",
+            "HẠ": "emotion"
+          },
+          "voice_file": "scene_03.mp3"
+        },
+        "scene_04": {
+          "narration": "Hãy nhìn lại ban ngày của bạn. Họp hành, tin nhắn, việc nhà, lịch kín từ sáng đến tối.",
+          "subtitle_text": "Ban ngày: họp, việc nhà. | Lịch KÍN TỪ SÁNG.",
+          "highlight_words": {
+            "KÍN": "twist",
+            "SÁNG": "emotion"
+          },
+          "voice_file": "scene_04.mp3"
+        },
+        "scene_05": {
+          "narration": "Cả ngày đó, thời gian không thuộc về bạn. Thế nên đêm về, não bạn bắt đầu đòi nợ.",
+          "subtitle_text": "Cả ngày KHÔNG CỦA BẠN. | Đêm về, não ĐÒI NỢ.",
+          "highlight_words": {
+            "KHÔNG": "twist",
+            "ĐÒI": "twist",
+            "NỢ": "twist"
+          },
+          "voice_file": "scene_05.mp3"
+        },
+        "scene_06": {
+          "narration": "Tâm lý học gọi đây là trì hoãn giấc ngủ kiểu trả thù. Trả thù vì ban ngày không được nghỉ.",
+          "subtitle_text": "TRÌ HOÃN GIẤC NGỦ | KIỂU TRẢ THÙ.",
+          "highlight_words": {
+            "TRÌ": "science",
+            "HOÃN": "science",
+            "TRẢ": "twist",
+            "THÙ": "twist"
+          },
+          "voice_file": "scene_06.mp3"
+        },
+        "scene_07": {
+          "narration": "Nói thẳng ra, bạn đâu nghiện điện thoại vào ban đêm. Bạn chỉ đang đói cảm giác tự do.",
+          "subtitle_text": "KHÔNG nghiện điện thoại. | Đói TỰ DO.",
+          "highlight_words": {
+            "KHÔNG": "twist",
+            "TỰ": "emotion",
+            "DO": "emotion"
+          },
+          "voice_file": "scene_07.mp3"
+        },
+        "scene_08": {
+          "narration": "Muốn cắt vòng lặp này, hãy chừa ba mươi phút cho riêng mình, trước khi leo lên giường.",
+          "subtitle_text": "Chừa 30 PHÚT cho mình | TRƯỚC KHI LÊN GIƯỜNG.",
+          "highlight_words": {
+            "30": "numbers",
+            "PHÚT": "numbers"
+          },
+          "voice_file": "scene_08.mp3"
+        },
+        "scene_09": {
+          "narration": "Còn không thì ngày mai mệt mỏi, tối về bạn lại...",
+          "subtitle_text": "Còn không thì tối mai... | bạn lại...",
+          "highlight_words": {
+            "tối": "emotion",
+            "mai": "emotion"
+          },
+          "voice_file": "scene_09.mp3"
+        }
+      },
+      "outputs": {
+        "audio": ".build_tmp/vi/voice_full.mp3",
+        "subtitle_ass": ".build_tmp/vi/subtitles.ass",
+        "subtitle_srt": ".build_tmp/vi/subtitles.srt",
+        "video": "output_vi.mp4",
+        "spliced_clips": [],
+        "rendered_at": 1798684420.858,
+        "render_inputs": "a23a9b27f4838c3475f35dda50c4f1093fa9f345f122ba41689453a29d8c3d29"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "media": "bg_bedroom_wide_night.png",
+      "beat": "hook",
+      "narration": "Bạn tự hứa chỉ lướt điện thoại năm phút. Chớp mắt nhìn đồng hồ, đã qua nửa đêm rồi.",
+      "subtitle_text": "Hứa lướt 5 PHÚT. | Nhìn lại đã NỬA ĐÊM.",
+      "highlight_words": {
+        "năm": "numbers",
+        "phút": "numbers",
+        "nửa": "twist",
+        "đêm": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "dissolve",
+      "scene_mood_light": "night_blue",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "phrase",
+          "phrase": "nửa đêm",
+          "sfx": "sfx_cc0/fast_clock_tick.wav",
+          "volume": 0.45
+        }
+      ],
+      "shots": [
+        {
+          "id": "hook_card",
+          "image": "bg_bedroom_wide_night.png",
+          "shot_type": "macro_object_only",
+          "motion": "punch_in",
+          "card_anim": {
+            "kind": "hook_clock_burst",
+            "location": "bedroom",
+            "lighting": "night",
+            "label_top": "HỨA 5 PHÚT",
+            "label_bottom": "01:00 SÁNG!"
+          },
+          "beat": "hook"
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_01.mp3",
+      "word_timestamps": [
+        {
+          "text": "Bạn",
+          "offset": 0.1,
+          "duration": 0.295458
+        },
+        {
+          "text": "tự",
+          "offset": 0.395458,
+          "duration": 0.193166
+        },
+        {
+          "text": "hứa",
+          "offset": 0.588625,
+          "duration": 0.215916
+        },
+        {
+          "text": "chỉ",
+          "offset": 0.804541,
+          "duration": 0.147708
+        },
+        {
+          "text": "lướt",
+          "offset": 0.952291,
+          "duration": 0.170416
+        },
+        {
+          "text": "điện",
+          "offset": 1.122708,
+          "duration": 0.204541
+        },
+        {
+          "text": "thoại",
+          "offset": 1.327291,
+          "duration": 0.238625
+        },
+        {
+          "text": "năm",
+          "offset": 1.565916,
+          "duration": 0.170458
+        },
+        {
+          "text": "phút",
+          "offset": 1.736375,
+          "duration": 0.227291
+        },
+        {
+          "text": "Chớp",
+          "offset": 2.720458,
+          "duration": 0.272708
+        },
+        {
+          "text": "mắt",
+          "offset": 2.993166,
+          "duration": 0.181833
+        },
+        {
+          "text": "nhìn",
+          "offset": 3.175,
+          "duration": 0.193166
+        },
+        {
+          "text": "đồng",
+          "offset": 3.368166,
+          "duration": 0.170458
+        },
+        {
+          "text": "hồ",
+          "offset": 3.538625,
+          "duration": 0.295458
+        },
+        {
+          "text": "đã",
+          "offset": 3.981833,
+          "duration": 0.159083
+        },
+        {
+          "text": "qua",
+          "offset": 4.140916,
+          "duration": 0.193166
+        },
+        {
+          "text": "nửa",
+          "offset": 4.334083,
+          "duration": 0.215916
+        },
+        {
+          "text": "đêm",
+          "offset": 4.55,
+          "duration": 0.215916
+        },
+        {
+          "text": "rồi",
+          "offset": 4.765916,
+          "duration": 0.25
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "media": "bg_bedroom_wide_night.png",
+      "beat": "setup",
+      "narration": "Mười giờ tối, mắt bạn đã díp lại. Nhưng tay vẫn vuốt thêm một clip, rồi thêm một clip nữa.",
+      "subtitle_text": "10 GIỜ TỐI đã buồn ngủ. | Tay vẫn VUỐT MÃI.",
+      "highlight_words": {
+        "mười": "numbers",
+        "giờ": "numbers",
+        "vuốt": "emotion"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "dissolve",
+      "scene_mood_light": "night_blue",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/phone_ping.ogg",
+          "volume": 0.45
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "scroll_phone",
+          "start": 0.0,
+          "end": 4.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "bed_scroll",
+          "image": "bg_bedroom_wide_night.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "night_blue",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "center",
+              "expression": "bored",
+              "prop": "phone"
+            }
+          ],
+          "acting": {
+            "from": "focused",
+            "at": 0.45
+          }
+        },
+        {
+          "id": "bed_clock",
+          "image": "bg_bedroom_window_night.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "cut_before": {
+            "phrase": "Nhưng tay"
+          },
+          "card_anim": {
+            "kind": "clock_dial",
+            "location": "bedroom",
+            "lighting": "night",
+            "minute": 55.0,
+            "label": "23:55 - 01:00"
+          },
+          "beat": "setup"
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_02.mp3",
+      "word_timestamps": [
+        {
+          "text": "Mười",
+          "offset": 0.1,
+          "duration": 0.261375
+        },
+        {
+          "text": "giờ",
+          "offset": 0.361375,
+          "duration": 0.181791
+        },
+        {
+          "text": "tối",
+          "offset": 0.543166,
+          "duration": 0.363625
+        },
+        {
+          "text": "mắt",
+          "offset": 1.054541,
+          "duration": 0.215916
+        },
+        {
+          "text": "bạn",
+          "offset": 1.270458,
+          "duration": 0.284083
+        },
+        {
+          "text": "đã",
+          "offset": 1.554541,
+          "duration": 0.113625
+        },
+        {
+          "text": "díp",
+          "offset": 1.668166,
+          "duration": 0.204541
+        },
+        {
+          "text": "lại",
+          "offset": 1.872708,
+          "duration": 0.318166
+        },
+        {
+          "text": "Nhưng",
+          "offset": 2.947708,
+          "duration": 0.306833
+        },
+        {
+          "text": "tay",
+          "offset": 3.254541,
+          "duration": 0.204541
+        },
+        {
+          "text": "vẫn",
+          "offset": 3.459083,
+          "duration": 0.170458
+        },
+        {
+          "text": "vuốt",
+          "offset": 3.629541,
+          "duration": 0.136375
+        },
+        {
+          "text": "thêm",
+          "offset": 3.765916,
+          "duration": 0.193166
+        },
+        {
+          "text": "một",
+          "offset": 3.959083,
+          "duration": 0.170458
+        },
+        {
+          "text": "clip",
+          "offset": 4.129541,
+          "duration": 0.306833
+        },
+        {
+          "text": "rồi",
+          "offset": 4.595458,
+          "duration": 0.25
+        },
+        {
+          "text": "thêm",
+          "offset": 4.845458,
+          "duration": 0.22725
+        },
+        {
+          "text": "một",
+          "offset": 5.072708,
+          "duration": 0.159083
+        },
+        {
+          "text": "clip",
+          "offset": 5.231833,
+          "duration": 0.22725
+        },
+        {
+          "text": "nữa",
+          "offset": 5.459083,
+          "duration": 0.340916
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "media": "bg_bedroom_window_night.png",
+      "beat": "question",
+      "narration": "Không ai ép bạn thức. Sáng mai vẫn phải dậy sớm. Vậy tại sao bạn cứ tự hành hạ mình?",
+      "subtitle_text": "Không ai ép thức. | Sao cứ TỰ HÀNH HẠ?",
+      "highlight_words": {
+        "TỰ": "emotion",
+        "HÀNH": "emotion",
+        "HẠ": "emotion"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "dissolve",
+      "scene_mood_light": "night_blue",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/clock_tick_seq.wav",
+          "volume": 0.3
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "hands_on_head",
+          "start": 0.0,
+          "end": 4.2
+        }
+      ],
+      "shots": [
+        {
+          "id": "window_dilemma",
+          "image": "bg_bedroom_window_night.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "window_frame",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "night_blue",
+          "beat": "question",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "front",
+              "position": "center",
+              "expression": "confused"
+            }
+          ],
+          "acting": {
+            "from": "sighing",
+            "at": 0.55
+          }
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_03.mp3",
+      "word_timestamps": [
+        {
+          "text": "Không",
+          "offset": 0.1,
+          "duration": 0.363625
+        },
+        {
+          "text": "ai",
+          "offset": 0.463625,
+          "duration": 0.204541
+        },
+        {
+          "text": "ép",
+          "offset": 0.668166,
+          "duration": 0.170458
+        },
+        {
+          "text": "bạn",
+          "offset": 0.838625,
+          "duration": 0.238625
+        },
+        {
+          "text": "thức",
+          "offset": 1.077291,
+          "duration": 0.215916
+        },
+        {
+          "text": "Sáng",
+          "offset": 2.05,
+          "duration": 0.318166
+        },
+        {
+          "text": "mai",
+          "offset": 2.368166,
+          "duration": 0.204541
+        },
+        {
+          "text": "vẫn",
+          "offset": 2.572708,
+          "duration": 0.181833
+        },
+        {
+          "text": "phải",
+          "offset": 2.754541,
+          "duration": 0.159083
+        },
+        {
+          "text": "dậy",
+          "offset": 2.913625,
+          "duration": 0.181833
+        },
+        {
+          "text": "sớm",
+          "offset": 3.095458,
+          "duration": 0.363625
+        },
+        {
+          "text": "Vậy",
+          "offset": 4.220458,
+          "duration": 0.284083
+        },
+        {
+          "text": "tại",
+          "offset": 4.504541,
+          "duration": 0.181833
+        },
+        {
+          "text": "sao",
+          "offset": 4.686375,
+          "duration": 0.193166
+        },
+        {
+          "text": "bạn",
+          "offset": 4.879541,
+          "duration": 0.204541
+        },
+        {
+          "text": "cứ",
+          "offset": 5.084083,
+          "duration": 0.215916
+        },
+        {
+          "text": "tự",
+          "offset": 5.3,
+          "duration": 0.204541
+        },
+        {
+          "text": "hành",
+          "offset": 5.504541,
+          "duration": 0.193166
+        },
+        {
+          "text": "hạ",
+          "offset": 5.697708,
+          "duration": 0.147708
+        },
+        {
+          "text": "mình",
+          "offset": 5.845458,
+          "duration": 0.272708
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "media": "bg_office_day.png",
+      "beat": "rising_tension",
+      "layout_type": "retro_tv",
+      "narration": "Hãy nhìn lại ban ngày của bạn. Họp hành, tin nhắn, việc nhà, lịch kín từ sáng đến tối.",
+      "subtitle_text": "Ban ngày: họp, việc nhà. | Lịch KÍN TỪ SÁNG.",
+      "highlight_words": {
+        "KÍN": "twist",
+        "SÁNG": "emotion"
+      },
+      "motion": "zoom_out",
+      "transition": "dissolve",
+      "scene_mood_light": "daylight",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "phrase",
+          "phrase": "họp hành",
+          "sfx": "sfx_cc0/alarm_alert.wav",
+          "volume": 0.28
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "boss",
+          "action": "point",
+          "start": 0.0,
+          "end": 4.2
+        },
+        {
+          "actor": "host",
+          "action": "type_laptop",
+          "start": 0.0,
+          "end": 4.2
+        }
+      ],
+      "shots": [
+        {
+          "id": "day_flashback",
+          "image": "bg_office_day.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "zoom_out",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "daylight",
+          "beat": "rising_tension",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "left",
+              "expression": "sweating",
+              "prop": "laptop"
+            },
+            {
+              "character_id": "boss",
+              "pose": "pointing_side",
+              "facing": "left",
+              "position": "right",
+              "expression": "focused",
+              "prop": "calendar_alert"
+            }
+          ]
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_04.mp3",
+      "word_timestamps": [
+        {
+          "text": "Hãy",
+          "offset": 0.1,
+          "duration": 0.204541
+        },
+        {
+          "text": "nhìn",
+          "offset": 0.304541,
+          "duration": 0.25
+        },
+        {
+          "text": "lại",
+          "offset": 0.554541,
+          "duration": 0.170458
+        },
+        {
+          "text": "ban",
+          "offset": 0.725,
+          "duration": 0.204541
+        },
+        {
+          "text": "ngày",
+          "offset": 0.929541,
+          "duration": 0.204541
+        },
+        {
+          "text": "của",
+          "offset": 1.134083,
+          "duration": 0.125
+        },
+        {
+          "text": "bạn",
+          "offset": 1.259083,
+          "duration": 0.340916
+        },
+        {
+          "text": "Họp",
+          "offset": 2.356833,
+          "duration": 0.25
+        },
+        {
+          "text": "hành",
+          "offset": 2.606833,
+          "duration": 0.306833
+        },
+        {
+          "text": "tin",
+          "offset": 3.072708,
+          "duration": 0.204541
+        },
+        {
+          "text": "nhắn",
+          "offset": 3.277291,
+          "duration": 0.318166
+        },
+        {
+          "text": "việc",
+          "offset": 3.743166,
+          "duration": 0.238625
+        },
+        {
+          "text": "nhà",
+          "offset": 3.981833,
+          "duration": 0.363625
+        },
+        {
+          "text": "lịch",
+          "offset": 4.493166,
+          "duration": 0.227291
+        },
+        {
+          "text": "kín",
+          "offset": 4.720458,
+          "duration": 0.25
+        },
+        {
+          "text": "từ",
+          "offset": 4.970458,
+          "duration": 0.159083
+        },
+        {
+          "text": "sáng",
+          "offset": 5.129541,
+          "duration": 0.295458
+        },
+        {
+          "text": "đến",
+          "offset": 5.425,
+          "duration": 0.159083
+        },
+        {
+          "text": "tối",
+          "offset": 5.584083,
+          "duration": 0.363625
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "media": "bg_mind_void_night.png",
+      "beat": "rising_tension",
+      "narration": "Cả ngày đó, thời gian không thuộc về bạn. Thế nên đêm về, não bạn bắt đầu đòi nợ.",
+      "subtitle_text": "Cả ngày KHÔNG CỦA BẠN. | Đêm về, não ĐÒI NỢ.",
+      "highlight_words": {
+        "KHÔNG": "twist",
+        "ĐÒI": "twist",
+        "NỢ": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "dissolve",
+      "scene_mood_light": "dramatic_dusk",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "phrase",
+          "phrase": "đòi nợ",
+          "sfx": "sfx_cc0/deep_sub_boom.wav",
+          "volume": 0.45
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "brain",
+          "action": "point",
+          "start": 0.0,
+          "end": 4.2
+        },
+        {
+          "actor": "host",
+          "action": "shrug",
+          "start": 0.0,
+          "end": 4.2
+        }
+      ],
+      "shots": [
+        {
+          "id": "brain_demands",
+          "image": "bg_mind_void_night.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "dramatic_dusk",
+          "beat": "rising_tension",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "right",
+              "position": "left",
+              "expression": "sighing"
+            },
+            {
+              "character_id": "brain",
+              "pose": "pointing_up",
+              "facing": "left",
+              "position": "right",
+              "expression": "smug",
+              "prop": "brain_bulb"
+            }
+          ]
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_05.mp3",
+      "word_timestamps": [
+        {
+          "text": "Cả",
+          "offset": 0.1,
+          "duration": 0.181833
+        },
+        {
+          "text": "ngày",
+          "offset": 0.281833,
+          "duration": 0.181791
+        },
+        {
+          "text": "đó",
+          "offset": 0.463625,
+          "duration": 0.329541
+        },
+        {
+          "text": "thời",
+          "offset": 0.940916,
+          "duration": 0.193166
+        },
+        {
+          "text": "gian",
+          "offset": 1.134083,
+          "duration": 0.261375
+        },
+        {
+          "text": "không",
+          "offset": 1.395458,
+          "duration": 0.22725
+        },
+        {
+          "text": "thuộc",
+          "offset": 1.622708,
+          "duration": 0.170458
+        },
+        {
+          "text": "về",
+          "offset": 1.793166,
+          "duration": 0.159083
+        },
+        {
+          "text": "bạn",
+          "offset": 1.952291,
+          "duration": 0.352291
+        },
+        {
+          "text": "Thế",
+          "offset": 3.061375,
+          "duration": 0.215916
+        },
+        {
+          "text": "nên",
+          "offset": 3.277291,
+          "duration": 0.193166
+        },
+        {
+          "text": "đêm",
+          "offset": 3.470458,
+          "duration": 0.181833
+        },
+        {
+          "text": "về",
+          "offset": 3.652291,
+          "duration": 0.306833
+        },
+        {
+          "text": "não",
+          "offset": 4.118166,
+          "duration": 0.25
+        },
+        {
+          "text": "bạn",
+          "offset": 4.368166,
+          "duration": 0.227291
+        },
+        {
+          "text": "bắt",
+          "offset": 4.595458,
+          "duration": 0.147708
+        },
+        {
+          "text": "đầu",
+          "offset": 4.743166,
+          "duration": 0.204541
+        },
+        {
+          "text": "đòi",
+          "offset": 4.947708,
+          "duration": 0.181833
+        },
+        {
+          "text": "nợ",
+          "offset": 5.129541,
+          "duration": 0.318166
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "media": "bg_mind_void_night.png",
+      "beat": "explanation",
+      "narration": "Tâm lý học gọi đây là trì hoãn giấc ngủ kiểu trả thù. Trả thù vì ban ngày không được nghỉ.",
+      "subtitle_text": "TRÌ HOÃN GIẤC NGỦ | KIỂU TRẢ THÙ.",
+      "highlight_words": {
+        "TRÌ": "science",
+        "HOÃN": "science",
+        "TRẢ": "twist",
+        "THÙ": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "dissolve",
+      "scene_mood_light": "night_blue",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "phrase",
+          "phrase": "trả thù",
+          "sfx": "sfx_cc0/ding_idea.ogg",
+          "volume": 0.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "term_badge",
+          "image": "bg_mind_void_night.png",
+          "shot_type": "macro_object_only",
+          "motion": "punch_in",
+          "card_anim": {
+            "kind": "badge_callout",
+            "location": "mind_void",
+            "lighting": "night",
+            "value": "ĐÒI LẠI TỰ DO",
+            "label": "TÂM LÝ TRẢ THÙ GIẤC NGỦ"
+          },
+          "beat": "explanation"
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_06.mp3",
+      "word_timestamps": [
+        {
+          "text": "Tâm",
+          "offset": 0.1,
+          "duration": 0.261375
+        },
+        {
+          "text": "lý",
+          "offset": 0.361375,
+          "duration": 0.215916
+        },
+        {
+          "text": "học",
+          "offset": 0.577291,
+          "duration": 0.159083
+        },
+        {
+          "text": "gọi",
+          "offset": 0.736375,
+          "duration": 0.170458
+        },
+        {
+          "text": "đây",
+          "offset": 0.906833,
+          "duration": 0.204541
+        },
+        {
+          "text": "là",
+          "offset": 1.111375,
+          "duration": 0.113625
+        },
+        {
+          "text": "trì",
+          "offset": 1.225,
+          "duration": 0.227291
+        },
+        {
+          "text": "hoãn",
+          "offset": 1.452291,
+          "duration": 0.22725
+        },
+        {
+          "text": "giấc",
+          "offset": 1.679541,
+          "duration": 0.181833
+        },
+        {
+          "text": "ngủ",
+          "offset": 1.861375,
+          "duration": 0.193166
+        },
+        {
+          "text": "kiểu",
+          "offset": 2.054541,
+          "duration": 0.238625
+        },
+        {
+          "text": "trả",
+          "offset": 2.293166,
+          "duration": 0.193166
+        },
+        {
+          "text": "thù",
+          "offset": 2.486375,
+          "duration": 0.284083
+        },
+        {
+          "text": "Trả",
+          "offset": 3.527291,
+          "duration": 0.272708
+        },
+        {
+          "text": "thù",
+          "offset": 3.8,
+          "duration": 0.25
+        },
+        {
+          "text": "vì",
+          "offset": 4.05,
+          "duration": 0.136375
+        },
+        {
+          "text": "ban",
+          "offset": 4.186375,
+          "duration": 0.204541
+        },
+        {
+          "text": "ngày",
+          "offset": 4.390916,
+          "duration": 0.204541
+        },
+        {
+          "text": "không",
+          "offset": 4.595458,
+          "duration": 0.22725
+        },
+        {
+          "text": "được",
+          "offset": 4.822708,
+          "duration": 0.147708
+        },
+        {
+          "text": "nghỉ",
+          "offset": 4.970458,
+          "duration": 0.340916
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "media": "bg_mind_void_night.png",
+      "beat": "twist",
+      "bgm_mode": "comedy_silence",
+      "narration": "Nói thẳng ra, bạn đâu nghiện điện thoại vào ban đêm. Bạn chỉ đang đói cảm giác tự do.",
+      "subtitle_text": "KHÔNG nghiện điện thoại. | Đói TỰ DO.",
+      "highlight_words": {
+        "tự": "emotion",
+        "do": "emotion",
+        "đói": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "night_blue",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/record_scratch_buzz.wav",
+          "volume": 0.36
+        },
+        {
+          "type": "phrase",
+          "phrase": "tự do",
+          "sfx": "sfx_cc0/sparkle.ogg",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "twist_reveal",
+          "image": "bg_mind_void_night.png",
+          "shot_type": "macro_object_only",
+          "motion": "arc_dolly_in",
+          "card_anim": {
+            "kind": "strike_reveal",
+            "location": "inner_stage",
+            "lighting": "night",
+            "strike_text": "NGHIỆN ĐIỆN THOẠI",
+            "reveal_text": "ĐÓI TỰ DO!"
+          },
+          "beat": "twist"
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_07.mp3",
+      "word_timestamps": [
+        {
+          "text": "Nói",
+          "offset": 0.1,
+          "duration": 0.295458
+        },
+        {
+          "text": "thẳng",
+          "offset": 0.395458,
+          "duration": 0.215916
+        },
+        {
+          "text": "ra",
+          "offset": 0.611375,
+          "duration": 0.295458
+        },
+        {
+          "text": "bạn",
+          "offset": 1.043166,
+          "duration": 0.25
+        },
+        {
+          "text": "đâu",
+          "offset": 1.293166,
+          "duration": 0.125
+        },
+        {
+          "text": "nghiện",
+          "offset": 1.418166,
+          "duration": 0.25
+        },
+        {
+          "text": "điện",
+          "offset": 1.668166,
+          "duration": 0.170458
+        },
+        {
+          "text": "thoại",
+          "offset": 1.838625,
+          "duration": 0.238625
+        },
+        {
+          "text": "vào",
+          "offset": 2.077291,
+          "duration": 0.125
+        },
+        {
+          "text": "ban",
+          "offset": 2.202291,
+          "duration": 0.215875
+        },
+        {
+          "text": "đêm",
+          "offset": 2.418166,
+          "duration": 0.261375
+        },
+        {
+          "text": "Bạn",
+          "offset": 3.436375,
+          "duration": 0.318166
+        },
+        {
+          "text": "chỉ",
+          "offset": 3.754541,
+          "duration": 0.147708
+        },
+        {
+          "text": "đang",
+          "offset": 3.902291,
+          "duration": 0.204541
+        },
+        {
+          "text": "đói",
+          "offset": 4.106833,
+          "duration": 0.181791
+        },
+        {
+          "text": "cảm",
+          "offset": 4.288625,
+          "duration": 0.215916
+        },
+        {
+          "text": "giác",
+          "offset": 4.504541,
+          "duration": 0.181833
+        },
+        {
+          "text": "tự",
+          "offset": 4.686375,
+          "duration": 0.193166
+        },
+        {
+          "text": "do",
+          "offset": 4.879541,
+          "duration": 0.306833
+        }
+      ]
+    },
+    {
+      "id": "scene_08",
+      "media": "bg_living_room_night.png",
+      "beat": "payoff",
+      "narration": "Muốn cắt vòng lặp này, hãy chừa ba mươi phút cho riêng mình, trước khi leo lên giường.",
+      "subtitle_text": "Chừa 30 PHÚT cho mình | TRƯỚC KHI LÊN GIƯỜNG.",
+      "highlight_words": {
+        "ba": "numbers",
+        "mươi": "numbers",
+        "phút": "numbers"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "dissolve",
+      "scene_mood_light": "warm_indoor",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "phrase",
+          "phrase": "ba mươi phút",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.48
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "stretch",
+          "start": 0.0,
+          "end": 4.0
+        },
+        {
+          "actor": "brain",
+          "action": "nod",
+          "start": 0.0,
+          "end": 4.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "warm_solution",
+          "image": "bg_living_room_night.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "three_quarter_right",
+          "scene_mood_light": "warm_indoor",
+          "beat": "payoff",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "celebrating",
+              "facing": "front",
+              "position": "left",
+              "expression": "happy"
+            },
+            {
+              "character_id": "brain",
+              "pose": "standing",
+              "facing": "left",
+              "position": "right",
+              "expression": "bliss_smile"
+            }
+          ]
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_08.mp3",
+      "word_timestamps": [
+        {
+          "text": "Muốn",
+          "offset": 0.1,
+          "duration": 0.363625
+        },
+        {
+          "text": "cắt",
+          "offset": 0.463625,
+          "duration": 0.159083
+        },
+        {
+          "text": "vòng",
+          "offset": 0.622708,
+          "duration": 0.215916
+        },
+        {
+          "text": "lặp",
+          "offset": 0.838625,
+          "duration": 0.159083
+        },
+        {
+          "text": "này",
+          "offset": 0.997708,
+          "duration": 0.25
+        },
+        {
+          "text": "hãy",
+          "offset": 1.406833,
+          "duration": 0.170458
+        },
+        {
+          "text": "chừa",
+          "offset": 1.577291,
+          "duration": 0.261333
+        },
+        {
+          "text": "ba",
+          "offset": 1.838625,
+          "duration": 0.181833
+        },
+        {
+          "text": "mươi",
+          "offset": 2.020458,
+          "duration": 0.125
+        },
+        {
+          "text": "phút",
+          "offset": 2.145458,
+          "duration": 0.215916
+        },
+        {
+          "text": "cho",
+          "offset": 2.361375,
+          "duration": 0.125
+        },
+        {
+          "text": "riêng",
+          "offset": 2.486375,
+          "duration": 0.193166
+        },
+        {
+          "text": "mình",
+          "offset": 2.679541,
+          "duration": 0.25
+        },
+        {
+          "text": "trước",
+          "offset": 3.088625,
+          "duration": 0.170458
+        },
+        {
+          "text": "khi",
+          "offset": 3.259083,
+          "duration": 0.170458
+        },
+        {
+          "text": "leo",
+          "offset": 3.429541,
+          "duration": 0.204541
+        },
+        {
+          "text": "lên",
+          "offset": 3.634083,
+          "duration": 0.193166
+        },
+        {
+          "text": "giường",
+          "offset": 3.827291,
+          "duration": 0.284083
+        }
+      ]
+    },
+    {
+      "id": "scene_09",
+      "media": "bg_bedroom_wide_night.png",
+      "beat": "loop_ending",
+      "loop_ending": true,
+      "pause_after_ms": 450,
+      "narration": "Còn không thì ngày mai mệt mỏi, tối về bạn lại...",
+      "subtitle_text": "Còn không thì tối mai... | bạn lại...",
+      "highlight_words": {
+        "tối": "emotion",
+        "mai": "emotion"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "night_blue",
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/clock_tick_seq.wav",
+          "volume": 0.34
+        }
+      ],
+      "action_tracks": [
+        {
+          "actor": "host",
+          "action": "check_watch",
+          "start": 0.0,
+          "end": 3.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "loop_payoff",
+          "image": "bg_bedroom_wide_night.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "night_blue",
+          "beat": "loop_ending",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "front",
+              "position": "center",
+              "expression": "awkward_smile",
+              "prop": "watch",
+              "scale": 1.02
+            }
+          ],
+          "acting": {
+            "from": "sweating",
+            "at": 0.5
+          }
+        }
+      ],
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "voice_file": "scene_09.mp3",
+      "word_timestamps": [
+        {
+          "text": "Còn",
+          "offset": 0.1,
+          "duration": 0.238625
+        },
+        {
+          "text": "không",
+          "offset": 0.338625,
+          "duration": 0.238625
+        },
+        {
+          "text": "thì",
+          "offset": 0.577291,
+          "duration": 0.125
+        },
+        {
+          "text": "ngày",
+          "offset": 0.702291,
+          "duration": 0.170416
+        },
+        {
+          "text": "mai",
+          "offset": 0.872708,
+          "duration": 0.204541
+        },
+        {
+          "text": "mệt",
+          "offset": 1.077291,
+          "duration": 0.170416
+        },
+        {
+          "text": "mỏi",
+          "offset": 1.247708,
+          "duration": 0.386375
+        },
+        {
+          "text": "tối",
+          "offset": 1.781833,
+          "duration": 0.204541
+        },
+        {
+          "text": "về",
+          "offset": 1.986375,
+          "duration": 0.113625
+        },
+        {
+          "text": "bạn",
+          "offset": 2.1,
+          "duration": 0.227291
+        },
+        {
+          "text": "lại",
+          "offset": 2.327291,
+          "duration": 0.306833
+        }
+      ]
+    }
+  ]
+}

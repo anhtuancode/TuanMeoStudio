@@ -14,6 +14,40 @@ SUBTITLE_Y_RATIO = 0.735
 SUBTITLE_FIXED_Y_RATIO = SUBTITLE_Y_RATIO
 GROUND_LEVEL_RATIO_FULLBODY = 0.655  # full-body shoes stay >= 115px above SUBTITLE_SAFE_ZONE (1373px)
 REACTION_ICON_SUBTITLE_GAP_PX = 60
+CLOSE_REACTION_MAX_Y_RATIO = 0.65  # Strict waist/torso fade cutoff well above subtitle safe zone (0.71)
+
+
+def clip_close_reaction_above_subtitle(
+    sprite,
+    paste_y: int,
+    frame_height: int = CANVAS_HEIGHT,
+    *,
+    max_y_ratio: float = CLOSE_REACTION_MAX_Y_RATIO,
+    fade_px: int = 28,
+):
+    """Zero mascot alpha pixels at/below max_y_ratio so close_reaction never overlaps subtitles."""
+    cutoff_y = int(round(frame_height * max_y_ratio))
+    sprite_bot = paste_y + sprite.height
+    if sprite_bot <= cutoff_y:
+        return sprite
+    out = sprite.copy()
+    alpha = out.getchannel("A")
+    px = alpha.load()
+    w, h = out.size
+    rel_cut = max(0, min(h, cutoff_y - paste_y))
+    rel_fade = max(0, rel_cut - max(0, fade_px))
+    for y in range(rel_fade, h):
+        if y >= rel_cut:
+            for x in range(w):
+                px[x, y] = 0
+        else:
+            factor = max(0.0, (rel_cut - y) / float(max(1, rel_cut - rel_fade)))
+            for x in range(w):
+                val = px[x, y]
+                if val:
+                    px[x, y] = int(round(val * factor))
+    out.putalpha(alpha)
+    return out
 
 
 def graphic_safe_box(width: int = CANVAS_WIDTH, height: int = CANVAS_HEIGHT) -> tuple[int, int, int, int]:
@@ -123,7 +157,7 @@ def placements(
         xs = [positions.get(c.get("position"), .50) for c in leads]
     if angle == "over_shoulder" and count == 1 and xs[0] == .50:
         xs = [.62 if leads[0].get("facing") == "left" else .38]
-    default_y = (.86 if is_landscape else SHOT_LAYOUT_RULES.get(shot, (0, 0, 0, .665))[3])
+    default_y = (.86 if is_landscape else SHOT_LAYOUT_RULES.get(shot, (0, 0, 0, GROUND_LEVEL_RATIO_FULLBODY))[3])
     lead_index = 0
     for spec in chars:
         raw_y = ground if ground is not None else spec.get("y_anchor") or default_y
@@ -155,7 +189,7 @@ def placements(
                 y = min(SUBTITLE_SAFE_MAX_Y_RATIO + 0.06, y + 0.05)
             if count == 2:
                 if close and any(c.get("dialogue") for c in leads):
-                    size = round(height * .58)
+                    size = round(height * .54)
                 elif not close and idx == 1:
                     size = round(size * .88)
         yield Placement(round(width * xs[idx]), round(height * y), size, close)

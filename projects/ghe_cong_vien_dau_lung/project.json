@@ -1,0 +1,1552 @@
+{
+  "meta": {
+    "title": "Vì sao ghế công viên, sân bay cố tình làm... ngồi rất đau lưng?",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+8%",
+    "language": "vi",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "director_skill": "skill_paper_thriller",
+  "engine": "media",
+  "render_mode": "sprite_overlay",
+  "style_ref": "stickman_2d_on_3d",
+  "review_status": "rendered_review",
+  "pipeline": {
+    "local_2d": true,
+    "image": {
+      "provider": "manual"
+    },
+    "budget": {
+      "max_project_cost": 0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/upbeat_quirky.mp3",
+    "bgm_volume_db": -22.0
+  },
+  "stickman_cast": [
+    {
+      "id": "host",
+      "character_archetype": "host_cam"
+    },
+    {
+      "id": "guard",
+      "character_archetype": "guard_strict"
+    }
+  ],
+  "first_comment_text": "Ở khu bạn sống có chiếc ghế hay bậc thềm 'khó ngồi' nào kiểu này không?",
+  "scenes": [
+    {
+      "id": "scene_01",
+      "media": "bg_01_hostile_park_bench.png",
+      "bg_file": "bg_01_hostile_park_bench.png",
+      "location_id": "hostile_park_bench",
+      "beat": "hook",
+      "narration": "Tại sao một cái ghế công viên trông bình thường, bạn ngồi chừng 10 phút là mỏi lưng?",
+      "subtitle_text": "Tại sao một cái ghế công viên, | ngồi chừng 10 phút là MỎI LƯNG?",
+      "highlight_words": {
+        "10": "number",
+        "mỏi": "twist",
+        "lưng": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/shock_hit.ogg",
+          "volume": 0.56
+        },
+        {
+          "type": "beat",
+          "anchor_word": "10",
+          "sfx": "sfx_cc0/fast_clock_tick.wav",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "park_bench_wide_open",
+          "image": "bg_01_hostile_park_bench.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "hook",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "right",
+              "position": "center",
+              "expression": "confused"
+            }
+          ]
+        },
+        {
+          "id": "timer_10min_counter",
+          "image": "bg_01_hostile_park_bench.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "hook",
+          "cut_before": {
+            "phrase": "trông"
+          },
+          "card_anim": {
+            "kind": "number_counter",
+            "location": "hostile_park_bench",
+            "lighting": "night",
+            "label": "NGỒI ÊM TỐI ĐA",
+            "end_value": 10,
+            "suffix": " PHÚT"
+          }
+        }
+      ],
+      "voice_file": "scene_01.mp3",
+      "word_timestamps": [
+        {
+          "text": "Tại",
+          "offset": 0.1,
+          "duration": 0.219916
+        },
+        {
+          "text": "sao",
+          "offset": 0.319916,
+          "duration": 0.19675
+        },
+        {
+          "text": "một",
+          "offset": 0.516666,
+          "duration": 0.150458
+        },
+        {
+          "text": "cái",
+          "offset": 0.667125,
+          "duration": 0.127333
+        },
+        {
+          "text": "ghế",
+          "offset": 0.794458,
+          "duration": 0.173583
+        },
+        {
+          "text": "công",
+          "offset": 0.968041,
+          "duration": 0.185166
+        },
+        {
+          "text": "viên",
+          "offset": 1.15325,
+          "duration": 0.208333
+        },
+        {
+          "text": "trông",
+          "offset": 1.361583,
+          "duration": 0.173583
+        },
+        {
+          "text": "bình",
+          "offset": 1.535166,
+          "duration": 0.162041
+        },
+        {
+          "text": "thường",
+          "offset": 1.697208,
+          "duration": 0.300916
+        },
+        {
+          "text": "bạn",
+          "offset": 2.148625,
+          "duration": 0.219875
+        },
+        {
+          "text": "ngồi",
+          "offset": 2.3685,
+          "duration": 0.185166
+        },
+        {
+          "text": "chừng",
+          "offset": 2.553708,
+          "duration": 0.19675
+        },
+        {
+          "text": "10",
+          "offset": 2.750458,
+          "duration": 0.162041
+        },
+        {
+          "text": "phút",
+          "offset": 2.9125,
+          "duration": 0.2315
+        },
+        {
+          "text": "là",
+          "offset": 3.144,
+          "duration": 0.127291
+        },
+        {
+          "text": "mỏi",
+          "offset": 3.271291,
+          "duration": 0.208333
+        },
+        {
+          "text": "lưng",
+          "offset": 3.479625,
+          "duration": 0.277791
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 450
+    },
+    {
+      "id": "scene_02",
+      "media": "bg_02_bench_tilt_xray.png",
+      "bg_file": "bg_02_bench_tilt_xray.png",
+      "location_id": "bench_tilt_xray",
+      "beat": "setup",
+      "narration": "Soi bản vẽ mặt cắt sẽ thấy mặt ghế cố tình làm dốc về trước, ép chân bạn gồng liên tục.",
+      "subtitle_text": "Mặt ghế cố tình DỐC VỀ TRƯỚC, | ép chân bạn GỒNG LIÊN TỤC.",
+      "highlight_words": {
+        "dốc": "twist",
+        "gồng": "twist",
+        "liên": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "dốc",
+          "sfx": "sfx_cc0/paper_flip.ogg",
+          "volume": 0.46
+        }
+      ],
+      "shots": [
+        {
+          "id": "tilt_stat_callout",
+          "image": "bg_02_bench_tilt_xray.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "setup",
+          "card_anim": {
+            "kind": "stat_callout",
+            "location": "bench_tilt_xray",
+            "lighting": "night",
+            "label_top": "GÓC NGHIÊNG MẶT GHẾ",
+            "value": "DỐC!",
+            "pct": 0.86,
+            "label_bottom": "CHÂN PHẢI GỒNG LIÊN TỤC"
+          }
+        },
+        {
+          "id": "xray_inspect_host",
+          "image": "bg_02_bench_tilt_xray.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "setup",
+          "cut_before": {
+            "phrase": "ép chân"
+          },
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "center",
+              "expression": "focused",
+              "prop": "magnifying_glass"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_02.mp3",
+      "word_timestamps": [
+        {
+          "text": "Soi",
+          "offset": 0.1,
+          "duration": 0.254625
+        },
+        {
+          "text": "bản",
+          "offset": 0.354625,
+          "duration": 0.2315
+        },
+        {
+          "text": "vẽ",
+          "offset": 0.586125,
+          "duration": 0.092583
+        },
+        {
+          "text": "mặt",
+          "offset": 0.678708,
+          "duration": 0.185166
+        },
+        {
+          "text": "cắt",
+          "offset": 0.863875,
+          "duration": 0.162041
+        },
+        {
+          "text": "sẽ",
+          "offset": 1.025916,
+          "duration": 0.185166
+        },
+        {
+          "text": "thấy",
+          "offset": 1.211125,
+          "duration": 0.173583
+        },
+        {
+          "text": "mặt",
+          "offset": 1.384708,
+          "duration": 0.19675
+        },
+        {
+          "text": "ghế",
+          "offset": 1.5815,
+          "duration": 0.185166
+        },
+        {
+          "text": "cố",
+          "offset": 1.766666,
+          "duration": 0.208333
+        },
+        {
+          "text": "tình",
+          "offset": 1.975,
+          "duration": 0.2315
+        },
+        {
+          "text": "làm",
+          "offset": 2.2065,
+          "duration": 0.19675
+        },
+        {
+          "text": "dốc",
+          "offset": 2.40325,
+          "duration": 0.185166
+        },
+        {
+          "text": "về",
+          "offset": 2.588416,
+          "duration": 0.150458
+        },
+        {
+          "text": "trước",
+          "offset": 2.738875,
+          "duration": 0.289333
+        },
+        {
+          "text": "ép",
+          "offset": 3.225,
+          "duration": 0.173625
+        },
+        {
+          "text": "chân",
+          "offset": 3.398625,
+          "duration": 0.208333
+        },
+        {
+          "text": "bạn",
+          "offset": 3.606958,
+          "duration": 0.231458
+        },
+        {
+          "text": "gồng",
+          "offset": 3.838416,
+          "duration": 0.208333
+        },
+        {
+          "text": "liên",
+          "offset": 4.04675,
+          "duration": 0.208333
+        },
+        {
+          "text": "tục",
+          "offset": 4.255083,
+          "duration": 0.208333
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 400
+    },
+    {
+      "id": "scene_03",
+      "media": "bg_03_airport_metal_gate.png",
+      "bg_file": "bg_03_airport_metal_gate.png",
+      "location_id": "airport_metal_gate",
+      "beat": "setup",
+      "narration": "Ở sân bay hay công viên, họ gắn thêm tay vịn sắt giữa ghế để chẳng ai ngả lưng ngủ nổi.",
+      "subtitle_text": "Tay vịn sắt GIỮA GHẾ, | chẳng ai NGẢ LƯNG ngủ nổi.",
+      "highlight_words": {
+        "sắt": "twist",
+        "ngủ": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "sắt",
+          "sfx": "sfx_cc0/go_stone_slam.wav",
+          "volume": 0.45
+        }
+      ],
+      "shots": [
+        {
+          "id": "airport_guard_patrol",
+          "image": "bg_03_airport_metal_gate.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "left",
+              "expression": "sweating"
+            },
+            {
+              "character_id": "guard",
+              "pose": "pointing_side",
+              "facing": "left",
+              "position": "right",
+              "expression": "smug"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_03.mp3",
+      "word_timestamps": [
+        {
+          "text": "Ở",
+          "offset": 0.1,
+          "duration": 0.185166
+        },
+        {
+          "text": "sân",
+          "offset": 0.285166,
+          "duration": 0.208333
+        },
+        {
+          "text": "bay",
+          "offset": 0.4935,
+          "duration": 0.173625
+        },
+        {
+          "text": "hay",
+          "offset": 0.667125,
+          "duration": 0.104166
+        },
+        {
+          "text": "công",
+          "offset": 0.771291,
+          "duration": 0.185166
+        },
+        {
+          "text": "viên",
+          "offset": 0.9565,
+          "duration": 0.3125
+        },
+        {
+          "text": "họ",
+          "offset": 1.419458,
+          "duration": 0.185166
+        },
+        {
+          "text": "gắn",
+          "offset": 1.604625,
+          "duration": 0.185166
+        },
+        {
+          "text": "thêm",
+          "offset": 1.789833,
+          "duration": 0.185166
+        },
+        {
+          "text": "tay",
+          "offset": 1.975,
+          "duration": 0.185166
+        },
+        {
+          "text": "vịn",
+          "offset": 2.160166,
+          "duration": 0.185166
+        },
+        {
+          "text": "sắt",
+          "offset": 2.345375,
+          "duration": 0.208333
+        },
+        {
+          "text": "giữa",
+          "offset": 2.553708,
+          "duration": 0.173625
+        },
+        {
+          "text": "ghế",
+          "offset": 2.727333,
+          "duration": 0.254625
+        },
+        {
+          "text": "để",
+          "offset": 2.981958,
+          "duration": 0.104166
+        },
+        {
+          "text": "chẳng",
+          "offset": 3.086125,
+          "duration": 0.289333
+        },
+        {
+          "text": "ai",
+          "offset": 3.375458,
+          "duration": 0.11575
+        },
+        {
+          "text": "ngả",
+          "offset": 3.491208,
+          "duration": 0.231458
+        },
+        {
+          "text": "lưng",
+          "offset": 3.722666,
+          "duration": 0.162041
+        },
+        {
+          "text": "ngủ",
+          "offset": 3.884708,
+          "duration": 0.185166
+        },
+        {
+          "text": "nổi",
+          "offset": 4.069916,
+          "duration": 0.370375
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      }
+    },
+    {
+      "id": "scene_04",
+      "media": "bg_04_fastfood_glare_booth.png",
+      "bg_file": "bg_04_fastfood_glare_booth.png",
+      "location_id": "fastfood_glare_booth",
+      "beat": "twist",
+      "narration": "Trong quán ăn nhanh còn tinh vi hơn: ghế cứng, đèn gắt, nhạc nhanh, không cần ai đuổi bạn cũng tự đứng dậy.",
+      "subtitle_text": "Ghế cứng, đèn gắt, nhạc nhanh: | KHÔNG CẦN ai đuổi cũng TỰ ĐỨNG DẬY.",
+      "highlight_words": {
+        "cứng": "twist",
+        "gắt": "twist",
+        "đuổi": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/ui_chime.wav",
+          "volume": 0.48
+        },
+        {
+          "type": "beat",
+          "anchor_word": "không",
+          "sfx": "sfx_cc0/comic_cut.wav",
+          "volume": 0.58
+        },
+        {
+          "type": "beat",
+          "anchor_word": "đuổi",
+          "sfx": "sfx_cc0/gavel_hit.wav",
+          "volume": 0.56
+        }
+      ],
+      "shots": [
+        {
+          "id": "fastfood_host_glare",
+          "image": "bg_04_fastfood_glare_booth.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "twist",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "front",
+              "position": "center",
+              "expression": "confused"
+            }
+          ]
+        },
+        {
+          "id": "fastfood_angry_twist",
+          "image": "bg_04_fastfood_glare_booth.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "twist",
+          "cut_before": {
+            "phrase": "không cần"
+          },
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "panicking",
+              "facing": "front",
+              "position": "center",
+              "expression": "angry_purple"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_04.mp3",
+      "word_timestamps": [
+        {
+          "text": "Trong",
+          "offset": 0.1,
+          "duration": 0.300916
+        },
+        {
+          "text": "quán",
+          "offset": 0.400916,
+          "duration": 0.219916
+        },
+        {
+          "text": "ăn",
+          "offset": 0.620833,
+          "duration": 0.138875
+        },
+        {
+          "text": "nhanh",
+          "offset": 0.759708,
+          "duration": 0.2315
+        },
+        {
+          "text": "còn",
+          "offset": 0.991208,
+          "duration": 0.208333
+        },
+        {
+          "text": "tinh",
+          "offset": 1.199541,
+          "duration": 0.185166
+        },
+        {
+          "text": "vi",
+          "offset": 1.384708,
+          "duration": 0.150458
+        },
+        {
+          "text": "hơn",
+          "offset": 1.535166,
+          "duration": 0.3125
+        },
+        {
+          "text": "ghế",
+          "offset": 2.044458,
+          "duration": 0.254625
+        },
+        {
+          "text": "cứng",
+          "offset": 2.299083,
+          "duration": 0.358791
+        },
+        {
+          "text": "đèn",
+          "offset": 2.819916,
+          "duration": 0.254625
+        },
+        {
+          "text": "gắt",
+          "offset": 3.074541,
+          "duration": 0.19675
+        },
+        {
+          "text": "nhạc",
+          "offset": 3.479625,
+          "duration": 0.2315
+        },
+        {
+          "text": "nhanh",
+          "offset": 3.711125,
+          "duration": 0.3125
+        },
+        {
+          "text": "không",
+          "offset": 4.1625,
+          "duration": 0.219916
+        },
+        {
+          "text": "cần",
+          "offset": 4.382416,
+          "duration": 0.243041
+        },
+        {
+          "text": "ai",
+          "offset": 4.625458,
+          "duration": 0.104166
+        },
+        {
+          "text": "đuổi",
+          "offset": 4.729625,
+          "duration": 0.173625
+        },
+        {
+          "text": "bạn",
+          "offset": 4.90325,
+          "duration": 0.254625
+        },
+        {
+          "text": "cũng",
+          "offset": 5.157875,
+          "duration": 0.19675
+        },
+        {
+          "text": "tự",
+          "offset": 5.354625,
+          "duration": 0.162041
+        },
+        {
+          "text": "đứng",
+          "offset": 5.516666,
+          "duration": 0.185166
+        },
+        {
+          "text": "dậy",
+          "offset": 5.701833,
+          "duration": 0.289333
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "bgm_mode": "comedy_silence",
+      "comedy_silence_anchor_word": "không cần"
+    },
+    {
+      "id": "scene_05",
+      "media": "bg_05_bank_bollard_plaza.png",
+      "bg_file": "bg_05_bank_bollard_plaza.png",
+      "location_id": "bank_bollard_plaza",
+      "beat": "rising_tension",
+      "narration": "Từ gờ thép trước ngân hàng tới bậc thềm có gai nhỏ, đó không phải thiết kế lỗi mà là chủ đích.",
+      "subtitle_text": "Gờ thép, bậc thềm có gai: | không phải lỗi, là CHỦ ĐÍCH.",
+      "highlight_words": {
+        "gai": "twist",
+        "chủ": "twist",
+        "đích": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "đích",
+          "sfx": "sfx_cc0/deep_sub_boom.wav",
+          "volume": 0.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "bank_strike_intent",
+          "image": "bg_05_bank_bollard_plaza.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "rising_tension",
+          "card_anim": {
+            "kind": "strike_reveal",
+            "location": "bank_bollard_plaza",
+            "lighting": "night",
+            "strike_text": "THIẾT KẾ VỤNG VỀ?",
+            "reveal_text": "CỐ TÌNH CHẶN NGỒI!"
+          }
+        },
+        {
+          "id": "bank_guard_wide",
+          "image": "bg_05_bank_bollard_plaza.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "rising_tension",
+          "cut_before": {
+            "phrase": "không phải"
+          },
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "right",
+              "position": "left",
+              "expression": "suspicious"
+            },
+            {
+              "character_id": "guard",
+              "pose": "standing",
+              "facing": "left",
+              "position": "right",
+              "expression": "neutral"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_05.mp3",
+      "word_timestamps": [
+        {
+          "text": "Từ",
+          "offset": 0.1,
+          "duration": 0.208333
+        },
+        {
+          "text": "gờ",
+          "offset": 0.308333,
+          "duration": 0.185166
+        },
+        {
+          "text": "thép",
+          "offset": 0.4935,
+          "duration": 0.219916
+        },
+        {
+          "text": "trước",
+          "offset": 0.713416,
+          "duration": 0.19675
+        },
+        {
+          "text": "ngân",
+          "offset": 0.910166,
+          "duration": 0.208333
+        },
+        {
+          "text": "hàng",
+          "offset": 1.1185,
+          "duration": 0.219916
+        },
+        {
+          "text": "tới",
+          "offset": 1.338416,
+          "duration": 0.162041
+        },
+        {
+          "text": "bậc",
+          "offset": 1.500458,
+          "duration": 0.185166
+        },
+        {
+          "text": "thềm",
+          "offset": 1.685666,
+          "duration": 0.231458
+        },
+        {
+          "text": "có",
+          "offset": 1.917125,
+          "duration": 0.127333
+        },
+        {
+          "text": "gai",
+          "offset": 2.044458,
+          "duration": 0.173583
+        },
+        {
+          "text": "nhỏ",
+          "offset": 2.218041,
+          "duration": 0.405083
+        },
+        {
+          "text": "đó",
+          "offset": 2.819916,
+          "duration": 0.208333
+        },
+        {
+          "text": "không",
+          "offset": 3.02825,
+          "duration": 0.19675
+        },
+        {
+          "text": "phải",
+          "offset": 3.225,
+          "duration": 0.127333
+        },
+        {
+          "text": "thiết",
+          "offset": 3.352333,
+          "duration": 0.162
+        },
+        {
+          "text": "kế",
+          "offset": 3.514333,
+          "duration": 0.162041
+        },
+        {
+          "text": "lỗi",
+          "offset": 3.676375,
+          "duration": 0.2315
+        },
+        {
+          "text": "mà",
+          "offset": 3.907875,
+          "duration": 0.185166
+        },
+        {
+          "text": "là",
+          "offset": 4.093041,
+          "duration": 0.138875
+        },
+        {
+          "text": "chủ",
+          "offset": 4.231958,
+          "duration": 0.208333
+        },
+        {
+          "text": "đích",
+          "offset": 4.440291,
+          "duration": 0.185166
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 400
+    },
+    {
+      "id": "scene_06",
+      "media": "bg_06_metro_arch_corridor.png",
+      "bg_file": "bg_06_metro_arch_corridor.png",
+      "location_id": "metro_arch_corridor",
+      "beat": "explanation",
+      "narration": "Giới thiết kế gọi thẳng đây là kiến trúc thù địch, tạo ra để điều hướng hành vi mà chẳng cần biển cấm.",
+      "subtitle_text": "Gọi là KIẾN TRÚC THÙ ĐỊCH, | chẳng cần BIỂN CẤM.",
+      "highlight_words": {
+        "thù": "concept",
+        "địch": "concept",
+        "cấm": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "thù",
+          "sfx": "sfx_cc0/ding_idea.ogg",
+          "volume": 0.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "hostile_arch_badge",
+          "image": "bg_06_metro_arch_corridor.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "explanation",
+          "card_anim": {
+            "kind": "badge_callout",
+            "location": "metro_arch_corridor",
+            "lighting": "night",
+            "value": "KIẾN TRÚC THÙ ĐỊCH",
+            "label": "ĐUỔI NGƯỜI ÊM ÁI, KHÔNG BIỂN CẤM"
+          }
+        },
+        {
+          "id": "metro_lean_host",
+          "image": "bg_06_metro_arch_corridor.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "explanation",
+          "cut_before": {
+            "phrase": "tạo ra"
+          },
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "pointing_up",
+              "facing": "right",
+              "position": "center",
+              "expression": "focused"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_06.mp3",
+      "word_timestamps": [
+        {
+          "text": "Giới",
+          "offset": 0.1,
+          "duration": 0.266208
+        },
+        {
+          "text": "thiết",
+          "offset": 0.366208,
+          "duration": 0.185166
+        },
+        {
+          "text": "kế",
+          "offset": 0.551375,
+          "duration": 0.208333
+        },
+        {
+          "text": "gọi",
+          "offset": 0.759708,
+          "duration": 0.185166
+        },
+        {
+          "text": "thẳng",
+          "offset": 0.944916,
+          "duration": 0.254625
+        },
+        {
+          "text": "đây",
+          "offset": 1.199541,
+          "duration": 0.162041
+        },
+        {
+          "text": "là",
+          "offset": 1.361583,
+          "duration": 0.104166
+        },
+        {
+          "text": "kiến",
+          "offset": 1.46575,
+          "duration": 0.243041
+        },
+        {
+          "text": "trúc",
+          "offset": 1.708791,
+          "duration": 0.150458
+        },
+        {
+          "text": "thù",
+          "offset": 1.85925,
+          "duration": 0.150458
+        },
+        {
+          "text": "địch",
+          "offset": 2.009708,
+          "duration": 0.208333
+        },
+        {
+          "text": "tạo",
+          "offset": 2.414833,
+          "duration": 0.208333
+        },
+        {
+          "text": "ra",
+          "offset": 2.623166,
+          "duration": 0.185166
+        },
+        {
+          "text": "để",
+          "offset": 2.808333,
+          "duration": 0.104166
+        },
+        {
+          "text": "điều",
+          "offset": 2.9125,
+          "duration": 0.150458
+        },
+        {
+          "text": "hướng",
+          "offset": 3.062958,
+          "duration": 0.19675
+        },
+        {
+          "text": "hành",
+          "offset": 3.259708,
+          "duration": 0.185166
+        },
+        {
+          "text": "vi",
+          "offset": 3.444916,
+          "duration": 0.19675
+        },
+        {
+          "text": "mà",
+          "offset": 3.641666,
+          "duration": 0.150458
+        },
+        {
+          "text": "chẳng",
+          "offset": 3.792125,
+          "duration": 0.254625
+        },
+        {
+          "text": "cần",
+          "offset": 4.04675,
+          "duration": 0.185166
+        },
+        {
+          "text": "biển",
+          "offset": 4.231958,
+          "duration": 0.19675
+        },
+        {
+          "text": "cấm",
+          "offset": 4.428708,
+          "duration": 0.300916
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 400
+    },
+    {
+      "id": "scene_07",
+      "media": "bg_07_drafting_table_light.png",
+      "bg_file": "bg_07_drafting_table_light.png",
+      "location_id": "drafting_table_light",
+      "beat": "payoff",
+      "narration": "Nhìn biểu đồ này đi: chỉ sau mười lăm phút, cảm giác ngồi êm tụt thẳng về gần bằng không.",
+      "subtitle_text": "Chỉ sau 15 phút, | cảm giác ngồi êm TỤT VỀ GẦN KHÔNG.",
+      "highlight_words": {
+        "tụt": "twist",
+        "không": "twist",
+        "êm": "positive"
+      },
+      "motion": "zoom_out",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/ui_click.ogg",
+          "volume": 0.48
+        },
+        {
+          "type": "beat",
+          "anchor_word": "mười",
+          "sfx": "sfx_cc0/ui_click.ogg",
+          "volume": 0.46
+        },
+        {
+          "type": "beat",
+          "anchor_word": "tụt",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "comfort_drop_chart",
+          "image": "bg_07_drafting_table_light.png",
+          "shot_type": "macro_object_only",
+          "motion": "zoom_out",
+          "beat": "payoff",
+          "card_anim": {
+            "kind": "bar_chart",
+            "location": "drafting_table_light",
+            "lighting": "cool_studio",
+            "header": "ĐỘ THOẢI MÁI TỤT DẦN",
+            "bars": [
+              [
+                "1P",
+                0.92,
+                "emerald"
+              ],
+              [
+                "5P",
+                0.64,
+                "emerald"
+              ],
+              [
+                "10P",
+                0.36,
+                "red"
+              ],
+              [
+                "15P",
+                0.14,
+                "red"
+              ]
+            ],
+            "badge": "BẠN TỰ ĐỨNG DẬY MÀ KHÔNG BIẾT!",
+            "stagger_sec": 0.45
+          }
+        }
+      ],
+      "voice_file": "scene_07.mp3",
+      "word_timestamps": [
+        {
+          "text": "Nhìn",
+          "offset": 0.1,
+          "duration": 0.277791
+        },
+        {
+          "text": "biểu",
+          "offset": 0.377791,
+          "duration": 0.162041
+        },
+        {
+          "text": "đồ",
+          "offset": 0.539833,
+          "duration": 0.150458
+        },
+        {
+          "text": "này",
+          "offset": 0.690291,
+          "duration": 0.150458
+        },
+        {
+          "text": "đi",
+          "offset": 0.84075,
+          "duration": 0.289333
+        },
+        {
+          "text": "chỉ",
+          "offset": 1.280541,
+          "duration": 0.19675
+        },
+        {
+          "text": "sau",
+          "offset": 1.477333,
+          "duration": 0.208333
+        },
+        {
+          "text": "mười",
+          "offset": 1.685666,
+          "duration": 0.185166
+        },
+        {
+          "text": "lăm",
+          "offset": 1.870833,
+          "duration": 0.185166
+        },
+        {
+          "text": "phút",
+          "offset": 2.056,
+          "duration": 0.254625
+        },
+        {
+          "text": "cảm",
+          "offset": 2.472666,
+          "duration": 0.208333
+        },
+        {
+          "text": "giác",
+          "offset": 2.681,
+          "duration": 0.185166
+        },
+        {
+          "text": "ngồi",
+          "offset": 2.866208,
+          "duration": 0.219916
+        },
+        {
+          "text": "êm",
+          "offset": 3.086125,
+          "duration": 0.19675
+        },
+        {
+          "text": "tụt",
+          "offset": 3.282875,
+          "duration": 0.19675
+        },
+        {
+          "text": "thẳng",
+          "offset": 3.479625,
+          "duration": 0.266208
+        },
+        {
+          "text": "về",
+          "offset": 3.745833,
+          "duration": 0.11575
+        },
+        {
+          "text": "gần",
+          "offset": 3.861583,
+          "duration": 0.208333
+        },
+        {
+          "text": "bằng",
+          "offset": 4.069916,
+          "duration": 0.162041
+        },
+        {
+          "text": "không",
+          "offset": 4.231958,
+          "duration": 0.289333
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 450
+    },
+    {
+      "id": "scene_08",
+      "media": "bg_08_subway_bench_loop.png",
+      "bg_file": "bg_08_subway_bench_loop.png",
+      "location_id": "subway_bench_loop",
+      "beat": "loop_ending",
+      "narration": "Lần sau ngồi đâu thấy mỏi lưng kỳ lạ, bạn sẽ lập tức bật ra câu hỏi...",
+      "subtitle_text": "Ngồi đâu thấy mỏi lưng kỳ lạ, | bạn sẽ bật ra CÂU HỎI...",
+      "highlight_words": {
+        "mỏi": "twist",
+        "hỏi": "concept"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "bật",
+          "sfx": "sfx_cc0/soft_pop.wav",
+          "volume": 0.45
+        }
+      ],
+      "shots": [
+        {
+          "id": "subway_loop_depart",
+          "image": "bg_08_subway_bench_loop.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "loop_ending",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "front",
+              "position": "center",
+              "expression": "wink"
+            }
+          ]
+        }
+      ],
+      "voice_file": "scene_08.mp3",
+      "word_timestamps": [
+        {
+          "text": "Lần",
+          "offset": 0.1,
+          "duration": 0.254625
+        },
+        {
+          "text": "sau",
+          "offset": 0.354625,
+          "duration": 0.173625
+        },
+        {
+          "text": "ngồi",
+          "offset": 0.52825,
+          "duration": 0.19675
+        },
+        {
+          "text": "đâu",
+          "offset": 0.725,
+          "duration": 0.138875
+        },
+        {
+          "text": "thấy",
+          "offset": 0.863875,
+          "duration": 0.19675
+        },
+        {
+          "text": "mỏi",
+          "offset": 1.060666,
+          "duration": 0.208333
+        },
+        {
+          "text": "lưng",
+          "offset": 1.269,
+          "duration": 0.185166
+        },
+        {
+          "text": "kỳ",
+          "offset": 1.454166,
+          "duration": 0.173625
+        },
+        {
+          "text": "lạ",
+          "offset": 1.627791,
+          "duration": 0.300916
+        },
+        {
+          "text": "bạn",
+          "offset": 2.079166,
+          "duration": 0.254625
+        },
+        {
+          "text": "sẽ",
+          "offset": 2.333791,
+          "duration": 0.127333
+        },
+        {
+          "text": "lập",
+          "offset": 2.461125,
+          "duration": 0.185166
+        },
+        {
+          "text": "tức",
+          "offset": 2.646291,
+          "duration": 0.173625
+        },
+        {
+          "text": "bật",
+          "offset": 2.819916,
+          "duration": 0.173583
+        },
+        {
+          "text": "ra",
+          "offset": 2.9935,
+          "duration": 0.162041
+        },
+        {
+          "text": "câu",
+          "offset": 3.155541,
+          "duration": 0.173625
+        },
+        {
+          "text": "hỏi",
+          "offset": 3.329166,
+          "duration": 0.370375
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 0
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+8%",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "title": "Vì sao ghế công viên, sân bay cố tình làm... ngồi rất đau lưng?",
+      "scenes_text": {
+        "scene_01": {
+          "narration": "Tại sao một cái ghế công viên trông bình thường, bạn ngồi chừng 10 phút là mỏi lưng?",
+          "subtitle_text": "Tại sao một cái ghế công viên, | ngồi chừng 10 phút là MỎI LƯNG?",
+          "voice_file": "scene_01.mp3"
+        },
+        "scene_02": {
+          "narration": "Soi bản vẽ mặt cắt sẽ thấy mặt ghế cố tình làm dốc về trước, ép chân bạn gồng liên tục.",
+          "subtitle_text": "Mặt ghế cố tình DỐC VỀ TRƯỚC, | ép chân bạn GỒNG LIÊN TỤC.",
+          "voice_file": "scene_02.mp3"
+        },
+        "scene_03": {
+          "narration": "Ở sân bay hay công viên, họ gắn thêm tay vịn sắt giữa ghế để chẳng ai ngả lưng ngủ nổi.",
+          "subtitle_text": "Tay vịn sắt GIỮA GHẾ, | chẳng ai NGẢ LƯNG ngủ nổi.",
+          "voice_file": "scene_03.mp3"
+        },
+        "scene_04": {
+          "narration": "Trong quán ăn nhanh còn tinh vi hơn: ghế cứng, đèn gắt, nhạc nhanh, không cần ai đuổi bạn cũng tự đứng dậy.",
+          "subtitle_text": "Ghế cứng, đèn gắt, nhạc nhanh: | KHÔNG CẦN ai đuổi cũng TỰ ĐỨNG DẬY.",
+          "voice_file": "scene_04.mp3"
+        },
+        "scene_05": {
+          "narration": "Từ gờ thép trước ngân hàng tới bậc thềm có gai nhỏ, đó không phải thiết kế lỗi mà là chủ đích.",
+          "subtitle_text": "Gờ thép, bậc thềm có gai: | không phải lỗi, là CHỦ ĐÍCH.",
+          "voice_file": "scene_05.mp3"
+        },
+        "scene_06": {
+          "narration": "Giới thiết kế gọi thẳng đây là kiến trúc thù địch, tạo ra để điều hướng hành vi mà chẳng cần biển cấm.",
+          "subtitle_text": "Gọi là KIẾN TRÚC THÙ ĐỊCH, | chẳng cần BIỂN CẤM.",
+          "voice_file": "scene_06.mp3"
+        },
+        "scene_07": {
+          "narration": "Nhìn biểu đồ này đi: chỉ sau mười lăm phút, cảm giác ngồi êm tụt thẳng về gần bằng không.",
+          "subtitle_text": "Chỉ sau 15 phút, | cảm giác ngồi êm TỤT VỀ GẦN KHÔNG.",
+          "voice_file": "scene_07.mp3"
+        },
+        "scene_08": {
+          "narration": "Lần sau ngồi đâu thấy mỏi lưng kỳ lạ, bạn sẽ lập tức bật ra câu hỏi...",
+          "subtitle_text": "Ngồi đâu thấy mỏi lưng kỳ lạ, | bạn sẽ bật ra CÂU HỎI...",
+          "voice_file": "scene_08.mp3"
+        }
+      }
+    }
+  }
+}

@@ -133,6 +133,7 @@ MODERN_STORYTELLING_SKILLS: frozenset[str] = frozenset({
 _CANONICAL_SFX_ALIASES: dict[str, str] = {
     "soft_whoosh": "whoosh_soft",
     "paper_rustle": "paper_flip",
+    "calc_beep": "ui_click",
     "low_boom": "boom_deep",
     "bass_thud": "boom_deep",
     "heavy_stomp": "boom_deep",
@@ -151,15 +152,19 @@ _SCIENCE_SFX_REMAP = BLACKLISTED_HARSH_SFX_REMAP
 
 
 def normalize_sfx_for_skill(sfx_name: str, skill_id: str | None = None) -> str:
-    """Resolve clean SFX aliases and replace harsh 8-bit/horn cues on modern storytelling skills."""
+    """Resolve clean SFX aliases and unconditionally strip 8-bit/harsh cues (including path/ext variants)."""
+    from pathlib import PurePosixPath
     raw = str(sfx_name or "").strip()
     if not raw:
         return raw
-    norm = raw.lower().replace("-", "_").replace(" ", "_")
-    canonical = _CANONICAL_SFX_ALIASES.get(norm, raw)
-    if not skill_id:
-        return canonical
-    if str(skill_id).strip().lower() in MODERN_STORYTELLING_SKILLS:
+    base = PurePosixPath(raw.replace("\\", "/")).stem
+    norm = base.lower().replace("-", "_").replace(" ", "_")
+    canonical = _CANONICAL_SFX_ALIASES.get(norm, norm if norm in BLACKLISTED_HARSH_SFX_REMAP else raw)
+    # Always eliminate 8-bit chiptune & harsh buzzer cues across the pipeline
+    remapped = BLACKLISTED_HARSH_SFX_REMAP.get(norm)
+    if remapped is not None:
+        return remapped
+    if skill_id and str(skill_id).strip().lower() in MODERN_STORYTELLING_SKILLS:
         return BLACKLISTED_HARSH_SFX_REMAP.get(canonical.lower().replace("-", "_").replace(" ", "_"), canonical)
     return canonical
 

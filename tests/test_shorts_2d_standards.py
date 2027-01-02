@@ -301,5 +301,38 @@ class Shorts2DStandardsTests(unittest.TestCase):
             rig_frame(frame, base_sp, actor, scene, 0.5)
 
 
+    def test_elbow_bends_downward_and_outward_for_both_sides_and_facings(self) -> None:
+        from stage_2d import elbow
+        cx = 500.0
+        for sign in (1, -1):
+            for side in (-1, 1):
+                outward = sign * side
+                shoulder = (cx + outward * 30.0, 400.0)
+                hand = (cx + outward * 60.0, 500.0)
+                ex, ey = elbow(shoulder, hand, 60.0, center_x=cx, outward=outward)
+                # Elbow must bend outward/below midpoint rather than flipping above the shoulder
+                self.assertGreater(ey, shoulder[1], msg=f"sign={sign} side={side} elbow flipped up: {ey}")
+                self.assertGreater((ex - cx) * outward, 0.0, msg=f"sign={sign} side={side} elbow bent inward: {ex}")
+
+    def test_check_duplicate_frame_ratio_detects_frozen_vs_moving(self) -> None:
+        import shutil, subprocess, tempfile
+        from pathlib import Path
+        from quality_check import check_duplicate_frame_ratio
+        ff = shutil.which("ffmpeg")
+        if not ff:
+            self.skipTest("ffmpeg missing")
+        with tempfile.TemporaryDirectory() as td:
+            frozen = Path(td) / "frozen.mp4"
+            moving = Path(td) / "moving.mp4"
+            subprocess.run([ff, "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=red:s=90x160:r=30:d=0.6", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(frozen)], check=True)
+            subprocess.run([ff, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=90x160:r=30:d=0.6", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(moving)], check=True)
+            r_frozen = check_duplicate_frame_ratio(frozen, fps=30)
+            r_moving = check_duplicate_frame_ratio(moving, fps=30)
+            self.assertIsNotNone(r_frozen)
+            self.assertIsNotNone(r_moving)
+            self.assertGreater(r_frozen, 0.90)
+            self.assertLess(r_moving, 0.15)
+
+
 if __name__ == "__main__":
     unittest.main()

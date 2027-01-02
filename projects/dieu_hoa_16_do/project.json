@@ -1,0 +1,2839 @@
+{
+  "meta": {
+    "title": "Bấm điều hòa 16 độ không hề làm phòng lạnh nhanh hơn 25 độ!",
+    "voice": "vi-VN-NamMinhNeural",
+    "voiceRate": "+8%",
+    "language": "vi",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "director_skill": "skill_paper_thriller",
+  "engine": "media",
+  "render_mode": "sprite_overlay",
+  "style_ref": "stickman_2d_on_3d",
+  "review_status": "rendered_review",
+  "pipeline": {
+    "local_2d": true,
+    "image": {
+      "provider": "manual"
+    },
+    "budget": {
+      "max_project_cost": 0
+    },
+    "i2v": {
+      "driver": "web_dropin",
+      "missing_clip_policy": "camera_fallback"
+    }
+  },
+  "audio": {
+    "bgm_intro": "bgm/dark_suspense.mp3",
+    "bgm_volume_db": -22.0
+  },
+  "stickman_cast": [
+    {
+      "id": "host",
+      "character_archetype": "host_cam"
+    },
+    {
+      "id": "seller",
+      "character_archetype": "seller_slick"
+    }
+  ],
+  "first_comment_text": "Nhà bạn đang đặt điều hòa bao nhiêu độ? Ai thuộc team 16 độ điểm danh!",
+  "scenes": [
+    {
+      "id": "scene_01",
+      "location_id": "ac_bedroom_heat",
+      "bg_file": "bg_01_ac_bedroom_heat.png",
+      "media": "bg_01_ac_bedroom_heat.png",
+      "beat": "hook",
+      "narration": "Tại sao trời càng nóng, bấm điều hòa xuống 16 độ lại chẳng lạnh nhanh hơn 25 độ?",
+      "subtitle_text": "Tại sao bấm điều hòa xuống 16 độ | lại chẳng lạnh nhanh hơn 25 độ?",
+      "highlight_words": {
+        "16": "number",
+        "25": "number",
+        "chẳng": "twist"
+      },
+      "motion": "punch_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "entry",
+          "sfx": "sfx_cc0/shock_hit.ogg",
+          "volume": 0.5
+        },
+        {
+          "type": "beat",
+          "anchor_word": "16",
+          "sfx": "sfx_cc0/ui_click.ogg",
+          "volume": 0.56
+        }
+      ],
+      "shots": [
+        {
+          "id": "e3_s1_close",
+          "image": "bg_01_ac_bedroom_heat.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "hook",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "right",
+              "position": "center",
+              "expression": "confused"
+            }
+          ]
+        },
+        {
+          "id": "e3_s1_race",
+          "image": "bg_01_ac_bedroom_heat.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "hook",
+          "card_anim": {
+            "location": "ac_bedroom_heat",
+            "lighting": "night",
+            "kind": "thermostat_race",
+            "header": "HẠ NHIỆT: 34°C -> 25°C",
+            "badge": "TỐC ĐỘ BẰNG HỆT NHAU"
+          },
+          "cut_before": {
+            "phrase": "chẳng"
+          }
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_01.mp3",
+      "word_timestamps": [
+        {
+          "text": "Tại",
+          "offset": 0.1,
+          "duration": 0.208333
+        },
+        {
+          "text": "sao",
+          "offset": 0.308333,
+          "duration": 0.19675
+        },
+        {
+          "text": "trời",
+          "offset": 0.505083,
+          "duration": 0.173625
+        },
+        {
+          "text": "càng",
+          "offset": 0.678708,
+          "duration": 0.231458
+        },
+        {
+          "text": "nóng",
+          "offset": 0.910166,
+          "duration": 0.277791
+        },
+        {
+          "text": "bấm",
+          "offset": 1.35,
+          "duration": 0.2315
+        },
+        {
+          "text": "điều",
+          "offset": 1.5815,
+          "duration": 0.138875
+        },
+        {
+          "text": "hòa",
+          "offset": 1.720375,
+          "duration": 0.162041
+        },
+        {
+          "text": "xuống",
+          "offset": 1.882416,
+          "duration": 0.208333
+        },
+        {
+          "text": "16",
+          "offset": 2.09075,
+          "duration": 0.370332
+        },
+        {
+          "text": "độ",
+          "offset": 2.461125,
+          "duration": 0.185166
+        },
+        {
+          "text": "lại",
+          "offset": 2.646291,
+          "duration": 0.162041
+        },
+        {
+          "text": "chẳng",
+          "offset": 2.808333,
+          "duration": 0.2315
+        },
+        {
+          "text": "lạnh",
+          "offset": 3.039833,
+          "duration": 0.185166
+        },
+        {
+          "text": "nhanh",
+          "offset": 3.225,
+          "duration": 0.219916
+        },
+        {
+          "text": "hơn",
+          "offset": 3.444916,
+          "duration": 0.254625
+        },
+        {
+          "text": "25",
+          "offset": 3.699541,
+          "duration": 0.439791
+        },
+        {
+          "text": "độ",
+          "offset": 4.139333,
+          "duration": 0.289333
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "location_id": "compressor_cutaway_lab",
+      "bg_file": "bg_02_compressor_cutaway_lab.png",
+      "media": "bg_02_compressor_cutaway_lab.png",
+      "beat": "setup",
+      "narration": "Vì máy nén điều hòa không giống chân ga xe máy, hạ số nhỏ hơn không giúp nó thổi mạnh hơn.",
+      "subtitle_text": "Máy nén KHÔNG giống chân ga xe máy, | hạ số nhỏ không giúp nó thổi mạnh hơn.",
+      "highlight_words": {
+        "không": "twist",
+        "ga": "key"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "ga",
+          "sfx": "sfx_cc0/deep_sub_boom.wav",
+          "volume": 0.46
+        }
+      ],
+      "shots": [
+        {
+          "id": "e3_s2_wide",
+          "image": "bg_02_compressor_cutaway_lab.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "pointing_up",
+              "facing": "right",
+              "position": "center",
+              "expression": "focused"
+            }
+          ]
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_02.mp3",
+      "word_timestamps": [
+        {
+          "text": "Vì",
+          "offset": 0.1,
+          "duration": 0.254625
+        },
+        {
+          "text": "máy",
+          "offset": 0.354625,
+          "duration": 0.173625
+        },
+        {
+          "text": "nén",
+          "offset": 0.52825,
+          "duration": 0.219916
+        },
+        {
+          "text": "điều",
+          "offset": 0.748166,
+          "duration": 0.127291
+        },
+        {
+          "text": "hòa",
+          "offset": 0.875458,
+          "duration": 0.219916
+        },
+        {
+          "text": "không",
+          "offset": 1.095375,
+          "duration": 0.243041
+        },
+        {
+          "text": "giống",
+          "offset": 1.338416,
+          "duration": 0.185166
+        },
+        {
+          "text": "chân",
+          "offset": 1.523625,
+          "duration": 0.185166
+        },
+        {
+          "text": "ga",
+          "offset": 1.708791,
+          "duration": 0.150458
+        },
+        {
+          "text": "xe",
+          "offset": 1.85925,
+          "duration": 0.162041
+        },
+        {
+          "text": "máy",
+          "offset": 2.021291,
+          "duration": 0.335666
+        },
+        {
+          "text": "hạ",
+          "offset": 2.530541,
+          "duration": 0.173625
+        },
+        {
+          "text": "số",
+          "offset": 2.704166,
+          "duration": 0.173625
+        },
+        {
+          "text": "nhỏ",
+          "offset": 2.877791,
+          "duration": 0.219875
+        },
+        {
+          "text": "hơn",
+          "offset": 3.097666,
+          "duration": 0.219916
+        },
+        {
+          "text": "không",
+          "offset": 3.317583,
+          "duration": 0.2315
+        },
+        {
+          "text": "giúp",
+          "offset": 3.549083,
+          "duration": 0.173583
+        },
+        {
+          "text": "nó",
+          "offset": 3.722666,
+          "duration": 0.150458
+        },
+        {
+          "text": "thổi",
+          "offset": 3.873166,
+          "duration": 0.162
+        },
+        {
+          "text": "mạnh",
+          "offset": 4.035166,
+          "duration": 0.19675
+        },
+        {
+          "text": "hơn",
+          "offset": 4.231958,
+          "duration": 0.300916
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "location_id": "thermostat_wall_macro",
+      "bg_file": "bg_03_thermostat_wall_macro.png",
+      "media": "bg_03_thermostat_wall_macro.png",
+      "beat": "setup",
+      "narration": "Từ 34 độ kéo về 25 độ, cả hai mức cài đặt đều chạy hết một trăm phần trăm công suất.",
+      "subtitle_text": "Từ 34 độ kéo về 25 độ, | cả hai mức đều chạy HẾT công suất.",
+      "highlight_words": {
+        "34": "number",
+        "25": "number",
+        "hết": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "25",
+          "sfx": "sfx_cc0/ui_click.ogg",
+          "volume": 0.52
+        }
+      ],
+      "shots": [
+        {
+          "id": "e3_s3_duo",
+          "image": "bg_03_thermostat_wall_macro.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "setup",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "standing",
+              "facing": "right",
+              "position": "left",
+              "expression": "serious"
+            },
+            {
+              "character_id": "seller",
+              "pose": "pointing_side",
+              "facing": "left",
+              "position": "right",
+              "expression": "focused"
+            }
+          ]
+        },
+        {
+          "id": "e3_s3_stat",
+          "image": "bg_03_thermostat_wall_macro.png",
+          "shot_type": "macro_object_only",
+          "motion": "arc_dolly_in",
+          "beat": "setup",
+          "card_anim": {
+            "location": "thermostat_wall_macro",
+            "lighting": "night",
+            "kind": "stat_callout",
+            "label_top": "CÔNG SUẤT LÚC MỚI BẬT",
+            "value": "100%",
+            "pct": 1.0,
+            "label_bottom": "GIỐNG NHAU Ở 16°C VÀ 25°C"
+          },
+          "cut_before": {
+            "phrase": "cả"
+          }
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_03.mp3",
+      "word_timestamps": [
+        {
+          "text": "Từ",
+          "offset": 0.1,
+          "duration": 0.300916
+        },
+        {
+          "text": "34",
+          "offset": 0.400916,
+          "duration": 0.416667
+        },
+        {
+          "text": "độ",
+          "offset": 0.817583,
+          "duration": 0.185166
+        },
+        {
+          "text": "kéo",
+          "offset": 1.002791,
+          "duration": 0.243041
+        },
+        {
+          "text": "về",
+          "offset": 1.245833,
+          "duration": 0.162041
+        },
+        {
+          "text": "25",
+          "offset": 1.407875,
+          "duration": 0.451374
+        },
+        {
+          "text": "độ",
+          "offset": 1.85925,
+          "duration": 0.300916
+        },
+        {
+          "text": "cả",
+          "offset": 2.333791,
+          "duration": 0.173625
+        },
+        {
+          "text": "hai",
+          "offset": 2.507416,
+          "duration": 0.173583
+        },
+        {
+          "text": "mức",
+          "offset": 2.681,
+          "duration": 0.173625
+        },
+        {
+          "text": "cài",
+          "offset": 2.854625,
+          "duration": 0.173625
+        },
+        {
+          "text": "đặt",
+          "offset": 3.02825,
+          "duration": 0.173583
+        },
+        {
+          "text": "đều",
+          "offset": 3.201833,
+          "duration": 0.208333
+        },
+        {
+          "text": "chạy",
+          "offset": 3.410166,
+          "duration": 0.208333
+        },
+        {
+          "text": "hết",
+          "offset": 3.6185,
+          "duration": 0.185166
+        },
+        {
+          "text": "một",
+          "offset": 3.803708,
+          "duration": 0.173625
+        },
+        {
+          "text": "trăm",
+          "offset": 3.977333,
+          "duration": 0.231458
+        },
+        {
+          "text": "phần",
+          "offset": 4.208791,
+          "duration": 0.208333
+        },
+        {
+          "text": "trăm",
+          "offset": 4.417125,
+          "duration": 0.185166
+        },
+        {
+          "text": "công",
+          "offset": 4.602333,
+          "duration": 0.150458
+        },
+        {
+          "text": "suất",
+          "offset": 4.752791,
+          "duration": 0.219916
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "location_id": "ice_meter_room",
+      "bg_file": "bg_04_ice_meter_room.png",
+      "media": "bg_04_ice_meter_room.png",
+      "beat": "twist",
+      "narration": "Con số trên màn hình chỉ là điểm hẹn máy nghỉ, bấm 16 độ là ép máy cày đến kiệt sức.",
+      "subtitle_text": "Số trên màn hình chỉ là điểm hẹn máy nghỉ, | bấm 16 độ là ép máy CÀY KIỆT SỨC.",
+      "highlight_words": {
+        "16": "number",
+        "kiệt": "twist"
+      },
+      "motion": "zoom_out",
+      "transition": "cut",
+      "scene_mood_light": "dramatic_dusk",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "ép",
+          "sfx": "sfx_cc0/comic_cut.wav",
+          "volume": 0.64
+        }
+      ],
+      "shots": [
+        {
+          "id": "e3_s4_twist",
+          "image": "bg_04_ice_meter_room.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "zoom_out",
+          "view_id": "front",
+          "scene_mood_light": "dramatic_dusk",
+          "beat": "twist",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "panicking",
+              "facing": "right",
+              "position": "center",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "bgm_mode": "comedy_silence",
+      "comedy_silence_anchor_word": "ép",
+      "voice_file": "scene_04.mp3",
+      "word_timestamps": [
+        {
+          "text": "Con",
+          "offset": 0.1,
+          "duration": 0.219916
+        },
+        {
+          "text": "số",
+          "offset": 0.319916,
+          "duration": 0.219916
+        },
+        {
+          "text": "trên",
+          "offset": 0.539833,
+          "duration": 0.185166
+        },
+        {
+          "text": "màn",
+          "offset": 0.725,
+          "duration": 0.162041
+        },
+        {
+          "text": "hình",
+          "offset": 0.887041,
+          "duration": 0.19675
+        },
+        {
+          "text": "chỉ",
+          "offset": 1.083791,
+          "duration": 0.127333
+        },
+        {
+          "text": "là",
+          "offset": 1.211125,
+          "duration": 0.115708
+        },
+        {
+          "text": "điểm",
+          "offset": 1.326833,
+          "duration": 0.19675
+        },
+        {
+          "text": "hẹn",
+          "offset": 1.523625,
+          "duration": 0.185166
+        },
+        {
+          "text": "máy",
+          "offset": 1.708791,
+          "duration": 0.150458
+        },
+        {
+          "text": "nghỉ",
+          "offset": 1.85925,
+          "duration": 0.381958
+        },
+        {
+          "text": "bấm",
+          "offset": 2.40325,
+          "duration": 0.219916
+        },
+        {
+          "text": "16",
+          "offset": 2.623166,
+          "duration": 0.381917
+        },
+        {
+          "text": "độ",
+          "offset": 3.005083,
+          "duration": 0.19675
+        },
+        {
+          "text": "là",
+          "offset": 3.201833,
+          "duration": 0.185166
+        },
+        {
+          "text": "ép",
+          "offset": 3.387041,
+          "duration": 0.173625
+        },
+        {
+          "text": "máy",
+          "offset": 3.560666,
+          "duration": 0.162
+        },
+        {
+          "text": "cày",
+          "offset": 3.722666,
+          "duration": 0.2315
+        },
+        {
+          "text": "đến",
+          "offset": 3.954166,
+          "duration": 0.19675
+        },
+        {
+          "text": "kiệt",
+          "offset": 4.150916,
+          "duration": 0.150458
+        },
+        {
+          "text": "sức",
+          "offset": 4.301375,
+          "duration": 0.243041
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "location_id": "dry_skin_fan_corner",
+      "bg_file": "bg_05_dry_skin_fan_corner.png",
+      "media": "bg_05_dry_skin_fan_corner.png",
+      "beat": "rising_tension",
+      "narration": "Phòng chưa kịp lạnh hơn bao nhiêu thì da đã khô rát, cổ họng đau và ví tiền bốc hơi.",
+      "subtitle_text": "Chưa kịp lạnh hơn thì da khô rát, | cổ họng đau và VÍ TIỀN bốc hơi.",
+      "highlight_words": {
+        "khô": "twist",
+        "ví": "money"
+      },
+      "motion": "punch_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "ví",
+          "sfx": "sfx_cc0/coin_money.ogg",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "e3_s5_strike",
+          "image": "bg_05_dry_skin_fan_corner.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "rising_tension",
+          "card_anim": {
+            "location": "dry_skin_fan_corner",
+            "lighting": "night",
+            "kind": "strike_reveal",
+            "strike_text": "16°C = LẠNH NHANH GẤP ĐÔI",
+            "reveal_text": "16°C = HÓA ĐƠN TĂNG VỌT!"
+          }
+        },
+        {
+          "id": "e3_s5_duo",
+          "image": "bg_05_dry_skin_fan_corner.png",
+          "layered": true,
+          "shot_type": "medium_scene",
+          "camera_angle": "medium",
+          "motion": "punch_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "rising_tension",
+          "stickman_overlay": [
+            {
+              "character_id": "seller",
+              "pose": "shrug",
+              "facing": "right",
+              "position": "left",
+              "expression": "skeptical"
+            },
+            {
+              "character_id": "host",
+              "pose": "pointing_side",
+              "facing": "left",
+              "position": "right",
+              "expression": "serious"
+            }
+          ],
+          "cut_before": {
+            "phrase": "ví"
+          }
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_05.mp3",
+      "word_timestamps": [
+        {
+          "text": "Phòng",
+          "offset": 0.1,
+          "duration": 0.277791
+        },
+        {
+          "text": "chưa",
+          "offset": 0.377791,
+          "duration": 0.150458
+        },
+        {
+          "text": "kịp",
+          "offset": 0.52825,
+          "duration": 0.173583
+        },
+        {
+          "text": "lạnh",
+          "offset": 0.701833,
+          "duration": 0.208333
+        },
+        {
+          "text": "hơn",
+          "offset": 0.910166,
+          "duration": 0.19675
+        },
+        {
+          "text": "bao",
+          "offset": 1.106958,
+          "duration": 0.150458
+        },
+        {
+          "text": "nhiêu",
+          "offset": 1.257416,
+          "duration": 0.243041
+        },
+        {
+          "text": "thì",
+          "offset": 1.500458,
+          "duration": 0.173625
+        },
+        {
+          "text": "da",
+          "offset": 1.674083,
+          "duration": 0.219916
+        },
+        {
+          "text": "đã",
+          "offset": 1.894,
+          "duration": 0.115708
+        },
+        {
+          "text": "khô",
+          "offset": 2.009708,
+          "duration": 0.19675
+        },
+        {
+          "text": "rát",
+          "offset": 2.2065,
+          "duration": 0.254625
+        },
+        {
+          "text": "cổ",
+          "offset": 2.657875,
+          "duration": 0.162041
+        },
+        {
+          "text": "họng",
+          "offset": 2.819916,
+          "duration": 0.231458
+        },
+        {
+          "text": "đau",
+          "offset": 3.051375,
+          "duration": 0.243041
+        },
+        {
+          "text": "và",
+          "offset": 3.294458,
+          "duration": 0.138875
+        },
+        {
+          "text": "ví",
+          "offset": 3.433333,
+          "duration": 0.150458
+        },
+        {
+          "text": "tiền",
+          "offset": 3.583791,
+          "duration": 0.2315
+        },
+        {
+          "text": "bốc",
+          "offset": 3.815291,
+          "duration": 0.150458
+        },
+        {
+          "text": "hơi",
+          "offset": 3.96575,
+          "duration": 0.277791
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "location_id": "power_grid_night",
+      "bg_file": "bg_06_power_grid_night.png",
+      "media": "bg_06_power_grid_night.png",
+      "beat": "explanation",
+      "narration": "Mỗi khi bạn hạ thêm một độ dưới mức dễ chịu, lượng điện tiêu thụ có thể tăng thêm vài phần trăm.",
+      "subtitle_text": "Hạ thêm một độ dưới mức dễ chịu, | lượng điện tiêu thụ TĂNG THÊM ngay.",
+      "highlight_words": {
+        "điện": "money",
+        "tăng": "twist"
+      },
+      "motion": "arc_dolly_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "tăng",
+          "sfx": "sfx_cc0/fast_clock_tick.wav",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "e3_s6_wide",
+          "image": "bg_06_power_grid_night.png",
+          "layered": true,
+          "shot_type": "wide_world",
+          "camera_angle": "wide",
+          "motion": "arc_dolly_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "explanation",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "pointing_side",
+              "facing": "right",
+              "position": "center",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_06.mp3",
+      "word_timestamps": [
+        {
+          "text": "Mỗi",
+          "offset": 0.1,
+          "duration": 0.335666
+        },
+        {
+          "text": "khi",
+          "offset": 0.435666,
+          "duration": 0.162
+        },
+        {
+          "text": "bạn",
+          "offset": 0.597666,
+          "duration": 0.185166
+        },
+        {
+          "text": "hạ",
+          "offset": 0.782875,
+          "duration": 0.127291
+        },
+        {
+          "text": "thêm",
+          "offset": 0.910166,
+          "duration": 0.219916
+        },
+        {
+          "text": "một",
+          "offset": 1.130083,
+          "duration": 0.150458
+        },
+        {
+          "text": "độ",
+          "offset": 1.280541,
+          "duration": 0.208333
+        },
+        {
+          "text": "dưới",
+          "offset": 1.488875,
+          "duration": 0.150458
+        },
+        {
+          "text": "mức",
+          "offset": 1.639333,
+          "duration": 0.185166
+        },
+        {
+          "text": "dễ",
+          "offset": 1.824541,
+          "duration": 0.173625
+        },
+        {
+          "text": "chịu",
+          "offset": 1.998166,
+          "duration": 0.347208
+        },
+        {
+          "text": "lượng",
+          "offset": 2.507416,
+          "duration": 0.254625
+        },
+        {
+          "text": "điện",
+          "offset": 2.762041,
+          "duration": 0.185166
+        },
+        {
+          "text": "tiêu",
+          "offset": 2.947208,
+          "duration": 0.150458
+        },
+        {
+          "text": "thụ",
+          "offset": 3.097666,
+          "duration": 0.208333
+        },
+        {
+          "text": "có",
+          "offset": 3.306,
+          "duration": 0.127333
+        },
+        {
+          "text": "thể",
+          "offset": 3.433333,
+          "duration": 0.162041
+        },
+        {
+          "text": "tăng",
+          "offset": 3.595375,
+          "duration": 0.208333
+        },
+        {
+          "text": "thêm",
+          "offset": 3.803708,
+          "duration": 0.243041
+        },
+        {
+          "text": "vài",
+          "offset": 4.04675,
+          "duration": 0.11575
+        },
+        {
+          "text": "phần",
+          "offset": 4.1625,
+          "duration": 0.185166
+        },
+        {
+          "text": "trăm",
+          "offset": 4.347666,
+          "duration": 0.266208
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "location_id": "cool_home_guide_light",
+      "bg_file": "bg_07_cool_home_guide_light.png",
+      "media": "bg_07_cool_home_guide_light.png",
+      "beat": "payoff",
+      "narration": "Mẹo vừa mát nhanh vừa đỡ tốn điện là đặt 25 đến 27 độ, bật thêm quạt gió nhẹ.",
+      "subtitle_text": "Đặt 25 đến 27 độ, | bật thêm quạt gió nhẹ là mát nhanh và đỡ tốn điện.",
+      "highlight_words": {
+        "25": "number",
+        "27": "number",
+        "quạt": "key"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "25",
+          "sfx": "sfx_cc0/ui_click.ogg",
+          "volume": 0.5
+        },
+        {
+          "type": "beat",
+          "anchor_word": "quạt",
+          "sfx": "sfx_cc0/ui_click.ogg",
+          "volume": 0.5
+        },
+        {
+          "type": "beat",
+          "anchor_word": "tốn",
+          "sfx": "sfx_cc0/ding_idea.ogg",
+          "volume": 0.48
+        }
+      ],
+      "shots": [
+        {
+          "id": "e3_s7_list",
+          "image": "bg_07_cool_home_guide_light.png",
+          "shot_type": "macro_object_only",
+          "motion": "slow_zoom_in",
+          "beat": "payoff",
+          "card_anim": {
+            "location": "cool_home_guide_light",
+            "lighting": "day",
+            "kind": "checklist",
+            "header": "MẸO DÙNG ĐIỀU HÒA TIẾT KIỆM",
+            "items": [
+              [
+                "1",
+                "ĐẶT 25°C ĐẾN 27°C"
+              ],
+              [
+                "2",
+                "BẬT QUẠT ĐẢO GIÓ"
+              ],
+              [
+                "3",
+                "KHÔNG BẤM 16°C"
+              ]
+            ],
+            "badge": "VỪA MÁT VỪA ĐỠ TỐN ĐIỆN"
+          }
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 200,
+      "voice_file": "scene_07.mp3",
+      "word_timestamps": [
+        {
+          "text": "Mẹo",
+          "offset": 0.1,
+          "duration": 0.42825
+        },
+        {
+          "text": "vừa",
+          "offset": 0.52825,
+          "duration": 0.173583
+        },
+        {
+          "text": "mát",
+          "offset": 0.701833,
+          "duration": 0.219916
+        },
+        {
+          "text": "nhanh",
+          "offset": 0.92175,
+          "duration": 0.254625
+        },
+        {
+          "text": "vừa",
+          "offset": 1.176375,
+          "duration": 0.150458
+        },
+        {
+          "text": "đỡ",
+          "offset": 1.326833,
+          "duration": 0.150458
+        },
+        {
+          "text": "tốn",
+          "offset": 1.477333,
+          "duration": 0.231458
+        },
+        {
+          "text": "điện",
+          "offset": 1.708791,
+          "duration": 0.219916
+        },
+        {
+          "text": "là",
+          "offset": 1.928708,
+          "duration": 0.138875
+        },
+        {
+          "text": "đặt",
+          "offset": 2.067583,
+          "duration": 0.162041
+        },
+        {
+          "text": "25",
+          "offset": 2.229625,
+          "duration": 0.544
+        },
+        {
+          "text": "đến",
+          "offset": 2.773625,
+          "duration": 0.208333
+        },
+        {
+          "text": "27",
+          "offset": 2.981958,
+          "duration": 0.451375
+        },
+        {
+          "text": "độ",
+          "offset": 3.433333,
+          "duration": 0.300916
+        },
+        {
+          "text": "bật",
+          "offset": 3.896291,
+          "duration": 0.208333
+        },
+        {
+          "text": "thêm",
+          "offset": 4.104625,
+          "duration": 0.243041
+        },
+        {
+          "text": "quạt",
+          "offset": 4.347666,
+          "duration": 0.208333
+        },
+        {
+          "text": "gió",
+          "offset": 4.556,
+          "duration": 0.19675
+        },
+        {
+          "text": "nhẹ",
+          "offset": 4.752791,
+          "duration": 0.324083
+        }
+      ]
+    },
+    {
+      "id": "scene_08",
+      "location_id": "ac_remote_loop",
+      "bg_file": "bg_08_ac_remote_loop.png",
+      "media": "bg_08_ac_remote_loop.png",
+      "beat": "loop_ending",
+      "narration": "Chứ không thì cứ bước vào phòng nóng, tay bạn lại theo phản xạ bấm thẳng 16 độ mà quên mất...",
+      "subtitle_text": "Bước vào phòng nóng, tay lại bấm 16 độ | mà quên mất...",
+      "highlight_words": {
+        "16": "number",
+        "quên": "twist"
+      },
+      "motion": "slow_zoom_in",
+      "transition": "cut",
+      "scene_mood_light": "cool_tech_clean",
+      "sfx_cues": [
+        {
+          "type": "beat",
+          "anchor_word": "bấm",
+          "sfx": "sfx_cc0/ui_click.ogg",
+          "volume": 0.52
+        }
+      ],
+      "shots": [
+        {
+          "id": "e3_s8_loop",
+          "image": "bg_08_ac_remote_loop.png",
+          "layered": true,
+          "shot_type": "close_reaction",
+          "camera_angle": "close_up",
+          "motion": "slow_zoom_in",
+          "view_id": "front",
+          "scene_mood_light": "cool_tech_clean",
+          "beat": "loop_ending",
+          "stickman_overlay": [
+            {
+              "character_id": "host",
+              "pose": "shrug",
+              "facing": "right",
+              "position": "center",
+              "expression": "wink"
+            }
+          ]
+        }
+      ],
+      "macro_spotlight": false,
+      "lock_subtitle_axis": true,
+      "subtitle_y_ratio": 0.735,
+      "subtitle_highlight_bgr": "&H003BD4FF&",
+      "suppress_duplicate_subtitle": true,
+      "auto_foley_sfx": false,
+      "visual": {
+        "source": "image",
+        "mode": "camera"
+      },
+      "pause_after_ms": 0,
+      "voice_file": "scene_08.mp3",
+      "word_timestamps": [
+        {
+          "text": "Chứ",
+          "offset": 0.1,
+          "duration": 0.219916
+        },
+        {
+          "text": "không",
+          "offset": 0.319916,
+          "duration": 0.243041
+        },
+        {
+          "text": "thì",
+          "offset": 0.562958,
+          "duration": 0.127333
+        },
+        {
+          "text": "cứ",
+          "offset": 0.690291,
+          "duration": 0.162041
+        },
+        {
+          "text": "bước",
+          "offset": 0.852333,
+          "duration": 0.185166
+        },
+        {
+          "text": "vào",
+          "offset": 1.0375,
+          "duration": 0.127333
+        },
+        {
+          "text": "phòng",
+          "offset": 1.164833,
+          "duration": 0.208333
+        },
+        {
+          "text": "nóng",
+          "offset": 1.373166,
+          "duration": 0.266208
+        },
+        {
+          "text": "tay",
+          "offset": 1.801375,
+          "duration": 0.208333
+        },
+        {
+          "text": "bạn",
+          "offset": 2.009708,
+          "duration": 0.208333
+        },
+        {
+          "text": "lại",
+          "offset": 2.218041,
+          "duration": 0.127333
+        },
+        {
+          "text": "theo",
+          "offset": 2.345375,
+          "duration": 0.138875
+        },
+        {
+          "text": "phản",
+          "offset": 2.48425,
+          "duration": 0.19675
+        },
+        {
+          "text": "xạ",
+          "offset": 2.681,
+          "duration": 0.162041
+        },
+        {
+          "text": "bấm",
+          "offset": 2.843041,
+          "duration": 0.19675
+        },
+        {
+          "text": "thẳng",
+          "offset": 3.039833,
+          "duration": 0.219875
+        },
+        {
+          "text": "16",
+          "offset": 3.259708,
+          "duration": 0.370375
+        },
+        {
+          "text": "độ",
+          "offset": 3.630083,
+          "duration": 0.19675
+        },
+        {
+          "text": "mà",
+          "offset": 3.826833,
+          "duration": 0.162041
+        },
+        {
+          "text": "quên",
+          "offset": 3.988875,
+          "duration": 0.2315
+        },
+        {
+          "text": "mất",
+          "offset": 4.220375,
+          "duration": 0.185166
+        }
+      ]
+    }
+  ],
+  "localizations": {
+    "vi": {
+      "title": "Bấm điều hòa 16 độ không hề làm phòng lạnh nhanh hơn 25 độ!",
+      "voice": "vi-VN-NamMinhNeural",
+      "voiceRate": "+8%",
+      "scenes": [
+        {
+          "id": "scene_01",
+          "location_id": "ac_bedroom_heat",
+          "bg_file": "bg_01_ac_bedroom_heat.png",
+          "media": "bg_01_ac_bedroom_heat.png",
+          "beat": "hook",
+          "narration": "Tại sao trời càng nóng, bấm điều hòa xuống 16 độ lại chẳng lạnh nhanh hơn 25 độ?",
+          "subtitle_text": "Tại sao bấm điều hòa xuống 16 độ | lại chẳng lạnh nhanh hơn 25 độ?",
+          "highlight_words": {
+            "16": "number",
+            "25": "number",
+            "chẳng": "twist"
+          },
+          "motion": "punch_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "entry",
+              "sfx": "sfx_cc0/shock_hit.ogg",
+              "volume": 0.5
+            },
+            {
+              "type": "beat",
+              "anchor_word": "16",
+              "sfx": "sfx_cc0/ui_click.ogg",
+              "volume": 0.56
+            }
+          ],
+          "shots": [
+            {
+              "id": "e3_s1_close",
+              "image": "bg_01_ac_bedroom_heat.png",
+              "layered": true,
+              "shot_type": "close_reaction",
+              "camera_angle": "close_up",
+              "motion": "punch_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "hook",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "shrug",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "confused"
+                }
+              ]
+            },
+            {
+              "id": "e3_s1_race",
+              "image": "bg_01_ac_bedroom_heat.png",
+              "shot_type": "macro_object_only",
+              "motion": "slow_zoom_in",
+              "beat": "hook",
+              "card_anim": {
+                "location": "ac_bedroom_heat",
+                "lighting": "night",
+                "kind": "thermostat_race",
+                "header": "HẠ NHIỆT: 34°C -> 25°C",
+                "badge": "TỐC ĐỘ BẰNG HỆT NHAU"
+              },
+              "cut_before": {
+                "phrase": "chẳng"
+              }
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_01.mp3",
+          "word_timestamps": [
+            {
+              "text": "Tại",
+              "offset": 0.1,
+              "duration": 0.208333
+            },
+            {
+              "text": "sao",
+              "offset": 0.308333,
+              "duration": 0.19675
+            },
+            {
+              "text": "trời",
+              "offset": 0.505083,
+              "duration": 0.173625
+            },
+            {
+              "text": "càng",
+              "offset": 0.678708,
+              "duration": 0.231458
+            },
+            {
+              "text": "nóng",
+              "offset": 0.910166,
+              "duration": 0.277791
+            },
+            {
+              "text": "bấm",
+              "offset": 1.35,
+              "duration": 0.2315
+            },
+            {
+              "text": "điều",
+              "offset": 1.5815,
+              "duration": 0.138875
+            },
+            {
+              "text": "hòa",
+              "offset": 1.720375,
+              "duration": 0.162041
+            },
+            {
+              "text": "xuống",
+              "offset": 1.882416,
+              "duration": 0.208333
+            },
+            {
+              "text": "16",
+              "offset": 2.09075,
+              "duration": 0.370332
+            },
+            {
+              "text": "độ",
+              "offset": 2.461125,
+              "duration": 0.185166
+            },
+            {
+              "text": "lại",
+              "offset": 2.646291,
+              "duration": 0.162041
+            },
+            {
+              "text": "chẳng",
+              "offset": 2.808333,
+              "duration": 0.2315
+            },
+            {
+              "text": "lạnh",
+              "offset": 3.039833,
+              "duration": 0.185166
+            },
+            {
+              "text": "nhanh",
+              "offset": 3.225,
+              "duration": 0.219916
+            },
+            {
+              "text": "hơn",
+              "offset": 3.444916,
+              "duration": 0.254625
+            },
+            {
+              "text": "25",
+              "offset": 3.699541,
+              "duration": 0.439791
+            },
+            {
+              "text": "độ",
+              "offset": 4.139333,
+              "duration": 0.289333
+            }
+          ]
+        },
+        {
+          "id": "scene_02",
+          "location_id": "compressor_cutaway_lab",
+          "bg_file": "bg_02_compressor_cutaway_lab.png",
+          "media": "bg_02_compressor_cutaway_lab.png",
+          "beat": "setup",
+          "narration": "Vì máy nén điều hòa không giống chân ga xe máy, hạ số nhỏ hơn không giúp nó thổi mạnh hơn.",
+          "subtitle_text": "Máy nén KHÔNG giống chân ga xe máy, | hạ số nhỏ không giúp nó thổi mạnh hơn.",
+          "highlight_words": {
+            "không": "twist",
+            "ga": "key"
+          },
+          "motion": "arc_dolly_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "ga",
+              "sfx": "sfx_cc0/deep_sub_boom.wav",
+              "volume": 0.46
+            }
+          ],
+          "shots": [
+            {
+              "id": "e3_s2_wide",
+              "image": "bg_02_compressor_cutaway_lab.png",
+              "layered": true,
+              "shot_type": "wide_world",
+              "camera_angle": "wide",
+              "motion": "arc_dolly_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "setup",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "pointing_up",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "focused"
+                }
+              ]
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_02.mp3",
+          "word_timestamps": [
+            {
+              "text": "Vì",
+              "offset": 0.1,
+              "duration": 0.254625
+            },
+            {
+              "text": "máy",
+              "offset": 0.354625,
+              "duration": 0.173625
+            },
+            {
+              "text": "nén",
+              "offset": 0.52825,
+              "duration": 0.219916
+            },
+            {
+              "text": "điều",
+              "offset": 0.748166,
+              "duration": 0.127291
+            },
+            {
+              "text": "hòa",
+              "offset": 0.875458,
+              "duration": 0.219916
+            },
+            {
+              "text": "không",
+              "offset": 1.095375,
+              "duration": 0.243041
+            },
+            {
+              "text": "giống",
+              "offset": 1.338416,
+              "duration": 0.185166
+            },
+            {
+              "text": "chân",
+              "offset": 1.523625,
+              "duration": 0.185166
+            },
+            {
+              "text": "ga",
+              "offset": 1.708791,
+              "duration": 0.150458
+            },
+            {
+              "text": "xe",
+              "offset": 1.85925,
+              "duration": 0.162041
+            },
+            {
+              "text": "máy",
+              "offset": 2.021291,
+              "duration": 0.335666
+            },
+            {
+              "text": "hạ",
+              "offset": 2.530541,
+              "duration": 0.173625
+            },
+            {
+              "text": "số",
+              "offset": 2.704166,
+              "duration": 0.173625
+            },
+            {
+              "text": "nhỏ",
+              "offset": 2.877791,
+              "duration": 0.219875
+            },
+            {
+              "text": "hơn",
+              "offset": 3.097666,
+              "duration": 0.219916
+            },
+            {
+              "text": "không",
+              "offset": 3.317583,
+              "duration": 0.2315
+            },
+            {
+              "text": "giúp",
+              "offset": 3.549083,
+              "duration": 0.173583
+            },
+            {
+              "text": "nó",
+              "offset": 3.722666,
+              "duration": 0.150458
+            },
+            {
+              "text": "thổi",
+              "offset": 3.873166,
+              "duration": 0.162
+            },
+            {
+              "text": "mạnh",
+              "offset": 4.035166,
+              "duration": 0.19675
+            },
+            {
+              "text": "hơn",
+              "offset": 4.231958,
+              "duration": 0.300916
+            }
+          ]
+        },
+        {
+          "id": "scene_03",
+          "location_id": "thermostat_wall_macro",
+          "bg_file": "bg_03_thermostat_wall_macro.png",
+          "media": "bg_03_thermostat_wall_macro.png",
+          "beat": "setup",
+          "narration": "Từ 34 độ kéo về 25 độ, cả hai mức cài đặt đều chạy hết một trăm phần trăm công suất.",
+          "subtitle_text": "Từ 34 độ kéo về 25 độ, | cả hai mức đều chạy HẾT công suất.",
+          "highlight_words": {
+            "34": "number",
+            "25": "number",
+            "hết": "twist"
+          },
+          "motion": "slow_zoom_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "25",
+              "sfx": "sfx_cc0/ui_click.ogg",
+              "volume": 0.52
+            }
+          ],
+          "shots": [
+            {
+              "id": "e3_s3_duo",
+              "image": "bg_03_thermostat_wall_macro.png",
+              "layered": true,
+              "shot_type": "medium_scene",
+              "camera_angle": "medium",
+              "motion": "slow_zoom_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "setup",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "standing",
+                  "facing": "right",
+                  "position": "left",
+                  "expression": "serious"
+                },
+                {
+                  "character_id": "seller",
+                  "pose": "pointing_side",
+                  "facing": "left",
+                  "position": "right",
+                  "expression": "focused"
+                }
+              ]
+            },
+            {
+              "id": "e3_s3_stat",
+              "image": "bg_03_thermostat_wall_macro.png",
+              "shot_type": "macro_object_only",
+              "motion": "arc_dolly_in",
+              "beat": "setup",
+              "card_anim": {
+                "location": "thermostat_wall_macro",
+                "lighting": "night",
+                "kind": "stat_callout",
+                "label_top": "CÔNG SUẤT LÚC MỚI BẬT",
+                "value": "100%",
+                "pct": 1.0,
+                "label_bottom": "GIỐNG NHAU Ở 16°C VÀ 25°C"
+              },
+              "cut_before": {
+                "phrase": "cả"
+              }
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_03.mp3",
+          "word_timestamps": [
+            {
+              "text": "Từ",
+              "offset": 0.1,
+              "duration": 0.300916
+            },
+            {
+              "text": "34",
+              "offset": 0.400916,
+              "duration": 0.416667
+            },
+            {
+              "text": "độ",
+              "offset": 0.817583,
+              "duration": 0.185166
+            },
+            {
+              "text": "kéo",
+              "offset": 1.002791,
+              "duration": 0.243041
+            },
+            {
+              "text": "về",
+              "offset": 1.245833,
+              "duration": 0.162041
+            },
+            {
+              "text": "25",
+              "offset": 1.407875,
+              "duration": 0.451374
+            },
+            {
+              "text": "độ",
+              "offset": 1.85925,
+              "duration": 0.300916
+            },
+            {
+              "text": "cả",
+              "offset": 2.333791,
+              "duration": 0.173625
+            },
+            {
+              "text": "hai",
+              "offset": 2.507416,
+              "duration": 0.173583
+            },
+            {
+              "text": "mức",
+              "offset": 2.681,
+              "duration": 0.173625
+            },
+            {
+              "text": "cài",
+              "offset": 2.854625,
+              "duration": 0.173625
+            },
+            {
+              "text": "đặt",
+              "offset": 3.02825,
+              "duration": 0.173583
+            },
+            {
+              "text": "đều",
+              "offset": 3.201833,
+              "duration": 0.208333
+            },
+            {
+              "text": "chạy",
+              "offset": 3.410166,
+              "duration": 0.208333
+            },
+            {
+              "text": "hết",
+              "offset": 3.6185,
+              "duration": 0.185166
+            },
+            {
+              "text": "một",
+              "offset": 3.803708,
+              "duration": 0.173625
+            },
+            {
+              "text": "trăm",
+              "offset": 3.977333,
+              "duration": 0.231458
+            },
+            {
+              "text": "phần",
+              "offset": 4.208791,
+              "duration": 0.208333
+            },
+            {
+              "text": "trăm",
+              "offset": 4.417125,
+              "duration": 0.185166
+            },
+            {
+              "text": "công",
+              "offset": 4.602333,
+              "duration": 0.150458
+            },
+            {
+              "text": "suất",
+              "offset": 4.752791,
+              "duration": 0.219916
+            }
+          ]
+        },
+        {
+          "id": "scene_04",
+          "location_id": "ice_meter_room",
+          "bg_file": "bg_04_ice_meter_room.png",
+          "media": "bg_04_ice_meter_room.png",
+          "beat": "twist",
+          "narration": "Con số trên màn hình chỉ là điểm hẹn máy nghỉ, bấm 16 độ là ép máy cày đến kiệt sức.",
+          "subtitle_text": "Số trên màn hình chỉ là điểm hẹn máy nghỉ, | bấm 16 độ là ép máy CÀY KIỆT SỨC.",
+          "highlight_words": {
+            "16": "number",
+            "kiệt": "twist"
+          },
+          "motion": "zoom_out",
+          "transition": "cut",
+          "scene_mood_light": "dramatic_dusk",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "ép",
+              "sfx": "sfx_cc0/comic_cut.wav",
+              "volume": 0.64
+            }
+          ],
+          "shots": [
+            {
+              "id": "e3_s4_twist",
+              "image": "bg_04_ice_meter_room.png",
+              "layered": true,
+              "shot_type": "close_reaction",
+              "camera_angle": "close_up",
+              "motion": "zoom_out",
+              "view_id": "front",
+              "scene_mood_light": "dramatic_dusk",
+              "beat": "twist",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "panicking",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "shocked"
+                }
+              ]
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "bgm_mode": "comedy_silence",
+          "comedy_silence_anchor_word": "ép",
+          "voice_file": "scene_04.mp3",
+          "word_timestamps": [
+            {
+              "text": "Con",
+              "offset": 0.1,
+              "duration": 0.219916
+            },
+            {
+              "text": "số",
+              "offset": 0.319916,
+              "duration": 0.219916
+            },
+            {
+              "text": "trên",
+              "offset": 0.539833,
+              "duration": 0.185166
+            },
+            {
+              "text": "màn",
+              "offset": 0.725,
+              "duration": 0.162041
+            },
+            {
+              "text": "hình",
+              "offset": 0.887041,
+              "duration": 0.19675
+            },
+            {
+              "text": "chỉ",
+              "offset": 1.083791,
+              "duration": 0.127333
+            },
+            {
+              "text": "là",
+              "offset": 1.211125,
+              "duration": 0.115708
+            },
+            {
+              "text": "điểm",
+              "offset": 1.326833,
+              "duration": 0.19675
+            },
+            {
+              "text": "hẹn",
+              "offset": 1.523625,
+              "duration": 0.185166
+            },
+            {
+              "text": "máy",
+              "offset": 1.708791,
+              "duration": 0.150458
+            },
+            {
+              "text": "nghỉ",
+              "offset": 1.85925,
+              "duration": 0.381958
+            },
+            {
+              "text": "bấm",
+              "offset": 2.40325,
+              "duration": 0.219916
+            },
+            {
+              "text": "16",
+              "offset": 2.623166,
+              "duration": 0.381917
+            },
+            {
+              "text": "độ",
+              "offset": 3.005083,
+              "duration": 0.19675
+            },
+            {
+              "text": "là",
+              "offset": 3.201833,
+              "duration": 0.185166
+            },
+            {
+              "text": "ép",
+              "offset": 3.387041,
+              "duration": 0.173625
+            },
+            {
+              "text": "máy",
+              "offset": 3.560666,
+              "duration": 0.162
+            },
+            {
+              "text": "cày",
+              "offset": 3.722666,
+              "duration": 0.2315
+            },
+            {
+              "text": "đến",
+              "offset": 3.954166,
+              "duration": 0.19675
+            },
+            {
+              "text": "kiệt",
+              "offset": 4.150916,
+              "duration": 0.150458
+            },
+            {
+              "text": "sức",
+              "offset": 4.301375,
+              "duration": 0.243041
+            }
+          ]
+        },
+        {
+          "id": "scene_05",
+          "location_id": "dry_skin_fan_corner",
+          "bg_file": "bg_05_dry_skin_fan_corner.png",
+          "media": "bg_05_dry_skin_fan_corner.png",
+          "beat": "rising_tension",
+          "narration": "Phòng chưa kịp lạnh hơn bao nhiêu thì da đã khô rát, cổ họng đau và ví tiền bốc hơi.",
+          "subtitle_text": "Chưa kịp lạnh hơn thì da khô rát, | cổ họng đau và VÍ TIỀN bốc hơi.",
+          "highlight_words": {
+            "khô": "twist",
+            "ví": "money"
+          },
+          "motion": "punch_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "ví",
+              "sfx": "sfx_cc0/coin_money.ogg",
+              "volume": 0.48
+            }
+          ],
+          "shots": [
+            {
+              "id": "e3_s5_strike",
+              "image": "bg_05_dry_skin_fan_corner.png",
+              "shot_type": "macro_object_only",
+              "motion": "slow_zoom_in",
+              "beat": "rising_tension",
+              "card_anim": {
+                "location": "dry_skin_fan_corner",
+                "lighting": "night",
+                "kind": "strike_reveal",
+                "strike_text": "16°C = LẠNH NHANH GẤP ĐÔI",
+                "reveal_text": "16°C = HÓA ĐƠN TĂNG VỌT!"
+              }
+            },
+            {
+              "id": "e3_s5_duo",
+              "image": "bg_05_dry_skin_fan_corner.png",
+              "layered": true,
+              "shot_type": "medium_scene",
+              "camera_angle": "medium",
+              "motion": "punch_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "rising_tension",
+              "stickman_overlay": [
+                {
+                  "character_id": "seller",
+                  "pose": "shrug",
+                  "facing": "right",
+                  "position": "left",
+                  "expression": "skeptical"
+                },
+                {
+                  "character_id": "host",
+                  "pose": "pointing_side",
+                  "facing": "left",
+                  "position": "right",
+                  "expression": "serious"
+                }
+              ],
+              "cut_before": {
+                "phrase": "ví"
+              }
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_05.mp3",
+          "word_timestamps": [
+            {
+              "text": "Phòng",
+              "offset": 0.1,
+              "duration": 0.277791
+            },
+            {
+              "text": "chưa",
+              "offset": 0.377791,
+              "duration": 0.150458
+            },
+            {
+              "text": "kịp",
+              "offset": 0.52825,
+              "duration": 0.173583
+            },
+            {
+              "text": "lạnh",
+              "offset": 0.701833,
+              "duration": 0.208333
+            },
+            {
+              "text": "hơn",
+              "offset": 0.910166,
+              "duration": 0.19675
+            },
+            {
+              "text": "bao",
+              "offset": 1.106958,
+              "duration": 0.150458
+            },
+            {
+              "text": "nhiêu",
+              "offset": 1.257416,
+              "duration": 0.243041
+            },
+            {
+              "text": "thì",
+              "offset": 1.500458,
+              "duration": 0.173625
+            },
+            {
+              "text": "da",
+              "offset": 1.674083,
+              "duration": 0.219916
+            },
+            {
+              "text": "đã",
+              "offset": 1.894,
+              "duration": 0.115708
+            },
+            {
+              "text": "khô",
+              "offset": 2.009708,
+              "duration": 0.19675
+            },
+            {
+              "text": "rát",
+              "offset": 2.2065,
+              "duration": 0.254625
+            },
+            {
+              "text": "cổ",
+              "offset": 2.657875,
+              "duration": 0.162041
+            },
+            {
+              "text": "họng",
+              "offset": 2.819916,
+              "duration": 0.231458
+            },
+            {
+              "text": "đau",
+              "offset": 3.051375,
+              "duration": 0.243041
+            },
+            {
+              "text": "và",
+              "offset": 3.294458,
+              "duration": 0.138875
+            },
+            {
+              "text": "ví",
+              "offset": 3.433333,
+              "duration": 0.150458
+            },
+            {
+              "text": "tiền",
+              "offset": 3.583791,
+              "duration": 0.2315
+            },
+            {
+              "text": "bốc",
+              "offset": 3.815291,
+              "duration": 0.150458
+            },
+            {
+              "text": "hơi",
+              "offset": 3.96575,
+              "duration": 0.277791
+            }
+          ]
+        },
+        {
+          "id": "scene_06",
+          "location_id": "power_grid_night",
+          "bg_file": "bg_06_power_grid_night.png",
+          "media": "bg_06_power_grid_night.png",
+          "beat": "explanation",
+          "narration": "Mỗi khi bạn hạ thêm một độ dưới mức dễ chịu, lượng điện tiêu thụ có thể tăng thêm vài phần trăm.",
+          "subtitle_text": "Hạ thêm một độ dưới mức dễ chịu, | lượng điện tiêu thụ TĂNG THÊM ngay.",
+          "highlight_words": {
+            "điện": "money",
+            "tăng": "twist"
+          },
+          "motion": "arc_dolly_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "tăng",
+              "sfx": "sfx_cc0/fast_clock_tick.wav",
+              "volume": 0.48
+            }
+          ],
+          "shots": [
+            {
+              "id": "e3_s6_wide",
+              "image": "bg_06_power_grid_night.png",
+              "layered": true,
+              "shot_type": "wide_world",
+              "camera_angle": "wide",
+              "motion": "arc_dolly_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "explanation",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "pointing_side",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_06.mp3",
+          "word_timestamps": [
+            {
+              "text": "Mỗi",
+              "offset": 0.1,
+              "duration": 0.335666
+            },
+            {
+              "text": "khi",
+              "offset": 0.435666,
+              "duration": 0.162
+            },
+            {
+              "text": "bạn",
+              "offset": 0.597666,
+              "duration": 0.185166
+            },
+            {
+              "text": "hạ",
+              "offset": 0.782875,
+              "duration": 0.127291
+            },
+            {
+              "text": "thêm",
+              "offset": 0.910166,
+              "duration": 0.219916
+            },
+            {
+              "text": "một",
+              "offset": 1.130083,
+              "duration": 0.150458
+            },
+            {
+              "text": "độ",
+              "offset": 1.280541,
+              "duration": 0.208333
+            },
+            {
+              "text": "dưới",
+              "offset": 1.488875,
+              "duration": 0.150458
+            },
+            {
+              "text": "mức",
+              "offset": 1.639333,
+              "duration": 0.185166
+            },
+            {
+              "text": "dễ",
+              "offset": 1.824541,
+              "duration": 0.173625
+            },
+            {
+              "text": "chịu",
+              "offset": 1.998166,
+              "duration": 0.347208
+            },
+            {
+              "text": "lượng",
+              "offset": 2.507416,
+              "duration": 0.254625
+            },
+            {
+              "text": "điện",
+              "offset": 2.762041,
+              "duration": 0.185166
+            },
+            {
+              "text": "tiêu",
+              "offset": 2.947208,
+              "duration": 0.150458
+            },
+            {
+              "text": "thụ",
+              "offset": 3.097666,
+              "duration": 0.208333
+            },
+            {
+              "text": "có",
+              "offset": 3.306,
+              "duration": 0.127333
+            },
+            {
+              "text": "thể",
+              "offset": 3.433333,
+              "duration": 0.162041
+            },
+            {
+              "text": "tăng",
+              "offset": 3.595375,
+              "duration": 0.208333
+            },
+            {
+              "text": "thêm",
+              "offset": 3.803708,
+              "duration": 0.243041
+            },
+            {
+              "text": "vài",
+              "offset": 4.04675,
+              "duration": 0.11575
+            },
+            {
+              "text": "phần",
+              "offset": 4.1625,
+              "duration": 0.185166
+            },
+            {
+              "text": "trăm",
+              "offset": 4.347666,
+              "duration": 0.266208
+            }
+          ]
+        },
+        {
+          "id": "scene_07",
+          "location_id": "cool_home_guide_light",
+          "bg_file": "bg_07_cool_home_guide_light.png",
+          "media": "bg_07_cool_home_guide_light.png",
+          "beat": "payoff",
+          "narration": "Mẹo vừa mát nhanh vừa đỡ tốn điện là đặt 25 đến 27 độ, bật thêm quạt gió nhẹ.",
+          "subtitle_text": "Đặt 25 đến 27 độ, | bật thêm quạt gió nhẹ là mát nhanh và đỡ tốn điện.",
+          "highlight_words": {
+            "25": "number",
+            "27": "number",
+            "quạt": "key"
+          },
+          "motion": "slow_zoom_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "25",
+              "sfx": "sfx_cc0/ui_click.ogg",
+              "volume": 0.5
+            },
+            {
+              "type": "beat",
+              "anchor_word": "quạt",
+              "sfx": "sfx_cc0/ui_click.ogg",
+              "volume": 0.5
+            },
+            {
+              "type": "beat",
+              "anchor_word": "tốn",
+              "sfx": "sfx_cc0/ding_idea.ogg",
+              "volume": 0.48
+            }
+          ],
+          "shots": [
+            {
+              "id": "e3_s7_list",
+              "image": "bg_07_cool_home_guide_light.png",
+              "shot_type": "macro_object_only",
+              "motion": "slow_zoom_in",
+              "beat": "payoff",
+              "card_anim": {
+                "location": "cool_home_guide_light",
+                "lighting": "day",
+                "kind": "checklist",
+                "header": "MẸO DÙNG ĐIỀU HÒA TIẾT KIỆM",
+                "items": [
+                  [
+                    "1",
+                    "ĐẶT 25°C ĐẾN 27°C"
+                  ],
+                  [
+                    "2",
+                    "BẬT QUẠT ĐẢO GIÓ"
+                  ],
+                  [
+                    "3",
+                    "KHÔNG BẤM 16°C"
+                  ]
+                ],
+                "badge": "VỪA MÁT VỪA ĐỠ TỐN ĐIỆN"
+              }
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 200,
+          "voice_file": "scene_07.mp3",
+          "word_timestamps": [
+            {
+              "text": "Mẹo",
+              "offset": 0.1,
+              "duration": 0.42825
+            },
+            {
+              "text": "vừa",
+              "offset": 0.52825,
+              "duration": 0.173583
+            },
+            {
+              "text": "mát",
+              "offset": 0.701833,
+              "duration": 0.219916
+            },
+            {
+              "text": "nhanh",
+              "offset": 0.92175,
+              "duration": 0.254625
+            },
+            {
+              "text": "vừa",
+              "offset": 1.176375,
+              "duration": 0.150458
+            },
+            {
+              "text": "đỡ",
+              "offset": 1.326833,
+              "duration": 0.150458
+            },
+            {
+              "text": "tốn",
+              "offset": 1.477333,
+              "duration": 0.231458
+            },
+            {
+              "text": "điện",
+              "offset": 1.708791,
+              "duration": 0.219916
+            },
+            {
+              "text": "là",
+              "offset": 1.928708,
+              "duration": 0.138875
+            },
+            {
+              "text": "đặt",
+              "offset": 2.067583,
+              "duration": 0.162041
+            },
+            {
+              "text": "25",
+              "offset": 2.229625,
+              "duration": 0.544
+            },
+            {
+              "text": "đến",
+              "offset": 2.773625,
+              "duration": 0.208333
+            },
+            {
+              "text": "27",
+              "offset": 2.981958,
+              "duration": 0.451375
+            },
+            {
+              "text": "độ",
+              "offset": 3.433333,
+              "duration": 0.300916
+            },
+            {
+              "text": "bật",
+              "offset": 3.896291,
+              "duration": 0.208333
+            },
+            {
+              "text": "thêm",
+              "offset": 4.104625,
+              "duration": 0.243041
+            },
+            {
+              "text": "quạt",
+              "offset": 4.347666,
+              "duration": 0.208333
+            },
+            {
+              "text": "gió",
+              "offset": 4.556,
+              "duration": 0.19675
+            },
+            {
+              "text": "nhẹ",
+              "offset": 4.752791,
+              "duration": 0.324083
+            }
+          ]
+        },
+        {
+          "id": "scene_08",
+          "location_id": "ac_remote_loop",
+          "bg_file": "bg_08_ac_remote_loop.png",
+          "media": "bg_08_ac_remote_loop.png",
+          "beat": "loop_ending",
+          "narration": "Chứ không thì cứ bước vào phòng nóng, tay bạn lại theo phản xạ bấm thẳng 16 độ mà quên mất...",
+          "subtitle_text": "Bước vào phòng nóng, tay lại bấm 16 độ | mà quên mất...",
+          "highlight_words": {
+            "16": "number",
+            "quên": "twist"
+          },
+          "motion": "slow_zoom_in",
+          "transition": "cut",
+          "scene_mood_light": "cool_tech_clean",
+          "sfx_cues": [
+            {
+              "type": "beat",
+              "anchor_word": "bấm",
+              "sfx": "sfx_cc0/ui_click.ogg",
+              "volume": 0.52
+            }
+          ],
+          "shots": [
+            {
+              "id": "e3_s8_loop",
+              "image": "bg_08_ac_remote_loop.png",
+              "layered": true,
+              "shot_type": "close_reaction",
+              "camera_angle": "close_up",
+              "motion": "slow_zoom_in",
+              "view_id": "front",
+              "scene_mood_light": "cool_tech_clean",
+              "beat": "loop_ending",
+              "stickman_overlay": [
+                {
+                  "character_id": "host",
+                  "pose": "shrug",
+                  "facing": "right",
+                  "position": "center",
+                  "expression": "wink"
+                }
+              ]
+            }
+          ],
+          "macro_spotlight": false,
+          "lock_subtitle_axis": true,
+          "subtitle_y_ratio": 0.735,
+          "subtitle_highlight_bgr": "&H003BD4FF&",
+          "suppress_duplicate_subtitle": true,
+          "auto_foley_sfx": false,
+          "visual": {
+            "source": "image",
+            "mode": "camera"
+          },
+          "pause_after_ms": 0,
+          "voice_file": "scene_08.mp3",
+          "word_timestamps": [
+            {
+              "text": "Chứ",
+              "offset": 0.1,
+              "duration": 0.219916
+            },
+            {
+              "text": "không",
+              "offset": 0.319916,
+              "duration": 0.243041
+            },
+            {
+              "text": "thì",
+              "offset": 0.562958,
+              "duration": 0.127333
+            },
+            {
+              "text": "cứ",
+              "offset": 0.690291,
+              "duration": 0.162041
+            },
+            {
+              "text": "bước",
+              "offset": 0.852333,
+              "duration": 0.185166
+            },
+            {
+              "text": "vào",
+              "offset": 1.0375,
+              "duration": 0.127333
+            },
+            {
+              "text": "phòng",
+              "offset": 1.164833,
+              "duration": 0.208333
+            },
+            {
+              "text": "nóng",
+              "offset": 1.373166,
+              "duration": 0.266208
+            },
+            {
+              "text": "tay",
+              "offset": 1.801375,
+              "duration": 0.208333
+            },
+            {
+              "text": "bạn",
+              "offset": 2.009708,
+              "duration": 0.208333
+            },
+            {
+              "text": "lại",
+              "offset": 2.218041,
+              "duration": 0.127333
+            },
+            {
+              "text": "theo",
+              "offset": 2.345375,
+              "duration": 0.138875
+            },
+            {
+              "text": "phản",
+              "offset": 2.48425,
+              "duration": 0.19675
+            },
+            {
+              "text": "xạ",
+              "offset": 2.681,
+              "duration": 0.162041
+            },
+            {
+              "text": "bấm",
+              "offset": 2.843041,
+              "duration": 0.19675
+            },
+            {
+              "text": "thẳng",
+              "offset": 3.039833,
+              "duration": 0.219875
+            },
+            {
+              "text": "16",
+              "offset": 3.259708,
+              "duration": 0.370375
+            },
+            {
+              "text": "độ",
+              "offset": 3.630083,
+              "duration": 0.19675
+            },
+            {
+              "text": "mà",
+              "offset": 3.826833,
+              "duration": 0.162041
+            },
+            {
+              "text": "quên",
+              "offset": 3.988875,
+              "duration": 0.2315
+            },
+            {
+              "text": "mất",
+              "offset": 4.220375,
+              "duration": 0.185166
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

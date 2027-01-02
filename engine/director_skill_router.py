@@ -89,7 +89,7 @@ LAYOUT_TYPES: tuple[str, ...] = (
 _FLOW_HOOK_TEMPLATES: dict[str, str] = {
     "interactive_challenge": (
         "Vertical 9:16 2D flat cartoon hook, crisp studio background, dynamic quick camera push-in toward "
-        "a puzzling everyday object with a clean pulsing spotlight ring, zero text, no watermark"
+        "a puzzling everyday object with crisp directional lighting, zero text, no watermark"
     ),
     "split_screen_pov": (
         "Vertical 9:16 split-screen 2D pastel cartoon hook divided horizontally by a clean white line, "
@@ -1054,25 +1054,6 @@ def render_desk_scan_beam_clip(
     # Crisp thin bright center scan line
     ImageDraw.Draw(beam).line((beam_w // 2, int(height * 0.36), beam_w // 2, int(height * 0.84)), fill=(255, 255, 255, 210), width=5)
 
-    # Pre-build golden key highlight ring + sparkles (activates as soon as beam crosses key!)
-    glow = Image.new("RGBA", (280, 280), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    for r, a in ((115, 55), (82, 95), (56, 140)):
-        gd.ellipse((140 - r, 140 - r, 140 + r, 140 + r), fill=(250, 204, 21, a))
-    glow = glow.filter(ImageFilter.GaussianBlur(radius=12))
-    gd2 = ImageDraw.Draw(glow)
-    gd2.ellipse((86, 86, 194, 194), outline=(254, 240, 138, 255), width=8)
-    gd2.ellipse((79, 79, 201, 201), outline=(245, 158, 11, 255), width=4)
-    for ang_deg, dist, sr in ((35, 74, 16), (145, 78, 13), (235, 72, 15), (320, 78, 12)):
-        sx = 140 + int(math.cos(math.radians(ang_deg)) * dist)
-        sy = 140 + int(math.sin(math.radians(ang_deg)) * dist)
-        pts = [
-            (sx + math.cos(math.radians(k * 45)) * (sr if k % 2 == 0 else sr * 0.32),
-             sy + math.sin(math.radians(k * 45)) * (sr if k % 2 == 0 else sr * 0.32))
-            for k in range(8)
-        ]
-        gd2.polygon(pts, fill=(254, 249, 195, 255), outline=(217, 119, 6, 255))
-
     scan_start = int(frames * 0.16)
     scan_end = int(frames * 0.68)
 
@@ -1085,7 +1066,6 @@ def render_desk_scan_beam_clip(
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     assert proc.stdin is not None
-    key_lit_at: int | None = None
     for fi in range(frames):
         frame = base.copy()
         if scan_start <= fi <= scan_end:
@@ -1094,15 +1074,6 @@ def render_desk_scan_beam_clip(
             ease = u * u * (3.0 - 2.0 * u)
             beam_cx = int(round((width + beam_w * 0.5) * (1.0 - ease) - (beam_w * 0.5) * ease))
             frame.alpha_composite(beam, (beam_cx - beam_w // 2, 0))
-            if key_lit_at is None and beam_cx <= kx + 20:
-                key_lit_at = fi
-        elif fi > scan_end and key_lit_at is None:
-            key_lit_at = fi
-        if key_lit_at is not None:
-            pulse = 1.0 + 0.06 * math.sin((fi - key_lit_at) * 0.35)
-            gw = int(glow.width * pulse)
-            gl_cur = glow.resize((gw, gw), Image.Resampling.LANCZOS) if abs(pulse - 1.0) > 0.01 else glow
-            frame.alpha_composite(gl_cur, (kx - gw // 2, ky - gw // 2))
         proc.stdin.write(frame.convert("RGB").tobytes())
     proc.stdin.close()
     stderr = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""

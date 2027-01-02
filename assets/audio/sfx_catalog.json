@@ -331,26 +331,6 @@
       "source_url": "https://kenney.nl/assets/rpg-audio",
       "sha256": "8a346186fd297254248cab8e8117060a52a5cf2a84f603153a762108550ea95e"
     },
-    "success_chime": {
-      "id": "success_chime",
-      "file": "sfx_cc0/success_chime.ogg",
-      "label_vi": "Hoàn thành / Thành công",
-      "keywords": [
-        "success",
-        "win",
-        "correct",
-        "check",
-        "done",
-        "ta-da",
-        "thành công"
-      ],
-      "license": "CC0-1.0",
-      "attribution_required": false,
-      "source_id": "kenney-jingles",
-      "source_asset_id": "kenney-jingles-jingles-nes00",
-      "source_url": "https://kenney.nl/assets/music-jingles",
-      "sha256": "1010c9b566d6c090ff03a4aaaf7439e26eb4cc4f20373800d0b7e6a9057b795d"
-    },
     "fail_buzz": {
       "id": "fail_buzz",
       "file": "sfx_cc0/fail_buzz.ogg",
@@ -370,24 +350,6 @@
       "source_asset_id": "kenney-interface-error-001",
       "source_url": "https://kenney.nl/assets/interface-sounds",
       "sha256": "46e67425d16339772e8d328fb36a49426c9467418686e11beeb71ff84b0f6433"
-    },
-    "suspense_riser": {
-      "id": "suspense_riser",
-      "file": "sfx_cc0/suspense_riser.ogg",
-      "label_vi": "Nhạc dồn căng thẳng",
-      "keywords": [
-        "riser",
-        "tension",
-        "suspense",
-        "build",
-        "căng thẳng"
-      ],
-      "license": "CC0-1.0",
-      "attribution_required": false,
-      "source_id": "kenney-jingles",
-      "source_asset_id": "kenney-jingles-jingles-nes01",
-      "source_url": "https://kenney.nl/assets/music-jingles",
-      "sha256": "dac403c193e8b6277375c25182ba75bb6868e0e453f0ac2de368d079016e0476"
     },
     "comic_cut": {
       "id": "comic_cut",

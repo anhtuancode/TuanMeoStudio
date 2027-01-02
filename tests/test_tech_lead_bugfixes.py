@@ -237,7 +237,9 @@ class TechLeadBugfixTests(unittest.TestCase):
             self.assertEqual(normalize_sfx_for_skill("suspense_riser", sk), "whoosh_soft")
             self.assertEqual(normalize_sfx_for_skill("alarm_alert", sk), "boom_deep")
             self.assertEqual(normalize_sfx_for_skill("comic_cut", sk), "soft_pop")
-        self.assertEqual(normalize_sfx_for_skill("success_chime", "retro_8bit"), "success_chime")
+        self.assertEqual(normalize_sfx_for_skill("success_chime", "retro_8bit"), "ui_chime")
+        self.assertEqual(normalize_sfx_for_skill("sfx_cc0/success_chime.ogg", "skill_paper_thriller"), "ui_chime")
+        self.assertEqual(normalize_sfx_for_skill("sfx_cc0/suspense_riser.ogg", None), "whoosh_soft")
 
         # build_sfx_filter enforces clean audible gain [0.22..0.42] and afade before adelay
         flt = render_short.build_sfx_filter(2, 1500, 0.70, 0.40, "[sfx_2]")

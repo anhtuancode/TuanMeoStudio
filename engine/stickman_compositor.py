@@ -1468,9 +1468,9 @@ def _draw_face(
         # Raised startled brows
         _draw_round_stroke(draw, [(lx - hr * 0.18, brow_y - hr * 0.14), (lx + hr * 0.12, brow_y - hr * 0.24)], brow_w)
         _draw_round_stroke(draw, [(rx - hr * 0.12, brow_y - hr * 0.24), (rx + hr * 0.18, brow_y - hr * 0.14)], brow_w)
-        # Large open O mouth
-        mr_x, mr_y = hr * 0.19, hr * 0.23
-        draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.72, mouth_x + mr_x, mouth_y + mr_y), fill=(30, 41, 59, 255), outline=INK, width=stroke)
+        # Compact gasp 'o' mouth when closed so talk_open lip-sync clearly articulates
+        mr_x, mr_y = hr * 0.125, hr * 0.145
+        draw.ellipse((mouth_x - mr_x, mouth_y - mr_y * 0.68, mouth_x + mr_x, mouth_y + mr_y * 0.92), fill=(30, 41, 59, 255), outline=INK, width=stroke)
     elif expression == "angry_purple":
         # Intense dot eyes + heavy V brows
         for ex in (lx, rx):
@@ -1681,6 +1681,7 @@ def render_stickman_rgba(
     blink: bool = False,
     talk_open: bool = False,
     lighting: BgLighting | None = None,
+    draw_legs: bool = True,
 ) -> Image.Image:
     """Render a crisp flat-2D stickman character on transparent RGBA using 4x supersampling."""
     archetype = spec.get("character_archetype")
@@ -1696,6 +1697,8 @@ def render_stickman_rgba(
         mood_key = "daylight"
     outfit_color = _apply_ambient_tint(raw_outfit_color, mood_key)
     headgear = _norm_enum(spec.get("headgear"), HEADGEARS, "none")
+    if str(spec.get("character_archetype") or "").strip().lower() == "host_cam":
+        headgear = "glasses"
     facial_hair = _norm_enum(spec.get("facial_hair"), FACIAL_HAIRS, "none")
     prop = _norm_enum(spec.get("prop"), PROPS, "none")
     raw_expr = spec.get("expression")
@@ -1809,14 +1812,15 @@ def render_stickman_rgba(
         r_pts[1] = (r_pts[1][0]-stride, r_pts[1][1]-hr*.15)
         l_pts[-1] = (l_pts[-1][0]+stride*1.5, foot_y-max(0,stride*.5))
         r_pts[-1] = (r_pts[-1][0]-stride*1.5, foot_y+min(0,stride*.5))
-    if not spec.get("_rig_body"):
+    effective_draw_legs = bool(draw_legs) and (spec.get("draw_legs") is not False) and not spec.get("_rig_body")
+    if effective_draw_legs:
         halo_col = (226, 232, 240, 82)
         halo_w = limb_w + max(4, stroke // 2)
         _draw_round_stroke(draw, l_pts, halo_w, fill=halo_col)
         _draw_round_stroke(draw, r_pts, halo_w, fill=halo_col)
         _draw_round_stroke(draw, l_pts, limb_w)
         _draw_round_stroke(draw, r_pts, limb_w)
-    for fx, fy in (() if spec.get("_rig_body") else (l_pts[-1], r_pts[-1])):
+    for fx, fy in ((l_pts[-1], r_pts[-1]) if effective_draw_legs else ()):
         if is_back:
             sb = (fx - hr * 0.18, fy - hr * 0.11, fx + hr * 0.18, fy + hr * 0.09)
         elif is_low_angle:
@@ -2484,7 +2488,10 @@ def composite_scene(
             core_layer = core_layer.filter(ImageFilter.GaussianBlur(radius=max(3, sh // 5)))
             fg_layer = Image.alpha_composite(fg_layer, core_layer)
 
-        # Paste character sprite onto transparent foreground layer
+        # Paste character sprite onto transparent foreground layer (strictly clear of subtitle band on close_reaction)
+        if placement.close_up:
+            from stickman_layout import clip_close_reaction_above_subtitle
+            sprite = clip_close_reaction_above_subtitle(sprite, paste_y, height)
         fg_layer.alpha_composite(sprite, (paste_x, paste_y))
         placements.append(
             {
